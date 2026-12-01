@@ -173,7 +173,7 @@ export function QuoteRequestForm({
   }
 
   return (
-    <form id={id} onSubmit={handleSubmit} className={`relative glass-card ${compact ? "p-5 md:p-6" : "p-6 md:p-8"}`}>
+    <form id={id} onSubmit={handleSubmit} className={`relative scroll-mt-28 glass-card ${compact ? "p-5 md:p-6" : "p-6 md:p-8"}`}>
       {!compact && (
         <>
           <p className="text-xs font-semibold uppercase tracking-wider text-accent">{f.label}</p>

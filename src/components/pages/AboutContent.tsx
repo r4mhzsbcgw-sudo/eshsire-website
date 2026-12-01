@@ -76,6 +76,22 @@ export function AboutContent() {
             processTitle: "Flujo de cooperación",
             process: ["Requisitos", "Muestras y cotización", "Embalaje", "Producción", "QC y carga", "Reórdenes"],
           }
+        : locale === "ru"
+        ? {
+            eyebrow: "О компании",
+            title: "Производство и экспорт ESHSIRE",
+            body: "Производим SPC-покрытия и стеновые панели для импортёров, дистрибьюторов и проектных закупщиков.",
+            body2: "Собственный завод находится в провинции Шаньдун. Продажами и оформлением экспортных поставок занимается Beijing Yishu Technology Co., Ltd. в Пекине.",
+            strengthsTitle: "Сопровождение оптовых заказов",
+            strengths: [
+              { title: "Подбор продукции", desc: "Сравним конструкции, декоры и образцы для вашего ассортимента." },
+              { title: "Упаковка под вашей маркой", desc: "Согласуем коробки, этикетки и маркировку паллет." },
+              { title: "Контроль партии", desc: "Подтвердим параметры образца и согласуем контрольные точки до отгрузки." },
+              { title: "Экспортная поставка", desc: "Уточним вес, объём, способ упаковки и комплект документов." },
+            ],
+            processTitle: "Этапы заказа",
+            process: ["Запрос", "Образцы и расчёт", "Упаковка", "Производство", "Проверка и погрузка", "Повторная поставка"],
+          }
         : {
             eyebrow: "About ESHSIRE GROUP",
             title: "An integrated manufacturing partner from materials to export delivery",

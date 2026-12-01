@@ -50,6 +50,13 @@ export function SpcFlooringContent() {
             <Link href={localizedPath(locale, "/spc-flooring/specs")} className="mt-4 inline-block text-sm font-semibold text-accent hover:underline">
               {dict.meta.pages.spcSpecs} →
             </Link>
+            {locale === "ru" && (
+              <div className="mt-4">
+                <Link href="/ru/spc-flooring-for-distributors" className="font-semibold text-accent hover:underline">
+                  Условия оптовой поставки для дистрибьюторов →
+                </Link>
+              </div>
+            )}
             {isEnglish ? (
               <nav aria-label="SPC flooring buyer resources" className="mt-5 flex flex-wrap gap-x-5 gap-y-2 text-sm">
                 <Link href="/en/spc-flooring/specs" className="font-semibold text-accent hover:underline">

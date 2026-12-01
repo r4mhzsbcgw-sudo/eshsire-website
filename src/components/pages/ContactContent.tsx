@@ -54,7 +54,7 @@ export function ContactContent() {
               {dict.whatsapp.contactJason}
             </Button>
           </FadeIn>
-          <FadeIn delay={0.15}>
+          <FadeIn delay={0.15} className={locale === "ru" ? "order-first lg:order-none" : undefined}>
             <QuoteRequestForm sourcePage="contact-page" id="quote-form" />
           </FadeIn>
         </div>

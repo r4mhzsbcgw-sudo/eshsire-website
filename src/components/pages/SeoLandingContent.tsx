@@ -38,10 +38,10 @@ export function SeoLandingContent({ page }: { page: LandingPageContent }) {
             </div>
             <h2 className="mt-6 text-xl font-bold text-white">{page.cta}</h2>
             <p className="mt-3 text-sm leading-relaxed text-industrial-light">
-              Share your target specification, quantity, destination and OEM needs. Jason will help confirm the next step.
+              {page.ctaDescription ?? "Share your target specification, quantity, destination and OEM needs. Jason will help confirm the next step."}
             </p>
             <Link
-              href={localizedPath(locale, "/contact")}
+              href={localizedPath(locale, locale === "ru" && page.slug === "spc-flooring-for-distributors" ? "/contact#quote-form" : "/contact")}
               className="mt-6 inline-flex w-full justify-center rounded-lg bg-accent px-5 py-3 text-sm font-bold text-industrial-dark hover:bg-white"
             >
               {page.cta}
@@ -52,7 +52,7 @@ export function SeoLandingContent({ page }: { page: LandingPageContent }) {
 
       <section className="section-padding bg-industrial-slate/30">
         <div className="mx-auto max-w-5xl">
-          <h2 className="text-center text-2xl font-bold text-white md:text-3xl">FAQ</h2>
+          <h2 className="text-center text-2xl font-bold text-white md:text-3xl">{page.faqHeading ?? "FAQ"}</h2>
           <div className="mt-8 grid gap-4 md:grid-cols-2">
             {page.faq.map((item) => (
               <article key={item.q} className="rounded-lg border border-white/10 bg-white/5 p-5">

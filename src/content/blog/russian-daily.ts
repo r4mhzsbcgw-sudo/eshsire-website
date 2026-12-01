@@ -25,6 +25,10 @@ export function isRussianDailySlug(slug: string): boolean {
   return draftsBySlug.has(slug);
 }
 
+export function russianDailySlugs(): string[] {
+  return Array.from(draftsBySlug.keys());
+}
+
 export function getRussianDailyPosts(): BlogPost[] {
   const clock = russianDailyClock(Math.max(...drafts.map((post) => post.slot)));
   const launchDate = clock.preview ? RUSSIAN_REVIEW_LAUNCH_DATE : productionLaunch;

@@ -1,7 +1,7 @@
 [
   {
     "slot": 1,
-    "review": "awaiting-approval",
+    "review": "approved",
     "track": "spc",
     "topic": "Сравнение",
     "slug": "spc-5mm-price-comparison",
@@ -129,7 +129,7 @@
   },
   {
     "slot": 2,
-    "review": "awaiting-approval",
+    "review": "approved",
     "track": "spc",
     "topic": "Закупка",
     "slug": "spc-first-sample-five-checks",
@@ -262,7 +262,7 @@
   },
   {
     "slot": 3,
-    "review": "awaiting-approval",
+    "review": "approved",
     "track": "spc",
     "topic": "Изделие и параметры",
     "slug": "spc-ixpe-underlay-selection",
@@ -390,7 +390,7 @@
   },
   {
     "slot": 4,
-    "review": "awaiting-approval",
+    "review": "approved",
     "track": "spc",
     "topic": "Применение на объекте",
     "slug": "spc-hotel-room-pilot",
@@ -518,7 +518,7 @@
   },
   {
     "slot": 5,
-    "review": "awaiting-approval",
+    "review": "approved",
     "track": "spc",
     "topic": "Заводская проверка",
     "slug": "spc-before-shipment-qc",
@@ -646,7 +646,7 @@
   },
   {
     "slot": 6,
-    "review": "awaiting-approval",
+    "review": "approved",
     "track": "spc",
     "topic": "Документы и испытания",
     "slug": "spc-check-test-report-model",
@@ -774,7 +774,7 @@
   },
   {
     "slot": 7,
-    "review": "awaiting-approval",
+    "review": "approved",
     "track": "wall",
     "topic": "Сравнение",
     "slug": "wall-panel-sample-inspection",
@@ -902,7 +902,7 @@
   },
   {
     "slot": 8,
-    "review": "awaiting-approval",
+    "review": "approved",
     "track": "spc",
     "topic": "Логистика",
     "slug": "spc-carton-pallet-landed-cost",
@@ -1030,7 +1030,7 @@
   },
   {
     "slot": 9,
-    "review": "awaiting-approval",
+    "review": "approved",
     "track": "spc",
     "topic": "Работа с производителем",
     "slug": "spc-decor-reorder-stability",
@@ -1158,7 +1158,7 @@
   },
   {
     "slot": 10,
-    "review": "awaiting-approval",
+    "review": "approved",
     "track": "spc",
     "topic": "Изделие и параметры",
     "slug": "spc-wear-layer-purpose",
@@ -1286,7 +1286,7 @@
   },
   {
     "slot": 11,
-    "review": "awaiting-approval",
+    "review": "approved",
     "track": "wall",
     "topic": "Применение на объекте",
     "slug": "wall-panel-corridor-mockup",
@@ -1414,7 +1414,7 @@
   },
   {
     "slot": 12,
-    "review": "awaiting-approval",
+    "review": "approved",
     "track": "spc",
     "topic": "Сравнение",
     "slug": "spc-lock-profile-comparison",
@@ -1542,7 +1542,7 @@
   },
   {
     "slot": 13,
-    "review": "awaiting-approval",
+    "review": "approved",
     "track": "spc",
     "topic": "Заводская проверка",
     "slug": "spc-label-batch-traceability",
@@ -1670,7 +1670,7 @@
   },
   {
     "slot": 14,
-    "review": "awaiting-approval",
+    "review": "approved",
     "track": "wall",
     "topic": "Документы и испытания",
     "slug": "wall-panel-project-documents",
@@ -1798,7 +1798,7 @@
   },
   {
     "slot": 15,
-    "review": "awaiting-approval",
+    "review": "approved",
     "track": "spc",
     "topic": "Применение на объекте",
     "slug": "spc-retail-entry-renovation",
@@ -1926,7 +1926,7 @@
   },
   {
     "slot": 16,
-    "review": "awaiting-approval",
+    "review": "approved",
     "track": "wall",
     "topic": "Работа с производителем",
     "slug": "wall-panel-oem-edge-protection",
@@ -2054,7 +2054,7 @@
   },
   {
     "slot": 17,
-    "review": "awaiting-approval",
+    "review": "approved",
     "track": "spc",
     "topic": "Логистика",
     "slug": "spc-mixed-container-plan",
@@ -2182,7 +2182,7 @@
   },
   {
     "slot": 18,
-    "review": "awaiting-approval",
+    "review": "approved",
     "track": "spc",
     "topic": "Закупка",
     "slug": "spc-first-order-sku-mix",
@@ -2310,7 +2310,7 @@
   },
   {
     "slot": 19,
-    "review": "awaiting-approval",
+    "review": "approved",
     "track": "spc",
     "topic": "Работа с производителем",
     "slug": "spc-oem-label-proof",
@@ -2438,7 +2438,7 @@
   },
   {
     "slot": 20,
-    "review": "awaiting-approval",
+    "review": "approved",
     "track": "spc",
     "topic": "Документы и испытания",
     "slug": "spc-check-emissions-evidence",
@@ -2566,7 +2566,7 @@
   },
   {
     "slot": 21,
-    "review": "awaiting-approval",
+    "review": "approved",
     "track": "wall",
     "topic": "Изделие и параметры",
     "slug": "wall-panel-working-width-calculator",
@@ -2694,7 +2694,7 @@
   },
   {
     "slot": 22,
-    "review": "awaiting-approval",
+    "review": "approved",
     "track": "spc",
     "topic": "Заводская проверка",
     "slug": "spc-damage-at-unloading",
@@ -2822,7 +2822,7 @@
   },
   {
     "slot": 23,
-    "review": "awaiting-approval",
+    "review": "approved",
     "track": "spc",
     "topic": "Работа с производителем",
     "slug": "spc-sample-order-to-production",
@@ -2950,7 +2950,7 @@
   },
   {
     "slot": 24,
-    "review": "awaiting-approval",
+    "review": "approved",
     "track": "wall",
     "topic": "Заводская проверка",
     "slug": "wall-panel-batch-shade-controls",
@@ -3078,7 +3078,7 @@
   },
   {
     "slot": 25,
-    "review": "awaiting-approval",
+    "review": "approved",
     "track": "spc",
     "topic": "Закупка",
     "slug": "spc-box-count-project-reserve",
@@ -3206,7 +3206,7 @@
   },
   {
     "slot": 26,
-    "review": "awaiting-approval",
+    "review": "approved",
     "track": "spc",
     "topic": "Документы и испытания",
     "slug": "spc-footfall-sound-request",
@@ -3334,7 +3334,7 @@
   },
   {
     "slot": 27,
-    "review": "awaiting-approval",
+    "review": "approved",
     "track": "wall",
     "topic": "Сравнение",
     "slug": "wall-panel-flat-fluted-choice",
@@ -3462,7 +3462,7 @@
   },
   {
     "slot": 28,
-    "review": "awaiting-approval",
+    "review": "approved",
     "track": "spc",
     "topic": "Логистика",
     "slug": "spc-packing-documents-reconciliation",
@@ -3590,7 +3590,7 @@
   },
   {
     "slot": 29,
-    "review": "awaiting-approval",
+    "review": "approved",
     "track": "spc",
     "topic": "Применение на объекте",
     "slug": "spc-office-caster-floor-spec",
@@ -3718,7 +3718,7 @@
   },
   {
     "slot": 30,
-    "review": "awaiting-approval",
+    "review": "approved",
     "track": "wall",
     "topic": "Закупка",
     "slug": "wall-panel-flooring-bundle-quote",

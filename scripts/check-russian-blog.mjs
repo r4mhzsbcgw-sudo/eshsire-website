@@ -125,6 +125,10 @@ async function verify(base, asOf) {
             .map((m) => m[1]).join("\n");
           assert.doesNotMatch(structured, restrictedCopy, `${path} public schema brand and location`);
           assert.ok(body.includes('href="/ru/contact#quote-form"'), `${path} quote CTA`);
+          const footer = body.match(/<footer\b[^>]*>(.*?)<\/footer>/s)?.[1] ?? "";
+          assert.doesNotMatch(footer, restrictedCopy, `${path} daily footer location and brand`);
+          assert.ok(footer.includes("ESHSIRE") && footer.includes('href="mailto:') &&
+            footer.includes('href="/ru/contact#quote-form"'), `${path} daily footer contact links`);
           for (const locale of ["zh", "en", "es", "fr", "ar"]) {
             assert.ok(body.includes(`href="/${locale}/blog"`), `${path} missing ${locale} blog fallback`);
           }

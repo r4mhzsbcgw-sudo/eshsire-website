@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { notFound } from "next/navigation";
+import { notFound, permanentRedirect } from "next/navigation";
 import { BlogPostContent } from "@/components/pages/BlogPostContent";
 import { ArticleJsonLd, BreadcrumbJsonLd } from "@/components/seo/StructuredData";
 import { cache } from "react";
@@ -22,13 +22,25 @@ export async function generateMetadata({
   if (!isLocale(locale)) return {};
   const post = getPostForRequest(slug, locale);
   if (!post) return {};
-  return buildPageMetadata({
+  const metadata = buildPageMetadata({
     locale,
     path: `/blog/${slug}`,
-    title: buildBlogMetaTitle(post),
+    title: locale === "ru" ? (post.metaTitle ?? post.title) : buildBlogMetaTitle(post),
     description: buildBlogMetaDescription(post),
     ogImage: post.ogImage,
   });
+
+  if (locale === "ru") {
+    return { ...metadata, alternates: { canonical: metadata.alternates?.canonical } };
+  }
+
+  if (metadata.alternates?.languages && !getPostForRequest(slug, "ru")) {
+    const languages = { ...metadata.alternates.languages };
+    delete languages.ru;
+    return { ...metadata, alternates: { ...metadata.alternates, languages } };
+  }
+
+  return metadata;
 }
 
 export default async function BlogPostPage({
@@ -40,7 +52,12 @@ export default async function BlogPostPage({
   if (!isLocale(localeParam)) notFound();
   const locale = localeParam;
   const post = getPostForRequest(slug, locale);
-  if (!post) notFound();
+  if (!post) {
+    if (locale === "ru" && getPostForRequest(slug, "en")) {
+      permanentRedirect(`/en/blog/${slug}`);
+    }
+    notFound();
+  }
   await getDictionary(locale);
 
   return (

@@ -10,6 +10,7 @@ import type { LandingPageContent } from "@/content/landing-pages";
 
 export function SeoLandingContent({ page }: { page: LandingPageContent }) {
   const { locale } = useLocale();
+  const isRussianDistributor = locale === "ru" && page.slug === "spc-flooring-for-distributors";
 
   return (
     <>
@@ -41,11 +42,16 @@ export function SeoLandingContent({ page }: { page: LandingPageContent }) {
               {page.ctaDescription ?? "Share your target specification, quantity, destination and OEM needs. Jason will help confirm the next step."}
             </p>
             <Link
-              href={localizedPath(locale, locale === "ru" && page.slug === "spc-flooring-for-distributors" ? "/contact#quote-form" : "/contact")}
+              href={localizedPath(locale, isRussianDistributor ? "/contact#quote-form" : "/contact")}
               className="mt-6 inline-flex w-full justify-center rounded-lg bg-accent px-5 py-3 text-sm font-bold text-industrial-dark hover:bg-white"
             >
               {page.cta}
             </Link>
+            {isRussianDistributor && (
+              <Link href="/ru/blog" className="mt-4 inline-block text-sm font-semibold text-accent hover:underline">
+                Статьи для оптовых покупателей SPC
+              </Link>
+            )}
           </aside>
         </div>
       </section>

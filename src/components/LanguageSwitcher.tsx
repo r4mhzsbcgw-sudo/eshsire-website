@@ -2,16 +2,22 @@
 
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { switchLocalePath } from "@/i18n/navigation";
+import { localizedPath, switchLocalePath } from "@/i18n/navigation";
 import { indexableLocales, localeLabels, type Locale } from "@/i18n/locales";
 import { useLocale } from "@/context/LocaleContext";
 import { shouldRedirectToPublishedEnglishQueuePost } from "@/content/blog/queue-redirects";
+import { isRussianOnlyBlogSlug } from "@/content/blog/russian-spc-slugs";
 
 function languageTarget(pathname: string, locale: Locale): string {
-  const match = pathname.match(/^\/en\/blog\/([^/]+)\/?$/);
-  if (match && shouldRedirectToPublishedEnglishQueuePost(match[1])) {
-    return pathname;
-  }
+  const match = pathname.match(/^\/([^/]+)\/blog\/([^/]+)\/?$/);
+  if (!match) return switchLocalePath(pathname, locale);
+
+  const [, currentLocale, slug] = match;
+  const russianOnly = isRussianOnlyBlogSlug(slug);
+  if (russianOnly && locale !== "ru") return localizedPath(locale, "/blog");
+  if (locale === "ru" && !russianOnly) return localizedPath(locale, "/blog");
+  if (currentLocale === "en" && shouldRedirectToPublishedEnglishQueuePost(slug)) return pathname;
+
   return switchLocalePath(pathname, locale);
 }
 

@@ -592,6 +592,7 @@ const ruBasePack = createLocalePack({
     oemService: "OEM и ODM производство SPC пола и панелей. Индивидуальная упаковка и private label.",
     about: "ESHSIRE: производство в провинции Шаньдун и торговая компания Beijing Yishu Technology Co., Ltd. в Пекине.",
     contact: "Запросите каталог, образцы и оптовый расчёт SPC-покрытий. Сообщите город поставки, объём и характеристики.",
+    blog: "Руководства для оптовых покупателей SPC: как выбрать конструкцию, сравнить EIR и тиснение и рассчитать стоимость поставки.",
   },
   nav: navFrom({
     home: "Главная",
@@ -729,7 +730,7 @@ export const ruPack = {
   meta: {
     ...en.meta,
     ...ruBasePack.meta,
-    pages: { ...en.meta.pages, ...ruBasePack.meta?.pages, spcSpecs: "Характеристики SPC" },
+    pages: { ...en.meta.pages, ...ruBasePack.meta?.pages, spcSpecs: "Характеристики SPC", blog: "Статьи" },
     seoTitles: {
       ...en.meta.seoTitles,
       spcFlooring: "Замковые SPC-покрытия из Китая | Характеристики и декоры ESHSIRE",
@@ -737,6 +738,7 @@ export const ruPack = {
       factory: "Завод SPC в провинции Шаньдун | ESHSIRE",
       about: "О компании ESHSIRE | Производство в Шаньдуне",
       contact: "Запросить каталог и оптовый расчёт SPC | ESHSIRE",
+      blog: "SPC оптом: статьи для импортёров и дистрибьюторов | ESHSIRE",
     },
     headings: {
       ...en.meta.headings,
@@ -745,9 +747,10 @@ export const ruPack = {
       factory: "Завод ESHSIRE в провинции Шаньдун",
       about: "О компании ESHSIRE",
       contact: "Каталог, образцы и оптовый расчёт",
+      blog: "Как выбрать и заказать SPC оптом",
     },
   },
-  nav: { ...en.nav, ...ruBasePack.nav, accessories: "Аксессуары", menu: "Меню" },
+  nav: { ...en.nav, ...ruBasePack.nav, accessories: "Аксессуары", menu: "Меню", blog: "Статьи" },
   common: { ...en.common, ...ruBasePack.common, requestQuote: "Запросить расчёт", relatedPages: "Полезные страницы", resources: "Материалы" },
   related: {
     spcFlooring: "Посмотреть SPC-покрытия",
@@ -766,6 +769,14 @@ export const ruPack = {
       title: "Запросить каталог, образцы или расчёт",
       description: "Укажите предполагаемый объём, город поставки и пожелания по продукту. Согласуем подходящие варианты для вашей компании.",
     },
+  },
+  blog: {
+    ...en.blog,
+    label: "Руководство по закупке",
+    listSubtitle: "Практические материалы для импортёров, дистрибьюторов и проектных закупщиков.",
+    readTimeUnit: "мин чтения",
+    ctaTitle: "Запросить каталог и оптовый расчёт",
+    ctaDesc: "Сообщите город поставки, объём и нужные характеристики.",
   },
   spcFlooring: {
     heroSubtitle: "Подберите толщину, защитный слой, декор и подложку для ассортимента или конкретного проекта.",

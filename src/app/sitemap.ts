@@ -6,7 +6,7 @@ import { pageUrl } from "@/lib/seo";
 
 export const dynamic = "force-dynamic";
 
-const blogLocales = new Set<Locale>(["zh", "en", "es"]);
+const blogLocales = new Set<Locale>(["zh", "en", "es", "ru"]);
 const routes = [
   "",
   "/spc-flooring",

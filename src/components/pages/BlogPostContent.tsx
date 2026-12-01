@@ -134,6 +134,7 @@ function ArticleCta({
 }) {
   const title = block.title ?? dict.blog.ctaTitle;
   const text = block.text ?? dict.blog.ctaDesc;
+  const quoteHref = localizedPath(locale, locale === "ru" ? "/contact#quote-form" : "/contact");
 
   if (block.variant === "b2b-procurement") {
     const labels = getBlogProcurementLabels(locale);
@@ -204,10 +205,10 @@ function ArticleCta({
       <p className="mt-3 text-sm text-industrial-light">{text}</p>
       <div className="mt-6 flex flex-wrap justify-center gap-3">
         <Link
-          href={localizedPath(locale, "/contact")}
+          href={quoteHref}
           className="inline-block border border-accent bg-accent px-6 py-3 text-sm font-semibold text-industrial-dark hover:bg-white"
         >
-          {dict.common.requestCatalog}
+          {locale === "ru" ? dict.common.requestQuote : dict.common.requestCatalog}
         </Link>
         <a
           href={getWhatsAppUrl(locale)}
@@ -242,6 +243,19 @@ const relatedBlogLinks = [
 ];
 
 function BlogInternalLinks({ post, locale }: { post: BlogPost; locale: Locale }) {
+  if (locale === "ru") {
+    return (
+      <aside className="mt-12 border-t border-white/10 pt-8">
+        <h2 className="text-xl font-bold text-white">Полезные страницы</h2>
+        <div className="mt-4 flex flex-wrap gap-4 text-sm font-semibold text-accent">
+          <Link href="/ru/blog">Все статьи о закупке SPC</Link>
+          <Link href="/ru/spc-flooring/specs">Характеристики SPC</Link>
+          <Link href="/ru/spc-flooring-for-distributors">Каталог и условия оптовых поставок</Link>
+        </div>
+      </aside>
+    );
+  }
+
   const related = relatedBlogLinks.filter((item) => item.slug !== post.slug).slice(0, 2);
   const productLinks = post.internalLinks?.length
     ? post.internalLinks.map((href) => ({ href: href.replace(/^\/(en|zh|es)/, ""), label: href }))
@@ -284,6 +298,7 @@ function BlogInternalLinks({ post, locale }: { post: BlogPost; locale: Locale })
 
 export function BlogPostContent({ post }: { post: BlogPost }) {
   const { locale, dict } = useLocale();
+  const contentsLabel = locale === "ru" ? "Содержание" : "Table of contents";
   const toc = post.blocks.filter((block): block is Extract<BlogBlock, { type: "h2" }> => block.type === "h2");
 
   return (
@@ -319,8 +334,8 @@ export function BlogPostContent({ post }: { post: BlogPost }) {
         )}
 
         {toc.length > 0 && (
-          <nav className="mt-8 rounded-xl border border-white/10 bg-white/5 p-5" aria-label="Table of contents">
-            <h2 className="text-sm font-bold uppercase tracking-wider text-white">Table of contents</h2>
+          <nav className="mt-8 rounded-xl border border-white/10 bg-white/5 p-5" aria-label={contentsLabel}>
+            <h2 className="text-sm font-bold uppercase tracking-wider text-white">{contentsLabel}</h2>
             <ol className="mt-3 space-y-2">
               {toc.map((item) => (
                 <li key={item.text} className="text-sm text-industrial-light">

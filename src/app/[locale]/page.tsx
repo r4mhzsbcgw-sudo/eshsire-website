@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { Hero } from "@/components/home/Hero";
 import { FactoryStatsBar } from "@/components/home/FactoryStatsBar";
 import { ProductCategories } from "@/components/home/ProductCategories";
@@ -49,6 +50,9 @@ export default async function HomePage({ params }: { params: { locale: string } 
               <Button href="/ru/contact#quote-form" variant="primary">{russianHero.ctaQuote}</Button>
               <Button href="/ru/spc-flooring-for-distributors" variant="outline">Условия для дистрибьюторов</Button>
             </div>
+            <Link href="/ru/blog" className="mt-5 inline-block text-sm font-semibold text-accent hover:underline">
+              Статьи о выборе и закупке SPC
+            </Link>
           </div>
         </section>
       )}

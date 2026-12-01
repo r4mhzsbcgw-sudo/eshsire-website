@@ -6,7 +6,7 @@ const DEDUPE_TTL_MS = 10 * 60 * 1000;
 const RATE_WINDOW_MS = 60 * 60 * 1000;
 const RATE_MAX_PER_IP = 12;
 
-type CacheEntry = { expiresAt: number };
+type CacheEntry = { expiresAt: number; delivered: boolean };
 
 const dedupeCache = new Map<string, CacheEntry>();
 const rateCache = new Map<string, { count: number; windowStart: number }>();
@@ -23,14 +23,26 @@ export function buildDedupeKey(email: string, whatsapp: string, message: string)
   return `${norm(email)}|${norm(whatsapp)}|${norm(message)}`;
 }
 
-/** Returns true if this submission is a duplicate within 10 minutes. */
-export function isDuplicateSubmission(email: string, whatsapp: string, message: string): boolean {
+/** Reserve a submission on this instance until its delivery outcome is known. */
+export function reserveInquirySubmission(email: string, whatsapp: string, message: string) {
   purgeExpired(dedupeCache);
   const key = buildDedupeKey(email, whatsapp, message);
   const hit = dedupeCache.get(key);
-  if (hit && hit.expiresAt > Date.now()) return true;
-  dedupeCache.set(key, { expiresAt: Date.now() + DEDUPE_TTL_MS });
-  return false;
+  if (hit?.delivered) return { status: "duplicate" } as const;
+  if (hit) return { status: "pending" } as const;
+  const entry = { delivered: false, expiresAt: Infinity };
+  dedupeCache.set(key, entry);
+  return {
+    status: "reserved",
+    finish(delivered: boolean) {
+      if (!delivered) {
+        dedupeCache.delete(key);
+        return;
+      }
+      entry.delivered = true;
+      entry.expiresAt = Date.now() + DEDUPE_TTL_MS;
+    },
+  } as const;
 }
 
 /** Returns true if IP exceeded basic rate limit. */

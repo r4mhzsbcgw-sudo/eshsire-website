@@ -1,4 +1,5 @@
 import queueData from "../../../content/blog/blogQueue.en.json";
+import { beijingToday, isBlogQueueEntryPublishable } from "./publishing";
 import type { BlogQueueEntry } from "./types";
 
 export const LEGACY_ENGLISH_BLOG_QUEUE = [
@@ -110,23 +111,12 @@ const englishBlogQueueBySlug = new Map(
   currentQueue.map((entry) => [entry.slug, entry])
 );
 
-function beijingToday(): string {
-  return new Date(Date.now() + 8 * 60 * 60 * 1000).toISOString().slice(0, 10);
-}
-
 export function isPublishedEnglishQueueSlug(
   slug: string,
   today = beijingToday()
 ): boolean {
   const entry = englishBlogQueueBySlug.get(slug);
-  return Boolean(
-    entry &&
-      entry.publishDate <= today &&
-      entry.approvedForPublish === true &&
-      (entry.status === "scheduled" || entry.status === "published") &&
-      entry.isPlaceholder === false &&
-      entry.body.trim().length >= 1000
-  );
+  return entry ? isBlogQueueEntryPublishable(entry, today) : false;
 }
 
 export function shouldRedirectToPublishedEnglishQueuePost(

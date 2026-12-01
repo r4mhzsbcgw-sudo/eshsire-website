@@ -21,7 +21,6 @@ const ROOT = process.cwd();
 const GENERATED_DIR = join(ROOT, "src/content/blog/generated");
 const REGISTRY_PATH = join(GENERATED_DIR, "registry.ts");
 const SLUGS_PATH = join(ROOT, "src/content/blog/slugs.ts");
-const SITEMAP_SCRIPT = join(ROOT, "scripts/generate-sitemap.mjs");
 
 /** Only morning slot — 1 EN article per day (no afternoon/evening batch). */
 const slotArg = process.argv.find((a) => a === "morning");
@@ -217,30 +216,6 @@ export function getAllBlogSlugs(): string[] {
   );
 }
 
-function updateSitemapBlogSlugs() {
-  const generated = readdirSync(GENERATED_DIR)
-    .filter((f) => f.endsWith(".en.ts"))
-    .map((f) => f.replace(".en.ts", ""))
-    .sort();
-  const manual = [
-    "spc-flooring-supplier-manufacturer-china",
-    "choose-reliable-spc-flooring-supplier-china-2026",
-    "7-mistakes-importing-spc-flooring-from-china",
-  ];
-  const legacy = [
-    "what-is-spc-flooring-commercial-projects",
-    "spc-flooring-factory-price-bulk-container-orders",
-    "load-40hq-container-spc-flooring-export",
-  ];
-  const all = [...new Set([...generated, ...legacy, ...manual])];
-  let sitemap = readFileSync(SITEMAP_SCRIPT, "utf8");
-  const re = /const BLOG_SLUGS = \[[\s\S]*?\];/;
-  if (re.test(sitemap)) {
-    sitemap = sitemap.replace(re, `const BLOG_SLUGS = ${JSON.stringify(all, null, 2)};`);
-    writeFileSync(SITEMAP_SCRIPT, sitemap, "utf8");
-  }
-}
-
 function main() {
   const day = dayIndex();
   if (day < 0) return;
@@ -275,7 +250,6 @@ function main() {
   if (reportStats.articlesPublished > 0) {
     regenerateRegistry();
     regenerateSlugs();
-    updateSitemapBlogSlugs();
   }
 
   writeDailyReport(reportStats);

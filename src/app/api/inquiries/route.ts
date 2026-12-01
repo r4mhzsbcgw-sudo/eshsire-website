@@ -14,7 +14,7 @@ export async function POST(request: Request) {
 
   if (body && typeof body === "object" && isHoneypotTriggered(body as Record<string, unknown>)) {
     console.warn("[inquiries] honeypot triggered — discarded silently");
-    return NextResponse.json({ ok: true, userMessage: "success", honeypot: true });
+    return NextResponse.json({ ok: true, userMessage: "success", received: false, honeypot: true });
   }
 
   const ip = getClientIp(request);
@@ -40,6 +40,7 @@ export async function POST(request: Request) {
     id: result.lead.id,
     createdAt: result.lead.createdAt,
     userMessage: "success",
+    received: result.duplicate !== true,
     duplicate: result.duplicate ?? false,
   });
 }

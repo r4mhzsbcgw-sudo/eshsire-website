@@ -2,21 +2,39 @@ name: Daily Approved Blog Publish
 
 on:
   schedule:
-    # Beijing time 09:00 = UTC 01:00.
-    - cron: "0 1 * * *"
+    # Check after the new publishing date begins in Beijing (00:35).
+    - cron: "35 16 * * *"
   workflow_dispatch:
+    inputs:
+      trigger_rebuild:
+        description: Request a production rebuild using the existing Vercel Deploy Hook
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
 
 jobs:
-  trigger-production-rebuild:
+  verify-production-publication:
+    if: github.ref_name == github.event.repository.default_branch
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
-      - name: Check Vercel deploy hook secret
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+      - name: Request production rebuild (manual only)
+        if: github.event_name == 'workflow_dispatch' && inputs.trigger_rebuild
+        env:
+          VERCEL_DEPLOY_HOOK_URL: ${{ secrets.VERCEL_DEPLOY_HOOK_URL }}
         run: |
-          if [ -z "${{ secrets.VERCEL_DEPLOY_HOOK_URL }}" ]; then
-            echo "::error::Missing VERCEL_DEPLOY_HOOK_URL. Add a Vercel Deploy Hook URL as this repository secret so scheduled approved blog posts can become visible after their publishDate."
+          if [ -z "$VERCEL_DEPLOY_HOOK_URL" ]; then
+            echo "::error::Missing VERCEL_DEPLOY_HOOK_URL."
             exit 1
           fi
-
-      - name: Trigger Vercel production rebuild
+          curl --fail --silent --show-error --max-time 30 --request POST "$VERCEL_DEPLOY_HOOK_URL" |
+            jq -e '.job | select(.id != null) | {state}'
+      - name: Check public blog and sitemap agreement
         run: |
-          curl --fail --show-error --silent --request POST "${{ secrets.VERCEL_DEPLOY_HOOK_URL }}"
+          node scripts/verify-sitemap.mjs https://www.eshsire.com --blog-only

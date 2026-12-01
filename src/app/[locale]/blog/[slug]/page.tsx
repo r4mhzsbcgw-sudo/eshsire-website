@@ -2,17 +2,16 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { BlogPostContent } from "@/components/pages/BlogPostContent";
 import { ArticleJsonLd, BreadcrumbJsonLd } from "@/components/seo/StructuredData";
-import { getBlogPost, getBlogPosts } from "@/content/blog";
+import { cache } from "react";
+import { getBlogPost } from "@/content/blog";
 import { getDictionary } from "@/i18n/get-dictionary";
-import { isLocale, locales, type Locale } from "@/i18n/locales";
+import { isLocale } from "@/i18n/locales";
 import { buildBlogMetaDescription, buildBlogMetaTitle } from "@/lib/blog-seo";
 import { buildPageMetadata } from "@/lib/seo";
 
-export function generateStaticParams() {
-  return locales.flatMap((locale) =>
-    getBlogPosts(locale).map((post) => ({ locale, slug: post.slug }))
-  );
-}
+export const dynamic = "force-dynamic";
+
+const getPostForRequest = cache(getBlogPost);
 
 export async function generateMetadata({
   params,
@@ -21,7 +20,7 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { locale, slug } = params;
   if (!isLocale(locale)) return {};
-  const post = getBlogPost(slug, locale as Locale);
+  const post = getPostForRequest(slug, locale);
   if (!post) return {};
   return buildPageMetadata({
     locale,
@@ -39,8 +38,8 @@ export default async function BlogPostPage({
 }) {
   const { locale: localeParam, slug } = params;
   if (!isLocale(localeParam)) notFound();
-  const locale = localeParam as Locale;
-  const post = getBlogPost(slug, locale);
+  const locale = localeParam;
+  const post = getPostForRequest(slug, locale);
   if (!post) notFound();
   await getDictionary(locale);
 

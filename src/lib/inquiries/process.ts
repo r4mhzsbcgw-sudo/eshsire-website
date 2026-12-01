@@ -2,7 +2,7 @@ import { appendInquiryLead, markInquiryWebhookFailed, markInquiryWebhookSynced }
 import { sendAdminInquiryEmail, sendCustomerConfirmationEmail, logCustomerEmailResult } from "./email";
 import { syncInquiryLead } from "./sync";
 import { buildNextFollowUpDate, type InquiryLeadPayload, type StoredInquiryLead } from "./types";
-import { isDuplicateSubmission } from "./guard";
+import { reserveInquirySubmission } from "./guard";
 
 export type ProcessResult =
   | { ok: true; lead: StoredInquiryLead; duplicate?: boolean; adminEmail: boolean; webhook: boolean }
@@ -24,12 +24,25 @@ function isDevLocalStore(): boolean {
 }
 
 export async function processInquirySubmission(payload: InquiryLeadPayload): Promise<ProcessResult> {
-  if (isDuplicateSubmission(payload.email, payload.whatsapp, payload.message)) {
+  const reservation = reserveInquirySubmission(payload.email, payload.whatsapp, payload.message);
+  if (reservation.status === "duplicate") {
     console.warn("[inquiries] duplicate submission suppressed");
     const lead = createLead(payload);
     return { ok: true, lead, duplicate: true, adminEmail: false, webhook: false };
   }
+  if (reservation.status === "pending") return { ok: false, reason: "delivery_failed" };
 
+  let delivered = false;
+  try {
+    const result = await deliverInquiry(payload);
+    delivered = result.ok;
+    return result;
+  } finally {
+    reservation.finish(delivered);
+  }
+}
+
+async function deliverInquiry(payload: InquiryLeadPayload): Promise<ProcessResult> {
   let lead = createLead(payload);
 
   if (isDevLocalStore()) {

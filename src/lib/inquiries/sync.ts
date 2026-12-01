@@ -22,14 +22,27 @@ export async function syncInquiryLead(lead: StoredInquiryLead): Promise<WebhookS
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(payload),
+      signal: AbortSignal.timeout(10_000),
     });
 
     if (!response.ok) {
-      const detail = await response.text().catch(() => "");
       console.error(
-        `[inquiries] webhook failed: id=${lead.id} status=${response.status} detail=${detail.slice(0, 200)}`
+        `[inquiries] webhook failed: id=${lead.id} status=${response.status}`
       );
       return { ok: false, error: `HTTP ${response.status}`, statusCode: response.status };
+    }
+
+    const contentType = response.headers.get("content-type") ?? "";
+    const isAppsScript = new URL(webhookUrl).hostname === "script.google.com";
+    const receipt = contentType.includes("json") ? await response.json() : null;
+    if (
+      (isAppsScript && receipt?.success !== true) ||
+      contentType.includes("text/html") ||
+      receipt?.success === false ||
+      receipt?.ok === false
+    ) {
+      console.error(`[inquiries] webhook did not acknowledge delivery: id=${lead.id}`);
+      return { ok: false, error: "webhook_not_acknowledged" };
     }
 
     console.info(`[inquiries] webhook success: id=${lead.id} sourcePage=${lead.sourcePage}`);

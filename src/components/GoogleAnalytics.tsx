@@ -1,5 +1,6 @@
 import Script from "next/script";
 import { siteConfig } from "@/lib/config";
+import { ContactClickAnalytics } from "./ContactClickAnalytics";
 
 export function GoogleAnalytics() {
   const gaId = siteConfig.gaId;
@@ -7,6 +8,7 @@ export function GoogleAnalytics() {
 
   return (
     <>
+      <ContactClickAnalytics />
       <Script
         src={`https://www.googletagmanager.com/gtag/js?id=${gaId}`}
         strategy="afterInteractive"

@@ -4,6 +4,9 @@ import { getDictionary } from "@/i18n/get-dictionary";
 import { isLocale, type Locale } from "@/i18n/locales";
 import { BreadcrumbJsonLd, WebPageJsonLd } from "@/components/seo/StructuredData";
 import { buildPageMetadata } from "@/lib/seo";
+import { getBlogPosts } from "@/content/blog";
+
+export const dynamic = "force-dynamic";
 
 export async function generateMetadata({
   params,
@@ -41,7 +44,15 @@ export default async function BlogListPage({
         description={dict.meta.pageDesc.blog}
       />
       <BreadcrumbJsonLd locale={locale} path="/blog" />
-      <BlogListContent />
+      <BlogListContent posts={getBlogPosts(locale).map((post) => ({
+        slug: post.slug,
+        title: post.title,
+        description: post.description,
+        heroImage: post.heroImage,
+        date: post.date,
+        productCategory: post.productCategory,
+        publishSlot: post.publishSlot,
+      }))} />
     </>
   );
 }

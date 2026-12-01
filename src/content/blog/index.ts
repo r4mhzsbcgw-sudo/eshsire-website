@@ -8,6 +8,7 @@ import { localizeManualPost } from "./localize-manual-post";
 import { sprint1ApprovedBlogPosts } from "./approved-sprint-1";
 import { getPublishableQueuePosts } from "./queue";
 import { russianSpcPosts } from "./russian-spc";
+import { getRussianDailyPosts } from "./russian-daily";
 import { applyBlogImageAssignment } from "./image-plan";
 import { beijingToday } from "./publishing";
 import type { BlogPost } from "./types";
@@ -73,9 +74,6 @@ function resolveManualForLocale(locale: Locale): BlogPost[] {
 }
 
 function buildPostsForLocale(locale: Locale, today: string): BlogPost[] {
-  if (locale === "ru") {
-    return sortByDateDesc(russianSpcPosts.filter((post) => isBlogPostVisible(post, today)));
-  }
   const queuePosts = locale === "en" ? getPublishableQueuePosts(today) : [];
   return sortByDateDesc(
     [...resolveGeneratedForLocale(locale), ...resolveManualForLocale(locale), ...queuePosts]
@@ -86,6 +84,12 @@ function buildPostsForLocale(locale: Locale, today: string): BlogPost[] {
 const postsByLocale = new Map<Locale, { date: string; posts: BlogPost[] }>();
 
 export function getBlogPosts(locale: Locale, today = beijingToday()): BlogPost[] {
+  if (locale === "ru") {
+    return sortByDateDesc([
+      ...russianSpcPosts.filter((post) => isBlogPostVisible(post, today)),
+      ...getRussianDailyPosts(),
+    ]);
+  }
   const cached = postsByLocale.get(locale);
   if (cached?.date === today) return cached.posts;
   const posts = buildPostsForLocale(locale, today);

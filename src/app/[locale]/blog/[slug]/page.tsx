@@ -31,7 +31,13 @@ export async function generateMetadata({
   });
 
   if (locale === "ru") {
-    return { ...metadata, alternates: { canonical: metadata.alternates?.canonical } };
+    return {
+      ...metadata,
+      openGraph: metadata.openGraph && post.publisher
+        ? { ...metadata.openGraph, siteName: post.publisher }
+        : metadata.openGraph,
+      alternates: { canonical: metadata.alternates?.canonical },
+    };
   }
 
   if (metadata.alternates?.languages && !getPostForRequest(slug, "ru")) {

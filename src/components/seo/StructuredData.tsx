@@ -343,8 +343,8 @@ export function ArticleJsonLd({ locale, post }: { locale: Locale; post: BlogPost
     headline: post.title,
     description: post.description,
     image: imageUrl,
-    datePublished: post.date,
-    dateModified: post.date,
+    datePublished: post.publishedAt ?? post.date,
+    dateModified: post.publishedAt ?? post.date,
     inLanguage: htmlLangMap[locale],
     author: {
       "@type": "Organization",
@@ -353,7 +353,7 @@ export function ArticleJsonLd({ locale, post }: { locale: Locale; post: BlogPost
     },
     publisher: {
       "@type": "Organization",
-      name: siteConfig.name,
+      name: post.publisher ?? siteConfig.name,
       url: siteConfig.url,
     },
     mainEntityOfPage: pageUrl(locale, `/blog/${post.slug}`),

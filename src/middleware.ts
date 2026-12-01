@@ -6,6 +6,7 @@ import {
   type Locale,
 } from "@/i18n/locales";
 import { shouldRedirectToPublishedEnglishQueuePost } from "@/content/blog/queue-redirects";
+import { RUSSIAN_REVIEW_HEADER, RUSSIAN_REVIEW_PARAM } from "@/content/blog/russian-daily-schedule.mjs";
 
 const MIXED_CONTAINER_REDIRECT_LOCALES = new Set([
   "zh",
@@ -47,10 +48,13 @@ function localeFromPathname(pathname: string): Locale | null {
   return segment && isLocale(segment) ? segment : null;
 }
 
-function withSeoHeaders(request: NextRequest, response?: NextResponse) {
+function withSeoHeaders(
+  request: NextRequest,
+  response?: NextResponse,
+  requestHeaders = new Headers(request.headers)
+) {
   const { pathname } = request.nextUrl;
   const locale = localeFromPathname(pathname) ?? "en";
-  const requestHeaders = new Headers(request.headers);
   requestHeaders.set("x-locale", locale);
   requestHeaders.set("x-pathname", pathname);
   const nextResponse =
@@ -67,6 +71,18 @@ function withSeoHeaders(request: NextRequest, response?: NextResponse) {
 
 export function middleware(request: NextRequest) {
   const { pathname } = request.nextUrl;
+
+  if (pathname === "/sitemap.xml" || pathname === "/ru/blog" || pathname.startsWith("/ru/blog/")) {
+    const requestHeaders = new Headers(request.headers);
+    requestHeaders.delete(RUSSIAN_REVIEW_HEADER);
+    if (process.env.VERCEL_ENV === "preview") {
+      const reviewTime = request.nextUrl.searchParams.get(RUSSIAN_REVIEW_PARAM);
+      if (reviewTime) requestHeaders.set(RUSSIAN_REVIEW_HEADER, reviewTime);
+      const response = withSeoHeaders(request, undefined, requestHeaders);
+      response.headers.set("X-Robots-Tag", "noindex, nofollow");
+      return response;
+    }
+  }
 
   if (
     pathname.startsWith("/_next") ||
@@ -111,5 +127,5 @@ export function middleware(request: NextRequest) {
 }
 
 export const config = {
-  matcher: ["/((?!_next|api|favicon.ico|sitemap.xml|robots.txt).*)"],
+  matcher: ["/((?!_next|api|favicon.ico|robots.txt).*)"],
 };

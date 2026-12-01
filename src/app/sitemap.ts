@@ -42,7 +42,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     for (const post of getBlogPosts(locale, today)) {
       urls.push({
         url: pageUrl(locale, `/blog/${post.slug}`),
-        lastModified: post.publishDate ?? post.date,
+        lastModified: post.publishedAt ?? post.publishDate ?? post.date,
       });
     }
     return urls;

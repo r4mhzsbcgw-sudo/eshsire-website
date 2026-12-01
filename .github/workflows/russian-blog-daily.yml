@@ -1,0 +1,44 @@
+name: Russian Blog Publication Check
+
+on:
+  schedule:
+    # Moscow 09:09 / Beijing 14:09. The site itself releases posts at 06:00 UTC.
+    - cron: "9 6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: russian-blog-production-check
+  cancel-in-progress: false
+
+jobs:
+  verify:
+    if: github.ref_name == github.event.repository.default_branch
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+      - name: Verify timestamp, live pages and sitemap
+        id: stock
+        run: node scripts/check-russian-blog.mjs https://www.eshsire.com
+      - name: Open one low-stock reminder
+        if: always() && steps.stock.outputs.low_stock == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REMAINING: ${{ steps.stock.outputs.remaining }}
+        run: |
+          set -euo pipefail
+          title="Russian blog: less than 7 days of approved posts"
+          existing="$(gh issue list --repo "$GITHUB_REPOSITORY" --state open --limit 100 --json title | jq -r --arg title "$title" '.[] | select(.title == $title) | .title')"
+          if [ -z "$existing" ]; then
+            gh issue create --repo "$GITHUB_REPOSITORY" --title "$title" --assignee "${GITHUB_REPOSITORY_OWNER}" \
+              --body "Russian blog has $REMAINING approved publication days remaining. Prepare and approve the next consecutive batch, then close this reminder."
+          fi

@@ -68,6 +68,8 @@ export type BlogPost = {
   metaTitle?: string;
   description: string;
   date: string;
+  publishedAt?: string;
+  publisher?: string;
   publishDate?: string;
   approvedForPublish?: boolean;
   isPlaceholder?: boolean;

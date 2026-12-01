@@ -71,30 +71,26 @@ export function QuoteRequestForm({
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(payload),
       });
-      const json = (await res.json()) as { ok?: boolean; userMessage?: string };
+      const json = (await res.json()) as { ok?: boolean; received?: boolean; userMessage?: string };
 
       if (json.userMessage === "validation_error" || res.status === 400) {
         setStatus("validation_error");
         return;
       }
 
-      if (!json.ok || json.userMessage === "delivery_failed") {
+      if (!res.ok || json.ok !== true || json.userMessage !== "success") {
         setStatus("delivery_failed");
         return;
       }
 
-      trackEvent("generate_lead", {
-        page_path: pathname,
-        language: locale,
-        cta_location: compact ? "quote_form_compact" : "quote_form",
-        product_interest: productInterest,
-      });
-      trackEvent("request_quote", {
-        page_path: pathname,
-        language: locale,
-        cta_location: compact ? "quote_form_compact" : "quote_form",
-        product_interest: productInterest,
-      });
+      if (json.received === true) {
+        trackEvent("generate_lead", {
+          page_path: pathname,
+          language: locale,
+          cta_location: compact ? "quote_form_compact" : "quote_form",
+          product_interest: productInterest,
+        });
+      }
 
       setStatus("success");
       form.reset();

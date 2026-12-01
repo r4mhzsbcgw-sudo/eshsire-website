@@ -1,33 +1,14 @@
 "use client";
 
-import { usePathname } from "next/navigation";
 import Link from "next/link";
 import { FadeIn } from "@/components/motion/FadeIn";
 import { useLocale } from "@/context/LocaleContext";
 import { localizedPath } from "@/i18n/navigation";
 import { getWhatsAppUrl } from "@/lib/config";
-import { trackEvent } from "@/lib/analytics";
 
 export function ContactCTA() {
   const { locale, dict } = useLocale();
-  const pathname = usePathname();
   const c = dict.home.cta;
-
-  function onWhatsAppClick() {
-    trackEvent("whatsapp_click", {
-      page_path: pathname,
-      language: locale,
-      cta_location: "final_cta",
-    });
-  }
-
-  function onInquiryClick() {
-    trackEvent("generate_lead", {
-      page_path: pathname,
-      language: locale,
-      cta_location: "final_cta_inquiry",
-    });
-  }
 
   const btnBase =
     "inline-flex items-center justify-center gap-2 px-7 py-3.5 text-sm font-semibold uppercase tracking-wider transition-all duration-300";
@@ -45,14 +26,14 @@ export function ContactCTA() {
               href={getWhatsAppUrl(locale)}
               target="_blank"
               rel="noopener noreferrer"
-              onClick={onWhatsAppClick}
+              data-contact-location="final_cta"
               className={`${btnBase} border border-[#25D366] bg-[#25D366] text-white hover:bg-[#20bd5a]`}
             >
               {dict.common.whatsapp}
             </a>
             <Link
               href={localizedPath(locale, "/contact")}
-              onClick={onInquiryClick}
+              data-contact-location="final_cta_inquiry"
               className={`${btnBase} border border-white/20 bg-white/10 text-white backdrop-blur-sm hover:bg-white/20`}
             >
               {dict.common.sendInquiry}

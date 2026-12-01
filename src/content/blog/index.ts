@@ -1,4 +1,4 @@
-import { locales, type Locale } from "@/i18n/locales";
+import type { Locale } from "@/i18n/locales";
 import { getAllBlogSlugs as getBlogSlugs } from "./slugs";
 import { chooseReliableSupplierPostEn } from "./choose-reliable-supplier.en";
 import { sevenMistakesPostEn } from "./seven-mistakes.en";
@@ -8,6 +8,7 @@ import { localizeManualPost } from "./localize-manual-post";
 import { sprint1ApprovedBlogPosts } from "./approved-sprint-1";
 import { getPublishableQueuePosts } from "./queue";
 import { applyBlogImageAssignment } from "./image-plan";
+import { beijingToday } from "./publishing";
 import type { BlogPost } from "./types";
 
 const manualNative = {
@@ -31,10 +32,6 @@ function sortByDateDesc(posts: BlogPost[]): BlogPost[] {
   return [...posts].sort((a, b) => b.date.localeCompare(a.date));
 }
 
-function getBeijingDate(): string {
-  return new Date(Date.now() + 8 * 60 * 60 * 1000).toISOString().slice(0, 10);
-}
-
 function blockTextLength(block: BlogPost["blocks"][number]): number {
   if ("text" in block && block.text) return block.text.trim().length;
   if ("items" in block) return block.items.join(" ").trim().length;
@@ -54,7 +51,7 @@ function hasApprovedBody(post: BlogPost): boolean {
   return bodyTextLength >= 500 && !post.description.toLowerCase().includes("scheduled placeholder");
 }
 
-export function isBlogPostVisible(post: BlogPost, today = getBeijingDate()): boolean {
+export function isBlogPostVisible(post: BlogPost, today = beijingToday()): boolean {
   const status = post.status ?? "published";
   const publishDate = post.publishDate ?? post.date;
   if (publishDate > today) return false;
@@ -74,21 +71,22 @@ function resolveManualForLocale(locale: Locale): BlogPost[] {
   return manualNative.en.map((post) => localizeManualPost(post, locale));
 }
 
-function buildPostsForLocale(locale: Locale): BlogPost[] {
-  const queuePosts = locale === "en" ? getPublishableQueuePosts() : [];
+function buildPostsForLocale(locale: Locale, today: string): BlogPost[] {
+  const queuePosts = locale === "en" ? getPublishableQueuePosts(today) : [];
   return sortByDateDesc(
-    [...resolveGeneratedForLocale(locale), ...resolveManualForLocale(locale), ...queuePosts].filter((post) =>
-      isBlogPostVisible(post)
-    )
+    [...resolveGeneratedForLocale(locale), ...resolveManualForLocale(locale), ...queuePosts]
+      .filter((post) => isBlogPostVisible(post, today))
   );
 }
 
-const blogPostsByLocale = Object.fromEntries(
-  locales.map((locale) => [locale, buildPostsForLocale(locale)])
-) as Record<Locale, BlogPost[]>;
+const postsByLocale = new Map<Locale, { date: string; posts: BlogPost[] }>();
 
-export function getBlogPosts(locale: Locale): BlogPost[] {
-  return blogPostsByLocale[locale] ?? [];
+export function getBlogPosts(locale: Locale, today = beijingToday()): BlogPost[] {
+  const cached = postsByLocale.get(locale);
+  if (cached?.date === today) return cached.posts;
+  const posts = buildPostsForLocale(locale, today);
+  postsByLocale.set(locale, { date: today, posts });
+  return posts;
 }
 
 export function getBlogPost(slug: string, locale: Locale): BlogPost | undefined {
@@ -100,6 +98,3 @@ export function getAllBlogSlugs(): string[] {
 }
 
 export { blogSlugs } from "./slugs";
-
-/** @deprecated Use getBlogPosts(locale) */
-export const blogPosts = blogPostsByLocale.en;

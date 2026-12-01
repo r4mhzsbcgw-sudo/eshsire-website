@@ -1,35 +1,9 @@
 import queueData from "../../../content/blog/blogQueue.en.json";
 import { applyBlogImageAssignment } from "./image-plan";
+import { beijingToday, isBlogQueueEntryPublishable } from "./publishing";
 import type { BlogBlock, BlogPost, BlogQueueEntry } from "./types";
 
-const MINIMUM_COMPLETE_BODY_CHARACTERS = 1000;
-
 const queueEntries = queueData.entries as BlogQueueEntry[];
-
-function beijingToday(): string {
-  return new Date(Date.now() + 8 * 60 * 60 * 1000).toISOString().slice(0, 10);
-}
-
-function normalizedBodyLength(body: string): number {
-  return body.replace(/\s+/g, " ").trim().length;
-}
-
-export function hasCompleteQueueBody(entry: BlogQueueEntry): boolean {
-  if (entry.isPlaceholder) return false;
-  if (!entry.body.trim()) return false;
-  return normalizedBodyLength(entry.body) >= MINIMUM_COMPLETE_BODY_CHARACTERS;
-}
-
-export function isBlogQueueEntryPublishable(
-  entry: BlogQueueEntry,
-  today = beijingToday()
-): boolean {
-  if (entry.locale !== "en") return false;
-  if (entry.status !== "scheduled" && entry.status !== "published") return false;
-  if (entry.approvedForPublish !== true) return false;
-  if (entry.publishDate > today) return false;
-  return hasCompleteQueueBody(entry);
-}
 
 function markdownBodyToBlocks(body: string): BlogBlock[] {
   const blocks: BlogBlock[] = [];

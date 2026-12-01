@@ -56,6 +56,7 @@ async function scenarioA() {
   assert(json.ok === true, "Expected ok:true");
   assert(json.id?.startsWith("inq_"), "Missing inquiry id");
   assert(json.userMessage === "success", "Expected userMessage=success");
+  assert(json.received === true, "Expected confirmed receipt");
   console.log(`✓ API success id=${json.id}`);
   console.log("  → Verify Jason received admin email with Reply-To:", TEST_LEAD.email);
   console.log("  → Verify customer confirmation sent to:", TEST_LEAD.email);
@@ -75,6 +76,7 @@ async function scenarioB() {
   assert(status === 200, `Honeypot should return 200, got ${status}`);
   assert(json.ok === true, "Honeypot should return ok:true silently");
   assert(json.honeypot === true, "Expected honeypot flag");
+  assert(json.received === false, "Honeypot must not be marked received");
   console.log("✓ Honeypot silent success (no email / webhook expected)");
 }
 
@@ -122,6 +124,7 @@ async function scenarioE(firstId) {
   assert(status === 200, `Duplicate should return 200, got ${status}`);
   assert(json.ok === true, "Duplicate should return ok:true");
   assert(json.duplicate === true, "Expected duplicate:true");
+  assert(json.received === false, "Duplicate must not be marked as a new receipt");
   if (firstId && json.id !== firstId) {
     console.log(`✓ Duplicate suppressed (new id ${json.id} but no re-delivery)`);
   } else {

@@ -6,13 +6,13 @@ import { FadeIn } from "@/components/motion/FadeIn";
 import { PageHero } from "@/components/ui/PageHero";
 import { useLocale } from "@/context/LocaleContext";
 import { localizedPath } from "@/i18n/navigation";
-import { getBlogPosts } from "@/content/blog";
+import type { BlogPost } from "@/content/blog/types";
 import { homeImages } from "@/lib/images";
 
-export function BlogListContent() {
-  const { locale, dict } = useLocale();
+type BlogCard = Pick<BlogPost, "slug" | "title" | "description" | "heroImage" | "date" | "productCategory" | "publishSlot">;
 
-  const posts = getBlogPosts(locale);
+export function BlogListContent({ posts }: { posts: BlogCard[] }) {
+  const { locale, dict } = useLocale();
 
   return (
     <>

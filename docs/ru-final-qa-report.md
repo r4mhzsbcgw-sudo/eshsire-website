@@ -7,10 +7,10 @@
 | 项目 | 实测结果 |
 | --- | --- |
 | RU GA4、Metrica 与归因 | 本地浏览器拦截全部外部请求。授权前无标签请求、不写归因；同意后两种标签才初始化，广告来源才写入当前会话；撤回后清除归因并重新加载无标签页面。无批准开关时不展示授权入口、不加载标签。不是正式账号到数证明。 |
-| Preview | 仅 Vercel 生产环境允许加载站点统计；RU 另需批准与同意。所有语言页面的 Preview 响应默认 noindex / nofollow。不调整 Vercel SSO。最终部署及实际 HTTP 检查以该 PR 的 Preview 为准。 |
+| Preview | [整改代码提交 `c9bdcf0` 的受保护 Preview](https://eshsire-website-kfu7bm31e-eshsire.vercel.app/ru) 已 Ready。认证实测 16 个语言首页，以及俄语隐私页、LVT、robots.txt、sitemap.xml 和 404：均有 `X-Robots-Tag: noindex, nofollow`，返回内容没有 GA4 或 Metrica 标签。Vercel 项目设置确认 SSO 已启用、排除自定义域；本轮未调整保护。 |
 | PGlite 与 HTTP | 单 WASM 引擎，覆盖关闭接收、数据库失败不返回成功、重复提交、隐私公告待审、队列失败/死信/受限恢复、清理过期桶并保留活跃桶。PGlite 的镜像恢复不是 PostgreSQL 备份。 |
 | 真实 PostgreSQL | 本地原生 PostgreSQL 16.11，12 个真实 `pg.Pool` 连接并发：相同键只产生一个首收件、不同内容冲突；3 个 Worker 在一条记录被行锁锁定时处理其他任务，解锁后处理剩余任务，无重复。验证过期清理；通过 `pg_dump` + `pg_restore` 恢复 9 笔虚构数据及 9 个已发送状态。发送由函数替代，无实际 SMTP。 |
-| PostgreSQL 16 Docker | 本机无 Docker，未把原生结果冒充容器。新增 [PR 检查](https://github.com/r4mhzsbcgw-sudo/eshsire-website/pull/5/checks)，只用虚构数据，无生产凭据或发布权；Docker 结论看该检查是否实际通过。也可在已授权 Docker runner 执行 `node services/ru-leads/pg16.qa.mjs --docker`。 |
+| PostgreSQL 16 Docker | 本机无 Docker；[GitHub Actions run 48611993320](https://github.com/r4mhzsbcgw-sudo/eshsire-website/actions/runs/48611993320) 实际通过独立 Docker 集成步骤。同一套多连接、锁、Worker、清理及备份恢复断言在 `postgres:16-alpine` 执行，只用虚构数据，无生产凭据或发布权。复跑：`node services/ru-leads/pg16.qa.mjs --docker`。 |
 | Worker | 提供 RU 主机 systemd 调度模板；测试多任务连续处理、积压/死信计数、失败重试、仅经批准的管理员恢复和审计。实际主机定时、告警接收仍未验收。 |
 | 数据保留 | 加入 `intake_quota` 维护任务；不配置或不批准时拒绝执行。按配置的分钟数与窗口起始时间判断，始终保留当前活跃桶；没有预填法律保留期限。 |
 | 隐私 | `/ru/privacy` 与独立 `/privacy` 共用待审状态和版本。合法正式文本只由独立服务批准后的单一版本提供；站点在生产入口获批后链接该来源，不维护第二份公告。接收仍关闭；合成测试开关不等于正式上线。 |

@@ -3,7 +3,7 @@ import { createHmac, randomUUID } from "node:crypto";
 export const statuses = ["NEW","CONTACTED","QUOTED","SAMPLE_SENT","NEGOTIATING","WON","LOST"];
 export const thicknesses = ["1.5","2","2.5","3","4","5","6"];
 export const layers = ["0.2","0.3","0.5","custom"];
-export const installations = ["dryback","self-adhesive","self-set","click"];
+export const installations = ["dryback","self-adhesive","click"];
 export const uuid = /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
 export const hmac = (key, data) => createHmac("sha256",key).update(data).digest("hex");
 
@@ -67,6 +67,31 @@ export async function quota(pool,key,max=10) {
   const now = Math.floor(Date.now()/600000)*600000;
   const r = await pool.query("INSERT INTO intake_quota VALUES($1,$2,1) ON CONFLICT(bucket,window_start) DO UPDATE SET hits=least(intake_quota.hits+1,1000000) RETURNING hits",[key,new Date(now)]);
   return r.rows[0].hits <= max;
+}
+
+export async function cleanupQuota(pool, approvedMinutes, now=new Date()) {
+  if (!Number.isSafeInteger(approvedMinutes) || approvedMinutes < 1) throw new Error("Approved quota retention required");
+  // Keep the active fixed window even when a shorter policy is approved.
+  const active=Math.floor(now.getTime()/600000)*600000;
+  const cutoff=new Date(Math.min(active,now.getTime()-approvedMinutes*60000));
+  return (await pool.query("DELETE FROM intake_quota WHERE window_start < $1",[cutoff])).rowCount;
+}
+
+export async function drain(pool, send, maxJobs) {
+  const outcome={sent:0,pending:0,dead:0,superseded:0};
+  for(let i=0;i<maxJobs;i++){
+    const result=await sendNext(pool,send);
+    if(result==="empty") break;
+    outcome[result]++;
+  }
+  return outcome;
+}
+
+export async function queueHealth(pool) {
+  return (await pool.query(`SELECT
+    count(*) FILTER (WHERE status='dead')::int AS dead,
+    count(*) FILTER (WHERE (status='pending' AND next_attempt_at<=now()) OR (status='leased' AND lease_until<=now()))::int AS due
+    FROM notification_outbox`)).rows[0];
 }
 
 export async function sendNext(pool, send, retries=6) {

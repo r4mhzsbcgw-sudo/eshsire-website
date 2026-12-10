@@ -5,7 +5,7 @@ import {randomUUID} from "node:crypto";
 import {test} from "node:test";
 import {PGlite} from "@electric-sql/pglite";
 import {service} from "./http.mjs";
-import {validate,sendNext,purge} from "./core.mjs";
+import {validate,sendNext,purge,cleanupQuota,queueHealth} from "./core.mjs";
 
 export const synthetic={product:"lvt",name:"QA",company:"Synthetic Ltd",country:"RU",contact:"qa@example.invalid",destination:"QA",quantity:"QA",notes:"synthetic-not-a-real-lead",channel:"email",thickness:"6",installation:"dryback",layer:"0.3",acknowledged:true};
 export const migrate=await readFile(new URL("./migrations/001-init.sql",import.meta.url),"utf8");
@@ -25,7 +25,7 @@ export async function fixture() {
   return {db,pool,cfg,server,async close(){server.close();await once(server,"close");await db.close()}};
 }
 
-if(process.argv[1]?.endsWith("/test.mjs")||process.argv[1]?.endsWith("\\test.mjs")) test("synthetic PostgreSQL and HTTP isolation",async()=>{
+if(process.argv[1]?.endsWith("/test.mjs")||process.argv[1]?.endsWith("\\test.mjs")) test("PGlite unit and isolated HTTP checks",async()=>{
   const {db,pool,cfg,close}=await fixture();
   try {
     const key=randomUUID();
@@ -33,6 +33,9 @@ if(process.argv[1]?.endsWith("/test.mjs")||process.argv[1]?.endsWith("\\test.mjs
     const n=async(t)=>Number((await db.query("SELECT count(*) AS n FROM "+t)).rows[0].n);
     assert.ok(validate({...synthetic,thickness:"1.5",installation:"click"},cfg));
     assert.equal(validate({...synthetic,thickness:"99"},cfg),null);
+    assert.equal(validate({...synthetic,installation:"self-set"},cfg),null);
+    const notice=await fetch(cfg.origin+"/privacy").then(r=>r.text());
+    assert.match(notice,/not-published/);
     assert.equal((await post(synthetic,key,"https://outside.invalid")).status,403);
     assert.equal((await post({...synthetic,website:"spam"})).status,400);
     cfg.intake=false;assert.equal((await post()).status,503);cfg.intake=true;
@@ -55,12 +58,21 @@ if(process.argv[1]?.endsWith("/test.mjs")||process.argv[1]?.endsWith("\\test.mjs
     assert.doesNotMatch(list,/synthetic-not-a-real-lead|@example\.invalid/);
     assert.equal((await fetch(cfg.origin+"/admin/leads/"+lead.id,{headers})).status,403);
     assert.equal((await fetch(cfg.origin+"/admin/export",{headers})).status,403);
+    assert.deepEqual(await queueHealth(pool),{due:1,dead:0});
     const fail=async()=>{throw new Error("synthetic SMTP outage")};
     assert.equal(await sendNext(pool,fail,2),"pending");
     await db.exec("UPDATE notification_outbox SET next_attempt_at=now()");
     assert.equal(await sendNext(pool,fail,2),"dead");
+    assert.deepEqual(await queueHealth(pool),{due:0,dead:1});
     assert.equal(await n("leads"),1);
-    await db.exec("UPDATE notification_outbox SET status='pending',next_attempt_at=now(),attempts=0");
+    const recovery=()=>fetch(cfg.origin+"/admin/outbox/"+lead.id+"/retry",{method:"POST",headers:{...headers,Origin:cfg.origin}});
+    assert.equal((await recovery()).status,403);
+    await db.query("UPDATE admin_users SET role='manager' WHERE subject='qa'");
+    assert.equal((await recovery()).status,403);
+    cfg.recoveryApproved=true;
+    assert.equal((await recovery()).status,200);
+    assert.equal((await recovery()).status,409);
+    assert.equal(Number((await db.query("SELECT count(*) n FROM admin_access_logs WHERE action='outbox_requeue'")).rows[0].n),1);
     assert.equal(await sendNext(pool,async payload=>{
       assert.deepEqual(Object.keys(payload).sort(),["attempts","created_at","inquiry_id","product"]);
     }),"sent");
@@ -71,6 +83,12 @@ if(process.argv[1]?.endsWith("/test.mjs")||process.argv[1]?.endsWith("\\test.mjs
     assert.equal(await purge(pool,lead.id,"qa"),true);
     assert.equal((await db.query("SELECT details FROM leads")).rows[0].details,null);
     assert.equal(await n("consent_records"),0);
+    const time=new Date("2026-01-01T02:13:00Z");
+    await db.query("INSERT INTO intake_quota VALUES ('old','2026-01-01T00:00:00Z',1),('active','2026-01-01T02:10:00Z',1)");
+    await assert.rejects(cleanupQuota(pool,undefined,time));
+    const removed=await cleanupQuota(pool,1,time);
+    assert.equal(removed,1);
+    assert.ok((await db.query("SELECT 1 FROM intake_quota WHERE bucket='active'")).rows.length);
     // A production-mode receipt simulation, with no networked analytics.
     cfg.test=false;cfg.measurementApproved=true;
     const liveKey=randomUUID();

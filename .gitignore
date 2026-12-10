@@ -12,3 +12,4 @@ next-env.d.ts
 /data/inquiries/*.json
 codex-dev-*.log
 /artifacts/ru-final-visual/
+/artifacts/ru-final-visual.zip

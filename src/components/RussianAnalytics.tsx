@@ -3,10 +3,10 @@
 import Script from "next/script";
 import { useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
-import { rememberRussianAttribution } from "@/lib/ru-attribution";
+import { rememberRussianAttribution, clearRussianAttribution } from "@/lib/ru-attribution";
+import { GoogleAnalytics } from "./GoogleAnalytics";
 
-const preferenceKey = "eshsire_ru_metrica_v1";
-const signal = "eshsire-metrica-preference";
+const preferenceKey = "eshsire_ru_analytics_consent_v2";
 const idText = process.env.NEXT_PUBLIC_YANDEX_METRICA_ID ?? "";
 const counter = /^\d{5,12}$/.test(idText) ? Number(idText) : 0;
 type Goal = "lead_submit_success" | "whatsapp_click" | "email_click" | "phone_click" | "catalog_download" | "product_page_view";
@@ -35,19 +35,22 @@ export function RussianAnalytics({ approved }: { approved: boolean }) {
   const prior = useRef("");
 
   useEffect(() => {
-    function readPreference() { setAllowed(hasConsent()); }
-    readPreference();
-    window.addEventListener("storage", readPreference);
-    window.addEventListener(signal, readPreference);
-    return () => {
-      window.removeEventListener("storage", readPreference);
-      window.removeEventListener(signal, readPreference);
-    };
-  }, []);
+    setAllowed(approved && hasConsent());
+    function onStorage(event: StorageEvent) {
+      if ((event.key === preferenceKey || event.key === null) && !hasConsent()) {
+        clearRussianAttribution();
+        if (allowed) location.reload();
+      }
+    }
+    window.addEventListener("storage", onStorage);
+    return () => window.removeEventListener("storage", onStorage);
+  }, [approved, allowed]);
 
   useEffect(() => {
+    if (!approved || !hasConsent()) { clearRussianAttribution(); return; }
+    if (!allowed || !/^\/ru(?:\/|$)/.test(pathname)) return;
     rememberRussianAttribution();
-    if (!approved || !counter || !allowed || !hasConsent() || !/^\/ru(?:\/|$)/.test(pathname)) return;
+    if (!counter) return;
     if (!initialized.current) {
       if (!window.ym) {
         const queue: NonNullable<Window["ym"]> = (...args) => (queue.a ??= []).push(args);
@@ -78,18 +81,20 @@ export function RussianAnalytics({ approved }: { approved: boolean }) {
     return () => document.removeEventListener("click", track);
   }, [approved]);
 
-  if (!approved || !counter) return null;
+  if (!approved) return null;
   return <>
-    {allowed && <Script id="eshsire-yandex-metrica" src="https://mc.yandex.ru/metrika/tag.js" strategy="afterInteractive" />}
+    {allowed && <GoogleAnalytics russian />}
+    {allowed && counter > 0 && <Script id="eshsire-yandex-metrica" src="https://mc.yandex.ru/metrika/tag.js" strategy="afterInteractive" />}
     <div className="border-t border-white/10 px-4 py-4 text-center text-xs text-industrial-light">
+      <p>Необязательная аналитика и сохранение рекламного источника в этой вкладке. Без согласия они отключены.</p>
       <button type="button" aria-pressed={allowed} className="underline hover:text-white" onClick={() => {
         try {
           localStorage.setItem(preferenceKey, allowed ? "no" : "yes");
           // Tear down the already-loaded third-party script in this document.
-          if (allowed) location.reload();
-          else window.dispatchEvent(new Event(signal));
+          if (allowed) { clearRussianAttribution(); location.reload(); }
+          else setAllowed(true);
         } catch { /* storage disabled: keep analytics off */ }
-      }}>{allowed ? "Отключить Яндекс Метрику" : "Разрешить Яндекс Метрику"}</button>
+      }}>{allowed ? "Отозвать согласие на аналитику" : "Разрешить аналитику"}</button>
     </div>
   </>;
 }

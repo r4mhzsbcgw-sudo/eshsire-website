@@ -1,6 +1,9 @@
 const keys = ["utm_source", "utm_medium", "utm_campaign", "utm_content", "yclid"] as const;
 export type RussianAttribution = Partial<Record<(typeof keys)[number], string>>;
 const sessionKey = "eshsire_ru_attribution_v1";
+export function clearRussianAttribution() {
+  try { window.sessionStorage.removeItem(sessionKey); } catch { /* storage may be unavailable */ }
+}
 
 export function cleanRussianAttribution(input: Partial<Record<string, unknown>>): RussianAttribution {
   const result: RussianAttribution = {};
@@ -20,12 +23,4 @@ export function rememberRussianAttribution() {
     const next = cleanRussianAttribution(input);
     if (Object.keys(next).length) window.sessionStorage.setItem(sessionKey, JSON.stringify(next));
   } catch { /* storage may be disabled */ }
-}
-
-export function russianAttribution(): RussianAttribution {
-  try {
-    return cleanRussianAttribution(JSON.parse(window.sessionStorage.getItem(sessionKey) ?? "{}"));
-  } catch {
-    return {};
-  }
 }

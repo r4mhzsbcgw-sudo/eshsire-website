@@ -1,6 +1,7 @@
 import { createServer } from "node:http";
 import { hmac, quota, validate, saveLead, purge, statuses, transaction, uuid } from "./core.mjs";
 import { formPage, portalPage, browserScript, portalScript } from "./pages.mjs";
+import policy from "./privacy.json" with { type: "json" };
 
 async function readJson(req) {
   if (req.headers["content-type"]?.split(";")[0] !== "application/json") return null;
@@ -33,7 +34,10 @@ export function service(pool,cfg,verifyAdmin=async()=>null) {
     try {
       const u=new URL(req.url,cfg.origin);
       if(req.method==="GET" && u.pathname==="/") return html(formPage(cfg,u.searchParams.get("product")));
-      if(req.method==="GET" && u.pathname==="/privacy" && cfg.noticeText) return html(cfg.noticeText,"text/plain");
+      if(req.method==="GET" && u.pathname==="/privacy") {
+        const publish = !cfg.test && cfg.noticeApproved && cfg.noticeText;
+        return html(publish ? cfg.notice+"\n\n"+cfg.noticeText : policy.pendingVersion+"\n\n"+policy.pendingMessage,"text/plain");
+      }
       if(req.method==="GET" && u.pathname==="/form.js") return html(browserScript,"text/javascript");
       if(req.method==="GET" && u.pathname==="/admin.js") return html(portalScript,"text/javascript");
       if(u.pathname==="/api/leads") {
@@ -76,6 +80,16 @@ export function service(pool,cfg,verifyAdmin=async()=>null) {
         }
         if(u.pathname==="/admin/export") return error(403,"export_disabled");
         const id=u.pathname.match(/^\/admin\/leads\/([^/]+)$/)?.[1];
+        const retryId=u.pathname.match(/^\/admin\/outbox\/([^/]+)\/retry$/)?.[1];
+        if(req.method==="POST" && retryId && uuid.test(retryId)) {
+          if(user.role!=="manager" || !cfg.recoveryApproved) return error(403,"role");
+          const retry=await transaction(pool,async db=>{
+            const r=await db.query("UPDATE notification_outbox o SET status='pending',attempts=0,next_attempt_at=now(),last_error_code=NULL FROM leads l WHERE o.inquiry_id=$1 AND l.inquiry_id=o.inquiry_id AND l.deleted_at IS NULL AND o.status='dead' RETURNING o.inquiry_id",[retryId]);
+            if(r.rows.length) await log("outbox_requeue",retryId,db);
+            return r.rows.length>0;
+          });
+          return retry ? json(200,{ok:true}) : error(409,"not_retryable");
+        }
         if(!id || !uuid.test(id)) return error(404,"missing");
         if(req.method==="DELETE" && user.role==="privacy" && mayRead) return json(200,{ok:await purge(pool,id,subject)});
         if(!mayRead) return error(403,"details_closed");

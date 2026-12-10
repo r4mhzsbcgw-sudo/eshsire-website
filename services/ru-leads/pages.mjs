@@ -15,7 +15,7 @@ export const formPage=(cfg,product)=>layout("Запрос оптового пр�
     <fieldset id="lvt" hidden><legend>Параметры LVT подбираются отдельно</legend><div class="grid">
     <label>Толщина, мм<select name="thickness">${empty}${options(thicknesses.map(v=>[v,v.replace(".",",")]))}</select></label>
     <label>Защитный слой, мм<select name="layer">${empty}${options(layers.map(v=>[v,v==="custom"?"По запросу":v.replace(".",",")]))}</select></label>
-    <label>Тип монтажа<select name="installation">${empty}${options([["dryback","Клеевая плитка"],["self-adhesive","Самоклеящаяся плитка"],["self-set","Четвёртый вариант — уточнить у специалиста"],["click","Замковая плитка"]])}</select></label></div></fieldset>
+    <label>Тип монтажа<select name="installation">${empty}${options([["dryback","Клеевая плитка"],["self-adhesive","Самоклеящаяся плитка"],["click","Замковая плитка"]])}</select></label></div></fieldset>
     <label>Требования к партии<textarea name="notes" maxlength="1500"></textarea></label>
     <label hidden>Сайт<input name="website" tabindex="-1" autocomplete="off"></label>
     ${cfg.test?'<p>Тестовое уведомление: заявки не являются коммерческими и не отправляются в аналитику.</p>':'<a href="/privacy" target="_blank" rel="noopener">Уведомление об обработке данных</a>'}

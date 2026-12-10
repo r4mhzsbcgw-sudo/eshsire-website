@@ -1,17 +1,13 @@
 import { notFound } from "next/navigation";
-import { RussianEditorial, russianMetadata } from "@/components/pages/RussianEditorial";
+import { russianMetadata } from "@/components/pages/RussianEditorial";
 import type { RussianPage } from "@/content/russian-products";
+import policy from "../../../../services/ru-leads/privacy.json";
 
 const path = "/privacy";
 const page: RussianPage = {
   title: "Обработка данных при запросе предложения",
   description: "Какие сведения нужны ESHSIRE для расчёта и ответа на запрос и как управлять необязательной аналитикой.",
-  sections: [
-    ["Данные заявки", "Форма запрашивает контакт, компанию, страну, интересующий продукт, объём и пункт поставки. Эти сведения нужны, чтобы подготовить ответ по вашему запросу. Не указывайте паспортные, платёжные и иные сведения, не относящиеся к закупке."],
-    ["Получатели и ограничения", "Заявка может быть принята только через настроенный канал хранения. Исходное содержимое не направляется автоматически в CRM или ИИ. В версии для проверки используйте только вымышленные данные."],
-    ["Аналитика", "Данные из полей формы не передаются в события статистики. Настройка Яндекс Метрики отделена от отправки заявки; её можно изменить внизу страницы."],
-    ["Вопросы об обработке", "За информацией об обработке или удалении сведений обратитесь через указанный на сайте адрес отдела продаж. Не отправляйте документы, удостоверяющие личность, в переписке."],
-  ],
+  sections: [],
 };
 
 export function generateMetadata({ params }: { params: { locale: string } }) {
@@ -20,5 +16,11 @@ export function generateMetadata({ params }: { params: { locale: string } }) {
 
 export default function PrivacyPage({ params }: { params: { locale: string } }) {
   if (params.locale !== "ru") notFound();
-  return <RussianEditorial page={page} path={path} />;
+  const approved = process.env.VERCEL_ENV === "production" && process.env.RU_LEAD_ENTRY_APPROVED === "1";
+  return <article className="section-padding pt-32 sm:pt-36">
+    <h1 className="text-3xl font-bold">{page.title}</h1>
+    {approved ? <p className="mt-5"><a className="text-accent underline" href={policy.publicNoticeUrl} rel="noreferrer">Действующая версия уведомления на сайте приёма заявок</a></p>
+      : <p className="mt-5" data-notice-version={policy.pendingVersion}>{policy.pendingMessage}</p>}
+    <p className="mt-5 text-industrial-light">Необязательная аналитика на этом сайте отключена до согласия. Согласие можно отозвать внизу страницы.</p>
+  </article>;
 }

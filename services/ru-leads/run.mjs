@@ -3,7 +3,7 @@ import pg from "pg";
 import nodemailer from "nodemailer";
 import { createRemoteJWKSet, jwtVerify } from "jose";
 import { service } from "./http.mjs";
-import { sendNext } from "./core.mjs";
+import { cleanupQuota, drain, queueHealth } from "./core.mjs";
 
 const e=process.env;
 const test=e.RU_LEAD_MODE === "synthetic";
@@ -20,6 +20,11 @@ const pool=new pg.Pool({connectionString:dbUrl.href,connectionTimeoutMillis:3000
   ssl:test?undefined:{rejectUnauthorized:true,ca:await readFile(e.PG_CA_FILE,"utf8")}});
 pool.on("error",()=>console.error("lead_db_pool_error"));
 const command=process.argv[2];
+const integer=(name,max)=>{
+  const v=Number(e[name]);
+  if(!Number.isSafeInteger(v)||v<1||v>max) throw new Error("Missing or invalid "+name);
+  return v;
+};
 if (command==="migrate") {
   if(!test&&!approved) throw new Error("Production residency approval required");
   await pool.query(await readFile(new URL("./migrations/001-init.sql",import.meta.url),"utf8"));
@@ -32,16 +37,28 @@ if (command==="migrate") {
   const send=x=>transport.sendMail({from:e.SMTP_FROM,to:e.SMTP_TO,subject:"Новая заявка ESHSIRE",
     messageId:"<ru-lead-"+x.inquiry_id+"@eshsiregroup.com>",
     text:["Новая заявка ESHSIRE",x.inquiry_id,x.product.toUpperCase(),new Date(x.created_at).toISOString(),origin.origin+"/admin"].join("\n")});
-  const r=await sendNext(pool,send);
-  if(r==="dead") console.error("lead_notification_dead");
-  await pool.end();
+  try {
+    const batch=integer("RU_LEAD_WORKER_BATCH",100);
+    const backlog=integer("RU_LEAD_BACKLOG_ALERT_COUNT",1000000);
+    const r=await drain(pool,send,batch);
+    const health=await queueHealth(pool);
+    console.info(JSON.stringify({event:"ru_lead_queue",...r,due:health.due,deadTotal:health.dead}));
+    if(health.dead>0||health.due>=backlog||r.pending>0) console.error("ru_lead_queue_alert");
+  } catch { console.error("ru_lead_worker_failure"); process.exitCode=1; }
+  finally { await pool.end(); }
+} else if(command==="maintenance") {
+  if(test || !approved || e.RU_LEAD_QUOTA_RETENTION_APPROVED!=="1") throw new Error("Approved RU quota retention required");
+  try { console.info(JSON.stringify({event:"ru_lead_quota_cleanup",deleted:await cleanupQuota(pool,integer("RU_LEAD_QUOTA_RETENTION_MINUTES",Number.MAX_SAFE_INTEGER/60000))})); }
+  catch { console.error("ru_lead_quota_cleanup_failure"); process.exitCode=1; }
+  finally { await pool.end(); }
 } else if(command==="serve") {
-  const noticeText=e.RU_LEAD_NOTICE_FILE ? await readFile(e.RU_LEAD_NOTICE_FILE,"utf8") : "";
-  const cfg={origin:origin.origin,test,intake:test || (approved&&!!noticeText&&!!e.RU_LEAD_NOTICE_VERSION&&!!e.RU_LEAD_BASIS),
-    notice:e.RU_LEAD_NOTICE_VERSION??"synthetic-v1",basis:e.RU_LEAD_BASIS??"synthetic-only",noticeText,
+  const noticeApproved=approved && e.RU_LEAD_NOTICE_APPROVED==="1" && /^[a-zA-Z0-9._-]{1,80}$/.test(e.RU_LEAD_NOTICE_VERSION??"");
+  const noticeText=noticeApproved&&e.RU_LEAD_NOTICE_FILE ? (await readFile(e.RU_LEAD_NOTICE_FILE,"utf8")).trim() : "";
+  const cfg={origin:origin.origin,test,intake:test || (noticeApproved&&e.RU_LEAD_INTAKE_ENABLED==="1"&&!!noticeText&&!!e.RU_LEAD_BASIS),
+    notice:e.RU_LEAD_NOTICE_VERSION??"synthetic-v1",basis:e.RU_LEAD_BASIS??"synthetic-only",noticeText,noticeApproved,
     requiresConsent:e.RU_LEAD_REQUIRES_CONSENT==="1",digestKey:secret("RU_LEAD_DIGEST_KEY"),rateKey:secret("RU_LEAD_RATE_KEY"),
     trustPrivateProxy:!test&&e.RU_LEAD_PRIVATE_PROXY==="1",admin:approved&&e.RU_LEAD_ADMIN_APPROVED==="1"&&!!(e.OIDC_ISSUER&&e.OIDC_JWKS_URL&&e.OIDC_AUDIENCE),
-    detailsApproved:approved&&e.RU_LEAD_DETAILS_APPROVED==="1",
+    detailsApproved:approved&&e.RU_LEAD_DETAILS_APPROVED==="1",recoveryApproved:approved&&e.RU_LEAD_MAIL_APPROVED==="1"&&e.RU_LEAD_RECOVERY_APPROVED==="1",
     measurementApproved:approved&&e.RU_LEAD_MEASUREMENT_APPROVED==="1"};
   const keys=cfg.admin?createRemoteJWKSet(new URL(e.OIDC_JWKS_URL)):null;
   if(keys&&new URL(e.OIDC_JWKS_URL).protocol!=="https:") throw new Error("OIDC JWKS must use HTTPS");
@@ -55,4 +72,4 @@ if (command==="migrate") {
   const server=service(pool,cfg,authorise);
   server.requestTimeout=20000;server.headersTimeout=10000;
   server.listen(Number(e.RU_LEAD_PORT??3195),"127.0.0.1");
-} else throw new Error("Use migrate, serve or worker");
+} else throw new Error("Use migrate, serve, worker or maintenance");

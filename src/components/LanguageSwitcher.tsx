@@ -21,6 +21,11 @@ function languageTarget(pathname: string, locale: Locale): string {
   return switchLocalePath(pathname, locale);
 }
 
+function crossesRussianBoundary(current: Locale, next: Locale) {
+  // Start a new document so analytics loaded in another locale don't carry over.
+  return (current === "ru") !== (next === "ru");
+}
+
 export function LanguageSwitcher() {
   const pathname = usePathname();
   const router = useRouter();
@@ -33,7 +38,9 @@ export function LanguageSwitcher() {
         value={locale}
         onChange={(e) => {
           const next = e.target.value as Locale;
-          router.push(languageTarget(pathname, next));
+          const target = languageTarget(pathname, next);
+          if (crossesRussianBoundary(locale, next)) window.location.assign(target);
+          else router.push(target);
         }}
         className="max-w-[9.5rem] cursor-pointer appearance-none rounded border border-white/20 bg-white/10 py-1.5 pl-2 pr-7 text-xs font-semibold text-white backdrop-blur-sm focus:border-accent focus:outline-none"
         aria-label={locale === "ru" ? "Выбрать язык" : "Select language"}
@@ -60,20 +67,13 @@ export function LanguageLinks({ className = "" }: { className?: string }) {
 
   return (
     <ul className={"grid grid-cols-2 gap-x-4 gap-y-2 sm:grid-cols-4 " + className}>
-      {indexableLocales.map((loc) => (
-        <li key={loc}>
-          <Link
-            href={languageTarget(pathname, loc)}
-            className={
-              locale === loc
-                ? "text-sm font-semibold text-accent"
-                : "text-sm text-industrial-light transition-colors hover:text-white"
-            }
-          >
-            {localeLabels[loc].nativeName}
-          </Link>
-        </li>
-      ))}
+      {indexableLocales.map((loc) => {
+        const href = languageTarget(pathname, loc);
+        const className = locale === loc ? "text-sm font-semibold text-accent" : "text-sm text-industrial-light transition-colors hover:text-white";
+        const name = localeLabels[loc].nativeName;
+        return <li key={loc}>{crossesRussianBoundary(locale, loc)
+          ? <a href={href} className={className}>{name}</a> : <Link href={href} className={className}>{name}</Link>}</li>;
+      })}
     </ul>
   );
 }

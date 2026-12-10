@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { spawn } from "node:child_process";
+import { execFileSync, spawn } from "node:child_process";
 import { createServer } from "node:http";
 import { mkdtemp, readFile, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
@@ -25,10 +25,16 @@ const receiver = createServer(async (request, response) => {
     assert.equal(payload.fields.email, "fixture@example.invalid");
     if (rejectNext) {
       rejectNext = false;
-      response.writeHead(202, { "Content-Type": "application/json" }).end('{"stored":false}');
+      response.writeHead(202, { "Content-Type": "application/json" }).end(JSON.stringify({
+        stored: true, notificationQueued: true, submissionId: payload.submissionId, firstReceipt: true,
+      }));
       return;
     }
     const firstReceipt = !records.has(payload.submissionId);
+    if (!firstReceipt && JSON.stringify(records.get(payload.submissionId).payload) !== JSON.stringify(payload)) {
+      response.writeHead(409).end();
+      return;
+    }
     if (firstReceipt) {
       records.set(payload.submissionId, { label: "[TEST]", payload, outbox: "test fixture only" });
       await writeFile(join(output, "synthetic-test-record.json"), JSON.stringify(records.get(payload.submissionId)));
@@ -44,24 +50,41 @@ receiver.listen(0, "127.0.0.1");
 await once(receiver, "listening");
 const port = process.env.RU_SMOKE_PORT ?? "3187";
 const base = "http://127.0.0.1:" + port;
-const environment = { ...process.env, RU_TEST_INQUIRY_RECEIVER_URL: "http://127.0.0.1:" + receiver.address().port, RU_TEST_INQUIRY_RECEIVER_TOKEN: token };
+const environment = { ...process.env, RU_TEST_INQUIRY_RECEIVER_URL: "http://127.0.0.1:" + receiver.address().port, RU_TEST_INQUIRY_RECEIVER_TOKEN: token, RU_ANALYTICS_APPROVED: "1" };
 delete environment.VERCEL_ENV;
-const app = spawn(process.execPath, ["node_modules/next/dist/bin/next", "start", "--hostname", "127.0.0.1", "--port", port], {
-  env: environment, stdio: ["ignore", "inherit", "inherit"],
+const start = (port, env) => spawn(process.execPath, ["node_modules/next/dist/bin/next", "start", "--hostname", "127.0.0.1", "--port", String(port)], {
+  env, stdio: ["ignore", "inherit", "inherit"],
 });
+const app = start(port, environment);
+const lockedPort = Number(port) + 1;
+const simulatedPort = Number(port) + 2;
+const simulatedLiveEnvironment = {
+  ...environment, VERCEL_ENV: "production",
+  RU_INQUIRY_RECEIVER_URL: "https://receiver.example.invalid/qa", RU_INQUIRY_RECEIVER_TOKEN: token,
+};
+const lockedApp = start(lockedPort, { ...simulatedLiveEnvironment, RU_INQUIRY_RECEIVER_APPROVED: "", RU_ANALYTICS_APPROVED: "" });
+const simulatedApp = start(simulatedPort, { ...simulatedLiveEnvironment, RU_INQUIRY_RECEIVER_APPROVED: "1" });
+const lockedBase = "http://127.0.0.1:" + lockedPort;
+const simulatedBase = "http://127.0.0.1:" + simulatedPort;
 
 function wait(ms) { return new Promise((resolve) => setTimeout(resolve, ms)); }
 
-let browser;
-try {
-  let started = false;
+async function ready(app, origin) {
   for (let i = 0; i < 60; i++) {
-    try { if ((await fetch(base + "/ru")).ok) { started = true; break; } }
+    try { if ((await fetch(origin + "/ru")).ok) return; }
     catch {}
     if (app.exitCode != null) break;
     await wait(500);
   }
-  assert.ok(started, "Local Next build could not be served");
+  throw new Error("Local Next build could not be served on " + origin);
+}
+
+let browser;
+try {
+  await Promise.all([[app, base], [lockedApp, lockedBase], [simulatedApp, simulatedBase]].map(([instance, origin]) => ready(instance, origin)));
+  execFileSync(process.execPath, ["scripts/audit-ru-release.mjs", base], {
+    env: { ...environment, RU_AUDIT_OUTPUT: join(output, "full-seo-audit.json") }, stdio: "inherit",
+  });
   const canonicalOrigin = "https://www.eshsire.com";
   const xml = await (await fetch(base + "/sitemap.xml")).text();
   const urls = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => new URL(m[1]));
@@ -97,11 +120,22 @@ try {
   browser = await chromium.launch({ channel: process.env.RU_BROWSER_CHANNEL ?? "msedge" });
   const mobile = await browser.newContext(devices["iPhone 13"]);
   // Exercise gtag calls and the consent gate without affecting external statistics.
-  await mobile.route("https://www.googletagmanager.com/**", (route) => route.fulfill({ body: "", contentType: "application/javascript" }));
-  await mobile.route("https://mc.yandex.ru/**", (route) => route.fulfill({ body: "", contentType: "application/javascript" }));
+  await mobile.route(/^https:\/\//, (route) => route.fulfill({ body: "", contentType: "application/javascript" }));
   const page = await mobile.newPage();
   const errors = [];
   page.on("pageerror", (error) => errors.push(error.message));
+  await page.goto(lockedBase + "/");
+  await page.waitForFunction(() => typeof window.gtag === "function");
+  await page.getByRole("link", { name: /Русский/ }).click();
+  await page.waitForURL(lockedBase + "/ru");
+  assert.equal(await page.evaluate(() => typeof window.gtag), "undefined", "Russian page inherited another locale's gtag");
+  await page.goto(lockedBase + "/ru/contact");
+  await page.getByText("Форма временно недоступна.", { exact: false }).waitFor();
+  assert.equal(await page.locator("#quote-form form").count(), 0);
+  assert.equal(await page.evaluate(() => typeof window.gtag + "/" + typeof window.ym), "undefined/undefined");
+  const locked = await mobile.request.post(lockedBase + "/api/ru-inquiries", { data: {} });
+  assert.equal(locked.status(), 503);
+  assert.deepEqual(await locked.json(), { ok: false, code: "receiver_unavailable" });
   await page.goto(base + "/ru?utm_source=yandex&utm_medium=cpc&utm_campaign=spc_test&utm_content=variant_a&yclid=1234567890123456789");
   await page.getByRole("link", { name: "Замковые покрытия SPC", exact: true }).click();
   await page.waitForURL("**/ru/spc-flooring");
@@ -132,6 +166,27 @@ try {
   assert.equal(await leadCount(), 0);
   assert.ok(await page.evaluate(() => window.dataLayer.some((event) => event[1] === "contact_click")));
   if (metricaConfigured) assert.ok(await page.evaluate(() => window.ym.a.some((call) => call[2] === "email_click")));
+  if (metricaConfigured) {
+    // Existing contact links plus a synthetic same-origin download hook, never a claimed real catalog.
+    await page.evaluate(() => {
+      for (const href of ["tel:", "https://wa.me/"]) {
+        const anchor = [...document.querySelectorAll("aside a")].find(a => a.href.startsWith(href));
+        if (!anchor) throw new Error("Missing contact link");
+        anchor.addEventListener("click", event => event.preventDefault(), { once: true });
+        anchor.click();
+      }
+      const catalog = document.createElement("a");
+      catalog.href = "/fixture-catalog.pdf";
+      catalog.setAttribute("data-catalog-download", "");
+      catalog.addEventListener("click", event => event.preventDefault(), { once: true });
+      document.body.append(catalog);
+      catalog.click();
+      catalog.remove();
+    });
+    const names = await page.evaluate(() => window.ym.a.filter(call => call[1] === "reachGoal").map(call => call[2]));
+    for (const name of ["product_page_view", "email_click", "phone_click", "whatsapp_click", "catalog_download"]) assert.ok(names.includes(name), name);
+    assert.equal(await leadCount(), 0);
+  }
   for (const [name, value] of Object.entries({ name: "[TEST] Fixture", company: "Fixture LLC", country: "Тест", quantity: "250 м²", targetPort: "Тестовый город", email: "fixture@example.invalid" })) {
     await field(name).fill(value);
   }
@@ -160,8 +215,30 @@ try {
   assert.equal(repeat.firstReceipt, false);
   assert.equal(records.size, 1);
   assert.equal((await mobile.request.post(base + "/api/ru-inquiries", { data: { ...retryBody, website: "spam" } })).status(), 400);
+  const conflict = await mobile.request.post(base + "/api/ru-inquiries", { data: { ...retryBody, quantity: "500 m2" } });
+  assert.equal(conflict.status(), 409);
+  assert.deepEqual(await conflict.json(), { ok: false, code: "receipt_conflict" });
+
+  const noJs = await browser.newContext({ javaScriptEnabled: false });
+  const fallback = await noJs.newPage();
+  await fallback.goto(base + "/ru/contact?product=lvt-flooring");
+  const form = fallback.locator("#quote-form form");
+  assert.equal(await form.getAttribute("method"), "post");
+  assert.equal(await form.getAttribute("action"), "/api/ru-inquiries");
+  for (const [name, value] of Object.entries({ name: "[TEST] Fixture", company: "Fixture LLC", country: "Тест", quantity: "250 м²", targetPort: "Тестовый город", email: "fixture@example.invalid" })) {
+    await fallback.locator(`[name="${name}"]`).fill(value);
+  }
+  await fallback.locator('[name="acknowledged"]').check({ force: true });
+  const native = fallback.waitForRequest(base + "/api/ru-inquiries");
+  await fallback.getByRole("button", { name: "Отправить заявку" }).click({ force: true });
+  assert.equal((await native).method(), "POST");
+  assert.equal(new URL((await native).url()).search, "");
+  assert.equal(records.size, 1);
+  await noJs.close();
 
   // Isolated browser simulation of the live receipt, never sent to Google/Yandex.
+  await page.goto(simulatedBase + "/ru/contact?product=lvt-flooring&diagnostic=fixture%40example.invalid");
+  if (metricaConfigured) await page.getByRole("button", { name: "Разрешить Яндекс Метрику" }).click();
   let firstReceipt = true;
   await page.route("**/api/ru-inquiries", (route) => route.fulfill({ json: { ok: true, received: true, firstReceipt, test: false } }));
   for (const expected of [1, 0]) {
@@ -170,8 +247,10 @@ try {
     await field("acknowledged").check();
     await page.waitForFunction(() => typeof window.gtag === "function");
     await submit.click();
-    await page.getByRole("status").waitFor();
+    await page.getByText("Заявка принята.", { exact: false }).waitFor();
     assert.equal(await leadCount(), expected);
+    const frames = await page.evaluate(() => JSON.stringify([window.dataLayer ?? [], window.ym?.a ?? []]));
+    assert.doesNotMatch(frames, /diagnostic|fixture@example|fixture%40|250 м²/);
     if (metricaConfigured) assert.equal(await page.evaluate(() => (window.ym.a ?? []).filter((call) => call[2] === "lead_submit_success").length), expected);
     firstReceipt = false;
   }
@@ -190,5 +269,7 @@ try {
 } finally {
   await browser?.close();
   app.kill();
+  lockedApp.kill();
+  simulatedApp.kill();
   receiver.close();
 }

@@ -66,6 +66,10 @@ function withSeoHeaders(
     });
   nextResponse.headers.set("x-locale", locale);
   nextResponse.headers.set("x-pathname", pathname);
+  if (locale === "ru") nextResponse.headers.set("Referrer-Policy", "no-referrer");
+  if (process.env.VERCEL_ENV === "preview" && (locale === "ru" || pathname === "/sitemap.xml")) {
+    nextResponse.headers.set("X-Robots-Tag", "noindex, nofollow");
+  }
   return nextResponse;
 }
 
@@ -78,9 +82,7 @@ export function middleware(request: NextRequest) {
     if (process.env.VERCEL_ENV === "preview") {
       const reviewTime = request.nextUrl.searchParams.get(RUSSIAN_REVIEW_PARAM);
       if (reviewTime) requestHeaders.set(RUSSIAN_REVIEW_HEADER, reviewTime);
-      const response = withSeoHeaders(request, undefined, requestHeaders);
-      response.headers.set("X-Robots-Tag", "noindex, nofollow");
-      return response;
+      return withSeoHeaders(request, undefined, requestHeaders);
     }
   }
 

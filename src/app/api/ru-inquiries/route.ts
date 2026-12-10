@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { getClientIp, isRateLimited } from "@/lib/inquiries/guard";
+import { russianReceiver } from "@/lib/inquiries/russian-receiver";
 import { cleanRussianAttribution } from "@/lib/ru-attribution";
 
 function reply(status: number, code: string) {
@@ -21,6 +22,8 @@ export async function POST(request: Request) {
     return reply(403, "invalid_origin");
   }
   if (!request.headers.get("content-type")?.startsWith("application/json")) return reply(415, "invalid_fields");
+  const receiver = russianReceiver();
+  if (!receiver) return reply(503, "receiver_unavailable");
   if (isRateLimited(getClientIp(request))) return reply(429, "rate_limited");
 
   const reader = request.body?.getReader();
@@ -65,15 +68,8 @@ export async function POST(request: Request) {
     return reply(400, "invalid_fields");
   }
 
-  const test = process.env.VERCEL_ENV !== "production";
-  const receiver = test ? process.env.RU_TEST_INQUIRY_RECEIVER_URL : process.env.RU_INQUIRY_RECEIVER_URL;
-  const token = test ? process.env.RU_TEST_INQUIRY_RECEIVER_TOKEN : process.env.RU_INQUIRY_RECEIVER_TOKEN;
-  if (!receiver || !token) return reply(503, "receiver_unavailable");
+  const { endpoint, token, test } = receiver;
   try {
-    const endpoint = new URL(receiver);
-    const localFixture = test && !process.env.VERCEL_ENV && endpoint.hostname === "127.0.0.1";
-    if (endpoint.protocol !== "https:" && !localFixture) return reply(503, "receiver_unavailable");
-
     const receipt = await fetch(endpoint, {
       method: "POST",
       redirect: "error",
@@ -92,7 +88,8 @@ export async function POST(request: Request) {
       }),
       signal: AbortSignal.timeout(9_000),
     });
-    if (!receipt.ok || !receipt.headers.get("content-type")?.includes("application/json")) return reply(503, "receiver_unavailable");
+    if (receipt.status === 409) return reply(409, "receipt_conflict");
+    if (![200, 201].includes(receipt.status) || !receipt.headers.get("content-type")?.includes("application/json")) return reply(503, "receiver_unavailable");
     const result = await receipt.json();
     if (result?.stored !== true || result?.notificationQueued !== true || result?.submissionId !== submissionId || typeof result.firstReceipt !== "boolean") {
       return reply(503, "receiver_unavailable");

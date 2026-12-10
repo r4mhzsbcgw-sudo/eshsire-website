@@ -28,7 +28,7 @@ export function russianGoal(goal: Goal) {
   if (counter && hasConsent() && location.pathname.match(/^\/ru(?:\/|$)/)) window.ym?.(counter, "reachGoal", goal);
 }
 
-export function RussianAnalytics() {
+export function RussianAnalytics({ approved }: { approved: boolean }) {
   const pathname = usePathname();
   const [allowed, setAllowed] = useState(false);
   const initialized = useRef(false);
@@ -47,7 +47,7 @@ export function RussianAnalytics() {
 
   useEffect(() => {
     rememberRussianAttribution();
-    if (!counter || !allowed || !hasConsent() || !/^\/ru(?:\/|$)/.test(pathname)) return;
+    if (!approved || !counter || !allowed || !hasConsent() || !/^\/ru(?:\/|$)/.test(pathname)) return;
     if (!initialized.current) {
       if (!window.ym) {
         const queue: NonNullable<Window["ym"]> = (...args) => (queue.a ??= []).push(args);
@@ -61,9 +61,10 @@ export function RussianAnalytics() {
     window.ym?.(counter, "hit", location.origin + pathname, { referer: prior.current ? location.origin + prior.current : location.origin });
     if (productPaths.has(pathname)) russianGoal("product_page_view");
     prior.current = pathname;
-  }, [allowed, pathname]);
+  }, [approved, allowed, pathname]);
 
   useEffect(() => {
+    if (!approved || !counter) return;
     function track(event: MouseEvent) {
       const anchor = event.target instanceof Element ? event.target.closest<HTMLAnchorElement>("a[href]") : null;
       if (!anchor) return;
@@ -75,9 +76,9 @@ export function RussianAnalytics() {
     }
     document.addEventListener("click", track);
     return () => document.removeEventListener("click", track);
-  }, []);
+  }, [approved]);
 
-  if (!counter) return null;
+  if (!approved || !counter) return null;
   return <>
     {allowed && <Script id="eshsire-yandex-metrica" src="https://mc.yandex.ru/metrika/tag.js" strategy="afterInteractive" />}
     <div className="border-t border-white/10 px-4 py-4 text-center text-xs text-industrial-light">

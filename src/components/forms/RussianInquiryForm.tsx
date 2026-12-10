@@ -23,10 +23,11 @@ const errors: Record<string, string> = {
   invalid_whatsapp: "Укажите номер WhatsApp с кодом страны (от 8 до 15 цифр).",
   rate_limited: "Слишком много попыток. Попробуйте позже или свяжитесь с отделом продаж.",
   receiver_unavailable: "Не удалось подтвердить приём. Данные сохранены в полях формы: попробуйте отправить заявку ещё раз или обратитесь в отдел продаж.",
+  receipt_conflict: "Не удалось сверить заявку с предыдущей попыткой. Чтобы не создать дубль, обратитесь в отдел продаж.",
 };
-const input = "mt-1 w-full rounded-lg border border-white/20 bg-industrial-dark px-3 py-3 text-base text-white focus:border-accent focus:outline-none";
+const input = "ym-disable-keys mt-1 w-full rounded-lg border border-white/20 bg-industrial-dark px-3 py-3 text-base text-white focus:border-accent focus:outline-none";
 
-export function RussianInquiryForm({ preview }: { preview: boolean }) {
+export function RussianInquiryForm({ preview, available }: { preview: boolean; available: boolean }) {
   const search = useSearchParams();
   const preset = search.get("product") ?? "";
   const intentParam = search.get("intent");
@@ -43,7 +44,7 @@ export function RussianInquiryForm({ preview }: { preview: boolean }) {
 
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    if (busy.current) return;
+    if (!available || busy.current) return;
     const fields = Object.fromEntries(new FormData(event.currentTarget));
     if (!String(fields.email).trim() && !String(fields.whatsapp).trim()) {
       setError(errors.contact_required);
@@ -66,12 +67,9 @@ export function RussianInquiryForm({ preview }: { preview: boolean }) {
         return;
       }
       setStatus("success");
-      if (result.firstReceipt === true) {
-        // Preview never contributes to the existing GA4 conversion totals.
-        if (result.test === false) {
-          trackEvent("generate_lead", { page_path: "/ru/contact", language: "ru", cta_location: "quote_form", product_interest: product });
-          russianGoal("lead_submit_success");
-        }
+      if (!preview && result.firstReceipt === true && result.test === false) {
+        trackEvent("generate_lead", { page_path: "/ru/contact", language: "ru", cta_location: "quote_form", product_interest: product });
+        russianGoal("lead_submit_success");
       }
     } catch {
       setError(errors.receiver_unavailable);
@@ -89,8 +87,11 @@ export function RussianInquiryForm({ preview }: { preview: boolean }) {
 
   return <section id="quote-form" className="glass-card scroll-mt-32 p-5 sm:p-7">
     <h2 className="text-2xl font-bold">{intent === "samples" ? "Получить образцы" : intent === "price" ? "Запросить цену" : "Получить каталог и оптовый расчёт"}</h2>
-    {status === "success" ? <p role="status" className="mt-5 text-accent">{preview ? "Тестовая заявка сохранена." : "Заявка принята. Отдел продаж свяжется с вами по указанному контакту."}</p> :
-      <form onSubmit={submit} className="mt-4 space-y-4" aria-busy={status === "sending"}>
+    {!available ? <p role="status" className="mt-5 text-industrial-light">
+      {preview ? "Тестовая форма недоступна: тестовый канал приёма не подключён. Не вводите реальные данные." : "Форма временно недоступна. Воспользуйтесь контактами отдела продаж на этой странице."}
+    </p> : status === "success" ? <p role="status" className="mt-5 text-accent">{preview ? "Тестовая заявка сохранена." : "Заявка принята. Отдел продаж свяжется с вами по указанному контакту."}</p> :
+      <form action="/api/ru-inquiries" method="post" onSubmit={submit} className="ym-hide-content ym-disable-submit mt-4 space-y-4" aria-busy={status === "sending"}>
+        <noscript><p className="text-sm text-amber-200">Для отправки через форму включите JavaScript или свяжитесь с отделом продаж.</p></noscript>
         {preview && <p className="rounded-lg border border-amber-300/30 p-3 text-sm text-amber-200">Тестовая версия: указывайте только вымышленные данные. Заявка помечается как [TEST].</p>}
         <p className="text-sm text-industrial-light">Поля со звёздочкой обязательны. Для ответа достаточно одного способа связи.</p>
         <div className="grid gap-4 sm:grid-cols-2">

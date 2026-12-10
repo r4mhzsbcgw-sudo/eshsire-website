@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
+import { unstable_noStore as noStore } from "next/cache";
 import Link from "next/link";
 import { RussianInquiryForm } from "@/components/forms/RussianInquiryForm";
+import { russianReceiver } from "@/lib/inquiries/russian-receiver";
 import { getWhatsAppUrl, siteConfig } from "@/lib/config";
 import { ContactContent } from "@/components/pages/ContactContent";
 import { getDictionary } from "@/i18n/get-dictionary";
@@ -36,7 +38,9 @@ export default async function ContactPage({
   const { locale: localeParam } = params;
   if (!isLocale(localeParam)) return null;
   const locale = localeParam as Locale;
-  if (locale === "ru") return (
+  if (locale === "ru") {
+    noStore();
+    return (
     <article className="section-padding pt-32 sm:pt-36">
       <WebPageJsonLd locale="ru" path="/contact" name={ruContactTitle} description={ruContactDescription} />
       <BreadcrumbJsonLd locale="ru" path="/contact" />
@@ -46,7 +50,7 @@ export default async function ContactPage({
         <p className="mt-4 max-w-2xl text-industrial-light">{ruContactDescription}</p>
         <div className="mt-8 grid gap-6 lg:grid-cols-[2fr_1fr]">
           <Suspense fallback={<div id="quote-form" className="glass-card scroll-mt-32 p-5">Загрузка формы…</div>}>
-            <RussianInquiryForm preview={process.env.VERCEL_ENV !== "production"} />
+            <RussianInquiryForm preview={process.env.VERCEL_ENV !== "production"} available={Boolean(russianReceiver())} />
           </Suspense>
           <aside className="glass-card h-fit p-5">
             <h2 className="text-xl font-bold">Отдел продаж ESHSIRE</h2>
@@ -60,7 +64,8 @@ export default async function ContactPage({
         </div>
       </div>
     </article>
-  );
+    );
+  }
   const dict = await getDictionary(locale);
 
   return (

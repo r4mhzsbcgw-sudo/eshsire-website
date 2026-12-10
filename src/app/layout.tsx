@@ -41,7 +41,8 @@ export default function RootLayout({
   return (
     <html lang={lang} dir={dir} suppressHydrationWarning>
       <body className={`${inter.variable} ${notoSansSC.variable} font-sans`}>
-        <GoogleAnalytics />
+        {localeHeader !== "ru" ? <GoogleAnalytics /> :
+          process.env.RU_ANALYTICS_APPROVED === "1" && process.env.VERCEL_ENV !== "preview" ? <GoogleAnalytics russian /> : null}
         {children}
       </body>
     </html>

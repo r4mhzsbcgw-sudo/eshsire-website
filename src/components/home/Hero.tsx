@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
+import Image from "next/image";
 import { useLocale } from "@/context/LocaleContext";
 import { homeCarouselSlides } from "@/lib/images";
 
@@ -77,18 +78,15 @@ export function Hero() {
               transition={{ duration: 0.45 }}
               className="absolute inset-0 block h-full w-full bg-white"
             >
-              <source srcSet={slides[index].image} type="image/webp" />
-              {/* Supplied artwork is already optimized; PNG is the WebP fallback. */}
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src={slides[index].fallback}
+              <Image
+                src={slides[index].image}
                 alt={slides[index].alt}
                 width={1672}
                 height={941}
+                sizes="(max-width: 767px) 100vw, (max-width: 1279px) 95vw, 1216px"
                 className="h-full w-full select-none object-contain object-center"
                 loading={index === 0 ? "eager" : "lazy"}
                 fetchPriority={index === 0 ? "high" : "auto"}
-                decoding={index === 0 ? "sync" : "async"}
                 draggable={false}
               />
             </motion.picture>

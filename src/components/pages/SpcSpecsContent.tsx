@@ -10,13 +10,11 @@ import { RelatedLinks } from "@/components/ui/RelatedLinks";
 import { useLocale } from "@/context/LocaleContext";
 import { localizedPath } from "@/i18n/navigation";
 import { spcFlooringImages } from "@/lib/images";
+import { products } from "@/content/product-specifications";
 
 const ENGLISH_SPEC_ROWS = [
-  { label: "Thickness", value: "4mm / 5mm / 6mm" },
-  { label: "Wear Layer", value: "0.2mm / 0.3mm / 0.5mm" },
-  { label: "Size", value: "1220 x 184mm" },
+  ...products.find(({ slug }) => slug === "spc-flooring")!.specs.map(([label, value]) => ({ label: label[0], value })),
   { label: "Surface", value: "Wood grain, stone look, EIR optional" },
-  { label: "Backing", value: "IXPE optional" },
   { label: "Application", value: "Residential, distributor stock, commercial projects" },
   { label: "Packaging", value: "Cartons and pallets" },
   { label: "OEM", value: "Private label carton support" },
@@ -50,7 +48,12 @@ export function SpcSpecsContent() {
   const { locale, dict } = useLocale();
   const s = dict.spcSpecs;
   const isEnglish = locale === "en";
-  const rows = isEnglish ? ENGLISH_SPEC_ROWS : s.rows;
+  const rows = isEnglish ? ENGLISH_SPEC_ROWS : locale === "ru" || locale === "zh"
+    ? products.find(({ slug }) => slug === "spc-flooring")!.specs.map(([label, value], i) => ({
+        label: locale === "ru" ? label[1] : ["厚度", "耐磨层", "IXPE 静音垫", "常见规格", "锁扣选项"][i],
+        value,
+      }))
+    : s.rows;
 
   return (
     <>

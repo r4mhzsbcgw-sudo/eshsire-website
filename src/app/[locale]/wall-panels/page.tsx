@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { ProductCategoryLinks } from "@/components/pages/ProductCategoryLinks";
 import { RussianEditorial, russianMetadata } from "@/components/pages/RussianEditorial";
 import { russianPages } from "@/content/russian-products";
 import { WallPanelsContent } from "@/components/pages/WallPanelsContent";
@@ -32,7 +33,7 @@ export default async function WallPanelsPage({
   const { locale: localeParam } = params;
   if (!isLocale(localeParam)) return null;
   const locale = localeParam as Locale;
-  if (locale === "ru") return <RussianEditorial path="/wall-panels" page={russianPages["/wall-panels"]} />;
+  if (locale === "ru") return <><RussianEditorial path="/wall-panels" page={russianPages["/wall-panels"]} /><ProductCategoryLinks locale="ru" group="panels" /></>;
   const dict = await getDictionary(locale);
 
   return (
@@ -46,6 +47,7 @@ export default async function WallPanelsPage({
         items={dict.wallPanels.items.map((item) => item.name)}
       />
       <WallPanelsContent />
+      {locale === "en" && <ProductCategoryLinks locale="en" group="panels" />}
     </>
   );
 }

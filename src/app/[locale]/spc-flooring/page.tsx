@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { ProductDetails } from "@/components/pages/ProductDetails";
+import { products } from "@/content/product-specifications";
 import Link from "next/link";
 import { RussianEditorial, russianMetadata } from "@/components/pages/RussianEditorial";
 import { russianPages } from "@/content/russian-products";
@@ -38,7 +40,8 @@ export default async function SpcFlooringPage({
   const { locale: localeParam } = params;
   if (!isLocale(localeParam)) return null;
   const locale = localeParam as Locale;
-  if (locale === "ru") return <RussianEditorial path="/spc-flooring" page={russianPages["/spc-flooring"]} />;
+  const product = products.find(({ slug }) => slug === "spc-flooring")!;
+  if (locale === "ru") return <><RussianEditorial path="/spc-flooring" page={russianPages["/spc-flooring"]} /><ProductDetails product={product} locale="ru" /></>;
   const dict = await getDictionary(locale);
 
   return (
@@ -69,6 +72,7 @@ export default async function SpcFlooringPage({
         />
       )}
       <SpcFlooringContent />
+      {locale === "en" && <ProductDetails product={product} locale="en" />}
       {locale === "en" && <p className="section-padding text-center">Need a bonded floor instead? <Link href="/en/lvt-flooring" className="text-accent">Compare dryback and self-adhesive LVT</Link>.</p>}
     </>
   );

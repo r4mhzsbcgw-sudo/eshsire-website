@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { ProductDetails } from "@/components/pages/ProductDetails";
+import { products } from "@/content/product-specifications";
 import { RussianEditorial, russianMetadata } from "@/components/pages/RussianEditorial";
 import { russianPages } from "@/content/russian-products";
 import { AccessoriesContent } from "@/components/pages/AccessoriesContent";
@@ -33,7 +35,8 @@ export default async function AccessoriesPage({
   const { locale: localeParam } = params;
   if (!isLocale(localeParam)) return null;
   const locale = localeParam as Locale;
-  if (locale === "ru") return <RussianEditorial path="/accessories" page={russianPages["/accessories"]} />;
+  const product = products.find(({ slug }) => slug === "accessories")!;
+  if (locale === "ru") return <><RussianEditorial path="/accessories" page={russianPages["/accessories"]} /><ProductDetails product={product} locale="ru" /></>;
   const dict = await getDictionary(locale);
 
   return (
@@ -48,6 +51,7 @@ export default async function AccessoriesPage({
         category="SPC flooring accessories"
       />
       <AccessoriesContent />
+      {locale === "en" && <ProductDetails product={product} locale="en" />}
     </>
   );
 }

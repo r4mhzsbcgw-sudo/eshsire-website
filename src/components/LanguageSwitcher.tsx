@@ -9,7 +9,7 @@ import { shouldRedirectToPublishedEnglishQueuePost } from "@/content/blog/queue-
 
 function languageTarget(pathname: string, locale: Locale): string {
   if (/^\/ru\/privacy\/?$/.test(pathname) && locale !== "ru") return localizedPath(locale, "/contact");
-  if (/^\/(?:ru|en)\/lvt-flooring\/?$/.test(pathname) && locale !== "ru" && locale !== "en") {
+  if (/^\/(?:ru|en)\/(?:lvt-flooring\/?$|products\/)/.test(pathname) && locale !== "ru" && locale !== "en") {
     return localizedPath(locale, "/spc-flooring");
   }
   const match = pathname.match(/^\/([^/]+)\/blog\/([^/]+)\/?$/);

@@ -1,4 +1,5 @@
 import { indexableLocales } from "@/i18n/locales";
+import { productDetailRoutes } from "@/content/product-specifications";
 
 // Register a route only after its localized body and metadata are ready.
 export const indexableRoutes = [
@@ -27,4 +28,5 @@ export const indexableRoutes = [
   "/applications/easy-maintenance-public-spaces",
   "/applications/interior-wall-panel-solutions",
   "/blog",
+  ...productDetailRoutes.map(({ path }) => path),
 ].map((path) => ({ path, locales: indexableLocales }));

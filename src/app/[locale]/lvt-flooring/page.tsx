@@ -1,4 +1,5 @@
 import { notFound } from "next/navigation";
+import { ProductCategoryLinks } from "@/components/pages/ProductCategoryLinks";
 import Link from "next/link";
 import { RussianEditorial } from "@/components/pages/RussianEditorial";
 import { Button } from "@/components/ui/Button";
@@ -18,9 +19,9 @@ export function generateMetadata({ params }: { params: { locale: string } }) {
 }
 
 export default function LvtPage({ params }: { params: { locale: string } }) {
-  if (params.locale === "ru") return <RussianEditorial page={page} path={path} />;
+  if (params.locale === "ru") return <><RussianEditorial page={page} path={path} /><ProductCategoryLinks locale="ru" group="lvt" /></>;
   if (params.locale !== "en") notFound();
-  return <article className="section-padding pt-32 sm:pt-36">
+  return <><article className="section-padding pt-32 sm:pt-36">
     <div className="mx-auto max-w-3xl space-y-6">
       <h1 className="text-3xl font-bold md:text-5xl">Dryback and self-adhesive LVT flooring</h1>
       <p>Both types of luxury vinyl tile bond to the subfloor. The difference is how the adhesive is applied.</p>
@@ -33,5 +34,5 @@ export default function LvtPage({ params }: { params: { locale: string } }) {
       <Button href="/en/contact" variant="primary">Contact us for an LVT quote</Button>
       <p>Looking for a floating floor? <Link className="text-accent" href="/en/spc-flooring">Compare click-lock SPC flooring</Link>.</p>
     </div>
-  </article>;
+  </article><ProductCategoryLinks locale="en" group="lvt" /></>;
 }

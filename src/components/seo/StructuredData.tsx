@@ -268,7 +268,7 @@ export function ProductJsonLd({
   );
 }
 
-export function ArticleJsonLd({ locale, post }: { locale: Locale; post: BlogPost }) {
+export function ArticleJsonLd({ locale, contentLocale, post }: { locale: Locale; contentLocale: Locale; post: BlogPost }) {
   const imageUrl = absoluteUrl(post.heroImage);
 
   const schema = {
@@ -279,7 +279,7 @@ export function ArticleJsonLd({ locale, post }: { locale: Locale; post: BlogPost
     image: imageUrl,
     datePublished: post.publishedAt ?? post.date,
     dateModified: post.publishedAt ?? post.date,
-    inLanguage: htmlLangMap[locale],
+    inLanguage: htmlLangMap[contentLocale],
     author: {
       "@type": "Organization",
       name: post.author ?? siteConfig.name,

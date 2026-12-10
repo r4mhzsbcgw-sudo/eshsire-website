@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { indexableLocales, localeLabels } from "@/i18n/locales";
+import { languageMenuLocales, localeLabels } from "@/i18n/locales";
 import { localizedPath } from "@/i18n/navigation";
 import { siteConfig } from "@/lib/config";
 
@@ -17,7 +17,7 @@ export function LanguageHub() {
           Choose your language / 选择语言
         </p>
         <ul className="mt-8 grid max-h-[60vh] grid-cols-2 gap-3 overflow-y-auto sm:grid-cols-3 md:grid-cols-4">
-          {indexableLocales.map((loc) => {
+          {languageMenuLocales.map((loc) => {
             const href = localizedPath(loc, "/");
             const className = "glass-card-hover block px-4 py-4 text-sm font-semibold text-white transition-colors hover:text-accent";
             const label = <>

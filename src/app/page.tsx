@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { LanguageHub } from "@/components/LanguageHub";
-import { indexableLocales } from "@/i18n/locales";
 import { siteConfig } from "@/lib/config";
 
 export const metadata: Metadata = {
@@ -8,13 +7,7 @@ export const metadata: Metadata = {
   description: "Choose your language — ESHSIRE B2B SPC flooring & wall panel manufacturer.",
   robots: { index: false, follow: true },
   alternates: {
-    canonical: `${siteConfig.url}/en`,
-    languages: Object.fromEntries(
-      [
-        ...indexableLocales.map((loc) => [loc, `${siteConfig.url}/${loc}`]),
-        ["x-default", `${siteConfig.url}/en`],
-      ]
-    ),
+    canonical: siteConfig.url,
   },
 };
 

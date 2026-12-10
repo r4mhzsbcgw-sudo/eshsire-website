@@ -67,7 +67,7 @@ export const en = {
       blog:
         "Practical guides for flooring distributors importing SPC from China — supplier selection, quality control, and common mistakes to avoid.",
       spcSpecs:
-        "SPC flooring thickness 3.5–10mm, wear layer 0.2–0.7mm, multiple plank sizes, click-lock, waterproof, CE/ISO/SGS. MOQ one container ~3600 sqm.",
+        "Review SPC flooring thickness, wear layers, plank sizes and click-lock options. Confirm the specification and minimum order for your chosen SKU.",
     },
   },
   nav: {
@@ -585,7 +585,7 @@ export const en = {
     items: [
       {
         q: "What is your MOQ for SPC flooring OEM orders?",
-        a: "MOQ varies by design — typically one container (about 2,000–3,000 sqm) for custom color OEM. Mixed trial orders are available for new partners.",
+        a: "Minimum order quantities depend on the SKU, decor and packaging. Send us your target quantity and ask whether a mixed trial order is available.",
       },
       {
         q: "How long is production lead time?",
@@ -658,7 +658,7 @@ export const en = {
       { label: "Waterproof", value: "100% waterproof rigid core" },
       { label: "Fire Rating", value: "B1 (other ratings available on request)" },
       { label: "Certifications", value: "CE / ISO / SGS / Floorscore (market dependent)" },
-      { label: "MOQ", value: "One container ≈ 3,600 sqm (negotiable for trial orders)" },
+      { label: "MOQ", value: "Confirmed by SKU, decor and packaging on your quote" },
       { label: "Lead Time", value: "Samples: typically 7–15 days · Bulk production: typically 20–30 days after sample approval" },
     ],
   },

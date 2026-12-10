@@ -302,13 +302,13 @@ function BlogInternalLinks({ post, locale }: { post: BlogPost; locale: Locale })
   );
 }
 
-export function BlogPostContent({ post }: { post: BlogPost }) {
+export function BlogPostContent({ post, contentLocale }: { post: BlogPost; contentLocale: Locale }) {
   const { locale, dict } = useLocale();
   const contentsLabel = locale === "ru" ? "Содержание" : "Table of contents";
   const toc = post.blocks.filter((block): block is Extract<BlogBlock, { type: "h2" }> => block.type === "h2");
 
   return (
-    <article className="section-padding">
+    <article lang={contentLocale === locale ? undefined : contentLocale} dir={contentLocale === "en" ? "ltr" : undefined} className="section-padding">
       <div className="mx-auto max-w-3xl">
         <FadeIn>
           <p className="section-label">{dict.blog.label}</p>

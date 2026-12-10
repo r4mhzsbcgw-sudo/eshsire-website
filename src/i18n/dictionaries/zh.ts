@@ -66,7 +66,7 @@ export const zh: Dictionary = {
       certifications:
         "ESHSIRE SPC 地板符合 ISO、CE、SGS 等国际标准，提供全球进口与投标所需文件。",
       blog: "面向地板经销商的中国 SPC 进口实用指南：选厂、质控与常见误区。",
-      spcSpecs: "SPC 地板厚度 3.5–10mm，耐磨层 0.2–0.7mm，多种尺寸，锁扣防水，CE/ISO/SGS，MOQ 约一柜 3600㎡。",
+      spcSpecs: "查看 SPC 地板厚度、耐磨层、板材尺寸及锁扣选项。请按所选型号确认规格及起订量。",
     },
   },
   nav: {
@@ -487,7 +487,7 @@ export const zh: Dictionary = {
     label: "常见问题",
     title: "SPC 地板与 OEM 问答",
     items: [
-      { q: "SPC 地板 OEM 起订量是多少？", a: "因花色而异，定制颜色通常为一柜（约 2000–3000 ㎡）。新合作伙伴可申请混色试单。" },
+      { q: "SPC 地板 OEM 起订量是多少？", a: "起订量按型号、花色和包装确认。请提供预计数量，并咨询能否混色试单。" },
       { q: "生产交期多长？", a: "样品通常需 7–15 天；样品确认后，大货生产通常需 20–30 天。具体排期按订单确认。" },
       { q: "能否提供 CE、ISO 或 SGS 证书？", a: "可以，我们支持 CE、ISO、SGS 等检测报告，便于清关与投标。" },
       { q: "大货前能否寄样？", a: "可以，全球寄样。请通过 WhatsApp 联系 Jason 选样并确认运费。" },
@@ -544,7 +544,7 @@ export const zh: Dictionary = {
       { label: "防水", value: "100% 防水石塑基材" },
       { label: "防火", value: "B1（其他等级可定制）" },
       { label: "认证", value: "CE / ISO / SGS / Floorscore（视市场要求）" },
-      { label: "MOQ", value: "一柜约 3,600㎡（试单可议）" },
+      { label: "MOQ", value: "按型号、花色和包装在报价中确认" },
       { label: "交期", value: "样品：通常 7–15 天 · 大货：样品确认后通常 20–30 天" },
     ],
   },

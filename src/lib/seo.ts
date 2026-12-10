@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import type { Locale } from "@/i18n/locales";
-import { blogSitemapLocales, indexableLocales, ogLocaleMap, isIndexableLocale } from "@/i18n/locales";
+import { htmlLangMap, ogLocaleMap } from "@/i18n/locales";
+import { indexableRoutes } from "@/lib/indexable-routes";
 import { siteConfig } from "@/lib/config";
 
 /** Normalize route suffix: "" for home, "/spc-flooring" for subpages */
@@ -14,14 +15,16 @@ export function pageUrl(locale: Locale, path: string): string {
   return `${siteConfig.url}/${locale}${suffix}`;
 }
 
-export function buildAlternates(locale: Locale, path: string): Metadata["alternates"] {
+export function buildAlternates(locale: Locale, path: string, availableLocales: readonly Locale[]): Metadata["alternates"] {
   const suffix = normalizePath(path);
   return {
     canonical: `${siteConfig.url}/${locale}${suffix}`,
-    languages: Object.fromEntries([
-      ...(suffix === "/blog" ? blogSitemapLocales : indexableLocales).map((loc) => [loc, pageUrl(loc, suffix)]),
-      ["x-default", `${siteConfig.url}/en${suffix}`],
-    ]),
+    ...(availableLocales.length > 1 && availableLocales.includes(locale) && {
+      languages: Object.fromEntries([
+        ...availableLocales.map((loc) => [htmlLangMap[loc], pageUrl(loc, suffix)]),
+        ...(availableLocales.includes("en") ? [["x-default", pageUrl("en", suffix)]] : []),
+      ]),
+    }),
   };
 }
 
@@ -71,12 +74,16 @@ export function buildPageMetadata({
   title,
   description,
   ogImage,
+  contentLocale = locale,
+  availableLocales = indexableRoutes.find((route) => route.path === normalizePath(path))?.locales ?? [],
 }: {
   locale: Locale;
   path: string;
   title: string;
   description: string;
   ogImage?: string;
+  contentLocale?: Locale;
+  availableLocales?: readonly Locale[];
 }): Metadata {
   const suffix = normalizePath(path);
   const url = pageUrl(locale, suffix);
@@ -93,13 +100,13 @@ export function buildPageMetadata({
   return {
     title: { absolute: pageTitle },
     description: pageDescription,
-    robots: isIndexableLocale(locale)
+    robots: availableLocales.includes(locale)
       ? { index: true, follow: true }
       : { index: false, follow: true },
-    alternates: buildAlternates(locale, suffix),
+    alternates: buildAlternates(locale, suffix, availableLocales),
     openGraph: {
       type: "website",
-      locale: ogLocaleMap[locale],
+      locale: ogLocaleMap[contentLocale],
       url,
       siteName: siteConfig.name,
       title: pageTitle,

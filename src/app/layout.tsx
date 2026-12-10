@@ -16,6 +16,7 @@ const notoSansSC = Noto_Sans_SC({
   weight: ["300", "400", "500", "600", "700"],
   variable: "--font-noto",
   display: "swap",
+  preload: false,
 });
 
 export const metadata: Metadata = {
@@ -41,8 +42,10 @@ export default function RootLayout({
   return (
     <html lang={lang} dir={dir} suppressHydrationWarning>
       <body className={`${inter.variable} ${notoSansSC.variable} font-sans`}>
-        {localeHeader !== "ru" ? <GoogleAnalytics /> :
-          process.env.RU_ANALYTICS_APPROVED === "1" && process.env.VERCEL_ENV !== "preview" ? <GoogleAnalytics russian /> : null}
+        {process.env.VERCEL_ENV !== "preview" && (
+          localeHeader !== "ru" ? <GoogleAnalytics /> :
+            process.env.RU_ANALYTICS_APPROVED === "1" ? <GoogleAnalytics russian /> : null
+        )}
         {children}
       </body>
     </html>

@@ -55,15 +55,12 @@ export function Header() {
       className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${
         scrolled
           ? "border-b border-white/10 bg-industrial-dark/90 shadow-industrial backdrop-blur-xl"
-          : "bg-transparent"
+          : "border-b border-white/10 bg-industrial-dark"
       }`}
     >
       <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-6 py-4 md:px-12 lg:px-16">
         <Link href={localizedPath(locale, "/")} className="group shrink-0">
           <span className="text-xl font-bold tracking-wide text-white">ESHSIRE</span>
-          <span className="mt-0.5 block text-[10px] font-medium uppercase tracking-[0.25em] text-industrial-light group-hover:text-accent">
-            Group
-          </span>
         </Link>
 
         <nav className="flex min-w-0 flex-1 items-center justify-end gap-1 overflow-x-auto [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">

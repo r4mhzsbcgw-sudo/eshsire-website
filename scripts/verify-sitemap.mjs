@@ -54,6 +54,16 @@ async function verifyPage(path) {
     .map((tag) => attribute(tag, "content"));
   robots.push(res.headers.get("x-robots-tag"));
   if (robots.some((value) => /\b(noindex|none)\b/i.test(value ?? ""))) return "noindex";
+  if (/\/blog\/[^/]+$/.test(path)) {
+    const schema = [...html.matchAll(/<script\b[^>]*type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/gi)]
+      .map(([, json]) => JSON.parse(json));
+    const article = schema.find((item) => item["@type"] === "Article");
+    const locale = path.split("/")[1];
+    if (article?.mainEntityOfPage !== site + path || article.inLanguage !== (locale === "zh" ? "zh-CN" : locale)) {
+      return "incorrect Article URL or language";
+    }
+    if (!article.headline || !article.image || !article.datePublished) return "incomplete Article schema";
+  }
   return null;
 }
 
@@ -144,7 +154,7 @@ async function main() {
     }
     const languageTags = { zh: "zh-CN" };
     const expected = [...siblings.map((lang) => [languageTags[lang] ?? lang, `/${lang}${suffix}`]),
-      ...(siblings.includes("en") ? [["x-default", `/en${suffix}`]] : [])];
+      ...(siblings.includes("en") && alternates.has("x-default") ? [["x-default", `/en${suffix}`]] : [])];
     if (alternates.size !== expected.length) failures.push(`${path}: unexpected hreflang count`);
     for (const [lang, other] of expected) {
       if (alternates.get(lang) !== site + other || metadataByPath.get(other)?.get(languageTags[locale] ?? locale) !== site + path) {

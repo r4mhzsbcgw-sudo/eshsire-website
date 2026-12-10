@@ -21,7 +21,7 @@ import { buildPageMetadata } from "@/lib/seo";
 import { ruQuote } from "@/content/russian-products";
 
 const ruTitle = "Производитель SPC и поставки LVT из Китая | ESHSIRE";
-const ruDescription = "Замковые покрытия SPC с завода ESHSIRE в Китае и оптовый подбор клеевой и самоклеящейся LVT. Каталог, образцы и расчёт по вашему проекту.";
+const ruDescription = "Замковые покрытия SPC с завода ESHSIRE в Китае и оптовый подбор LVT по толщине, защитному слою и способу монтажа. Каталог, образцы и расчёт по вашему проекту.";
 
 export async function generateMetadata({
   params,
@@ -51,7 +51,7 @@ export default async function HomePage({ params }: { params: { locale: string } 
             <p className="mt-5 max-w-xl text-lg leading-relaxed text-industrial-light">{ruDescription}</p>
             <div className="mt-6 flex flex-wrap gap-3">
               <Button href="/ru/spc-flooring" variant="primary">Замковые покрытия SPC</Button>
-              <Button href="/ru/lvt-flooring" variant="outline">Клеевая плитка LVT</Button>
+              <Button href="/ru/lvt-flooring" variant="outline">Плитка LVT</Button>
             </div>
             <Link href={ruQuote()} className="mt-6 inline-block font-semibold text-accent hover:underline">Получить каталог и оптовый расчёт</Link>
           </div>
@@ -66,7 +66,7 @@ export default async function HomePage({ params }: { params: { locale: string } 
           <div className="mt-6 grid gap-4 md:grid-cols-3">
             {([
               ["/ru/spc-flooring-for-distributors", "SPC оптом для дистрибьюторов", "Эталонный образец, карточка артикула, комплектация первой партии и повторный заказ."],
-              ["/ru/lvt-flooring", "Два способа укладки LVT", "Плитка на отдельный клей или со своим клеевым слоем. Спецификацию и образец уточняем по модели."],
+              ["/ru/lvt-flooring", "Подбор LVT", "Сравните толщину, защитный слой и способы монтажа. Спецификацию и образец уточняем по артикулу."],
               ["/ru/wall-panels", "Стеновые панели и комплектация", "Подбор материала, декоров и совместимых профилей по проекту."],
             ] as const).map(([href, label, copy]) => <Link href={href} key={href} className="glass-card block p-6 hover:border-accent">
               <h3 className="text-lg font-semibold text-accent">{label}</h3><p className="mt-3 text-industrial-light">{copy}</p>

@@ -11,3 +11,4 @@ next-env.d.ts
 /data/inquiries/leads.json
 /data/inquiries/*.json
 codex-dev-*.log
+/artifacts/ru-final-visual/

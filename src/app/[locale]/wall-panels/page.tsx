@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { RussianEditorial, russianMetadata } from "@/components/pages/RussianEditorial";
+import { russianPages } from "@/content/russian-products";
 import { WallPanelsContent } from "@/components/pages/WallPanelsContent";
 import { BreadcrumbJsonLd, CollectionPageJsonLd, FaqJsonLd } from "@/components/seo/StructuredData";
 import { getDictionary } from "@/i18n/get-dictionary";
@@ -12,6 +14,7 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { locale } = params;
   if (!isLocale(locale)) return {};
+  if (locale === "ru") return russianMetadata("/wall-panels", russianPages["/wall-panels"]);
   const dict = await getDictionary(locale);
   return buildPageMetadata({
     locale,
@@ -29,6 +32,7 @@ export default async function WallPanelsPage({
   const { locale: localeParam } = params;
   if (!isLocale(localeParam)) return null;
   const locale = localeParam as Locale;
+  if (locale === "ru") return <RussianEditorial path="/wall-panels" page={russianPages["/wall-panels"]} />;
   const dict = await getDictionary(locale);
 
   return (

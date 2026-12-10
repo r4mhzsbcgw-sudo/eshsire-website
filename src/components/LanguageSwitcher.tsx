@@ -8,6 +8,9 @@ import { useLocale } from "@/context/LocaleContext";
 import { shouldRedirectToPublishedEnglishQueuePost } from "@/content/blog/queue-redirects";
 
 function languageTarget(pathname: string, locale: Locale): string {
+  if (/^\/ru\/(?:lvt-flooring|privacy)\/?$/.test(pathname) && locale !== "ru") {
+    return localizedPath(locale, pathname.includes("privacy") ? "/contact" : "/spc-flooring");
+  }
   const match = pathname.match(/^\/([^/]+)\/blog\/([^/]+)\/?$/);
   if (!match) return switchLocalePath(pathname, locale);
 
@@ -25,7 +28,7 @@ export function LanguageSwitcher() {
 
   return (
     <label className="relative shrink-0">
-      <span className="sr-only">Language</span>
+      <span className="sr-only">{locale === "ru" ? "Язык" : "Language"}</span>
       <select
         value={locale}
         onChange={(e) => {
@@ -33,7 +36,7 @@ export function LanguageSwitcher() {
           router.push(languageTarget(pathname, next));
         }}
         className="max-w-[9.5rem] cursor-pointer appearance-none rounded border border-white/20 bg-white/10 py-1.5 pl-2 pr-7 text-xs font-semibold text-white backdrop-blur-sm focus:border-accent focus:outline-none"
-        aria-label="Select language"
+        aria-label={locale === "ru" ? "Выбрать язык" : "Select language"}
       >
         {indexableLocales.map((loc) => (
           <option key={loc} value={loc} className="bg-industrial-dark text-white">

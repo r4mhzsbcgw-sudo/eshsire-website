@@ -1,17 +1,14 @@
 "use client";
 
 import Link from "next/link";
-import { usePathname } from "next/navigation";
 import { useLocale } from "@/context/LocaleContext";
 import { localizedPath } from "@/i18n/navigation";
 import { LanguageLinks } from "@/components/LanguageSwitcher";
 import { getWhatsAppUrl, navHrefs, siteConfig, getAddress } from "@/lib/config";
 
-export function Footer({ russianDailySlugs = [] }: { russianDailySlugs?: readonly string[] }) {
+export function Footer() {
   const { locale, dict } = useLocale();
-  const pathname = usePathname();
-  const articleSlug = pathname.match(/^\/ru\/blog\/([^/]+)\/?$/)?.[1];
-  const isRussianDailyArticle = articleSlug !== undefined && russianDailySlugs.includes(articleSlug);
+  const isRussian = locale === "ru";
   const year = new Date().getFullYear();
   const quickLinks = navHrefs.filter((l) => l.href !== "/");
 
@@ -20,6 +17,7 @@ export function Footer({ russianDailySlugs = [] }: { russianDailySlugs?: readonl
     { href: "/wall-panels" as const, label: dict.productList[1] },
     { href: "/wall-panels" as const, label: dict.productList[2] },
     { href: "/accessories" as const, label: dict.productList[3] },
+    ...(isRussian ? [{ href: "/lvt-flooring", label: "Плитка LVT" }] : []),
   ];
 
   const resourceLinks = [
@@ -29,6 +27,7 @@ export function Footer({ russianDailySlugs = [] }: { russianDailySlugs?: readonl
     { href: "/spc-flooring/specs" as const, label: dict.meta.pages.spcSpecs },
     { href: "/factory" as const, label: dict.nav.factory },
     { href: "/oem-service" as const, label: dict.nav.oemService },
+    ...(isRussian ? [{ href: "/privacy", label: "Обработка данных" }] : []),
   ];
 
   const navLabels: Record<(typeof navHrefs)[number]["key"], string> = {
@@ -48,9 +47,9 @@ export function Footer({ russianDailySlugs = [] }: { russianDailySlugs?: readonl
         <div className="grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 lg:gap-8">
           <div>
             <p className="text-2xl font-bold tracking-wide">ESHSIRE</p>
-            {!isRussianDailyArticle && <p className="text-sm text-industrial-light">Group</p>}
+            {!isRussian && <p className="text-sm text-industrial-light">Group</p>}
             <p className="mt-4 text-sm leading-relaxed text-industrial-light">
-              {isRussianDailyArticle ? "ESHSIRE — производитель из Китая." : dict.footer.tagline}
+              {isRussian ? "ESHSIRE — производитель из Китая." : dict.footer.tagline}
             </p>
             <div className="mt-6 flex gap-4">
               <a href={getWhatsAppUrl(locale)} target="_blank" rel="noopener noreferrer" className="flex h-10 w-10 items-center justify-center rounded-full border border-white/20 bg-white/5 transition-colors hover:border-accent hover:text-accent" aria-label={dict.whatsapp.chatLabel}>
@@ -112,7 +111,7 @@ export function Footer({ russianDailySlugs = [] }: { russianDailySlugs?: readonl
                 <span className="text-white">{dict.common.wechat}:</span> {siteConfig.wechat}
               </li>
               <li><a href={`mailto:${siteConfig.email}`} className="hover:text-accent">{siteConfig.email}</a></li>
-              {isRussianDailyArticle ? (
+              {isRussian ? (
                 <li>
                   <Link href="/ru/contact#quote-form" className="font-semibold text-accent hover:underline">
                     {dict.common.requestQuote}
@@ -127,7 +126,7 @@ export function Footer({ russianDailySlugs = [] }: { russianDailySlugs?: readonl
         <div className="industrial-divider mt-12" />
         <div className="mt-8 flex flex-col items-center gap-3">
           <p className="text-xs font-semibold uppercase tracking-wider text-industrial-mist">
-            Language
+            {isRussian ? "Язык" : "Language"}
           </p>
           <LanguageLinks />
         </div>
@@ -143,8 +142,8 @@ export function Footer({ russianDailySlugs = [] }: { russianDailySlugs?: readonl
           </a>
         </p>
         <p className="mt-4 text-center text-xs text-industrial-mist">
-          © {year} {isRussianDailyArticle ? "ESHSIRE" : siteConfig.name}. {dict.footer.copyright}
-          {!isRussianDailyArticle && ` | ${dict.footer.seoLine}`}
+          © {year} {isRussian ? "ESHSIRE" : siteConfig.name}. {dict.footer.copyright}
+          {!isRussian && ` | ${dict.footer.seoLine}`}
         </p>
       </div>
     </footer>

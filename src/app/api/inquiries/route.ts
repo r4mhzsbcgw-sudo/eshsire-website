@@ -29,6 +29,10 @@ export async function POST(request: Request) {
     return NextResponse.json({ ok: false, userMessage: "validation_error" }, { status: 400 });
   }
 
+  if (validation.payload.locale.toLowerCase().split("-")[0] === "ru") {
+    return NextResponse.json({ ok: false, userMessage: "delivery_failed" }, { status: 409 });
+  }
+
   const result = await processInquirySubmission(validation.payload);
 
   if (!result.ok) {

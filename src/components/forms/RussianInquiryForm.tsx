@@ -1,0 +1,142 @@
+"use client";
+
+import Link from "next/link";
+import { useEffect, useRef, useState, type FormEvent } from "react";
+import { trackEvent } from "@/lib/analytics";
+import { rememberRussianAttribution, russianAttribution } from "@/lib/ru-attribution";
+import { russianGoal } from "@/components/RussianAnalytics";
+
+const products = {
+  "spc-flooring": "Замковые покрытия SPC",
+  "lvt-flooring": "Плитка LVT",
+  "wall-panels": "Стеновые панели",
+  "accessories": "Комплектующие",
+  "oem": "Упаковка под своей маркой",
+  "mixed-container": "Смешанный заказ",
+};
+
+const errors: Record<string, string> = {
+  invalid_fields: "Проверьте обязательные поля и отметку об ознакомлении. Затем повторите отправку.",
+  contact_required: "Укажите адрес электронной почты или номер WhatsApp.",
+  invalid_email: "Проверьте адрес электронной почты. Например: name@example.com.",
+  invalid_whatsapp: "Укажите номер WhatsApp с кодом страны (от 8 до 15 цифр).",
+  rate_limited: "Слишком много попыток. Попробуйте позже или свяжитесь с отделом продаж.",
+  receiver_unavailable: "Не удалось подтвердить приём. Данные сохранены в полях формы: попробуйте отправить заявку ещё раз или обратитесь в отдел продаж.",
+};
+const input = "mt-1 w-full rounded-lg border border-white/20 bg-industrial-dark px-3 py-3 text-base text-white focus:border-accent focus:outline-none";
+
+export function RussianInquiryForm({ preview }: { preview: boolean }) {
+  const [product, setProduct] = useState("");
+  const [intent, setIntent] = useState("catalog");
+  const [status, setStatus] = useState<"idle" | "sending" | "success">("idle");
+  const [error, setError] = useState("");
+  const submitId = useRef("");
+  const busy = useRef(false);
+
+  useEffect(() => {
+    function prefill() {
+      const query = new URLSearchParams(location.search);
+      const value = query.get("product") ?? "";
+      if (Object.prototype.hasOwnProperty.call(products, value)) setProduct(value);
+      const nextIntent = query.get("intent");
+      setIntent(nextIntent === "samples" || nextIntent === "price" ? nextIntent : "catalog");
+      rememberRussianAttribution();
+    }
+    prefill();
+    // Contact uses normal links for product prefill. Back/forward restore the latest URL too.
+    window.addEventListener("popstate", prefill);
+    return () => window.removeEventListener("popstate", prefill);
+  }, []);
+
+  async function submit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    if (busy.current) return;
+    const fields = Object.fromEntries(new FormData(event.currentTarget));
+    if (!String(fields.email).trim() && !String(fields.whatsapp).trim()) {
+      setError(errors.contact_required);
+      return;
+    }
+    busy.current = true;
+    submitId.current ||= crypto.randomUUID();
+    setError("");
+    setStatus("sending");
+    try {
+      const response = await fetch("/api/ru-inquiries", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ ...fields, intent, acknowledged: fields.acknowledged === "on", submissionId: submitId.current, attribution: russianAttribution() }),
+      });
+      const result = await response.json();
+      if (!response.ok || result?.ok !== true || result.received !== true) {
+        setError(errors[result?.code] ?? errors.receiver_unavailable);
+        setStatus("idle");
+        return;
+      }
+      setStatus("success");
+      if (result.firstReceipt === true) {
+        // Preview never contributes to the existing GA4 conversion totals.
+        if (result.test === false) {
+          trackEvent("generate_lead", { page_path: "/ru/contact", language: "ru", cta_location: "quote_form", product_interest: product });
+          russianGoal("lead_submit_success");
+        }
+      }
+    } catch {
+      setError(errors.receiver_unavailable);
+      setStatus("idle");
+    } finally {
+      busy.current = false;
+    }
+  }
+
+  const fields = [
+    ["name", "Имя", "name", 120], ["company", "Компания", "organization", 160],
+    ["country", "Страна", "country-name", 100], ["quantity", "Ориентировочный объём", "off", 120],
+    ["targetPort", "Город или порт доставки", "address-level2", 120],
+  ] as const;
+
+  return <section id="quote-form" className="glass-card scroll-mt-32 p-5 sm:p-7">
+    <h2 className="text-2xl font-bold">{intent === "samples" ? "Получить образцы" : intent === "price" ? "Запросить цену" : "Получить каталог и оптовый расчёт"}</h2>
+    {status === "success" ? <p role="status" className="mt-5 text-accent">{preview ? "Тестовая заявка сохранена." : "Заявка принята. Отдел продаж свяжется с вами по указанному контакту."}</p> :
+      <form onSubmit={submit} className="mt-4 space-y-4" aria-busy={status === "sending"}>
+        {preview && <p className="rounded-lg border border-amber-300/30 p-3 text-sm text-amber-200">Тестовая версия: указывайте только вымышленные данные. Заявка помечается как [TEST].</p>}
+        <p className="text-sm text-industrial-light">Поля со звёздочкой обязательны. Для ответа достаточно одного способа связи.</p>
+        <div className="grid gap-4 sm:grid-cols-2">
+          {fields.map(([name, label, autocomplete, limit]) => <label key={name} className="block text-sm">{label} *
+            <input name={name} autoComplete={autocomplete} maxLength={limit} required className={input} />
+          </label>)}
+          <label className="block text-sm">Продукт *
+            <select name="product" value={product} onChange={(event) => setProduct(event.target.value)} className={input} required>
+              <option value="" disabled>Выберите продукт</option>
+              {Object.entries(products).map(([value, label]) => <option key={value} value={value}>{label}</option>)}
+            </select>
+          </label>
+          <label className="block text-sm">Электронная почта<input name="email" type="email" autoComplete="email" maxLength={254} className={input} /></label>
+          <label className="block text-sm">WhatsApp с кодом страны<input name="whatsapp" type="tel" autoComplete="tel" maxLength={32} className={input} /></label>
+        </div>
+        <details className="rounded-lg border border-white/10 p-3">
+          <summary className="cursor-pointer">Уточнить характеристики (необязательно)</summary>
+          <div className="mt-4 grid gap-4 sm:grid-cols-2">
+            {([["thickness", "Толщина", 80], ["wearLayer", "Защитный слой", 80], ["color", "Цвет или декор", 100], ["purchaseTime", "Когда планируете закупку", 120]] as const).map(([name, label, limit]) =>
+              <label key={name} className="block text-sm">{label}<input name={name} maxLength={limit} className={input} /></label>)}
+            <label className="block text-sm">Способ монтажа
+              <select name="installation" className={input} defaultValue="">
+                <option value="">Не выбран</option>
+                {product !== "lvt-flooring" && <option value="click">Замковый</option>}
+                {product !== "spc-flooring" && <><option value="dryback">На отдельный клей</option><option value="self-adhesive">Самоклеящаяся плитка</option></>}
+              </select>
+            </label>
+            <label className="block text-sm sm:col-span-2">Другие требования<textarea name="notes" rows={3} maxLength={2000} className={input} /></label>
+          </div>
+        </details>
+        <div hidden><label>Сайт<input name="website" tabIndex={-1} autoComplete="off" /></label></div>
+        <label className="flex items-start gap-3 text-sm">
+          <input type="checkbox" name="acknowledged" required className="mt-1" />
+          <span>Я ознакомился с <Link href="/ru/privacy" target="_blank" className="underline">информацией об обработке данных</Link> для ответа на заявку. *</span>
+        </label>
+        {error && <p role="alert" className="text-sm text-red-200">{error}</p>}
+        <button disabled={status === "sending"} type="submit" className="w-full rounded bg-accent px-5 py-3 font-bold text-industrial-dark disabled:opacity-60 sm:w-auto">
+          {status === "sending" ? "Отправляем…" : "Отправить заявку"}
+        </button>
+      </form>}
+  </section>;
+}

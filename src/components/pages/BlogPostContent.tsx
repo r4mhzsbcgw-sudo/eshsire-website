@@ -250,6 +250,7 @@ function BlogInternalLinks({ post, locale }: { post: BlogPost; locale: Locale })
         <div className="mt-4 flex flex-wrap gap-4 text-sm font-semibold text-accent">
           <Link href="/ru/blog">Все статьи о закупке SPC</Link>
           <Link href="/ru/spc-flooring/specs">Характеристики SPC</Link>
+          <Link href="/ru/spc-flooring">Замковые покрытия SPC</Link>
           <Link href="/ru/spc-flooring-for-distributors">Каталог и условия оптовых поставок</Link>
         </div>
       </aside>

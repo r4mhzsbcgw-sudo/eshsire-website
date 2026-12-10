@@ -16,7 +16,7 @@ import {
   type Locale,
 } from "@/i18n/locales";
 import { siteConfig } from "@/lib/config";
-import { russianDailySlugs } from "@/content/blog/russian-daily";
+import { RussianAnalytics } from "@/components/RussianAnalytics";
 
 export async function generateMetadata({
   params,
@@ -72,7 +72,8 @@ export default async function LocaleLayout({
       <LocaleProvider locale={locale} dict={dict}>
         <Header />
         <main>{children}</main>
-        <Footer russianDailySlugs={locale === "ru" ? russianDailySlugs() : undefined} />
+        <Footer />
+        {locale === "ru" && <RussianAnalytics />}
         <WhatsAppFloat />
       </LocaleProvider>
     </div>

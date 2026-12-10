@@ -17,7 +17,7 @@ export function Footer() {
     { href: "/wall-panels" as const, label: dict.productList[1] },
     { href: "/wall-panels" as const, label: dict.productList[2] },
     { href: "/accessories" as const, label: dict.productList[3] },
-    ...(isRussian ? [{ href: "/lvt-flooring", label: "Плитка LVT" }] : []),
+    ...(isRussian || locale === "en" ? [{ href: "/lvt-flooring", label: isRussian ? "Плитка LVT" : "LVT Flooring" }] : []),
   ];
 
   const resourceLinks = [
@@ -118,7 +118,7 @@ export function Footer() {
                   </Link>
                 </li>
               ) : (
-                <li className="leading-relaxed">{getAddress(locale)}</li>
+                <li className="leading-relaxed">{dict.common.address}: {getAddress(locale)}</li>
               )}
             </ul>
           </div>

@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { RussianEditorial, russianMetadata } from "@/components/pages/RussianEditorial";
 import { russianPages } from "@/content/russian-products";
 import { AccessoriesContent } from "@/components/pages/AccessoriesContent";
-import { BreadcrumbJsonLd, FaqJsonLd, ProductJsonLd } from "@/components/seo/StructuredData";
+import { BreadcrumbJsonLd, ProductJsonLd } from "@/components/seo/StructuredData";
 import { getDictionary } from "@/i18n/get-dictionary";
 import { isLocale, type Locale } from "@/i18n/locales";
 import { accessoriesImages } from "@/lib/images";
@@ -39,7 +39,6 @@ export default async function AccessoriesPage({
   return (
     <>
       <BreadcrumbJsonLd locale={locale} path="/accessories" />
-      <FaqJsonLd locale={locale} path="/accessories" />
       <ProductJsonLd
         locale={locale}
         name={dict.accessories.title}

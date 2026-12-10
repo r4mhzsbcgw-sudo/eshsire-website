@@ -5,7 +5,7 @@ import { siteConfig } from "@/lib/config";
 
 export const metadata: Metadata = {
   title: `${siteConfig.name} | Language`,
-  description: "Choose your language — Eshsire Group B2B SPC flooring & wall panel manufacturer.",
+  description: "Choose your language — ESHSIRE B2B SPC flooring & wall panel manufacturer.",
   robots: { index: false, follow: true },
   alternates: {
     canonical: `${siteConfig.url}/en`,

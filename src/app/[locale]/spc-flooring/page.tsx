@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { RussianEditorial, russianMetadata } from "@/components/pages/RussianEditorial";
 import { russianPages } from "@/content/russian-products";
 import { SpcFlooringContent } from "@/components/pages/SpcFlooringContent";
 import {
   BreadcrumbJsonLd,
   CollectionPageJsonLd,
-  FaqJsonLd,
   ProductJsonLd,
 } from "@/components/seo/StructuredData";
 import { getDictionary } from "@/i18n/get-dictionary";
@@ -44,7 +44,6 @@ export default async function SpcFlooringPage({
   return (
     <>
       <BreadcrumbJsonLd locale={locale} path="/spc-flooring" />
-      <FaqJsonLd locale={locale} path="/spc-flooring" />
       {locale === "en" ? (
         <CollectionPageJsonLd
           locale={locale}
@@ -70,6 +69,7 @@ export default async function SpcFlooringPage({
         />
       )}
       <SpcFlooringContent />
+      {locale === "en" && <p className="section-padding text-center">Need a bonded floor instead? <Link href="/en/lvt-flooring" className="text-accent">Compare dryback and self-adhesive LVT</Link>.</p>}
     </>
   );
 }

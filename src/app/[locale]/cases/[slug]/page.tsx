@@ -38,7 +38,7 @@ export async function generateMetadata({
     ...buildPageMetadata({
       locale,
       path: `/cases/${resolved}`,
-      title: `${project.title} — ${dict.home.projects.detailPageLabel} | Eshsire Group`,
+      title: `${project.title} — ${dict.home.projects.detailPageLabel} | ESHSIRE`,
       description: project.metaDescription,
       ogImage: CASE_OG_IMAGE,
     }),

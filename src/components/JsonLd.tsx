@@ -20,11 +20,24 @@ export async function JsonLd({ locale }: { locale: Locale }) {
       url: siteConfig.url,
       email: siteConfig.email,
       telephone: siteConfig.phone,
-      address: {
-        "@type": "PostalAddress",
-        ...(!brandOnly && { streetAddress: getAddress(locale), addressLocality: "Beijing" }),
-        addressCountry: "CN",
-      },
+      address: { "@type": "PostalAddress", addressCountry: "CN" },
+      ...(!brandOnly && {
+        location: {
+          "@type": "Place",
+          name: dict.nav.factory,
+          address: { "@type": "PostalAddress", addressRegion: "Shandong", addressCountry: "CN" },
+        },
+        department: {
+          "@type": "Organization",
+          name: dict.common.address,
+          address: {
+            "@type": "PostalAddress",
+            streetAddress: getAddress(locale),
+            addressLocality: "Beijing",
+            addressCountry: "CN",
+          },
+        },
+      }),
       contactPoint: {
         "@type": "ContactPoint",
         name: siteConfig.contactPerson,

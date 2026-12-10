@@ -3,7 +3,6 @@ import { notFound } from "next/navigation";
 import { ApplicationDetailContent } from "@/components/pages/ApplicationDetailContent";
 import {
   ApplicationBreadcrumbJsonLd,
-  ApplicationFaqJsonLd,
   WebPageJsonLd,
 } from "@/components/seo/StructuredData";
 import {
@@ -68,7 +67,6 @@ export default async function ApplicationPage({
         description={localized.metaDescription}
       />
       <ApplicationBreadcrumbJsonLd locale={locale} application={application} />
-      <ApplicationFaqJsonLd locale={locale} application={application} />
       <ApplicationDetailContent application={application} />
     </>
   );

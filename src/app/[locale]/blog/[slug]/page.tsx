@@ -5,9 +5,9 @@ import { ArticleJsonLd, BreadcrumbJsonLd } from "@/components/seo/StructuredData
 import { cache } from "react";
 import { getBlogPost } from "@/content/blog";
 import { getDictionary } from "@/i18n/get-dictionary";
-import { isLocale } from "@/i18n/locales";
+import { blogSitemapLocales, isLocale } from "@/i18n/locales";
 import { buildBlogMetaDescription, buildBlogMetaTitle } from "@/lib/blog-seo";
-import { buildPageMetadata } from "@/lib/seo";
+import { buildPageMetadata, pageUrl } from "@/lib/seo";
 
 export const dynamic = "force-dynamic";
 
@@ -26,7 +26,7 @@ export async function generateMetadata({
     locale,
     path: `/blog/${slug}`,
     title: locale === "ru" ? (post.metaTitle ?? post.title) : buildBlogMetaTitle(post),
-    description: buildBlogMetaDescription(post),
+    description: locale === "en" ? buildBlogMetaDescription(post) : post.description,
     ogImage: post.ogImage,
   });
 
@@ -40,13 +40,20 @@ export async function generateMetadata({
     };
   }
 
-  if (metadata.alternates?.languages && !getPostForRequest(slug, "ru")) {
-    const languages = { ...metadata.alternates.languages };
-    delete languages.ru;
-    return { ...metadata, alternates: { ...metadata.alternates, languages } };
-  }
-
-  return metadata;
+  const siblings = blogSitemapLocales.filter((loc) => loc !== "ru" && getPostForRequest(slug, loc));
+  const path = `/blog/${slug}`;
+  return {
+    ...metadata,
+    alternates: {
+      canonical: pageUrl(locale, path),
+      ...(siblings.includes(locale) && siblings.length > 1 && {
+        languages: Object.fromEntries([
+          ...siblings.map((loc) => [loc, pageUrl(loc, path)]),
+          ...(siblings.includes("en") ? [["x-default", pageUrl("en", path)]] : []),
+        ]),
+      }),
+    },
+  };
 }
 
 export default async function BlogPostPage({
@@ -68,7 +75,7 @@ export default async function BlogPostPage({
 
   return (
     <>
-      <BreadcrumbJsonLd locale={locale} path={`/blog/${slug}`} />
+      <BreadcrumbJsonLd locale={locale} path={`/blog/${slug}`} currentName={post.title} />
       <ArticleJsonLd locale={locale} post={post} />
       <BlogPostContent post={post} />
     </>

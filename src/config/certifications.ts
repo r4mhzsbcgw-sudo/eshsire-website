@@ -26,9 +26,9 @@ export const CERTIFICATION_RECORDS: CertificationRecord[] = [
       es: "Suelos SPC, Paneles Murales, Accesorios",
     },
     issuer: {
-      en: "Eshsire Group QC Team",
-      zh: "Eshsire Group 质检团队",
-      es: "Equipo QC de Eshsire Group",
+      en: "ESHSIRE QC Team",
+      zh: "ESHSIRE 质检团队",
+      es: "Equipo QC de ESHSIRE",
     },
     dateOrValidity: {
       en: "Ongoing — per production batch",

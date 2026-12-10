@@ -8,8 +8,9 @@ import { useLocale } from "@/context/LocaleContext";
 import { shouldRedirectToPublishedEnglishQueuePost } from "@/content/blog/queue-redirects";
 
 function languageTarget(pathname: string, locale: Locale): string {
-  if (/^\/ru\/(?:lvt-flooring|privacy)\/?$/.test(pathname) && locale !== "ru") {
-    return localizedPath(locale, pathname.includes("privacy") ? "/contact" : "/spc-flooring");
+  if (/^\/ru\/privacy\/?$/.test(pathname) && locale !== "ru") return localizedPath(locale, "/contact");
+  if (/^\/(?:ru|en)\/lvt-flooring\/?$/.test(pathname) && locale !== "ru" && locale !== "en") {
+    return localizedPath(locale, "/spc-flooring");
   }
   const match = pathname.match(/^\/([^/]+)\/blog\/([^/]+)\/?$/);
   if (!match) return switchLocalePath(pathname, locale);

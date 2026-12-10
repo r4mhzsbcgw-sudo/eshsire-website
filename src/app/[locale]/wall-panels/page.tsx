@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { RussianEditorial, russianMetadata } from "@/components/pages/RussianEditorial";
 import { russianPages } from "@/content/russian-products";
 import { WallPanelsContent } from "@/components/pages/WallPanelsContent";
-import { BreadcrumbJsonLd, CollectionPageJsonLd, FaqJsonLd } from "@/components/seo/StructuredData";
+import { BreadcrumbJsonLd, CollectionPageJsonLd } from "@/components/seo/StructuredData";
 import { getDictionary } from "@/i18n/get-dictionary";
 import { isLocale, type Locale } from "@/i18n/locales";
 import { buildPageMetadata } from "@/lib/seo";
@@ -38,7 +38,6 @@ export default async function WallPanelsPage({
   return (
     <>
       <BreadcrumbJsonLd locale={locale} path="/wall-panels" />
-      <FaqJsonLd locale={locale} path="/wall-panels" />
       <CollectionPageJsonLd
         locale={locale}
         name={dict.wallPanels.title}

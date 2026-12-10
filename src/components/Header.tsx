@@ -82,6 +82,7 @@ export function Header() {
               </Link>
             );
           })}
+          {locale === "en" && <Link href="/en/lvt-flooring" className="shrink-0 px-2.5 py-2 text-sm hover:text-accent" aria-current={pathname === "/en/lvt-flooring" ? "page" : undefined}>LVT Flooring</Link>}
           <LanguageSwitcher />
           <Link
             href={localizedPath(locale, "/contact")}

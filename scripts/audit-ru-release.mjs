@@ -100,7 +100,7 @@ await batch([...canonicalPaths].sort(), async path => {
   check(result.status === 200 && h1Count === 1 && lang === "ru" && Boolean(value.title?.trim() && value.description?.trim()) &&
     value.canonical === canonicalOrigin + path && !value.noindex && value.sitemap, path + ": invalid indexable page metadata or sitemap membership");
   if (!productionBaseline && path === "/ru/lvt-flooring") {
-    check(alternates(h).length === 1 && alternates(h)[0]?.hreflang === "ru", "LVT incorrectly advertises foreign language equivalents");
+    check(alternates(h).map(x => x.hreflang).sort().join(",") === "en,ru", "LVT must advertise only EN and RU equivalents");
     check(!/<meta\b[^>]*(?:og:image|twitter:image)/.test(h), "LVT has unverified social preview imagery");
   }
   if (/^\/ru\/blog\//.test(path)) check(alternates(h).length === 0, path + ": native RU article advertises foreign translation");

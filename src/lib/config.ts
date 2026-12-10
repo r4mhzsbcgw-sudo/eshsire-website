@@ -2,7 +2,7 @@ import type { Locale } from "@/i18n/locales";
 import { getDictionarySync } from "@/i18n/get-dictionary";
 
 export const siteConfig = {
-  name: "Eshsire Group",
+  name: "ESHSIRE",
   contactPerson: "Jason",
   email: "jason@eshsiregroup.com",
   phone: "+86 15313057097",

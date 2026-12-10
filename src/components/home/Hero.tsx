@@ -62,8 +62,13 @@ export function Hero() {
       aria-label="ESHSIRE company and product overview"
     >
       <div className="relative mx-auto w-full max-w-7xl px-2 sm:px-4 md:px-8">
+        {locale === "en" && (
+          <h1 className="mb-3 text-2xl font-bold text-slate-900 sm:text-3xl">
+            ESHSIRE flooring and wall panels for wholesale buyers
+          </h1>
+        )}
         <div className="relative aspect-[1672/941] w-full overflow-hidden rounded-lg bg-white">
-          <AnimatePresence mode="wait">
+          <AnimatePresence initial={false} mode="wait">
             <motion.picture
               key={slides[index].image}
               initial={{ opacity: 0 }}

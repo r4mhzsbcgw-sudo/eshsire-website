@@ -91,7 +91,8 @@ try {
   const ruPaths = urls.filter((url) => /^\/ru(?:\/|$)/.test(url.pathname)).map((url) => url.pathname);
   assert.equal(ruPaths.length, new Set(ruPaths).size);
   assert.ok(ruPaths.includes("/ru/lvt-flooring"));
-  assert.ok(!urls.some((url) => url.pathname === "/en/lvt-flooring" || url.pathname === "/ru/privacy"));
+  assert.deepEqual(urls.filter(url => url.pathname.endsWith("/lvt-flooring")).map(url => url.pathname).sort(), ["/en/lvt-flooring", "/ru/lvt-flooring"]);
+  assert.ok(!urls.some(url => url.pathname === "/ru/privacy"));
   const robots = await (await fetch(base + "/robots.txt")).text();
   assert.match(robots, /Allow:\s*\//);
   const inventory = [];
@@ -109,10 +110,18 @@ try {
     assert.match(h1, /[А-Яа-яЁё]/, path);
     assert.match(title, /[А-Яа-яЁё]/, path);
     assert.match(description, /[А-Яа-яЁё]/, path);
-    if (path === "/ru/lvt-flooring") assert.ok(!html.includes('hrefLang="en"'));
     inventory.push({ path, title, description });
   }
-  assert.equal((await fetch(base + "/en/lvt-flooring")).status, 404);
+  for (const locale of ["en", "ru"]) {
+    const response = await fetch(base + "/" + locale + "/lvt-flooring");
+    assert.equal(response.status, 200);
+    const html = await response.text();
+    assert.ok(html.includes('rel="canonical" href="' + canonicalOrigin + "/" + locale + '/lvt-flooring"'));
+    const alternates = [...html.matchAll(/<link\b[^>]*hreflang="([^"]+)"[^>]*href="([^"]+)"/gi)].map(m => [m[1], m[2]]).sort();
+    assert.deepEqual(alternates, ["en", "ru"].map(lang => [lang, canonicalOrigin + "/" + lang + "/lvt-flooring"]));
+    if (locale === "en") assert.match(html, /minimum order quantity \(MOQ\)/);
+  }
+  assert.equal((await fetch(base + "/es/lvt-flooring")).status, 404);
   assert.equal((await fetch(base + "/en/spc-flooring")).status, 200);
   assert.equal((await fetch(base + "/ru/projects/africa-distributor", { redirect: "manual" })).status, 308);
   await writeFile(join(output, "seo-inventory.json"), JSON.stringify(inventory, null, 2));
@@ -263,7 +272,7 @@ try {
   }
   await desktop.goto(base + "/ru/lvt-flooring");
   await desktop.getByRole("combobox", { name: "Выбрать язык" }).selectOption("en");
-  await desktop.waitForURL("**/en/spc-flooring");
+  await desktop.waitForURL("**/en/lvt-flooring");
   assert.deepEqual(errors, []);
   console.log(JSON.stringify({ indexedRussianRoutes: ruPaths.length, mobile: "iPhone 13", desktop: "1440×900", persistedTestRecords: records.size, liveReceiptSimulation: 1, duplicateOrContactClick: 0, metricaGoalSimulation: metricaConfigured, output }));
 } finally {

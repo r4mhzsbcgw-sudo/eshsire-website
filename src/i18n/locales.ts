@@ -19,6 +19,7 @@ export const locales = [
 
 export type Locale = (typeof locales)[number];
 export const defaultLocale: Locale = "en";
+export const blogSitemapLocales: readonly Locale[] = ["zh", "en", "es", "ru"];
 
 /** Locales with complete copy — indexed in Google */
 export const indexableLocales = ["zh", "en", "es", "fr", "ar", "ru"] as const satisfies readonly Locale[];

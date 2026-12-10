@@ -14,7 +14,12 @@ const fieldLengths = {
 
 export async function POST(request: Request) {
   const origin = request.headers.get("origin");
-  if (origin && origin !== new URL(request.url).origin) return reply(403, "invalid_origin");
+  // Next normalizes request.url to its internal hostname on some deployments.
+  const host = request.headers.get("host");
+  const originScheme = process.env.VERCEL_ENV ? "https" : "http";
+  if (request.headers.get("sec-fetch-site") === "cross-site" || (origin && origin !== `${originScheme}://${host}`)) {
+    return reply(403, "invalid_origin");
+  }
   if (!request.headers.get("content-type")?.startsWith("application/json")) return reply(415, "invalid_fields");
   if (isRateLimited(getClientIp(request))) return reply(429, "rate_limited");
 

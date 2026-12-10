@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { useSearchParams } from "next/navigation";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { trackEvent } from "@/lib/analytics";
 import { rememberRussianAttribution, russianAttribution } from "@/lib/ru-attribution";
@@ -26,27 +27,19 @@ const errors: Record<string, string> = {
 const input = "mt-1 w-full rounded-lg border border-white/20 bg-industrial-dark px-3 py-3 text-base text-white focus:border-accent focus:outline-none";
 
 export function RussianInquiryForm({ preview }: { preview: boolean }) {
-  const [product, setProduct] = useState("");
-  const [intent, setIntent] = useState("catalog");
+  const search = useSearchParams();
+  const preset = search.get("product") ?? "";
+  const intentParam = search.get("intent");
+  const intent = intentParam === "samples" || intentParam === "price" ? intentParam : "catalog";
+  const [selection, setSelection] = useState({ preset, value: preset });
+  const selected = selection.preset === preset ? selection.value : preset;
+  const product = Object.prototype.hasOwnProperty.call(products, selected) ? selected : "";
   const [status, setStatus] = useState<"idle" | "sending" | "success">("idle");
   const [error, setError] = useState("");
   const submitId = useRef("");
   const busy = useRef(false);
 
-  useEffect(() => {
-    function prefill() {
-      const query = new URLSearchParams(location.search);
-      const value = query.get("product") ?? "";
-      if (Object.prototype.hasOwnProperty.call(products, value)) setProduct(value);
-      const nextIntent = query.get("intent");
-      setIntent(nextIntent === "samples" || nextIntent === "price" ? nextIntent : "catalog");
-      rememberRussianAttribution();
-    }
-    prefill();
-    // Contact uses normal links for product prefill. Back/forward restore the latest URL too.
-    window.addEventListener("popstate", prefill);
-    return () => window.removeEventListener("popstate", prefill);
-  }, []);
+  useEffect(() => { rememberRussianAttribution(); }, [search]);
 
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -105,7 +98,7 @@ export function RussianInquiryForm({ preview }: { preview: boolean }) {
             <input name={name} autoComplete={autocomplete} maxLength={limit} required className={input} />
           </label>)}
           <label className="block text-sm">Продукт *
-            <select name="product" value={product} onChange={(event) => setProduct(event.target.value)} className={input} required>
+            <select name="product" value={product} onChange={(event) => setSelection({ preset, value: event.target.value })} className={input} required>
               <option value="" disabled>Выберите продукт</option>
               {Object.entries(products).map(([value, label]) => <option key={value} value={value}>{label}</option>)}
             </select>

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Suspense } from "react";
 import Link from "next/link";
 import { RussianInquiryForm } from "@/components/forms/RussianInquiryForm";
 import { getWhatsAppUrl, siteConfig } from "@/lib/config";
@@ -44,7 +45,9 @@ export default async function ContactPage({
         <h1 className="text-3xl font-bold md:text-5xl">Каталог, образцы и оптовый расчёт</h1>
         <p className="mt-4 max-w-2xl text-industrial-light">{ruContactDescription}</p>
         <div className="mt-8 grid gap-6 lg:grid-cols-[2fr_1fr]">
-          <RussianInquiryForm preview={process.env.VERCEL_ENV !== "production"} />
+          <Suspense fallback={<div id="quote-form" className="glass-card scroll-mt-32 p-5">Загрузка формы…</div>}>
+            <RussianInquiryForm preview={process.env.VERCEL_ENV !== "production"} />
+          </Suspense>
           <aside className="glass-card h-fit p-5">
             <h2 className="text-xl font-bold">Отдел продаж ESHSIRE</h2>
             <ul className="mt-4 space-y-4 break-words text-accent">

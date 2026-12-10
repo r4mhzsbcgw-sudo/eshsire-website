@@ -1,0 +1,194 @@
+import assert from "node:assert/strict";
+import { spawn } from "node:child_process";
+import { createServer } from "node:http";
+import { mkdtemp, readFile, writeFile } from "node:fs/promises";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { once } from "node:events";
+import { randomUUID } from "node:crypto";
+
+// Run against a local production build. All submitted customer data is synthetic.
+// Set PLAYWRIGHT_MODULE when Playwright is provided outside the project's dependencies.
+const { chromium, devices } = await import(process.env.PLAYWRIGHT_MODULE ?? "playwright");
+const output = await mkdtemp(join(tmpdir(), "eshsire-ru-check-"));
+const token = randomUUID();
+const records = new Map();
+let rejectNext = true;
+const receiver = createServer(async (request, response) => {
+  try {
+    assert.equal(request.headers.authorization, "Bearer " + token);
+    const chunks = [];
+    for await (const chunk of request) chunks.push(chunk);
+    const payload = JSON.parse(Buffer.concat(chunks));
+    assert.equal(payload.test, true);
+    assert.equal(request.headers["idempotency-key"], "test:" + payload.submissionId);
+    assert.equal(payload.fields.email, "fixture@example.invalid");
+    if (rejectNext) {
+      rejectNext = false;
+      response.writeHead(202, { "Content-Type": "application/json" }).end('{"stored":false}');
+      return;
+    }
+    const firstReceipt = !records.has(payload.submissionId);
+    if (firstReceipt) {
+      records.set(payload.submissionId, { label: "[TEST]", payload, outbox: "test fixture only" });
+      await writeFile(join(output, "synthetic-test-record.json"), JSON.stringify(records.get(payload.submissionId)));
+    }
+    response.writeHead(200, { "Content-Type": "application/json" }).end(JSON.stringify({
+      stored: true, notificationQueued: true, submissionId: payload.submissionId, firstReceipt,
+    }));
+  } catch {
+    response.writeHead(500).end();
+  }
+});
+receiver.listen(0, "127.0.0.1");
+await once(receiver, "listening");
+const port = process.env.RU_SMOKE_PORT ?? "3187";
+const base = "http://127.0.0.1:" + port;
+const environment = { ...process.env, RU_TEST_INQUIRY_RECEIVER_URL: "http://127.0.0.1:" + receiver.address().port, RU_TEST_INQUIRY_RECEIVER_TOKEN: token };
+delete environment.VERCEL_ENV;
+const app = spawn(process.execPath, ["node_modules/next/dist/bin/next", "start", "--hostname", "127.0.0.1", "--port", port], {
+  env: environment, stdio: ["ignore", "inherit", "inherit"],
+});
+
+function wait(ms) { return new Promise((resolve) => setTimeout(resolve, ms)); }
+
+let browser;
+try {
+  let started = false;
+  for (let i = 0; i < 60; i++) {
+    try { if ((await fetch(base + "/ru")).ok) { started = true; break; } }
+    catch {}
+    if (app.exitCode != null) break;
+    await wait(500);
+  }
+  assert.ok(started, "Local Next build could not be served");
+  const canonicalOrigin = "https://www.eshsire.com";
+  const xml = await (await fetch(base + "/sitemap.xml")).text();
+  const urls = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => new URL(m[1]));
+  const ruPaths = urls.filter((url) => /^\/ru(?:\/|$)/.test(url.pathname)).map((url) => url.pathname);
+  assert.equal(ruPaths.length, new Set(ruPaths).size);
+  assert.ok(ruPaths.includes("/ru/lvt-flooring"));
+  assert.ok(!urls.some((url) => url.pathname === "/en/lvt-flooring" || url.pathname === "/ru/privacy"));
+  const robots = await (await fetch(base + "/robots.txt")).text();
+  assert.match(robots, /Allow:\s*\//);
+  const inventory = [];
+  for (const path of ruPaths) {
+    const res = await fetch(base + path, { redirect: "manual" });
+    const html = await res.text();
+    assert.equal(res.status, 200, path);
+    assert.match(html, /<html\b[^>]*lang="ru"/, path);
+    assert.ok(!html.includes('content="noindex'), path);
+    assert.ok(html.includes(`rel="canonical" href="${canonicalOrigin + path}"`), path);
+    assert.equal([...html.matchAll(/<h1\b/g)].length, 1, path);
+    const h1 = /<h1\b[^>]*>(.*?)<\/h1>/.exec(html)?.[1] ?? "";
+    const title = /<title>(.*?)<\/title>/.exec(html)?.[1] ?? "";
+    const description = /<meta name="description" content="([^"]+)"/.exec(html)?.[1] ?? "";
+    assert.match(h1, /[А-Яа-яЁё]/, path);
+    assert.match(title, /[А-Яа-яЁё]/, path);
+    assert.match(description, /[А-Яа-яЁё]/, path);
+    if (path === "/ru/lvt-flooring") assert.ok(!html.includes('hrefLang="en"'));
+    inventory.push({ path, title, description });
+  }
+  assert.equal((await fetch(base + "/en/lvt-flooring")).status, 404);
+  assert.equal((await fetch(base + "/en/spc-flooring")).status, 200);
+  assert.equal((await fetch(base + "/ru/projects/africa-distributor", { redirect: "manual" })).status, 308);
+  await writeFile(join(output, "seo-inventory.json"), JSON.stringify(inventory, null, 2));
+
+  browser = await chromium.launch({ channel: process.env.RU_BROWSER_CHANNEL ?? "msedge" });
+  const mobile = await browser.newContext(devices["iPhone 13"]);
+  // Exercise gtag calls and the consent gate without affecting external statistics.
+  await mobile.route("https://www.googletagmanager.com/**", (route) => route.fulfill({ body: "", contentType: "application/javascript" }));
+  await mobile.route("https://mc.yandex.ru/**", (route) => route.fulfill({ body: "", contentType: "application/javascript" }));
+  const page = await mobile.newPage();
+  const errors = [];
+  page.on("pageerror", (error) => errors.push(error.message));
+  await page.goto(base + "/ru?utm_source=yandex&utm_medium=cpc&utm_campaign=spc_test&utm_content=variant_a&yclid=1234567890123456789");
+  await page.getByRole("link", { name: "Замковые покрытия SPC", exact: true }).click();
+  await page.waitForURL("**/ru/spc-flooring");
+  await page.getByRole("link", { name: "Клеевая и самоклеящаяся LVT" }).click();
+  await page.waitForURL("**/ru/lvt-flooring");
+  assert.equal(await page.locator("h1").count(), 1);
+  const consent = page.getByRole("button", { name: "Разрешить Яндекс Метрику" });
+  const metricaConfigured = await consent.count() > 0;
+  if (metricaConfigured) {
+    assert.equal(await page.evaluate(() => window.ym), undefined);
+    await consent.click();
+    await page.waitForFunction(() => window.ym?.a?.some((call) => call[2] === "product_page_view"));
+  }
+  assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+  await page.screenshot({ path: join(output, "lvt-mobile.png"), fullPage: true, animations: "disabled" });
+  await page.getByRole("link", { name: "Получить образцы", exact: true }).click();
+  await page.waitForURL("**/ru/contact?product=lvt-flooring&intent=samples#quote-form");
+  const field = (name) => page.locator(`[name="${name}"]`);
+  await field("product").waitFor();
+  assert.equal(await field("product").inputValue(), "lvt-flooring");
+  assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+  const leadCount = () => page.evaluate(() => (window.dataLayer ?? []).filter((event) => event[0] === "event" && event[1] === "generate_lead").length);
+  await page.waitForFunction(() => typeof window.gtag === "function");
+  await page.locator('aside a[href^="mailto:"]').evaluate((anchor) => {
+    anchor.addEventListener("click", (event) => event.preventDefault(), { once: true });
+    anchor.click();
+  });
+  assert.equal(await leadCount(), 0);
+  assert.ok(await page.evaluate(() => window.dataLayer.some((event) => event[1] === "contact_click")));
+  if (metricaConfigured) assert.ok(await page.evaluate(() => window.ym.a.some((call) => call[2] === "email_click")));
+  for (const [name, value] of Object.entries({ name: "[TEST] Fixture", company: "Fixture LLC", country: "Тест", quantity: "250 м²", targetPort: "Тестовый город", email: "fixture@example.invalid" })) {
+    await field(name).fill(value);
+  }
+  await field("acknowledged").check();
+  const submit = page.getByRole("button", { name: "Отправить заявку" });
+  await page.screenshot({ path: join(output, "inquiry-mobile.png"), fullPage: true, animations: "disabled" });
+  let receipt = page.waitForResponse((response) => response.url().endsWith("/api/ru-inquiries"));
+  await submit.click();
+  assert.equal((await receipt).status(), 503);
+  await page.getByRole("alert").waitFor();
+  assert.equal(await field("email").inputValue(), "fixture@example.invalid");
+  assert.equal(await leadCount(), 0);
+  receipt = page.waitForResponse((response) => response.url().endsWith("/api/ru-inquiries"));
+  await submit.click();
+  const accepted = await receipt;
+  assert.deepEqual(await accepted.json(), { ok: true, received: true, firstReceipt: true, test: true });
+  await page.getByText("Тестовая заявка сохранена.", { exact: true }).waitFor();
+  assert.equal(await leadCount(), 0, "Preview must not inflate GA4 key events");
+  const saved = JSON.parse(await readFile(join(output, "synthetic-test-record.json"), "utf8"));
+  assert.equal(saved.label, "[TEST]");
+  assert.equal(saved.payload.fields.product, "lvt-flooring");
+  assert.equal(saved.payload.intent, "samples");
+  assert.deepEqual(saved.payload.attribution, { utm_source: "yandex", utm_medium: "cpc", utm_campaign: "spc_test", utm_content: "variant_a", yclid: "1234567890123456789" });
+  const retryBody = accepted.request().postDataJSON();
+  const repeat = await (await mobile.request.post(base + "/api/ru-inquiries", { data: retryBody })).json();
+  assert.equal(repeat.firstReceipt, false);
+  assert.equal(records.size, 1);
+  assert.equal((await mobile.request.post(base + "/api/ru-inquiries", { data: { ...retryBody, website: "spam" } })).status(), 400);
+
+  // Isolated browser simulation of the live receipt, never sent to Google/Yandex.
+  let firstReceipt = true;
+  await page.route("**/api/ru-inquiries", (route) => route.fulfill({ json: { ok: true, received: true, firstReceipt, test: false } }));
+  for (const expected of [1, 0]) {
+    await page.reload();
+    for (const [name, value] of Object.entries({ name: "[TEST] Fixture", company: "Fixture LLC", country: "Тест", quantity: "250 м²", targetPort: "Тестовый город", email: "fixture@example.invalid" })) await field(name).fill(value);
+    await field("acknowledged").check();
+    await page.waitForFunction(() => typeof window.gtag === "function");
+    await submit.click();
+    await page.getByRole("status").waitFor();
+    assert.equal(await leadCount(), expected);
+    if (metricaConfigured) assert.equal(await page.evaluate(() => (window.ym.a ?? []).filter((call) => call[2] === "lead_submit_success").length), expected);
+    firstReceipt = false;
+  }
+
+  const desktop = await browser.newPage({ viewport: { width: 1440, height: 900 } });
+  await desktop.route("https://www.googletagmanager.com/**", (route) => route.fulfill({ body: "", contentType: "application/javascript" }));
+  for (const path of ["/ru", "/ru/spc-flooring", "/ru/spc-flooring-for-distributors", "/ru/lvt-flooring", "/ru/contact"]) {
+    await desktop.goto(base + path);
+    assert.ok(await desktop.evaluate(() => document.documentElement.scrollWidth <= innerWidth), path);
+  }
+  await desktop.goto(base + "/ru/lvt-flooring");
+  await desktop.getByRole("combobox", { name: "Выбрать язык" }).selectOption("en");
+  await desktop.waitForURL("**/en/spc-flooring");
+  assert.deepEqual(errors, []);
+  console.log(JSON.stringify({ indexedRussianRoutes: ruPaths.length, mobile: "iPhone 13", desktop: "1440×900", persistedTestRecords: records.size, liveReceiptSimulation: 1, duplicateOrContactClick: 0, metricaGoalSimulation: metricaConfigured, output }));
+} finally {
+  await browser?.close();
+  app.kill();
+  receiver.close();
+}

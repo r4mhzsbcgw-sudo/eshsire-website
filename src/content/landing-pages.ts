@@ -28,7 +28,7 @@ export const landingPages: Record<LandingPageSlug, LandingPageContent> = {
   "spc-flooring-oem-manufacturer": {
     slug: "spc-flooring-oem-manufacturer",
     title: "SPC Flooring OEM Manufacturer in China",
-    description: "OEM / ODM SPC flooring supply for distributors, importers and private-label buyers.",
+    description: "Plan a private-label SPC flooring order: specify plank construction, approve samples and agree on carton artwork before production.",
     image: "/images/content-library/spc-flooring/spc-flooring-04-stock-211e96fe.webp",
     sections: [
       { title: "Buyer pain points", items: ["Unclear specifications", "Packaging mismatch", "Unstable batch communication"] },
@@ -47,7 +47,7 @@ export const landingPages: Record<LandingPageSlug, LandingPageContent> = {
   "spc-flooring-for-distributors": {
     slug: "spc-flooring-for-distributors",
     title: "SPC Flooring for Distributors and Importers",
-    description: "SPC flooring supply support for wholesale channels, flooring shops and import programs.",
+    description: "Choose click-lock SPC flooring for your wholesale range. Compare decors, wear layers and sample options before requesting a distributor quote.",
     image: "/images/content-library/spc-flooring/spc-flooring-04-stock-211e96fe.webp",
     sections: [
       { title: "Buyer pain points", items: ["Price-positioning pressure", "Slow-moving inventory risk", "Need for stable reorder colors"] },
@@ -65,8 +65,8 @@ export const landingPages: Record<LandingPageSlug, LandingPageContent> = {
   },
   "spc-flooring-container-loading": {
     slug: "spc-flooring-container-loading",
-    title: "SPC Flooring Container Loading and Mixed Shipment Support",
-    description: "Loading plan support for SPC flooring, wall panels, PVC ceiling panels and accessories.",
+    title: "SPC Flooring Container Loading and Pallet Planning",
+    description: "Plan an SPC flooring container load using carton dimensions, pallet weights and the quantities on your packing list.",
     image: "/images/content-library/factory-process/factory-process-05-factory-00bf4033.webp",
     sections: [
       { title: "Buyer pain points", items: ["SPC flooring is heavy cargo", "Volume and weight limits differ", "Mixed products need loading sequence control"] },
@@ -104,7 +104,7 @@ export const landingPages: Record<LandingPageSlug, LandingPageContent> = {
   "mixed-container-spc-flooring-wall-panels": {
     slug: "mixed-container-spc-flooring-wall-panels",
     title: "Mixed Container Supply: SPC Flooring, Wall Panels and PVC Ceiling Panels",
-    description: "Mixed product supply planning for buyers who need flooring, panels, ceiling panels and accessories together.",
+    description: "Build a mixed order of SPC flooring, wall panels, PVC ceiling panels and matching trims. Review quantities and packaging across product lines.",
     image: "/images/project-applications/mixed-container.webp",
     sections: [
       { title: "Buyer pain points", items: ["Multiple product lines from one shipment", "Heavy and light cargo balance", "Need for compatible packaging and documents"] },

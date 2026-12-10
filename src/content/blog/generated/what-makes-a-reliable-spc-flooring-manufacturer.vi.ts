@@ -15,7 +15,7 @@ export const post: BlogPost = {
     { type: "p", text: "What Makes a Reliable SPC Flooring Manufacturer: giá cấp nhà máy và cung ứng trực tiếp SPC từ Trung Quốc — pour importateurs, grossistes, entrepreneurs et acheteurs de matériaux en Chine. Focus nhà máy sàn SPC : prix usine, efficacité conteneur, achats volume et visibilité supply chain. Évaluer nhà sản xuất SPC Trung Quốc et nhà cung cấp sàn bán sỉ Trung Quốc protège marges et réduit litiges." },
     { type: "h2", text: "Avantage usine Eshsire Group : pourquoi le direct" },
     imgBlock("/images/blog/editorial/01-industrial-factory-floor.jpg", "spc flooring supplier china — Industrial factory floor with automated production machinery", "Industrial manufacturing floor — use this reference when auditing real production capacity and line count"),
-    { type: "p", text: "Eshsire Group (Eshsire Group) : usine intégrée 6000㎡ SPC et panneaux à Pékin. Les distributeurs nous choisissent pour nhà máy sàn SPC vérifiable — sans reconditionnement broker — et programmes conteneur vers 30+ pays." },
+    { type: "p", text: "Eshsire Group (Eshsire Group) : usine intégrée 6000㎡ SPC et panneaux dans le Shandong. Les distributeurs nous choisissent pour nhà máy sàn SPC vérifiable — sans reconditionnement broker — et programmes conteneur vers 30+ pays." },
     { type: "rich-p", segments: ["Xem ", { link: "năng lực nhà máy và dây chuyền Trung Quốc", href: "/factory" }] },
     { type: "p", text: "Direct nhà sản xuất SPC Trung Quốc économise 8–15 % marge FOB ; BOM verrouillé stabilise les couleurs. Photos hebdo, registres de chargement et packing m²/SKU standard pour đơn hàng SPC số lượng lớn." },
     { type: "rich-p", segments: ["Khám phá ", { link: "tấm ốp tường bán sỉ", href: "/wall-panels" }] },

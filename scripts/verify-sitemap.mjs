@@ -35,7 +35,12 @@ async function verifyPage(path) {
   if (res.status !== 200) return `HTTP ${res.status}`;
   if (!res.headers.get("content-type")?.includes("text/html")) return "missing HTML";
   const html = await res.text();
-  const canonicals = (html.match(/<link\b[^>]+>/gi) ?? [])
+  const links = html.match(/<link\b[^>]+>/gi) ?? [];
+  if (duePaths.has(path) && links.some((tag) =>
+    attribute(tag, "rel") === "alternate" && attribute(tag, "hreflang") &&
+    attribute(tag, "href") !== site + path
+  )) return "English-only queue post advertises another language URL";
+  const canonicals = links
     .filter((tag) => attribute(tag, "rel") === "canonical").map((tag) => attribute(tag, "href"));
   if (canonicals.length !== 1 || canonicals[0] !== site + path) {
     return `expected self-canonical, got ${canonicals.join(", ") || "none"}`;

@@ -14,15 +14,15 @@ const pagesAr = {
 export const arPack = createLocalePack({
   siteTitle: "Eshsire Group | مصنع أرضيات SPC وألواح جدارية في الصين",
   siteDescription:
-    "Eshsire Group — 30 عاماً من تصنيع OEM لأرضيات SPC والألواح الجدارية في بكين. مقاوم للماء والحريق. تصدير إلى أكثر من 30 دولة.",
+    "Eshsire Group — 30 عاماً من تصنيع OEM لأرضيات SPC والألواح الجدارية في شاندونغ. مقاوم للماء والحريق. تصدير إلى أكثر من 30 دولة.",
   pages: pagesAr,
   pageDesc: {
     ...pagesAr,
     spcFlooring: "أرضيات SPC مقاومة للماء من Eshsire Group. نظام click-lock، تصدير عالمي.",
     wallPanels: "ألواح SPC ورخام UV ومواد ديكور داخلية — Eshsire Group الصين.",
-    factory: "مصنع SPC 6000㎡ في بكين. خطوط إنتاج، مراقبة جودة، مستودع وتحميل حاويات.",
+    factory: "مصنع SPC 6000㎡ في شاندونغ. خطوط إنتاج، مراقبة جودة، مستودع وتحميل حاويات.",
     oemService: "تصنيع OEM وODM لأرضيات SPC والألواح. تغليف وعلامة تجارية خاصة.",
-    about: "عن Eshsire Group — 30 عاماً من التصنيع في بكين.",
+    about: "عن Eshsire Group — 30 عاماً من التصنيع في شاندونغ.",
     contact: "تواصل مع Eshsire Group للكتالوج والعرض. Jason — واتساب +86 15313057097.",
   },
   nav: navFrom({
@@ -46,7 +46,7 @@ export const arPack = createLocalePack({
     contactPerson: "جهة الاتصال",
     email: "البريد",
     phone: "الهاتف",
-    address: "العنوان",
+    address: "مكتب المبيعات",
     products: "المنتجات",
     quickLinks: "روابط",
     contactTitle: "اتصل",
@@ -57,7 +57,7 @@ export const arPack = createLocalePack({
     viewMore: "عرض المزيد",
     title: "مزايانا",
     description:
-      "تدير Eshsire Group منشأة 6000㎡ في بكين مع خطوط أرضيات SPC وألواح جدارية وفرق مراقبة جودة وطاقم تصدير لشركاء B2B العالميين.",
+      "تدير Eshsire Group منشأة 6000㎡ في شاندونغ مع خطوط أرضيات SPC وألواح جدارية وفرق مراقبة جودة وطاقم تصدير لشركاء B2B العالميين.",
     description2: "نركز على جودة مستقرة ومرونة OEM/ODM وتسليم في الوقت إلى أوروبا والشرق الأوسط وجنوب شرق آسيا.",
     playVideo: "تشغيل فيديو الشركة",
   },
@@ -164,15 +164,15 @@ const pagesTr = {
 export const trPack = createLocalePack({
   siteTitle: "Eshsire Group | Çin SPC Zemin ve Duvar Paneli Üreticisi",
   siteDescription:
-    "Eshsire Group — Pekin'de 30 yıl SPC zemin ve duvar paneli OEM. Su geçirmez, yangına dayanıklı. 30+ ülkeye ihracat.",
+    "Eshsire Group — Shandong’da 30 yıl SPC zemin ve duvar paneli OEM. Su geçirmez, yangına dayanıklı. 30+ ülkeye ihracat.",
   pages: pagesTr,
   pageDesc: {
     ...pagesTr,
     spcFlooring: "Eshsire Group ticari su geçirmez SPC zemin OEM. Click-lock, dünya ihracatı.",
     wallPanels: "SPC paneller, UV mermer ve dekoratif malzemeler — Eshsire Group Çin.",
-    factory: "Pekin 6000㎡ SPC fabrikası. Üretim hatları, KK, depo ve konteyner yükleme.",
+    factory: "Shandong 6000㎡ SPC fabrikası. Üretim hatları, KK, depo ve konteyner yükleme.",
     oemService: "SPC zemin ve panel OEM/ODM üretimi. Özel ambalaj ve private label.",
-    about: "Eshsire Group hakkında — Pekin'de 30 yıl üretim.",
+    about: "Eshsire Group hakkında — Shandong’da 30 yıl üretim.",
     contact: "Katalog ve teklif için Eshsire Group. Jason — WhatsApp +86 15313057097.",
   },
   nav: navFrom({
@@ -196,7 +196,7 @@ export const trPack = createLocalePack({
     contactPerson: "İletişim",
     email: "E-posta",
     phone: "Telefon",
-    address: "Adres",
+    address: "Satış ofisi",
     products: "Ürünler",
     quickLinks: "Bağlantılar",
     contactTitle: "İletişim",
@@ -207,7 +207,7 @@ export const trPack = createLocalePack({
     viewMore: "Daha fazla",
     title: "Avantajlarımız",
     description:
-      "Eshsire Group, küresel B2B ortakları için Pekin'de 6000㎡ tesis, SPC zemin ve duvar paneli hatları, KK ekipleri ve ihracat personeli işletir.",
+      "Eshsire Group, küresel B2B ortakları için Shandong’da 6000㎡ tesis, SPC zemin ve duvar paneli hatları, KK ekipleri ve ihracat personeli işletir.",
     description2: "Kararlı kalite, OEM/ODM esnekliği ve Avrupa, Orta Doğu, Güneydoğu Asya'ya zamanında teslimat.",
     playVideo: "Şirket videosunu oynat",
   },
@@ -297,15 +297,15 @@ const pagesHe = {
 export const hePack = createLocalePack({
   siteTitle: "Eshsire Group | יצרנית ריצוף SPC ופאנלים בסין",
   siteDescription:
-    "Eshsire Group — 30 שנות ייצור OEM של ריצוף SPC ופאנלים בבייג'ינג. עמיד במים ולאש. ייצוא ל-30+ מדינות.",
+    "Eshsire Group — 30 שנות ייצור OEM של ריצוף SPC ופאנלים בשאנדונג. עמיד במים ולאש. ייצוא ל-30+ מדינות.",
   pages: pagesHe,
   pageDesc: {
     ...pagesHe,
     spcFlooring: "ריצוף SPC מסחרי עמיד במים מ-Eshsire Group. Click-lock, ייצוא עולמי.",
     wallPanels: "פאנלי SPC, שיש UV וחומרי קישוט פנים — Eshsire Group סין.",
-    factory: "מפעל SPC 6000㎡ בבייג'ינג. קווי ייצור, בקרת איכות, מחסן וטעינת מכולות.",
+    factory: "מפעל SPC 6000㎡ בשאנדונג. קווי ייצור, בקרת איכות, מחסן וטעינת מכולות.",
     oemService: "ייצור OEM/ODM ריצוף SPC ופאנלים. אריזה ומותג פרטי.",
-    about: "אודות Eshsire Group — 30 שנות ייצור בבייג'ינג.",
+    about: "אודות Eshsire Group — 30 שנות ייצור בשאנדונג.",
     contact: "צרו קשר עם Eshsire Group לקטלוג והצעת מחיר. Jason — WhatsApp +86 15313057097.",
   },
   nav: navFrom({
@@ -329,7 +329,7 @@ export const hePack = createLocalePack({
     contactPerson: "איש קשר",
     email: "אימייל",
     phone: "טלפון",
-    address: "כתובת",
+    address: "משרד מכירות",
     products: "מוצרים",
     quickLinks: "קישורים",
     contactTitle: "צור קשר",
@@ -340,7 +340,7 @@ export const hePack = createLocalePack({
     viewMore: "עוד",
     title: "היתרונות שלנו",
     description:
-      "Eshsire Group מפעילה מתקן 6000㎡ בבייג'ינג עם קווי ריצוף SPC ופאנלים, צוותי QC וצוות ייצוא לשותפי B2B גלובליים.",
+      "Eshsire Group מפעילה מתקן 6000㎡ בשאנדונג עם קווי ריצוף SPC ופאנלים, צוותי QC וצוות ייצוא לשותפי B2B גלובליים.",
     description2: "איכות יציבה, גמישות OEM/ODM ואספקה בזמן לאירופה, המזרח התיכון ודרום מזרח אסיה.",
     playVideo: "הפעל סרטון החברה",
   },

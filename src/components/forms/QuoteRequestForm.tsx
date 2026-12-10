@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
 import { useLocale } from "@/context/LocaleContext";
 import { siteConfig } from "@/lib/config";
@@ -30,6 +30,8 @@ export function QuoteRequestForm({
   const pathname = usePathname();
   const f = dict.contact.quoteForm;
   const [status, setStatus] = useState<FormOutcome>("idle");
+  const [ready, setReady] = useState(false);
+  useEffect(() => setReady(true), []);
 
   async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -120,27 +122,15 @@ export function QuoteRequestForm({
     );
   }
 
-  if (status === "validation_error") {
-    return (
-      <div id={id} className="glass-card border border-amber-500/30 bg-amber-500/5 p-8 text-center">
+  const feedback = status === "validation_error" ? (
+      <div role="alert" className="mt-4 border border-amber-500/30 p-4">
         <h3 className="text-xl font-bold text-white md:text-2xl">{f.validationErrorTitle}</h3>
         <p className="mt-3 text-sm leading-relaxed text-industrial-light md:text-base">
           {f.validationErrorMessage}
         </p>
-        <button
-          type="button"
-          onClick={() => setStatus("idle")}
-          className="mt-6 text-sm font-semibold text-accent hover:underline"
-        >
-          {f.submitAnother}
-        </button>
       </div>
-    );
-  }
-
-  if (status === "delivery_failed") {
-    return (
-      <div id={id} className="glass-card border border-red-500/30 bg-red-500/5 p-8 text-center">
+    ) : status === "delivery_failed" ? (
+      <div role="alert" className="mt-4 border border-red-500/30 p-4">
         <h3 className="text-xl font-bold text-white md:text-2xl">{f.deliveryFailedTitle}</h3>
         <p className="mt-3 text-sm leading-relaxed text-industrial-light md:text-base">
           {f.deliveryFailedMessage}
@@ -161,19 +151,11 @@ export function QuoteRequestForm({
             {f.contactEmail}
           </a>
         </div>
-        <button
-          type="button"
-          onClick={() => setStatus("idle")}
-          className="mt-6 text-sm font-semibold text-accent hover:underline"
-        >
-          {f.submitAnother}
-        </button>
       </div>
-    );
-  }
+    ) : null;
 
   return (
-    <form id={id} onSubmit={handleSubmit} className={`relative scroll-mt-28 glass-card ${compact ? "p-5 md:p-6" : "p-6 md:p-8"}`}>
+    <form id={id} method="post" action="/api/inquiries" onSubmit={handleSubmit} className={`relative scroll-mt-28 glass-card ${compact ? "p-5 md:p-6" : "p-6 md:p-8"}`}>
       {!compact && (
         <>
           <p className="text-xs font-semibold uppercase tracking-wider text-accent">{f.label}</p>
@@ -242,9 +224,11 @@ export function QuoteRequestForm({
         aria-hidden="true"
         className="pointer-events-none absolute left-[-9999px] h-0 w-0 opacity-0"
       />
+      {feedback}
+      <noscript><a href={`mailto:${siteConfig.email}`}>{f.contactEmail}</a></noscript>
       <button
         type="submit"
-        disabled={status === "submitting"}
+        disabled={!ready || status === "submitting"}
         className="mt-4 w-full bg-accent py-3.5 text-sm font-bold uppercase tracking-wider text-industrial-dark transition-colors hover:bg-accent-hover disabled:cursor-not-allowed disabled:opacity-60 md:w-auto md:px-10"
       >
         {status === "submitting" ? f.submitting : f.submit}

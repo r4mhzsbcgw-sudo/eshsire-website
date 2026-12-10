@@ -15,7 +15,7 @@ export const post: BlogPost = {
     { type: "p", text: "Why SPC Flooring Factory Price in China Is Lower for Bulk Container O…: загрузка контейнеров и экспортная логистика SPC — для дистрибьюторов, оптовиков, подрядчиков и импортёров из Китая. Фокус фабрика SPC напольных покрытий: цены фабрики, контейнер, опт и прозрачность цепочки. Оценка производитель SPC Китай и оптовый поставщик напольных покрытий Китай защищает маржу." },
     { type: "h2", text: "Преимущество Eshsire Group: прямые поставки" },
     imgBlock("/images/blog/editorial/02-factory-machinery-operator.jpg", "SPC Flooring Factory Price in China Is Lower for Bulk Container O…: загрузка контейнеров и экспортная логистика SPC. B2B-руководство для дистрибьюторов: фабрика SPC напольных покрытий — Factory operator at industrial machinery on the production line", "Оператор на производственной линии — при визите на завод проверьте работу линий"),
-    { type: "p", text: "Eshsire Group — интегрированная фабрика 6000㎡ в Пекине. Выбирают нас за проверяемую фабрика SPC напольных покрытий и контейнерные программы в 30+ стран." },
+    { type: "p", text: "Eshsire Group — интегрированная фабрика 6000㎡ в провинции Шаньдун. Выбирают нас за проверяемую фабрика SPC напольных покрытий и контейнерные программы в 30+ стран." },
     { type: "rich-p", segments: ["Смотрите ", { link: "мощности фабрики и линии в Китае", href: "/factory" }] },
     { type: "p", text: "Прямой производитель SPC Китай экономит 8–15% FOB; BOM фиксирует цвет. Еженедельные фото и packing lists для оптовый заказ SPC." },
     { type: "rich-p", segments: ["Изучите ", { link: "оптовые стеновые панели для mix-контейнеров", href: "/wall-panels" }] },

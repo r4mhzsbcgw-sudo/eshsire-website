@@ -15,7 +15,7 @@ export const post: BlogPost = {
     { type: "p", text: "What Makes a Reliable SPC Flooring Manufacturer: fabrika seviyesi fiyatlandırma ve Çin'den direkt SPC tedariki — pour importateurs, grossistes, entrepreneurs et acheteurs de matériaux en Chine. Focus SPC zemin fabrikası : prix usine, efficacité conteneur, achats volume et visibilité supply chain. Évaluer SPC üretici Çin et toptan zemin tedarikçisi Çin protège marges et réduit litiges." },
     { type: "h2", text: "Avantage usine Eshsire Group : pourquoi le direct" },
     imgBlock("/images/blog/editorial/01-industrial-factory-floor.jpg", "spc flooring supplier china — Industrial factory floor with automated production machinery", "Industrial manufacturing floor — use this reference when auditing real production capacity and line count"),
-    { type: "p", text: "Eshsire Group (Eshsire Group) : usine intégrée 6000㎡ SPC et panneaux à Pékin. Les distributeurs nous choisissent pour SPC zemin fabrikası vérifiable — sans reconditionnement broker — et programmes conteneur vers 30+ pays." },
+    { type: "p", text: "Eshsire Group (Eshsire Group) : usine intégrée 6000㎡ SPC et panneaux dans le Shandong. Les distributeurs nous choisissent pour SPC zemin fabrikası vérifiable — sans reconditionnement broker — et programmes conteneur vers 30+ pays." },
     { type: "rich-p", segments: ["İnceleyin ", { link: "Çin fabrika kapasitesi ve hatları", href: "/factory" }] },
     { type: "p", text: "Direct SPC üretici Çin économise 8–15 % marge FOB ; BOM verrouillé stabilise les couleurs. Photos hebdo, registres de chargement et packing m²/SKU standard pour toplu SPC siparişi." },
     { type: "rich-p", segments: ["Keşfedin ", { link: "toptan duvar paneli", href: "/wall-panels" }] },

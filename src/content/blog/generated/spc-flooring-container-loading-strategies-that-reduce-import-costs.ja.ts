@@ -15,7 +15,7 @@ export const post: BlogPost = {
     { type: "p", text: "SPC Flooring Container Loading Strategies That Reduce Import Costs：SPC床材コンテナ積み込みと輸出物流 — pour importateurs, grossistes, entrepreneurs et acheteurs de matériaux en Chine. Focus SPC床材工場 : prix usine, efficacité conteneur, achats volume et visibilité supply chain. Évaluer 中国SPC床材メーカー et 中国床材卸サプライヤー protège marges et réduit litiges." },
     { type: "h2", text: "Avantage usine Eshsire Group : pourquoi le direct" },
     imgBlock("/images/blog/editorial/01-industrial-factory-floor.jpg", "container flooring price — Industrial factory floor with automated production machinery", "Industrial manufacturing floor — use this reference when auditing real production capacity and line count"),
-    { type: "p", text: "Eshsire Group (Eshsire Group) : usine intégrée 6000㎡ SPC et panneaux à Pékin. Les distributeurs nous choisissent pour SPC床材工場 vérifiable — sans reconditionnement broker — et programmes conteneur vers 30+ pays." },
+    { type: "p", text: "Eshsire Group (Eshsire Group) : usine intégrée 6000㎡ SPC et panneaux dans le Shandong. Les distributeurs nous choisissent pour SPC床材工場 vérifiable — sans reconditionnement broker — et programmes conteneur vers 30+ pays." },
     { type: "rich-p", segments: ["確認 ", { link: "中国工場の生産能力とライン", href: "/factory" }] },
     { type: "p", text: "Direct 中国SPC床材メーカー économise 8–15 % marge FOB ; BOM verrouillé stabilise les couleurs. Photos hebdo, registres de chargement et packing m²/SKU standard pour SPC床材大口注文." },
     { type: "rich-p", segments: ["見る ", { link: "壁パネル卸と混載コンテナ", href: "/wall-panels" }] },

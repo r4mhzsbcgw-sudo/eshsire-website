@@ -122,7 +122,7 @@ export function CollectionPageJsonLd({
   );
 }
 
-export async function BreadcrumbJsonLd({ locale, path }: { locale: Locale; path: string }) {
+export async function BreadcrumbJsonLd({ locale, path, currentName }: { locale: Locale; path: string; currentName?: string }) {
   if (path === "/") return null;
 
   const dict = await getDictionary(locale);
@@ -160,7 +160,7 @@ export async function BreadcrumbJsonLd({ locale, path }: { locale: Locale; path:
       {
         "@type": "ListItem",
         position: 3,
-        name: labelFromSlug(slug),
+        name: currentName ?? labelFromSlug(slug),
         item: pageUrl(locale, path),
       }
     );

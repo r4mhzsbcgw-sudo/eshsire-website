@@ -20,13 +20,13 @@ export const en = {
       spcSpecs: "SPC Specifications",
     },
     seoTitles: {
-      spcFlooring: "SPC Flooring Manufacturer China | OEM Wholesale | Eshsire Group",
-      wallPanels: "WPC & Bamboo-Wood Fiber Wall Panels Manufacturer in China | Eshsire Group",
-      factory: "SPC Flooring Factory Beijing 6000㎡ | Production & QC | Eshsire Group",
+      spcFlooring: "Wholesale Click-Lock SPC Flooring in China | Eshsire Group",
+      wallPanels: "WPC & Bamboo-Wood Fiber Wall Panels from China | Eshsire Group",
+      factory: "SPC Flooring Factory Shandong 6000㎡ | Production & QC | Eshsire Group",
       oemService: "SPC Flooring OEM ODM | Custom Packaging & Private Label | Eshsire Group",
       about: "About Eshsire Group | 30 Years SPC Flooring Manufacturer China",
       contact: "Contact Eshsire Group | SPC Flooring Catalog & Quote | WhatsApp",
-      accessories: "SPC Flooring Accessories | Skirting & Profiles | Eshsire Group",
+      accessories: "Flooring & Wall Panel Accessories | Skirting & Profiles | Eshsire Group",
       faq: "SPC Flooring FAQ | OEM MOQ, Shipping & Certifications | Eshsire Group",
       certifications: "ISO CE SGS Certifications | SPC Flooring Manufacturer | Eshsire Group",
       blog: "SPC Flooring Blog | Import Guides & Supplier Tips | Eshsire Group",
@@ -47,15 +47,15 @@ export const en = {
     },
     pageDesc: {
       spcFlooring:
-        "Wholesale waterproof SPC flooring from Beijing factory. Click-lock, CE certified, low MOQ OEM. Request catalog via WhatsApp — reply within 24 hours.",
+        "Wholesale waterproof SPC flooring from Shandong factory. Click-lock, CE certified, low MOQ OEM. Request catalog via WhatsApp — reply within 24 hours.",
       wallPanels:
         "WPC and bamboo-wood fiber integrated wall panels from China for distributors, contractors and interior projects, with PVC, decorative and ceiling panels plus matching accessories.",
       factory:
-        "Tour our 6000㎡ Beijing SPC flooring factory — production lines, QC lab, warehouse and container loading. Trusted export partner since 30+ years.",
+        "Tour our 6000㎡ Shandong SPC flooring factory — production lines, QC lab, warehouse and container loading. Trusted export partner since 30+ years.",
       oemService:
         "Custom SPC flooring OEM/ODM with private label, packaging design and branding. Low MOQ, flexible orders for global distributors.",
       about:
-        "Eshsire Group — 30 years manufacturing SPC flooring and interior decorative materials in Beijing, China. Serving 30+ export markets.",
+        "Eshsire Group — 30 years manufacturing SPC flooring and interior decorative materials in Shandong, China. Serving 30+ export markets.",
       contact:
         "Contact Jason for SPC flooring catalog, samples and OEM quotation. WhatsApp +86 15313057097 — response within 24 hours.",
       accessories:
@@ -103,7 +103,7 @@ export const en = {
     email: "Email",
     phone: "Phone",
     wechat: "WeChat",
-    address: "Address",
+    address: "Sales office",
     products: "Products",
     quickLinks: "Quick Links",
     contactTitle: "Contact",
@@ -132,7 +132,7 @@ export const en = {
     viewMore: "View More",
     title: "Our Advantages",
     description:
-      "Eshsire Group operates a 6000㎡ manufacturing facility in Beijing with professional SPC flooring and wall panel production lines, dedicated QC teams and experienced export staff serving global B2B partners.",
+      "Eshsire Group operates a 6000㎡ manufacturing facility in Shandong with professional SPC flooring and wall panel production lines, dedicated QC teams and experienced export staff serving global B2B partners.",
     description2:
       "We focus on stable quality, OEM/ODM flexibility and on-time delivery to Europe, the Middle East, Southeast Asia and beyond.",
     playVideo: "Play Company Video",
@@ -150,7 +150,7 @@ export const en = {
   },
   home: {
     hero: {
-      label: "Eshsire Group · Beijing, China",
+      label: "Eshsire Group · Shandong, China",
       title: "SPC Flooring & Wall Panel Manufacturer in China",
       subtitle:
         "30 Years of Manufacturing Experience | OEM/ODM | Quality Inspection | Mixed Container & Global Export Support",
@@ -434,7 +434,7 @@ export const en = {
     storyDesc:
       "Eshsire Group has grown from a local flooring workshop to an international OEM manufacturer, exporting SPC flooring, wall panels and decorative materials to over 30 countries.",
     storyP2:
-      "Based in Daxing District, Beijing, we operate a 6000㎡ production facility with professional lines, dedicated QC teams and experienced export staff. We partner with distributors, contractors and brand owners across Europe, the Middle East, Southeast Asia and South America.",
+      "Our Beijing sales office supports buyers, and we operate a 6000㎡ production facility in Shandong with professional lines, dedicated QC teams and experienced export staff. We partner with distributors, contractors and brand owners across Europe, the Middle East, Southeast Asia and South America.",
     storyContact: "Contact {name} at {email} for partnership discussions, factory visits and long-term supply agreements.",
     missionLabel: "Mission",
     missionTitle: "What We Stand For",
@@ -589,7 +589,7 @@ export const en = {
       },
       {
         q: "How long is production lead time?",
-        a: "Standard production is 15–25 days after sample approval. Peak season may require additional time — we confirm schedule before order confirmation.",
+        a: "Samples typically take 7–15 days. Bulk production typically takes 20–30 days after sample approval. We confirm the schedule for each order.",
       },
       {
         q: "Do you provide CE, ISO or SGS certificates?",
@@ -601,7 +601,7 @@ export const en = {
       },
       {
         q: "What shipping terms do you offer?",
-        a: "We support FOB, CIF and other Incoterms from Beijing/Tianjin ports. Our export team handles container loading and export documentation.",
+        a: "We support FOB, CIF and other Incoterms and confirm the port of shipment for each order. Our export team handles container loading and export documentation.",
       },
       {
         q: "Do you offer custom packaging and private label?",
@@ -659,7 +659,7 @@ export const en = {
       { label: "Fire Rating", value: "B1 (other ratings available on request)" },
       { label: "Certifications", value: "CE / ISO / SGS / Floorscore (market dependent)" },
       { label: "MOQ", value: "One container ≈ 3,600 sqm (negotiable for trial orders)" },
-      { label: "Lead Time", value: "Samples: 3 days · Bulk production: 15 days (after sample approval)" },
+      { label: "Lead Time", value: "Samples: typically 7–15 days · Bulk production: typically 20–30 days after sample approval" },
     ],
   },
 };

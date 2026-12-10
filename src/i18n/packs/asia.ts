@@ -14,15 +14,15 @@ const pagesJa = {
 export const jaPack = createLocalePack({
   siteTitle: "Eshsire Group | 中国SPCフローリング・壁パネルメーカー",
   siteDescription:
-    "Eshsire Group — 北京で30年のSPC床材・壁パネルOEM製造。防水・耐火。30カ国以上に輸出。",
+    "Eshsire Group — 山東で30年のSPC床材・壁パネルOEM製造。防水・耐火。30カ国以上に輸出。",
   pages: pagesJa,
   pageDesc: {
     ...pagesJa,
     spcFlooring: "Eshsire Groupの商用防水SPC床材OEM。クリックロック、世界輸出。",
     wallPanels: "SPC壁パネル、UV大理石、内装材 — Eshsire Group 中国。",
-    factory: "北京6000㎡ SPC工場。生産ライン、QC、倉庫、コンテナ積み込み。",
+    factory: "山東6000㎡ SPC工場。生産ライン、QC、倉庫、コンテナ積み込み。",
     oemService: "SPC床材・壁パネルのOEM/ODM。カスタム梱包・プライベートブランド。",
-    about: "Eshsire Groupについて — 北京で30年の製造実績。",
+    about: "Eshsire Groupについて — 山東で30年の製造実績。",
     contact: "カタログ・見積はEshsire Groupへ。Jason — WhatsApp +86 15313057097。",
   },
   nav: navFrom({
@@ -46,7 +46,7 @@ export const jaPack = createLocalePack({
     contactPerson: "担当者",
     email: "メール",
     phone: "電話",
-    address: "住所",
+    address: "営業所",
     products: "製品",
     quickLinks: "リンク",
     contactTitle: "連絡先",
@@ -57,7 +57,7 @@ export const jaPack = createLocalePack({
     viewMore: "もっと見る",
     title: "当社の強み",
     description:
-      "Eshsire Groupは北京に6000㎡の工場を持ち、SPC床材・壁パネルライン、QCチーム、輸出スタッフでグローバルB2Bパートナーに対応。",
+      "Eshsire Groupは山東に6000㎡の工場を持ち、SPC床材・壁パネルライン、QCチーム、輸出スタッフでグローバルB2Bパートナーに対応。",
     description2: "安定品質、OEM/ODMの柔軟性、欧州・中東・東南アジアなどへの納期厳守。",
     playVideo: "会社紹介動画を再生",
   },
@@ -146,15 +146,15 @@ const pagesKo = {
 export const koPack = createLocalePack({
   siteTitle: "Eshsire Group | 중국 SPC 바닥재·벽 패널 제조사",
   siteDescription:
-    "Eshsire Group — 베이징에서 30년 SPC 바닥재·벽 패널 OEM. 방수·내화. 30개국 이상 수출.",
+    "Eshsire Group — 산둥에서 30년 SPC 바닥재·벽 패널 OEM. 방수·내화. 30개국 이상 수출.",
   pages: pagesKo,
   pageDesc: {
     ...pagesKo,
     spcFlooring: "Eshsire Group 상업용 방수 SPC 바닥재 OEM. 클릭락, 전 세계 수출.",
     wallPanels: "SPC 벽 패널, UV 대리석, 인테리어 소재 — Eshsire Group 중국.",
-    factory: "베이징 6000㎡ SPC 공장. 생산라인, QC, 창고, 컨테이너 적재.",
+    factory: "산둥 6000㎡ SPC 공장. 생산라인, QC, 창고, 컨테이너 적재.",
     oemService: "SPC·벽 패널 OEM/ODM. 맞춤 포장·프라이빗 라벨.",
-    about: "Eshsire Group 소개 — 베이징 30년 제조.",
+    about: "Eshsire Group 소개 — 산둥 30년 제조.",
     contact: "카탈로그·견적 문의. Jason — WhatsApp +86 15313057097.",
   },
   nav: navFrom({
@@ -178,7 +178,7 @@ export const koPack = createLocalePack({
     contactPerson: "담당자",
     email: "이메일",
     phone: "전화",
-    address: "주소",
+    address: "영업 사무소",
     products: "제품",
     quickLinks: "링크",
     contactTitle: "연락처",
@@ -189,7 +189,7 @@ export const koPack = createLocalePack({
     viewMore: "더 보기",
     title: "우리의 강점",
     description:
-      "Eshsire Group은 베이징 6000㎡ 공장에서 SPC·벽 패널 라인, QC, 수출팀으로 글로벌 B2B 파트너를 지원합니다.",
+      "Eshsire Group은 산둥 6000㎡ 공장에서 SPC·벽 패널 라인, QC, 수출팀으로 글로벌 B2B 파트너를 지원합니다.",
     description2: "안정적 품질, OEM/ODM 유연성, 유럽·중동·동남아 등 정시 납품.",
     playVideo: "회사 소개 영상 재생",
   },
@@ -278,15 +278,15 @@ const pagesTh = {
 export const thPack = createLocalePack({
   siteTitle: "Eshsire Group | ผู้ผลิตพื้น SPC และแผ่นผนังจากจีน",
   siteDescription:
-    "Eshsire Group — ผลิต OEM พื้น SPC และแผ่นผนังในปักกิ่ง 30 ปี กันน้ำ ทนไฟ ส่งออก 30+ ประเทศ",
+    "Eshsire Group — ผลิต OEM พื้น SPC และแผ่นผนังในซานตง 30 ปี กันน้ำ ทนไฟ ส่งออก 30+ ประเทศ",
   pages: pagesTh,
   pageDesc: {
     ...pagesTh,
     spcFlooring: "พื้น SPC กันน้ำระดับพาณิชย์ OEM จาก Eshsire Group",
     wallPanels: "แผ่น SPC หิน UV และวัสดุตกแต่งภายใน — Eshsire Group จีน",
-    factory: "โรงงาน SPC 6000㎡ ปักกิ่ง สายการผลิต QC คลังสินค้า",
+    factory: "โรงงาน SPC 6000㎡ ซานตง สายการผลิต QC คลังสินค้า",
     oemService: "ผลิต OEM/ODM พื้น SPC และแผ่นผนัง บรรจุภัณฑ์ตามแบรนด์",
-    about: "เกี่ยวกับ Eshsire Group — ผลิตในปักกิ่ง 30 ปี",
+    about: "เกี่ยวกับ Eshsire Group — ผลิตในซานตง 30 ปี",
     contact: "ติดต่อ Eshsire Group ขอแคตตาล็อกและใบเสนอราคา Jason WhatsApp +86 15313057097",
   },
   nav: navFrom({
@@ -310,7 +310,7 @@ export const thPack = createLocalePack({
     contactPerson: "ผู้ติดต่อ",
     email: "อีเมล",
     phone: "โทรศัพท์",
-    address: "ที่อยู่",
+    address: "สำนักงานขาย",
     products: "ผลิตภัณฑ์",
     quickLinks: "ลิงก์",
     contactTitle: "ติดต่อ",
@@ -321,7 +321,7 @@ export const thPack = createLocalePack({
     viewMore: "ดูเพิ่ม",
     title: "จุดแข็งของเรา",
     description:
-      "Eshsire Group ดำเนินโรงงาน 6000㎡ ในปักกิ่ง พร้อมสายการผลิต SPC แผ่นผนัง ทีม QC และทีมส่งออกสำหรับพาร์ทเนอร์ B2B ทั่วโลก",
+      "Eshsire Group ดำเนินโรงงาน 6000㎡ ในซานตง พร้อมสายการผลิต SPC แผ่นผนัง ทีม QC และทีมส่งออกสำหรับพาร์ทเนอร์ B2B ทั่วโลก",
     description2: "มุ่งคุณภาพคงที่ ความยืดหยุ่น OEM/ODM และส่งตรงเวลาไปยุโรป ตะวันออกกลาง อาเซียน",
     playVideo: "เล่นวิดีโอบริษัท",
   },
@@ -410,15 +410,15 @@ const pagesVi = {
 export const viPack = createLocalePack({
   siteTitle: "Eshsire Group | Nhà sản xuất sàn SPC & tấm tường Trung Quốc",
   siteDescription:
-    "Eshsire Group — 30 năm OEM sàn SPC và tấm tường tại Bắc Kinh. Chống nước, chống cháy. Xuất khẩu 30+ quốc gia.",
+    "Eshsire Group — 30 năm OEM sàn SPC và tấm tường tại Sơn Đông. Chống nước, chống cháy. Xuất khẩu 30+ quốc gia.",
   pages: pagesVi,
   pageDesc: {
     ...pagesVi,
     spcFlooring: "Sàn SPC chống nước thương mại OEM từ Eshsire Group.",
     wallPanels: "Tấm SPC, đá UV và vật liệu trang trí — Eshsire Group Trung Quốc.",
-    factory: "Nhà máy SPC 6000㎡ Bắc Kinh. Dây chuyền, QC, kho và xếp container.",
+    factory: "Nhà máy SPC 6000㎡ Sơn Đông. Dây chuyền, QC, kho và xếp container.",
     oemService: "Sản xuất OEM/ODM sàn SPC và tấm tường. Bao bì và nhãn riêng.",
-    about: "Về Eshsire Group — 30 năm sản xuất tại Bắc Kinh.",
+    about: "Về Eshsire Group — 30 năm sản xuất tại Sơn Đông.",
     contact: "Liên hệ Eshsire Group lấy catalogue và báo giá. Jason — WhatsApp +86 15313057097.",
   },
   nav: navFrom({
@@ -442,7 +442,7 @@ export const viPack = createLocalePack({
     contactPerson: "Người liên hệ",
     email: "Email",
     phone: "Điện thoại",
-    address: "Địa chỉ",
+    address: "Văn phòng kinh doanh",
     products: "Sản phẩm",
     quickLinks: "Liên kết",
     contactTitle: "Liên hệ",
@@ -453,7 +453,7 @@ export const viPack = createLocalePack({
     viewMore: "Xem thêm",
     title: "Ưu điểm của chúng tôi",
     description:
-      "Eshsire Group vận hành nhà máy 6000㎡ tại Bắc Kinh với dây chuyền sàn SPC, tấm tường, QC và đội xuất khẩu cho đối tác B2B toàn cầu.",
+      "Eshsire Group vận hành nhà máy 6000㎡ tại Sơn Đông với dây chuyền sàn SPC, tấm tường, QC và đội xuất khẩu cho đối tác B2B toàn cầu.",
     description2: "Chất lượng ổn định, linh hoạt OEM/ODM và giao hàng đúng hạn đến châu Âu, Trung Đông, Đông Nam Á.",
     playVideo: "Phát video công ty",
   },
@@ -542,15 +542,15 @@ const pagesId = {
 export const idPack = createLocalePack({
   siteTitle: "Eshsire Group | Produsen Lantai SPC & Panel Dinding China",
   siteDescription:
-    "Eshsire Group — 30 tahun OEM lantai SPC dan panel dinding di Beijing. Tahan air, tahan api. Ekspor ke 30+ negara.",
+    "Eshsire Group — 30 tahun OEM lantai SPC dan panel dinding di Shandong. Tahan air, tahan api. Ekspor ke 30+ negara.",
   pages: pagesId,
   pageDesc: {
     ...pagesId,
     spcFlooring: "Lantai SPC tahan air komersial OEM dari Eshsire Group.",
     wallPanels: "Panel SPC, marmer UV, dan material dekoratif — Eshsire Group China.",
-    factory: "Pabrik SPC 6000㎡ di Beijing. Lini produksi, QC, gudang, muat kontainer.",
+    factory: "Pabrik SPC 6000㎡ di Shandong. Lini produksi, QC, gudang, muat kontainer.",
     oemService: "Manufaktur OEM/ODM lantai SPC dan panel. Kemasan dan private label.",
-    about: "Tentang Eshsire Group — 30 tahun manufaktur di Beijing.",
+    about: "Tentang Eshsire Group — 30 tahun manufaktur di Shandong.",
     contact: "Hubungi Eshsire Group untuk katalog dan penawaran. Jason — WhatsApp +86 15313057097.",
   },
   nav: navFrom({
@@ -574,7 +574,7 @@ export const idPack = createLocalePack({
     contactPerson: "Kontak",
     email: "Email",
     phone: "Telepon",
-    address: "Alamat",
+    address: "Kantor penjualan",
     products: "Produk",
     quickLinks: "Tautan",
     contactTitle: "Kontak",
@@ -585,7 +585,7 @@ export const idPack = createLocalePack({
     viewMore: "Lihat lebih",
     title: "Keunggulan kami",
     description:
-      "Eshsire Group mengoperasikan fasilitas 6000㎡ di Beijing dengan lini lantai SPC, panel dinding, tim QC, dan staf ekspor untuk mitra B2B global.",
+      "Eshsire Group mengoperasikan fasilitas 6000㎡ di Shandong dengan lini lantai SPC, panel dinding, tim QC, dan staf ekspor untuk mitra B2B global.",
     description2: "Fokus kualitas stabil, fleksibilitas OEM/ODM, dan pengiriman tepat waktu ke Eropa, Timur Tengah, Asia Tenggara.",
     playVideo: "Putar video perusahaan",
   },

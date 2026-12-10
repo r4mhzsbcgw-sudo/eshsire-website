@@ -23,7 +23,7 @@ export function AboutContent() {
           body:
             "Eshsire Group 专注 SPC 地板、墙板、格栅、PU 石材及室内装饰材料，服务经销商、工程承包商、建材品牌与跨境采购客户。我们将稳定生产、严格品控、灵活 OEM/ODM 和出口交付能力整合在同一套流程中，让客户可以更快完成选品、打样、下单和补货。",
           body2:
-            "团队位于北京，配套生产、仓储、包装与装柜协同能力。无论是试单、小批量混柜，还是长期贴牌供货，我们都以清晰沟通、准时交付和可复购品质作为合作基础。",
+            "北京销售团队与山东工厂协作，协调生产、仓储、包装与装柜。无论是试单、小批量混柜，还是长期贴牌供货，我们都以清晰沟通、准时交付和可复购品质作为合作基础。",
           strengthsTitle: "我们能为客户解决什么",
           strengths: [
             {
@@ -53,7 +53,7 @@ export function AboutContent() {
             body:
               "Eshsire Group se enfoca en suelos SPC, paneles murales, rejillas, piedra PU y materiales decorativos interiores para distribuidores, contratistas, marcas de materiales de construcción y equipos de compras internacionales.",
             body2:
-              "Con base en Pekín, combinamos producción, almacenamiento, embalaje y coordinación de carga en un flujo B2B práctico para pedidos de prueba, contenedores mixtos y suministro a largo plazo con marca privada.",
+              "Nuestro equipo comercial en Pekín coordina con nuestra fábrica en Shandong la producción, almacenamiento, embalaje y coordinación de carga en un flujo B2B práctico para pedidos de prueba, contenedores mixtos y suministro a largo plazo con marca privada.",
             strengthsTitle: "Qué ayudamos a resolver",
             strengths: [
               {
@@ -81,7 +81,7 @@ export function AboutContent() {
             eyebrow: "О компании",
             title: "Производство и экспорт ESHSIRE",
             body: "Производим SPC-покрытия и стеновые панели для импортёров, дистрибьюторов и проектных закупщиков.",
-            body2: "Собственный завод находится в провинции Шаньдун. Продажами и оформлением экспортных поставок занимается Beijing Yishu Technology Co., Ltd. в Пекине.",
+            body2: "Собственный завод находится в провинции Шаньдун. Продажами и оформлением экспортных поставок занимается наш отдел продаж в Пекине.",
             strengthsTitle: "Сопровождение оптовых заказов",
             strengths: [
               { title: "Подбор продукции", desc: "Сравним конструкции, декоры и образцы для вашего ассортимента." },
@@ -98,7 +98,7 @@ export function AboutContent() {
             body:
               "Eshsire Group focuses on SPC flooring, wall panels, grille panels, PU stone and interior decorative materials for distributors, contractors, building-material brands and cross-border sourcing teams.",
             body2:
-              "Based in Beijing, we combine production, warehousing, packaging and container-loading coordination into a practical B2B workflow for trial orders, mixed containers and long-term private-label supply.",
+              "Our Beijing sales team works with our Shandong factory to coordinate production, warehousing, packaging and container-loading coordination into a practical B2B workflow for trial orders, mixed containers and long-term private-label supply.",
             strengthsTitle: "What we help customers solve",
             strengths: [
               {

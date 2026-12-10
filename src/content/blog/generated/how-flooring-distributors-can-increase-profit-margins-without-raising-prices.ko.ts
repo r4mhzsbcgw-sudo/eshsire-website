@@ -15,7 +15,7 @@ export const post: BlogPost = {
     { type: "p", text: "How Flooring Distributors Can Increase Profit Margins Without Raising…: 유통업체 마진과 중국 SPC 조달 비용 효율 — pour importateurs, grossistes, entrepreneurs et acheteurs de matériaux en Chine. Focus SPC 바닥재 공장 : prix usine, efficacité conteneur, achats volume et visibilité supply chain. Évaluer 중국 SPC 바닥재 제조사 et 중국 바닥재 도매 공급업체 protège marges et réduit litiges." },
     { type: "h2", text: "Avantage usine Eshsire Group : pourquoi le direct" },
     imgBlock("/images/blog/editorial/01-industrial-factory-floor.jpg", "spc flooring supplier china — Industrial factory floor with automated production machinery", "Industrial manufacturing floor — use this reference when auditing real production capacity and line count"),
-    { type: "p", text: "Eshsire Group (Eshsire Group) : usine intégrée 6000㎡ SPC et panneaux à Pékin. Les distributeurs nous choisissent pour SPC 바닥재 공장 vérifiable — sans reconditionnement broker — et programmes conteneur vers 30+ pays." },
+    { type: "p", text: "Eshsire Group (Eshsire Group) : usine intégrée 6000㎡ SPC et panneaux dans le Shandong. Les distributeurs nous choisissent pour SPC 바닥재 공장 vérifiable — sans reconditionnement broker — et programmes conteneur vers 30+ pays." },
     { type: "rich-p", segments: ["확인 ", { link: "중국 공장 생산 능력과 라인", href: "/factory" }] },
     { type: "p", text: "Direct 중국 SPC 바닥재 제조사 économise 8–15 % marge FOB ; BOM verrouillé stabilise les couleurs. Photos hebdo, registres de chargement et packing m²/SKU standard pour SPC 바닥재 대량 주문." },
     { type: "rich-p", segments: ["알아보기 ", { link: "벽 패널 도매 및 혼적 컨테이너", href: "/wall-panels" }] },

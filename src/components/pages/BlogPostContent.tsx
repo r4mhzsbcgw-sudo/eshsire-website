@@ -267,8 +267,8 @@ function BlogInternalLinks({ post, locale }: { post: BlogPost; locale: Locale })
     ? post.internalLinks.map((href) => ({ href: href.replace(/^\/(en|zh|es)/, ""), label: href }))
     : [
         { href: "/spc-flooring", label: "SPC flooring specifications and OEM options" },
-        { href: "/about", label: "About Eshsire Group factory capability" },
-        { href: "/contact", label: "Contact Eshsire Group for samples and quotation" },
+        { href: "/about", label: "About ESHSIRE factory capability" },
+        { href: "/contact", label: "Contact ESHSIRE for samples and quotation" },
       ];
 
   return (
@@ -316,7 +316,7 @@ export function BlogPostContent({ post }: { post: BlogPost }) {
             {post.title}
           </h1>
           <p className="mt-4 text-sm text-industrial-mist">
-            {post.date} | {post.author ?? "Eshsire Group"} | {post.readMinutes} {dict.blog.readTimeUnit}
+            {post.date} | {post.author ?? "ESHSIRE"} | {post.readMinutes} {dict.blog.readTimeUnit}
           </p>
           {post.productCategory && (
             <span className="mt-4 inline-flex rounded border border-accent/30 bg-accent/10 px-3 py-1 text-xs font-semibold uppercase tracking-wide text-accent">

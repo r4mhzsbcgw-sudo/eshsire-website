@@ -6,9 +6,9 @@ export const es: Dictionary = {
   ...en,
   meta: {
     ...en.meta,
-    siteTitle: "Fabricante de Suelos SPC y Paneles Murales en China | OEM/ODM | Eshsire Group",
+    siteTitle: "Fabricante de Suelos SPC y Paneles Murales en China | OEM/ODM | ESHSIRE",
     siteDescription:
-      "Eshsire Group fabrica suelos SPC y paneles murales interiores para distribuidores, importadores y compradores de proyectos. OEM/ODM, inspección de calidad, seguimiento de producción, planificación de contenedores mixtos y soporte de exportación.",
+      "ESHSIRE fabrica suelos SPC y paneles murales interiores para distribuidores, importadores y compradores de proyectos. OEM/ODM, inspección de calidad, seguimiento de producción, planificación de contenedores mixtos y soporte de exportación.",
     pages: {
       ...en.meta.pages,
       home: "Inicio",
@@ -26,15 +26,15 @@ export const es: Dictionary = {
     },
     seoTitles: {
       ...en.meta.seoTitles,
-      spcFlooring: "Fabricante de Suelos SPC en China | OEM Mayorista | Eshsire Group",
-      wallPanels: "Proveedor de Paneles SPC China | Mármol UV | Eshsire Group",
-      factory: "Fábrica SPC Shandong 6000㎡ | Producción y QC | Eshsire Group",
-      oemService: "OEM ODM Suelos SPC | Embalaje Personalizado | Eshsire Group",
-      about: "Sobre Eshsire Group | 30 Años Fabricante SPC en China",
-      contact: "Contacto Eshsire Group | Catálogo y Cotización SPC | WhatsApp",
-      accessories: "Accesorios SPC | Zócalos y Perfiles | Eshsire Group",
-      faq: "FAQ Suelos SPC | OEM MOQ y Exportación | Eshsire Group",
-      certifications: "Certificaciones ISO CE SGS | Eshsire Group",
+      spcFlooring: "Fabricante de Suelos SPC en China | OEM Mayorista | ESHSIRE",
+      wallPanels: "Proveedor de Paneles SPC China | Mármol UV | ESHSIRE",
+      factory: "Fábrica SPC Shandong 6000㎡ | Producción y QC | ESHSIRE",
+      oemService: "OEM ODM Suelos SPC | Embalaje Personalizado | ESHSIRE",
+      about: "Sobre ESHSIRE | 30 Años Fabricante SPC en China",
+      contact: "Contacto ESHSIRE | Catálogo y Cotización SPC | WhatsApp",
+      accessories: "Accesorios SPC | Zócalos y Perfiles | ESHSIRE",
+      faq: "FAQ Suelos SPC | OEM MOQ y Exportación | ESHSIRE",
+      certifications: "Certificaciones ISO CE SGS | ESHSIRE",
     },
     headings: {
       ...en.meta.headings,
@@ -42,7 +42,7 @@ export const es: Dictionary = {
       wallPanels: "Paneles Murales SPC y Decorativos para Proyectos Globales",
       factory: "Nuestra Planta de Fabricación SPC",
       oemService: "Servicios de Fabricación OEM y ODM",
-      about: "Sobre Eshsire Group",
+      about: "Sobre ESHSIRE",
       contact: "Contáctenos para Catálogo y Cotización",
       accessories: "Accesorios para Suelos SPC y Paneles",
       faq: "Preguntas Frecuentes",
@@ -59,7 +59,7 @@ export const es: Dictionary = {
       oemService:
         "OEM/ODM personalizado de suelos SPC con marca privada, diseño de embalaje y branding. MOQ bajo para distribuidores globales.",
       about:
-        "Eshsire Group — 30 años fabricando suelos SPC y materiales decorativos en Shandong, China. Exportación a más de 30 países.",
+        "ESHSIRE — 30 años fabricando suelos SPC y materiales decorativos en Shandong, China. Exportación a más de 30 países.",
       contact:
         "Contacte a Jason para catálogo, muestras y cotización OEM de suelos SPC. WhatsApp +86 15313057097 — respuesta en 24 horas.",
       accessories:
@@ -118,14 +118,14 @@ export const es: Dictionary = {
     viewMore: "Ver más",
     title: "Nuestras ventajas",
     description:
-      "Eshsire Group opera una planta de 6000㎡ en Shandong con líneas profesionales de suelos SPC y paneles murales, equipos de QC dedicados y personal de exportación con experiencia para socios B2B globales.",
+      "ESHSIRE opera una planta de 6000㎡ en Shandong con líneas profesionales de suelos SPC y paneles murales, equipos de QC dedicados y personal de exportación con experiencia para socios B2B globales.",
     description2:
       "Nos enfocamos en calidad estable, flexibilidad OEM/ODM y entrega puntual a Europa, Oriente Medio, Sudeste Asiático y más.",
     playVideo: "Reproducir video corporativo",
   },
   whatsapp: {
     defaultMessage:
-      "Hola Eshsire Group, estoy interesado en suelos SPC / paneles murales. Por favor envíen catálogo y cotización.",
+      "Hola ESHSIRE, estoy interesado en suelos SPC / paneles murales. Por favor envíen catálogo y cotización.",
     inquiryHeader: "*Consulta desde el sitio web Eshsire*",
     name: "Nombre",
     company: "Empresa",
@@ -137,7 +137,7 @@ export const es: Dictionary = {
   home: {
     ...en.home,
     hero: {
-      label: "Eshsire Group · Shandong, China",
+      label: "ESHSIRE · Shandong, China",
       title: "Fabricante de Suelos SPC y Paneles Murales en China",
       subtitle:
         "30 años de experiencia en fabricación | OEM/ODM | Inspección de calidad | Carga mixta y soporte de exportación global",
@@ -202,7 +202,7 @@ export const es: Dictionary = {
     },
     why: {
       label: "Ventajas",
-      title: "Por qué elegir Eshsire Group",
+      title: "Por qué elegir ESHSIRE",
       items: [
         { title: "Calidad comercial", desc: "Calidad constante para proyectos a gran escala" },
         { title: "MOQ bajo y pedidos flexibles", desc: "Pedidos de prueba y mixtos, bajo riesgo de inventario" },

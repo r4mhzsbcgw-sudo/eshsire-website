@@ -5,7 +5,7 @@ type LinkSegment = string | { link: string; href: string };
 
 const internalLinksContent: Record<Locale, LinkSegment[]> = {
   en: [
-    "Eshsire Group is a ",
+    "ESHSIRE is a ",
     { link: "SPC flooring supplier", href: "/spc-flooring" },
     " and ",
     { link: "China flooring factory", href: "/factory" },
@@ -16,7 +16,7 @@ const internalLinksContent: Record<Locale, LinkSegment[]> = {
     " for container pricing and bulk orders.",
   ],
   zh: [
-    "Eshsire Group 是专业的 ",
+    "ESHSIRE 是专业的 ",
     { link: "SPC 地板供应商", href: "/spc-flooring" },
     " 与 ",
     { link: "中国地板工厂", href: "/factory" },
@@ -27,7 +27,7 @@ const internalLinksContent: Record<Locale, LinkSegment[]> = {
     " 获取整柜价格与大货批量价。",
   ],
   es: [
-    "Eshsire Group es ",
+    "ESHSIRE es ",
     { link: "proveedor de suelos SPC", href: "/spc-flooring" },
     " y ",
     { link: "fábrica de suelos en China", href: "/factory" },
@@ -38,7 +38,7 @@ const internalLinksContent: Record<Locale, LinkSegment[]> = {
     " para precios de contenedor y pedidos al por mayor.",
   ],
   ar: [
-    "Eshsire Group ",
+    "ESHSIRE ",
     { link: "مورد أرضيات SPC", href: "/spc-flooring" },
     " و",
     { link: "مصنع أرضيات في الصين", href: "/factory" },
@@ -49,7 +49,7 @@ const internalLinksContent: Record<Locale, LinkSegment[]> = {
     " لأسعار الحاويات والطلبات بالجملة.",
   ],
   de: [
-    "Eshsire Group ist ",
+    "ESHSIRE ist ",
     { link: "SPC-Boden Lieferant", href: "/spc-flooring" },
     " und ",
     { link: "Bodenfabrik in China", href: "/factory" },
@@ -60,7 +60,7 @@ const internalLinksContent: Record<Locale, LinkSegment[]> = {
     " für Containerpreise und Bulk-Bestellungen.",
   ],
   fr: [
-    "Eshsire Group est ",
+    "ESHSIRE est ",
     { link: "fournisseur de sols SPC", href: "/spc-flooring" },
     " et ",
     { link: "usine de sols en Chine", href: "/factory" },
@@ -71,7 +71,7 @@ const internalLinksContent: Record<Locale, LinkSegment[]> = {
     " pour prix conteneur et commandes en volume.",
   ],
   he: [
-    "Eshsire Group הוא ",
+    "ESHSIRE הוא ",
     { link: "ספק רצפות SPC", href: "/spc-flooring" },
     " ו",
     { link: "מפעל רצפות בסין", href: "/factory" },
@@ -82,7 +82,7 @@ const internalLinksContent: Record<Locale, LinkSegment[]> = {
     " למחירי מכולות והזמנות בכמות.",
   ],
   id: [
-    "Eshsire Group adalah ",
+    "ESHSIRE adalah ",
     { link: "pemasok lantai SPC", href: "/spc-flooring" },
     " dan ",
     { link: "pabrik lantai China", href: "/factory" },
@@ -93,7 +93,7 @@ const internalLinksContent: Record<Locale, LinkSegment[]> = {
     " untuk harga kontainer dan pesanan bulk.",
   ],
   it: [
-    "Eshsire Group è ",
+    "ESHSIRE è ",
     { link: "fornitore pavimenti SPC", href: "/spc-flooring" },
     " e ",
     { link: "fabbrica pavimenti in Cina", href: "/factory" },
@@ -104,7 +104,7 @@ const internalLinksContent: Record<Locale, LinkSegment[]> = {
     " per prezzi container e ordini all'ingrosso.",
   ],
   ja: [
-    "Eshsire Groupは ",
+    "ESHSIREは ",
     { link: "SPCフローリングサプライヤー", href: "/spc-flooring" },
     " 兼 ",
     { link: "中国フローリング工場", href: "/factory" },
@@ -115,7 +115,7 @@ const internalLinksContent: Record<Locale, LinkSegment[]> = {
     " でコンテナ価格・大口注文のお問い合わせ。",
   ],
   ko: [
-    "Eshsire Group은 ",
+    "ESHSIRE은 ",
     { link: "SPC 바닥재 공급업체", href: "/spc-flooring" },
     " 및 ",
     { link: "중국 바닥재 공장", href: "/factory" },
@@ -126,7 +126,7 @@ const internalLinksContent: Record<Locale, LinkSegment[]> = {
     "으로 컨테이너 가격 및 대량 주문 문의.",
   ],
   pt: [
-    "A Eshsire Group é ",
+    "A ESHSIRE é ",
     { link: "fornecedor de pavimentos SPC", href: "/spc-flooring" },
     " e ",
     { link: "fábrica de pavimentos na China", href: "/factory" },
@@ -137,7 +137,7 @@ const internalLinksContent: Record<Locale, LinkSegment[]> = {
     " para preços de contentor e encomendas em volume.",
   ],
   ru: [
-    "Eshsire Group — ",
+    "ESHSIRE — ",
     { link: "поставщик SPC напольных покрытий", href: "/spc-flooring" },
     " и ",
     { link: "фабрика напольных покрытий в Китае", href: "/factory" },
@@ -148,7 +148,7 @@ const internalLinksContent: Record<Locale, LinkSegment[]> = {
     " для цен на контейнер и оптовые заказы.",
   ],
   th: [
-    "Eshsire Group เป็น ",
+    "ESHSIRE เป็น ",
     { link: "ซัพพลายเออร์พื้น SPC", href: "/spc-flooring" },
     " และ ",
     { link: "โรงงานพื้นในจีน", href: "/factory" },
@@ -159,7 +159,7 @@ const internalLinksContent: Record<Locale, LinkSegment[]> = {
     " สำหรับราคาตู้คอนเทนเนอร์และออเดอร์จำนวนมาก",
   ],
   tr: [
-    "Eshsire Group bir ",
+    "ESHSIRE bir ",
     { link: "SPC zemin tedarikçisi", href: "/spc-flooring" },
     " ve ",
     { link: "Çin zemin fabrikasıdır", href: "/factory" },
@@ -170,7 +170,7 @@ const internalLinksContent: Record<Locale, LinkSegment[]> = {
     " — konteyner fiyatı ve toplu siparişler.",
   ],
   vi: [
-    "Eshsire Group là ",
+    "ESHSIRE là ",
     { link: "nhà cung cấp sàn SPC", href: "/spc-flooring" },
     " và ",
     { link: "nhà máy sàn tại Trung Quốc", href: "/factory" },
@@ -193,7 +193,7 @@ export type BlogProcurementLabels = {
 const procurementLabels: Record<Locale, BlogProcurementLabels> = {
   en: {
     title: "Factory Direct Pricing for Distributors & Contractors",
-    text: "Contact Eshsire Group for an SPC flooring quotation, OEM packaging support, daily production updates, and a weight-based container loading plan. Reply within 24 hours.",
+    text: "Contact ESHSIRE for an SPC flooring quotation, OEM packaging support, daily production updates, and a weight-based container loading plan. Reply within 24 hours.",
     requestPriceList: "Request Factory Price List",
     containerQuotation: "Get Container Quotation",
     bulkOrderPricing: "Get Bulk Order Pricing",

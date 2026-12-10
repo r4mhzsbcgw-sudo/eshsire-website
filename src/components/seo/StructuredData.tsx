@@ -180,42 +180,6 @@ export async function BreadcrumbJsonLd({ locale, path, currentName }: { locale: 
   );
 }
 
-export async function FaqJsonLd({ locale, path }: { locale: Locale; path: string }) {
-  const productFaqPaths = ["/spc-flooring", "/wall-panels", "/accessories"];
-  const isProductFaq = productFaqPaths.includes(path);
-  if (path !== "/faq" && !isProductFaq) return null;
-
-  const dict = await getDictionary(locale);
-  const items =
-    path === "/wall-panels"
-      ? dict.wallPanels.faq.items
-      : path === "/accessories"
-        ? dict.accessories.faq.items
-      : isProductFaq
-        ? dict.spcFlooring.faq.items
-        : dict.faq.items;
-  const schema = {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    inLanguage: htmlLangMap[locale],
-    mainEntity: items.map((item) => ({
-      "@type": "Question",
-      name: item.q,
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: item.a,
-      },
-    })),
-  };
-
-  return (
-    <script
-      type="application/ld+json"
-      dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
-    />
-  );
-}
-
 export function ApplicationBreadcrumbJsonLd({
   locale,
   application,
@@ -248,36 +212,6 @@ export function ApplicationBreadcrumbJsonLd({
         item: pageUrl(locale, path),
       },
     ],
-  };
-
-  return (
-    <script
-      type="application/ld+json"
-      dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
-    />
-  );
-}
-
-export function ApplicationFaqJsonLd({
-  locale,
-  application,
-}: {
-  locale: Locale;
-  application: ProjectApplication;
-}) {
-  const localized = localizeProjectApplication(application, locale);
-  const schema = {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    inLanguage: htmlLangMap[locale],
-    mainEntity: localized.faq.map((item) => ({
-      "@type": "Question",
-      name: item.q,
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: item.a,
-      },
-    })),
   };
 
   return (

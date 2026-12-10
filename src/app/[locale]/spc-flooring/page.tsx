@@ -6,7 +6,6 @@ import { SpcFlooringContent } from "@/components/pages/SpcFlooringContent";
 import {
   BreadcrumbJsonLd,
   CollectionPageJsonLd,
-  FaqJsonLd,
   ProductJsonLd,
 } from "@/components/seo/StructuredData";
 import { getDictionary } from "@/i18n/get-dictionary";
@@ -45,7 +44,6 @@ export default async function SpcFlooringPage({
   return (
     <>
       <BreadcrumbJsonLd locale={locale} path="/spc-flooring" />
-      <FaqJsonLd locale={locale} path="/spc-flooring" />
       {locale === "en" ? (
         <CollectionPageJsonLd
           locale={locale}

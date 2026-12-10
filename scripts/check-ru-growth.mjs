@@ -141,7 +141,7 @@ try {
   let receipt = page.waitForResponse((response) => response.url().endsWith("/api/ru-inquiries"));
   await submit.click();
   assert.equal((await receipt).status(), 503);
-  await page.getByRole("alert").waitFor();
+  await page.locator("#quote-form").getByRole("alert").waitFor();
   assert.equal(await field("email").inputValue(), "fixture@example.invalid");
   assert.equal(await leadCount(), 0);
   receipt = page.waitForResponse((response) => response.url().endsWith("/api/ru-inquiries"));

@@ -33,3 +33,18 @@
 | 可选 Metrica | `NEXT_PUBLIC_YANDEX_METRICA_ID` | 计数器按环境分开，仅俄语且明示同意后加载，关闭 Session Replay、自动链接跟踪和点击图。计数器侧也关闭自动目标；依据 [reachGoal](https://yandex.com/support/metrica/en/objects/reachgoal) 创建六个手动目标。 |
 
 Metrica 目标：`lead_submit_success`、`whatsapp_click`、`email_click`、`phone_click`、`catalog_download`、`product_page_view`。只有持久化成功的非测试首次回执发送 `lead_submit_success` 和 GA4 的 `generate_lead`。目录下载仅绑定真实、经确认的站内下载链接（`data-catalog-download`），没有把「申请目录」当下载。对这批站点还需 Jason 提供授权可公开目录和 Metrica 账号，不用第三方素材冒充产品。正式数据验证时须检查实际 Collector/GA4 DebugView 和 Metrica 目标，不以 UI 提示代替。
+
+## 实测记录：2026-12-10
+
+| 范围 | 结果 |
+| --- | --- |
+| 构建 | `npm run build` 通过，包括 TypeScript、Lint、30 篇俄语稿件和排期检查。英文库存仍有既有提示，未调整英文计划。 |
+| 本地 iPhone 13 模拟及桌面 1440×900 | LVT → 样品表单预填；SPC、批发、首页、LVT、询盘桌面检查无横向溢出。语言切换 LVT → 英文 SPC 产品页，不导向不存在的英文 LVT。手机主路径无 JS 页面异常。 |
+| 本地表单/API/测试接收端 | 模拟接收端 202 但未保存时显示失败，保留字段；重试后记录落盘 1 条、带 [TEST]、通知任务为本地测试标记；同 ID 重放未新增记录，honeypot 被拒绝；5 个来源字段贯穿首页、产品、表单。没有向真实邮箱发送邮件。 |
+| GA4 和 Metrica | 浏览器隔离测试：首次模拟正式保存回执 1 次 `generate_lead` / `lead_submit_success`；联系按钮、重复回执及 Preview 测试提交不触发转化。Metrica 无同意不加载，产品页浏览和邮件点击单独触发。未核实 GA4 或 Metrica 账户侧收件。 |
+| SEO | [本地完整清单](ru-growth-seo-inventory.md) 37 个俄语地图 URL 为 200，H1 唯一，自指 canonical，俄语 `lang`。LVT 仅声明俄语 alternates；Preview 主要页面、LVT sitemap 条目及 Webmaster 验证文件返回 200，Preview 带平台 noindex。 |
+| 日更保护 | Preview：首篇 `spc-5mm-price-comparison` 在 2026-12-02 08:59:59 MSK 为 404，且不在目录、sitemap 中。09:00:00 为 200，目录和 sitemap 同时有该链接。代码、稿件与原排期未修改。 |
+| Wordstat | 请求转至 Yandex 登录，未获授权搜索量，地区词表为待验证。 |
+| 未达到上线标准 | 销售实收和持久接收端生产验收、GA4/Metrica 实际后台收件、真实 LVT 型号参数/包装/照片/证书、授权俄语目录及可公开的生产视频。 |
+
+复跑浏览器与接收端集成：先本地构建，再运行 `node scripts/check-ru-growth.mjs`。可通过 `PLAYWRIGHT_MODULE` 指向已有 Playwright 安装。测试脚本拦截第三方标签请求，严禁使用真实个人数据。

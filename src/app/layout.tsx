@@ -1,22 +1,8 @@
-import { Inter, Noto_Sans_SC } from "next/font/google";
 import type { Metadata, Viewport } from "next";
 import { headers } from "next/headers";
 import { htmlLangMap, isLocale, isRtlLocale } from "@/i18n/locales";
 import { GoogleAnalytics } from "@/components/GoogleAnalytics";
 import "./globals.css";
-
-const inter = Inter({
-  subsets: ["latin"],
-  variable: "--font-inter",
-  display: "swap",
-});
-
-const notoSansSC = Noto_Sans_SC({
-  subsets: ["latin"],
-  weight: ["300", "400", "500", "600", "700"],
-  variable: "--font-noto",
-  display: "swap",
-});
 
 export const metadata: Metadata = {
   verification: {
@@ -40,7 +26,7 @@ export default function RootLayout({
 
   return (
     <html lang={lang} dir={dir} suppressHydrationWarning>
-      <body className={`${inter.variable} ${notoSansSC.variable} font-sans`}>
+      <body className="font-sans">
         {process.env.VERCEL_ENV !== "preview" && (
           localeHeader !== "ru" ? <GoogleAnalytics /> :
             process.env.RU_ANALYTICS_APPROVED === "1" ? <GoogleAnalytics russian /> : null

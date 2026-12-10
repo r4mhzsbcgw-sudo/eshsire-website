@@ -7,7 +7,6 @@ import { JsonLd } from "@/components/JsonLd";
 import { LocaleProvider } from "@/context/LocaleContext";
 import { getDictionary } from "@/i18n/get-dictionary";
 import {
-  cjkLocales,
   htmlLangMap,
   isIndexableLocale,
   isLocale,
@@ -58,15 +57,12 @@ export default async function LocaleLayout({
   const locale = localeParam as Locale;
   const dict = await getDictionary(locale);
   const rtl = isRtlLocale(locale);
-  const fontClass = cjkLocales.includes(locale)
-    ? "font-[family-name:var(--font-noto)]"
-    : "font-[family-name:var(--font-inter)]";
 
   return (
     <div
       lang={htmlLangMap[locale]}
       dir={rtl ? "rtl" : "ltr"}
-      className={fontClass + (rtl ? " text-right" : "")}
+      className={rtl ? "text-right" : undefined}
     >
       <JsonLd locale={locale} />
       <LocaleProvider locale={locale} dict={dict}>

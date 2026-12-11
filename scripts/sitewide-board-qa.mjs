@@ -94,6 +94,11 @@ try {
           assert.ok(data.organizations.some(org=>org.name==="ESHSIRE" && org.description===manufacturerDescription(locale)
             && org.email==="jason@eshsiregroup.com" && !org.telephone && !org.address),"visible and structured manufacturer identity diverged");
           if(name==="home") assert.equal(data.description,manufacturerDescription(locale),"home SEO description differs from shared copy");
+          if(locale==="it" && name==="home") {
+            assert.ok(await page.getByRole("link",{name:"Richiedi un preventivo",exact:true}).count(),"Italian quotation CTA missing");
+            assert.doesNotMatch(data.text,/\bRequest Quote\b/u,"English quotation fallback on Italian home");
+          }
+          if(locale==="it" && name==="contact") assert.doesNotMatch(data.text,/\bGet a Quote\b/iu,"English quotation fallback in Italian form");
           if(name==="lvt") {
             assert.ok(lvt.installations.every(({label})=>data.text.includes(label)));
             for(const values of [lvt.thicknesses,lvt.wearLayerExamples]) {

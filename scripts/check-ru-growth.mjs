@@ -62,8 +62,8 @@ const simulatedLiveEnvironment = {
   ...environment, VERCEL_ENV: "production",
   RU_INQUIRY_RECEIVER_URL: "https://receiver.example.invalid/qa", RU_INQUIRY_RECEIVER_TOKEN: token,
 };
-const lockedApp = start(lockedPort, { ...simulatedLiveEnvironment, RU_INQUIRY_RECEIVER_APPROVED: "", RU_ANALYTICS_APPROVED: "" });
-const simulatedApp = start(simulatedPort, { ...simulatedLiveEnvironment, RU_INQUIRY_RECEIVER_APPROVED: "1" });
+const lockedApp = start(lockedPort, { ...simulatedLiveEnvironment, RU_LEAD_ENTRY_APPROVED: "", RU_ANALYTICS_APPROVED: "" });
+const simulatedApp = start(simulatedPort, { ...simulatedLiveEnvironment, RU_LEAD_ENTRY_APPROVED: "1" });
 const lockedBase = "http://127.0.0.1:" + lockedPort;
 const simulatedBase = "http://127.0.0.1:" + simulatedPort;
 
@@ -126,7 +126,9 @@ try {
   assert.equal((await fetch(base + "/ru/projects/africa-distributor", { redirect: "manual" })).status, 308);
   await writeFile(join(output, "seo-inventory.json"), JSON.stringify(inventory, null, 2));
 
-  browser = await chromium.launch({ channel: process.env.RU_BROWSER_CHANNEL ?? "msedge" });
+  browser = await chromium.launch(process.env.BROWSER_EXECUTABLE
+    ? { executablePath: process.env.BROWSER_EXECUTABLE, args: ["--no-sandbox", "--disable-dev-shm-usage"] }
+    : { channel: process.env.RU_BROWSER_CHANNEL ?? "msedge" });
   const mobile = await browser.newContext(devices["iPhone 13"]);
   // Exercise gtag calls and the consent gate without affecting external statistics.
   await mobile.route(/^https:\/\//, (route) => route.fulfill({ body: "", contentType: "application/javascript" }));
@@ -137,20 +139,20 @@ try {
   assert.equal(await page.evaluate(() => typeof window.gtag), "undefined");
   await page.getByRole("button", { name: "Allow Google Analytics" }).click();
   await page.waitForFunction(() => typeof window.gtag === "function");
-  await page.getByRole("link", { name: /Русский/ }).click();
+  await page.getByRole("link", { name: "Сайт на русском" }).click();
   await page.waitForURL(lockedBase + "/ru");
   assert.equal(await page.evaluate(() => typeof window.gtag), "undefined", "Russian page inherited another locale's gtag");
   await page.goto(lockedBase + "/ru/contact");
-  await page.getByText("Форма временно недоступна.", { exact: false }).waitFor();
+  await page.getByText("Для запроса по этой позиции свяжитесь с отделом продаж.").waitFor();
   assert.equal(await page.locator("#quote-form form").count(), 0);
   assert.equal(await page.evaluate(() => typeof window.gtag + "/" + typeof window.ym), "undefined/undefined");
   const locked = await mobile.request.post(lockedBase + "/api/ru-inquiries", { data: {} });
   assert.equal(locked.status(), 503);
   assert.deepEqual(await locked.json(), { ok: false, code: "receiver_unavailable" });
   await page.goto(base + "/ru?utm_source=yandex&utm_medium=cpc&utm_campaign=spc_test&utm_content=variant_a&yclid=1234567890123456789");
-  await page.getByRole("link", { name: "Замковые покрытия SPC", exact: true }).click();
+  await page.locator('#product-range a[href="/ru/spc-flooring"]').click();
   await page.waitForURL("**/ru/spc-flooring");
-  await page.getByRole("link", { name: "Клеевая и самоклеящаяся LVT" }).click();
+  await page.getByRole("link", { name: "Сравнить с плиткой LVT" }).click();
   await page.waitForURL("**/ru/lvt-flooring");
   assert.equal(await page.locator("h1").count(), 1);
   const consent = page.getByRole("button", { name: "Разрешить Яндекс Метрику" });
@@ -181,7 +183,7 @@ try {
   if (metricaConfigured) {
     // Existing contact links plus a synthetic same-origin download hook, never a claimed real catalog.
     await page.evaluate(() => {
-      for (const href of ["tel:", "https://wa.me/"]) {
+      for (const href of ["https://wa.me/"]) {
         const anchor = [...document.querySelectorAll("aside a")].find(a => a.href.startsWith(href));
         if (!anchor) throw new Error("Missing contact link");
         anchor.addEventListener("click", event => event.preventDefault(), { once: true });
@@ -196,7 +198,7 @@ try {
       catalog.remove();
     });
     const names = await page.evaluate(() => window.ym.a.filter(call => call[1] === "reachGoal").map(call => call[2]));
-    for (const name of ["product_page_view", "email_click", "phone_click", "whatsapp_click", "catalog_download"]) assert.ok(names.includes(name), name);
+    for (const name of ["product_page_view", "email_click", "whatsapp_click", "catalog_download"]) assert.ok(names.includes(name), name);
     assert.equal(await leadCount(), 0);
   }
   for (const [name, value] of Object.entries({ name: "[TEST] Fixture", company: "Fixture LLC", country: "Тест", quantity: "250 м²", targetPort: "Тестовый город", email: "fixture@example.invalid" })) {
@@ -277,26 +279,13 @@ try {
   assert.equal(records.size, 2);
   await noJs.close();
 
-  // Isolated browser simulation of the live receipt, never sent to Google/Yandex.
-  await page.goto(simulatedBase + "/ru/contact?product=lvt-flooring&diagnostic=fixture%40example.invalid");
-  assert.equal(await page.evaluate(() => typeof window.gtag), "undefined");
-  await page.getByRole("button", { name: "Разрешить Google Analytics" }).click();
-  if (metricaConfigured) await page.getByRole("button", { name: "Разрешить Яндекс Метрику" }).click();
-  let firstReceipt = true;
-  await page.route("**/api/ru-inquiries", (route) => route.fulfill({ json: { ok: true, received: true, firstReceipt, test: false } }));
-  for (const expected of [1, 0]) {
-    await page.reload();
-    for (const [name, value] of Object.entries({ name: "[TEST] Fixture", company: "Fixture LLC", country: "Тест", quantity: "250 м²", targetPort: "Тестовый город", email: "fixture@example.invalid" })) await field(name).fill(value);
-    await field("acknowledged").check();
-    await page.waitForFunction(() => typeof window.gtag === "function");
-    await submit.click();
-    await page.getByText("Заявка принята.", { exact: false }).waitFor();
-    assert.equal(await leadCount(), expected);
-    const frames = await page.evaluate(() => JSON.stringify([window.dataLayer ?? [], window.ym?.a ?? []]));
-    assert.doesNotMatch(frames, /diagnostic|fixture@example|fixture%40|250 м²/);
-    if (metricaConfigured) assert.equal(await page.evaluate(() => (window.ym.a ?? []).filter((call) => call[2] === "lead_submit_success").length), expected);
-    firstReceipt = false;
-  }
+  // Production mode redirects procurement to the independent receiver after explicit approval.
+  await page.goto(simulatedBase + "/ru/contact?product=lvt-flooring");
+  assert.equal(await page.getByRole("link", { name: "Открыть защищённую форму" }).getAttribute("href"), "https://lead-api.eshsire.com/?product=lvt");
+  assert.equal(await page.locator("#quote-form form").count(), 0);
+  assert.equal((await mobile.request.post(simulatedBase + "/api/ru-inquiries", { data: {} })).status(), 503);
+  await page.goto(simulatedBase + "/ru/contact?product=carbon-crystal-wall-panels");
+  assert.equal(await page.getByRole("link", { name: "Открыть защищённую форму" }).count(), 0);
 
   const desktop = await browser.newPage({ viewport: { width: 1440, height: 900 } });
   await desktop.route("https://www.googletagmanager.com/**", (route) => route.fulfill({ body: "", contentType: "application/javascript" }));
@@ -308,7 +297,7 @@ try {
   await desktop.getByRole("combobox", { name: "Выбрать язык" }).selectOption("en");
   await desktop.waitForURL("**/en/lvt-flooring");
   assert.deepEqual(errors, []);
-  console.log(JSON.stringify({ indexedRussianRoutes: ruPaths.length, mobile: "iPhone 13", desktop: "1440×900", persistedTestRecords: records.size, liveReceiptSimulation: 1, duplicateOrContactClick: 0, metricaGoalSimulation: metricaConfigured, output }));
+  console.log(JSON.stringify({ indexedRussianRoutes: ruPaths.length, mobile: "iPhone 13", desktop: "1440×900", persistedTestRecords: records.size, approvedExternalIntakeLink: true, duplicateOrContactClick: 0, metricaGoalSimulation: metricaConfigured, output }));
 } finally {
   await browser?.close();
   app.kill();

@@ -44,6 +44,24 @@ export const products: readonly Product[] = [
     specs: [],
   },
   {
+    slug: "bamboo-fibre-wall-panels", path: "/products/bamboo-fibre-wall-panels",
+    name: ["Bamboo Fibre Wall Panels", "Стеновые панели из бамбукового волокна"],
+    description: ["Decorative bamboo-wood fibre wall panels for interior fit-outs and distribution.", "Декоративные панели из бамбуково-древесного волокна для отделки интерьеров и оптовых закупок."],
+    installation: ["Confirm usable width, edge profile and fixing method against the selected wall system.", "Подтвердите полезную ширину, профиль кромки и крепление для выбранной системы."],
+    use: ["Decorative interior walls and coordinated trims.", "Декоративная отделка стен и подбор доборных элементов."],
+    finish: ["Review physical samples for decor, seam appearance and sheen.", "Проверьте декор, блеск и вид шва по физическим образцам."],
+    specs: [],
+  },
+  {
+    slug: "carbon-crystal-wall-panels", path: "/products/carbon-crystal-wall-panels",
+    name: ["Carbon Crystal Wall Panels", "Стеновые панели Carbon Crystal"],
+    description: ["Decorative carbon crystal panels for interior project orders.", "Декоративные панели Carbon Crystal для интерьерных проектов."],
+    installation: ["Provide the substrate and layout. Confirm edge treatment and fixing method for the selected model.", "Укажите основание и раскладку. Подтвердите обработку кромок и крепление выбранной модели."],
+    use: ["Interior decorative wall finishes, subject to project requirements.", "Декоративная отделка внутренних стен с учётом требований проекта."],
+    finish: ["Check colour, texture and sheen against an approved sample.", "Сверьте цвет, текстуру и блеск с утверждённым образцом."],
+    specs: [],
+  },
+  {
     slug: "spc-wall-panels", path: "/products/spc-wall-panels",
     name: ["SPC Wall Panels", "Стеновые панели SPC"],
     description: ["Decorative rigid SPC panels specified for walls.", "Жёсткие декоративные панели SPC для стен."],
@@ -79,7 +97,7 @@ export const products: readonly Product[] = [
     installation: ["Peel the liner and place the tile on a suitable prepared substrate. Confirm the primer and installation instructions for the SKU.", "Снимите защитную плёнку и уложите плитку на подходящее подготовленное основание. Уточните требования к грунтовке по инструкции артикула."],
     use: ["Interior renovation where the product instructions approve the substrate and intended use.", "Ремонт помещений при соответствии основания и условий эксплуатации инструкции изделия."],
     finish: ["Confirm the top surface and adhesive backing on the exact sample.", "Проверьте поверхность и клеевой слой на образце выбранной модели."],
-    specs: [[["Series thickness range", "Толщина в линейке"], "5 / 6 mm"], [["Maximum series format", "Максимальный формат серии"], "914.4 × 914.4 mm"]],
+    specs: [],
   },
   {
     slug: "accessories", path: "/accessories",

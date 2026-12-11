@@ -4,7 +4,7 @@ import { getDictionary } from "@/i18n/get-dictionary";
 import { isLocale, type Locale } from "@/i18n/locales";
 import { BreadcrumbJsonLd, WebPageJsonLd } from "@/components/seo/StructuredData";
 import { buildPageMetadata } from "@/lib/seo";
-import { getBlogPosts, hasNativeBlogPost } from "@/content/blog";
+import { getBlogPosts, isPublishedBlogLocale } from "@/content/blog";
 
 export const dynamic = "force-dynamic";
 
@@ -44,7 +44,7 @@ export default async function BlogListPage({
         description={dict.meta.pageDesc.blog}
       />
       <BreadcrumbJsonLd locale={locale} path="/blog" />
-      <BlogListContent posts={getBlogPosts(locale).filter((post) => hasNativeBlogPost(locale, post.slug)).map((post) => ({
+      <BlogListContent posts={getBlogPosts(locale).filter((post) => isPublishedBlogLocale(locale, post.slug)).map((post) => ({
         slug: post.slug,
         title: post.title,
         description: post.description,

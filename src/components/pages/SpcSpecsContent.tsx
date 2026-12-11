@@ -10,12 +10,14 @@ import { RelatedLinks } from "@/components/ui/RelatedLinks";
 import { useLocale } from "@/context/LocaleContext";
 import { localizedPath } from "@/i18n/navigation";
 import { spcFlooringImages } from "@/lib/images";
-import { products } from "@/content/product-specifications";
 
 const ENGLISH_SPEC_ROWS = [
-  ...products.find(({ slug }) => slug === "spc-flooring")!.specs.map(([label, value]) => ({ label: label[0], value })),
+  { label: "Thickness", value: "Confirm total and core thickness on the selected model’s specification" },
+  { label: "Wear layer", value: "Confirm the wear layer on the specification and match it to the intended use" },
+  { label: "Plank format", value: "Confirm length, width and tolerances on the selected model’s specification" },
   { label: "Surface", value: "Wood grain, stone look, EIR optional" },
-  { label: "Application", value: "Residential, distributor stock, commercial projects" },
+  { label: "Backing", value: "IXPE optional" },
+  { label: "Application", value: "Assess the model for the intended residential or commercial project" },
   { label: "Packaging", value: "Cartons and pallets" },
   { label: "OEM", value: "Private label carton support" },
 ];
@@ -27,11 +29,11 @@ const ENGLISH_SPECS_FAQ = {
   items: [
     {
       q: "What SPC flooring thickness is most common for wholesale orders?",
-      a: "4mm and 5mm are commonly used for wholesale and distributor orders. 6mm is often used for higher-value or commercial projects.",
+      a: "Compare the core and total thickness separately, then confirm the model and the requirements for your project.",
     },
     {
       q: "What wear layer should importers choose?",
-      a: "0.2mm is suitable for price-sensitive residential markets, 0.3mm is a balanced option for distributors, and 0.5mm is better for commercial or heavier-traffic areas.",
+      a: "Check the model documentation against the intended traffic and maintenance conditions rather than choosing by thickness alone.",
     },
     {
       q: "Can SPC flooring be supplied with IXPE padding?",
@@ -48,12 +50,7 @@ export function SpcSpecsContent() {
   const { locale, dict } = useLocale();
   const s = dict.spcSpecs;
   const isEnglish = locale === "en";
-  const rows = isEnglish ? ENGLISH_SPEC_ROWS : locale === "ru" || locale === "zh"
-    ? products.find(({ slug }) => slug === "spc-flooring")!.specs.map(([label, value], i) => ({
-        label: locale === "ru" ? label[1] : ["厚度", "耐磨层", "IXPE 静音垫", "常见规格", "锁扣选项"][i],
-        value,
-      }))
-    : s.rows;
+  const rows = isEnglish ? ENGLISH_SPEC_ROWS : s.rows;
 
   return (
     <>

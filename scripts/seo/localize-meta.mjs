@@ -185,7 +185,7 @@ const TITLE_TEMPLATES = {
     fr: (s) => `${s}: marge distributeur et approvisionnement SPC rentable depuis la Chine`,
     ar: (s) => `${s}: 賴丕賲卮 丕賱賲賵夭毓 賵鬲賵乇賷丿 SPC 亘鬲賰賱賮丞 賮毓丕賱丞 賲賳 丕賱氐賷賳`,
     ru: (s) => `${s}: 屑邪褉卸邪 写懈褋褌褉懈斜褜褞褌芯褉邪 懈 褝褎褎械泻褌懈胁薪褘械 蟹邪泻褍锌泻懈 SPC 懈蟹 袣懈褌邪褟`,
-    it: (s) => `${s}: margine distributore e approvvigionamento SPC efficiente dalla Cina`,
+    it: (s) => `${s}: margini dei distributori e approvvigionamento efficiente di SPC dalla Cina`,
     pt: (s) => `${s}: margem do distribuidor e sourcing SPC eficiente da China`,
     ja: (s) => `${s}锛氥儑銈ｃ偣銉堛儶銉撱儱銉笺偪銉煎埄鐩娿仺涓浗SPC瑾块仈銈炽偣銉堟渶閬╁寲`,
     ko: (s) => `${s}: 鞙犿喌鞐呾泊 毵堨瓿?欷戧淡 SPC 臁半嫭 牍勳毄 須湪`,
@@ -257,7 +257,7 @@ const TITLE_TEMPLATES = {
     fr: (s) => `${s}: risques d'achat lors de l'import de sols SPC de Chine`,
     ar: (s) => `${s}: 賲禺丕胤乇 丕賱卮乇丕亍 毓賳丿 丕爻鬲賷乇丕丿 SPC 賲賳 丕賱氐賷賳`,
     ru: (s) => `${s}: 褉懈褋泻懈 蟹邪泻褍锌芯泻 锌褉懈 懈屑锌芯褉褌械 SPC 懈蟹 袣懈褌邪褟`,
-    it: (s) => `${s}: rischi di approvvigionamento importando SPC dalla Cina`,
+    it: (s) => `${s}: come ridurre i rischi nell’approvvigionamento di SPC dalla Cina`,
     pt: (s) => `${s}: riscos de compras ao importar SPC da China`,
     ja: (s) => `${s}锛氫腑鍥姐亱銈塖PC搴婃潗銈掕几鍏ャ仚銈嬮殯銇閬斻儶銈广偗`,
     ko: (s) => `${s}: 欷戧淡 SPC 靾橃瀰 鞁?臁半嫭 毽姢韥琡,
@@ -347,7 +347,7 @@ const TITLE_TEMPLATES = {
     fr: (s) => `${s}: tarification usine et approvisionnement SPC direct depuis la Chine`,
     ar: (s) => `${s}: 鬲爻毓賷乇 毓賱賶 賲爻鬲賵賶 丕賱賲氐賳毓 賵鬲賵乇賷丿 SPC 賲亘丕卮乇 賲賳 丕賱氐賷賳`,
     ru: (s) => `${s}: 褑械薪褘 褍褉芯胁薪褟 褎邪斜褉懈泻懈 懈 锌褉褟屑褘械 锌芯褋褌邪胁泻懈 SPC 懈蟹 袣懈褌邪褟`,
-    it: (s) => `${s}: prezzi di fabbrica e fornitura diretta SPC dalla Cina`,
+    it: (s) => `${s}: prezzi di fabbrica e fornitura diretta di SPC dalla Cina`,
     pt: (s) => `${s}: pre莽o n铆vel f谩brica e fornecimento direto SPC da China`,
     ja: (s) => `${s}锛氫腑鍥絊PC宸ュ牬鐩翠緵銇ㄥ伐鍫淬儸銉欍儷渚℃牸`,
     ko: (s) => `${s}: 欷戧淡 SPC 瓿奠灔 歆侁车旮?氚?瓿奠灔 靾橃 臧€瓴ー,
@@ -375,7 +375,7 @@ const DESC_TEMPLATES = {
   ru: (t, pk) =>
     `${t}. B2B-褉褍泻芯胁芯写褋褌胁芯 写谢褟 写懈褋褌褉懈斜褜褞褌芯褉芯胁: ${pk}, 褑械薪褘 褎邪斜褉懈泻懈, 芯锌褌懈屑懈蟹邪褑懈褟 泻芯薪褌械泄薪械褉芯胁 懈 泻芯薪褌褉芯谢褜 褑械锌芯褔泻懈 锌芯褋褌邪胁芯泻 懈蟹 袣懈褌邪褟.`,
   it: (t, pk) =>
-    `${t}. Guida B2B per distributori: ${pk}, prezzi di fabbrica, ottimizzazione container e controllo supply chain dalla Cina.`,
+    `${t}. Guida B2B per distributori: ${pk}, prezzi di fabbrica, ottimizzazione dei carichi e controllo della filiera per gli acquisti in Cina.`,
   pt: (t, pk) =>
     `${t}. Guia B2B para distribuidores: ${pk}, pre莽o de f谩brica, otimiza莽茫o de contentor e controlo de cadeia de abastecimento da China.`,
   ja: (t, pk) =>

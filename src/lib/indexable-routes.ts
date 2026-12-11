@@ -1,13 +1,12 @@
-import { indexableLocales } from "@/i18n/locales";
+import { indexableLocales, type Locale } from "@/i18n/locales";
 import { productDetailRoutes } from "@/content/product-specifications";
 
 // Register a route only after its localized body and metadata are ready.
-export const indexableRoutes = [
+const publicRoutes = [
   "",
   "/spc-flooring",
   "/spc-flooring/specs",
   "/wall-panels",
-  "/lvt-flooring",
   "/accessories",
   "/factory",
   "/oem-service",
@@ -27,6 +26,13 @@ export const indexableRoutes = [
   "/applications/office-retail-flooring-supply",
   "/applications/easy-maintenance-public-spaces",
   "/applications/interior-wall-panel-solutions",
-  "/blog",
-  ...productDetailRoutes.filter(({ image, specs }) => image && specs.length > 0).map(({ path }) => path),
-].map((path) => ({ path, locales: indexableLocales }));
+];
+const launchLocales: readonly Locale[] = ["en", "ru"];
+
+export const indexableRoutes = [
+  ...publicRoutes.map(path => ({ path, locales: indexableLocales })),
+  { path: "/blog", locales: ["en", "ru", "es", "zh"] as readonly Locale[] },
+  { path: "/lvt-flooring", locales: launchLocales },
+  ...productDetailRoutes.filter(({ image, specs }) => image && specs.length > 0)
+    .map(({ path }) => ({ path, locales: launchLocales })),
+];

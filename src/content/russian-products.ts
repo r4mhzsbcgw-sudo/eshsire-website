@@ -52,7 +52,7 @@ export const russianPages: Record<string, RussianPage> = {
     links: [["/ru/spc-flooring/specs", "Технические характеристики SPC"], ...b2bLinks, ["/ru/lvt-flooring", "Клеевая и самоклеящаяся LVT"]],
   },
   "/lvt-flooring": {
-    title: "Клеевая и самоклеящаяся плитка LVT оптом | ESHSIRE",
+    title: "Плитка LVT оптом: четыре способа укладки | ESHSIRE",
     heading: "Плитка LVT для оптовой закупки: клеевая и самоклеящаяся",
     description: "Подберите LVT для оптовой закупки у ESHSIRE. Сравните укладку на отдельный клей и с готовым клеевым слоем. Запросите образцы и спецификацию.",
     product: "lvt-flooring",

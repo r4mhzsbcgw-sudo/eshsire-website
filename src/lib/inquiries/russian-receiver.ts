@@ -2,10 +2,10 @@ import "server-only";
 
 export function russianReceiver() {
   const test = process.env.VERCEL_ENV !== "production";
-  // Production configuration by itself is not evidence of data-flow approval.
-  if (!test && process.env.RU_INQUIRY_RECEIVER_APPROVED !== "1") return null;
-  const target = (test ? process.env.RU_TEST_INQUIRY_RECEIVER_URL : process.env.RU_INQUIRY_RECEIVER_URL)?.trim();
-  const token = (test ? process.env.RU_TEST_INQUIRY_RECEIVER_TOKEN : process.env.RU_INQUIRY_RECEIVER_TOKEN)?.trim();
+  // Live Russian enquiries use the separately hosted, approved intake.
+  if (!test) return null;
+  const target = process.env.RU_TEST_INQUIRY_RECEIVER_URL?.trim();
+  const token = process.env.RU_TEST_INQUIRY_RECEIVER_TOKEN?.trim();
   if (!target || !token) return null;
   try {
     const endpoint = new URL(target);

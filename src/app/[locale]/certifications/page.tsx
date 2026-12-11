@@ -1,5 +1,6 @@
+import { ManufacturerResources } from "@/components/brand/ManufacturerResources";
 import type { Metadata } from "next";
-import { RussianEditorial, russianMetadata } from "@/components/pages/RussianEditorial";
+import { russianMetadata } from "@/components/pages/RussianEditorial";
 import { russianPages } from "@/content/russian-products";
 import { CertificationsContent } from "@/components/pages/CertificationsContent";
 import { getDictionary } from "@/i18n/get-dictionary";
@@ -32,7 +33,6 @@ export default async function CertificationsPage({
   const { locale: localeParam } = params;
   if (!isLocale(localeParam)) return null;
   const locale = localeParam as Locale;
-  if (locale === "ru") return <RussianEditorial path="/certifications" page={russianPages["/certifications"]} />;
   const dict = await getDictionary(locale);
 
   return (
@@ -44,7 +44,7 @@ export default async function CertificationsPage({
         description={dict.meta.pageDesc.certifications}
       />
       <BreadcrumbJsonLd locale={locale} path="/certifications" />
-      <CertificationsContent />
+      {locale === "en" || locale === "ru" ? <ManufacturerResources locale={locale} path="/certifications" /> : <CertificationsContent />}
     </>
   );
 }

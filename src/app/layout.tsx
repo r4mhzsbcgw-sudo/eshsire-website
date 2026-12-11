@@ -4,6 +4,7 @@ import { htmlLangMap, isLocale, isRtlLocale } from "@/i18n/locales";
 import { GoogleAnalytics } from "@/components/GoogleAnalytics";
 import { deploymentRobots } from "@/lib/robots";
 import "./globals.css";
+import "./brand.css";
 
 export const metadata: Metadata = {
   robots: deploymentRobots(),

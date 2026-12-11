@@ -68,8 +68,8 @@ export default async function LocaleLayout({
       <JsonLd locale={locale} />
       <LocaleProvider locale={locale} dict={dict}>
         <Header />
-        <main>{children}</main>
-        <Footer />
+        <main id="main-content">{children}</main>
+        <Footer locale={locale} />
         {locale === "ru" && <RussianAnalytics approved={process.env.RU_ANALYTICS_APPROVED === "1" && process.env.VERCEL_ENV !== "preview"} />}
         <WhatsAppFloat />
       </LocaleProvider>

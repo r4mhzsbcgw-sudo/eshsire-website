@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import { ProductDetails } from "@/components/pages/ProductDetails";
 import { products } from "@/content/product-specifications";
-import Link from "next/link";
-import { RussianEditorial, russianMetadata } from "@/components/pages/RussianEditorial";
+
+import { russianMetadata } from "@/components/pages/RussianEditorial";
 import { russianPages } from "@/content/russian-products";
 import { SpcFlooringContent } from "@/components/pages/SpcFlooringContent";
 import {
@@ -41,18 +41,17 @@ export default async function SpcFlooringPage({
   if (!isLocale(localeParam)) return null;
   const locale = localeParam as Locale;
   const product = products.find(({ slug }) => slug === "spc-flooring")!;
-  if (locale === "ru") return <><RussianEditorial path="/spc-flooring" page={russianPages["/spc-flooring"]} /><ProductDetails product={product} locale="ru" /></>;
   const dict = await getDictionary(locale);
 
   return (
     <>
       <BreadcrumbJsonLd locale={locale} path="/spc-flooring" />
-      {locale === "en" ? (
+      {(locale === "en" || locale === "ru") ? (
         <CollectionPageJsonLd
           locale={locale}
           path="/spc-flooring"
-          name="SPC Flooring Manufacturer in China"
-          description="Eshsire supplies SPC flooring for importers, distributors and project buyers."
+          name={locale === "ru" ? russianPages["/spc-flooring"].title : "SPC Flooring Manufacturer in China"}
+          description={locale === "ru" ? russianPages["/spc-flooring"].description : "ESHSIRE supplies SPC flooring for importers, distributors and project buyers."}
           items={[
             "4mm SPC Flooring",
             "5mm SPC Flooring",
@@ -71,9 +70,7 @@ export default async function SpcFlooringPage({
           category="SPC flooring"
         />
       )}
-      <SpcFlooringContent />
-      {locale === "en" && <ProductDetails product={product} locale="en" />}
-      {locale === "en" && <p className="section-padding text-center">Need a bonded floor instead? <Link href="/en/lvt-flooring" className="text-accent">Compare dryback and self-adhesive LVT</Link>.</p>}
+      {locale === "en" || locale === "ru" ? <ProductDetails product={product} locale={locale} standalone /> : <SpcFlooringContent />}
     </>
   );
 }

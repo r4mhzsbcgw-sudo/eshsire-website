@@ -30,16 +30,16 @@ export function buildAlternates(locale: Locale, path: string, availableLocales: 
 }
 
 export const PAGE_OG_IMAGES: Record<string, string> = {
-  "": "/images/home/hero-banner.jpg",
+  "": "/images/products/spc/featured.jpg",
   "/spc-flooring": "/images/products/spc/featured.jpg",
   "/wall-panels": "/images/products/wall-panels/hero.jpg",
   "/accessories": "/images/home/accessories.jpg",
   "/factory": "/images/home/factory/01-production.jpg",
-  "/oem-service": "/images/home/factory/05-oem.jpg",
-  "/about": "/images/home/factory/06-export.jpg",
+  "/oem-service": "/images/about/gallery/05.jpg",
+  "/about": "/images/home/factory/01-production.jpg",
   "/contact": "/images/home/spc-flooring.jpg",
-  "/faq": "/images/home/factory/02-quality.jpg",
-  "/certifications": "/images/home/factory/02-quality.jpg",
+  "/faq": "/images/home/quality/02.jpg",
+  "/certifications": "/images/home/quality/02.jpg",
   "/blog": "/images/blog/choose-supplier/01.jpg",
   "/spc-flooring/specs": "/images/products/spc/featured.jpg",
 };

@@ -3,7 +3,7 @@ import { notFound, permanentRedirect } from "next/navigation";
 import { BlogPostContent } from "@/components/pages/BlogPostContent";
 import { ArticleJsonLd, BreadcrumbJsonLd } from "@/components/seo/StructuredData";
 import { cache } from "react";
-import { blogArticleLocales, getBlogPost, hasNativeBlogPost } from "@/content/blog";
+import { blogArticleLocales, getBlogPost, hasNativeBlogPost, isPublishedBlogLocale } from "@/content/blog";
 import { isLocale } from "@/i18n/locales";
 import { buildBlogMetaDescription, buildBlogMetaTitle } from "@/lib/blog-seo";
 import { buildPageMetadata } from "@/lib/seo";
@@ -26,7 +26,7 @@ export async function generateMetadata({
     locale,
     contentLocale,
     availableLocales: locale === "ru" ? ["ru"] : blogArticleLocales.filter((sibling) =>
-      sibling !== "ru" && hasNativeBlogPost(sibling, slug) && getPostForRequest(slug, sibling)
+      sibling !== "ru" && isPublishedBlogLocale(sibling, slug) && getPostForRequest(slug, sibling)
     ),
     path: `/blog/${slug}`,
     title: locale === "ru" ? (post.metaTitle ?? post.title) : buildBlogMetaTitle(post),

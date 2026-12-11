@@ -1,3 +1,4 @@
+import { withCurrentBrand } from "@/lib/public-brand";
 import type { Locale } from "./locales";
 import { en } from "./dictionaries/en";
 import { zh } from "./dictionaries/zh";
@@ -36,8 +37,10 @@ const dictionaries: Record<Locale, Dictionary> = {
   vi: getBuilt("vi"),
 };
 
+const publicDictionaries: Partial<Record<Locale, Dictionary>> = {};
+
 export function getDictionarySync(locale: Locale): Dictionary {
-  return dictionaries[locale];
+  return (publicDictionaries[locale] ??= withCurrentBrand(dictionaries[locale]));
 }
 
 export async function getDictionary(locale: Locale): Promise<Dictionary> {

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
 import { unstable_noStore as noStore } from "next/cache";
-import Link from "next/link";
+import { Action, Masthead } from "@/components/brand/Editorial";
 import { RussianInquiryForm } from "@/components/forms/RussianInquiryForm";
 import { russianReceiver } from "@/lib/inquiries/russian-receiver";
 import { getWhatsAppUrl, siteConfig } from "@/lib/config";
@@ -31,40 +31,45 @@ export async function generateMetadata({
 }
 
 export default async function ContactPage({
-  params,
+  params, searchParams,
 }: {
   params: { locale: string };
+  searchParams?: { product?: string };
 }) {
   const { locale: localeParam } = params;
   if (!isLocale(localeParam)) return null;
   const locale = localeParam as Locale;
   if (locale === "ru") {
     noStore();
-    return (
-    <article className="section-padding pt-32 sm:pt-36">
+    const preview = process.env.VERCEL_ENV !== "production";
+    const isolatedForm = preview && Boolean(russianReceiver());
+    const product = searchParams?.product;
+    const liveCategory = product === "lvt-flooring" || product?.endsWith("-lvt") ? "lvt"
+      : !product || product === "spc-flooring" ? "spc" : null;
+    const liveForm = !preview && process.env.RU_LEAD_ENTRY_APPROVED === "1" && liveCategory
+      ? `https://lead-api.eshsire.com/?product=${liveCategory}` : null;
+    return <div className="brand-surface">
       <WebPageJsonLd locale="ru" path="/contact" name={ruContactTitle} description={ruContactDescription} />
       <BreadcrumbJsonLd locale="ru" path="/contact" />
-      <div className="mx-auto max-w-6xl">
-        <nav aria-label="Путь к странице" className="mb-4 text-sm"><Link href="/ru" className="text-accent">Главная</Link> / Контакты</nav>
-        <h1 className="text-3xl font-bold md:text-5xl">Каталог, образцы и оптовый расчёт</h1>
-        <p className="mt-4 max-w-2xl text-industrial-light">{ruContactDescription}</p>
-        <div className="mt-8 grid gap-6 lg:grid-cols-[2fr_1fr]">
-          <Suspense fallback={<div id="quote-form" className="glass-card scroll-mt-32 p-5">Загрузка формы…</div>}>
-            <RussianInquiryForm preview={process.env.VERCEL_ENV !== "production"} available={Boolean(russianReceiver())} />
-          </Suspense>
-          <aside className="glass-card h-fit p-5">
-            <h2 className="text-xl font-bold">Отдел продаж ESHSIRE</h2>
-            <ul className="mt-4 space-y-4 break-words text-accent">
-              <li><a href={`mailto:${siteConfig.email}`}>{siteConfig.email}</a></li>
-              <li><a href={getWhatsAppUrl("ru")} target="_blank" rel="noopener noreferrer">Написать в WhatsApp</a></li>
-              <li><a href={`tel:${siteConfig.phone.replace(/\s/g, "")}`}>{siteConfig.phone}</a></li>
-            </ul>
-            <p className="mt-4 text-sm text-industrial-light">Параметры, минимальный объём и сроки подтверждаем по выбранной позиции.</p>
-          </aside>
+      <Masthead label="ESHSIRE" title="Каталог, образцы и оптовый расчёт" description={ruContactDescription} />
+      <section className="brand-wrap brand-section brand-contact">
+        <aside className="brand-contact__sidebar">
+          <h2>Отдел продаж ESHSIRE</h2>
+          <p>Параметры, минимальный объём и сроки подтверждаем по выбранной позиции.</p>
+          <a href={`mailto:${siteConfig.email}`} className="brand-text-link">{siteConfig.email}</a>
+          <div className="brand-actions"><Action href={getWhatsAppUrl("ru")} secondary external>WhatsApp</Action></div>
+        </aside>
+        <div>
+          {isolatedForm ? <Suspense fallback={<p id="quote-form">Загрузка формы…</p>}>
+            <RussianInquiryForm preview available />
+          </Suspense> : <section id="quote-form" className="brand-form">
+            <h2>Получить коммерческое предложение</h2>
+            {liveForm ? <div className="brand-actions"><Action href={liveForm} external>Открыть защищённую форму</Action></div>
+              : <p className="mt-3">Для запроса по этой позиции свяжитесь с отделом продаж.</p>}
+          </section>}
         </div>
-      </div>
-    </article>
-    );
+      </section>
+    </div>;
   }
   const dict = await getDictionary(locale);
 

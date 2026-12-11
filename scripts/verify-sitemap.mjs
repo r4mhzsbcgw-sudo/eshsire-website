@@ -59,7 +59,9 @@ async function verifyPage(path) {
       .map(([, json]) => JSON.parse(json));
     const article = schema.find((item) => item["@type"] === "Article");
     const locale = path.split("/")[1];
-    if (article?.mainEntityOfPage !== site + path || article.inLanguage !== (locale === "zh" ? "zh-CN" : locale)) {
+    const articleTag = html.match(/<article\b[^>]*>/i)?.[0] ?? "";
+    const declaredLanguage = attribute(articleTag, "lang") ?? (locale === "zh" ? "zh-CN" : locale);
+    if (article?.mainEntityOfPage !== site + path || article.inLanguage !== declaredLanguage) {
       return "incorrect Article URL or language";
     }
     if (!article.headline || !article.image || !article.datePublished) return "incomplete Article schema";
@@ -80,7 +82,7 @@ async function main() {
     const url = new URL(loc.trim());
     if (url.origin !== site || url.search || url.hash) failures.push(`Invalid sitemap URL: ${loc}`);
     if (paths.has(url.pathname)) failures.push(`Duplicate sitemap URL: ${loc}`);
-    if (!/^\/(en|ru)(?:\/|$)|^\/(es|zh)\/blog\/[^/]+$/.test(url.pathname)) failures.push(`Unreviewed locale in sitemap: ${loc}`);
+    if (!/^\/(en|ru|es|zh|fr|ar)(?:\/|$)/.test(url.pathname)) failures.push(`Unexpected locale in sitemap: ${loc}`);
     if (/\/cases(?:\/|-image-)|\/applications\/mixed-container-spc-wall-panels$/.test(url.pathname)) {
       failures.push(`Non-indexable route in sitemap: ${loc}`);
     }
@@ -146,7 +148,7 @@ async function main() {
     const locale = path.split("/")[1];
     const suffix = path.slice(locale.length + 1);
     const article = suffix.startsWith("/blog/");
-    const group = article && locale !== "ru" ? ["en", "es", "zh"] : article ? ["ru"] : ["en", "ru"];
+    const group = article && locale !== "ru" ? ["en", "es", "zh"] : article ? ["ru"] : ["en", "ru", "es", "zh", "fr", "ar"];
     const siblings = group.filter((lang) => paths.has(`/${lang}${suffix}`));
     if (siblings.length < 2) {
       if (alternates.size) failures.push(`${path}: unexpected alternate for standalone route`);
@@ -169,7 +171,7 @@ async function main() {
     }
   }
 
-  for (const locale of ["es", "pt"]) {
+  for (const locale of ["pt", "de"]) {
     for (const suffix of ["", "/blog", "/blog/what-is-spc-flooring-commercial-projects"]) {
       const path = `/${locale}${suffix}`;
       const html = await readPath(path);

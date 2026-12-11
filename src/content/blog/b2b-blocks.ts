@@ -5,7 +5,7 @@ type LinkSegment = string | { link: string; href: string };
 
 const internalLinksContent: Record<Locale, LinkSegment[]> = {
   en: [
-    "ESHSIRE is a ",
+    "Eshsire Group is a ",
     { link: "SPC flooring supplier", href: "/spc-flooring" },
     " and ",
     { link: "China flooring factory", href: "/factory" },
@@ -16,7 +16,7 @@ const internalLinksContent: Record<Locale, LinkSegment[]> = {
     " for container pricing and bulk orders.",
   ],
   zh: [
-    "ESHSIRE 是专业的 ",
+    "Eshsire Group 是专业的 ",
     { link: "SPC 地板供应商", href: "/spc-flooring" },
     " 与 ",
     { link: "中国地板工厂", href: "/factory" },
@@ -27,7 +27,7 @@ const internalLinksContent: Record<Locale, LinkSegment[]> = {
     " 获取整柜价格与大货批量价。",
   ],
   es: [
-    "ESHSIRE es ",
+    "Eshsire Group es ",
     { link: "proveedor de suelos SPC", href: "/spc-flooring" },
     " y ",
     { link: "fábrica de suelos en China", href: "/factory" },
@@ -38,7 +38,7 @@ const internalLinksContent: Record<Locale, LinkSegment[]> = {
     " para precios de contenedor y pedidos al por mayor.",
   ],
   ar: [
-    "ESHSIRE ",
+    "Eshsire Group ",
     { link: "مورد أرضيات SPC", href: "/spc-flooring" },
     " و",
     { link: "مصنع أرضيات في الصين", href: "/factory" },
@@ -49,7 +49,7 @@ const internalLinksContent: Record<Locale, LinkSegment[]> = {
     " لأسعار الحاويات والطلبات بالجملة.",
   ],
   de: [
-    "ESHSIRE ist ",
+    "Eshsire Group ist ",
     { link: "SPC-Boden Lieferant", href: "/spc-flooring" },
     " und ",
     { link: "Bodenfabrik in China", href: "/factory" },
@@ -60,7 +60,7 @@ const internalLinksContent: Record<Locale, LinkSegment[]> = {
     " für Containerpreise und Bulk-Bestellungen.",
   ],
   fr: [
-    "ESHSIRE est ",
+    "Eshsire Group est ",
     { link: "fournisseur de sols SPC", href: "/spc-flooring" },
     " et ",
     { link: "usine de sols en Chine", href: "/factory" },
@@ -71,7 +71,7 @@ const internalLinksContent: Record<Locale, LinkSegment[]> = {
     " pour prix conteneur et commandes en volume.",
   ],
   he: [
-    "ESHSIRE הוא ",
+    "Eshsire Group הוא ",
     { link: "ספק רצפות SPC", href: "/spc-flooring" },
     " ו",
     { link: "מפעל רצפות בסין", href: "/factory" },
@@ -82,7 +82,7 @@ const internalLinksContent: Record<Locale, LinkSegment[]> = {
     " למחירי מכולות והזמנות בכמות.",
   ],
   id: [
-    "ESHSIRE adalah ",
+    "Eshsire Group adalah ",
     { link: "pemasok lantai SPC", href: "/spc-flooring" },
     " dan ",
     { link: "pabrik lantai China", href: "/factory" },
@@ -93,7 +93,7 @@ const internalLinksContent: Record<Locale, LinkSegment[]> = {
     " untuk harga kontainer dan pesanan bulk.",
   ],
   it: [
-    "ESHSIRE è ",
+    "Eshsire Group è ",
     { link: "fornitore pavimenti SPC", href: "/spc-flooring" },
     " e ",
     { link: "fabbrica pavimenti in Cina", href: "/factory" },
@@ -104,7 +104,7 @@ const internalLinksContent: Record<Locale, LinkSegment[]> = {
     " per prezzi container e ordini all'ingrosso.",
   ],
   ja: [
-    "ESHSIREは ",
+    "Eshsire Groupは ",
     { link: "SPCフローリングサプライヤー", href: "/spc-flooring" },
     " 兼 ",
     { link: "中国フローリング工場", href: "/factory" },
@@ -115,7 +115,7 @@ const internalLinksContent: Record<Locale, LinkSegment[]> = {
     " でコンテナ価格・大口注文のお問い合わせ。",
   ],
   ko: [
-    "ESHSIRE은 ",
+    "Eshsire Group은 ",
     { link: "SPC 바닥재 공급업체", href: "/spc-flooring" },
     " 및 ",
     { link: "중국 바닥재 공장", href: "/factory" },
@@ -126,7 +126,7 @@ const internalLinksContent: Record<Locale, LinkSegment[]> = {
     "으로 컨테이너 가격 및 대량 주문 문의.",
   ],
   pt: [
-    "A ESHSIRE é ",
+    "A Eshsire Group é ",
     { link: "fornecedor de pavimentos SPC", href: "/spc-flooring" },
     " e ",
     { link: "fábrica de pavimentos na China", href: "/factory" },
@@ -137,7 +137,7 @@ const internalLinksContent: Record<Locale, LinkSegment[]> = {
     " para preços de contentor e encomendas em volume.",
   ],
   ru: [
-    "ESHSIRE — ",
+    "Eshsire Group — ",
     { link: "поставщик SPC напольных покрытий", href: "/spc-flooring" },
     " и ",
     { link: "фабрика напольных покрытий в Китае", href: "/factory" },
@@ -148,7 +148,7 @@ const internalLinksContent: Record<Locale, LinkSegment[]> = {
     " для цен на контейнер и оптовые заказы.",
   ],
   th: [
-    "ESHSIRE เป็น ",
+    "Eshsire Group เป็น ",
     { link: "ซัพพลายเออร์พื้น SPC", href: "/spc-flooring" },
     " และ ",
     { link: "โรงงานพื้นในจีน", href: "/factory" },
@@ -159,7 +159,7 @@ const internalLinksContent: Record<Locale, LinkSegment[]> = {
     " สำหรับราคาตู้คอนเทนเนอร์และออเดอร์จำนวนมาก",
   ],
   tr: [
-    "ESHSIRE bir ",
+    "Eshsire Group bir ",
     { link: "SPC zemin tedarikçisi", href: "/spc-flooring" },
     " ve ",
     { link: "Çin zemin fabrikasıdır", href: "/factory" },
@@ -170,7 +170,7 @@ const internalLinksContent: Record<Locale, LinkSegment[]> = {
     " — konteyner fiyatı ve toplu siparişler.",
   ],
   vi: [
-    "ESHSIRE là ",
+    "Eshsire Group là ",
     { link: "nhà cung cấp sàn SPC", href: "/spc-flooring" },
     " và ",
     { link: "nhà máy sàn tại Trung Quốc", href: "/factory" },
@@ -193,35 +193,35 @@ export type BlogProcurementLabels = {
 const procurementLabels: Record<Locale, BlogProcurementLabels> = {
   en: {
     title: "Factory Direct Pricing for Distributors & Contractors",
-    text: "Contact ESHSIRE for an SPC flooring quotation, OEM packaging support, daily production updates, and a weight-based container loading plan. Reply within 24 hours.",
+    text: "Contact Eshsire Group for an SPC flooring quotation, OEM packaging support, daily production updates, and a weight-based container loading plan.",
     requestPriceList: "Request Factory Price List",
     containerQuotation: "Get Container Quotation",
     bulkOrderPricing: "Get Bulk Order Pricing",
   },
   zh: {
     title: "工厂直供价 — 面向经销商与工程承包商",
-    text: "联系出口团队索取工厂价目表、40HQ 整柜报价及 SPC 地板大货批量价，24 小时内回复。",
+    text: "联系出口团队索取工厂价目表、40HQ 整柜报价及 SPC 地板大货批量价。",
     requestPriceList: "索取工厂价目表",
     containerQuotation: "获取整柜报价",
     bulkOrderPricing: "获取大货批量价",
   },
   es: {
     title: "Precio directo de fábrica para distribuidores y contratistas",
-    text: "Contacte a nuestro equipo de exportación para lista de precios de fábrica, cotización de contenedor 40HQ y precios mayoristas de suelos SPC. Respuesta en 24 horas.",
+    text: "Contacte a nuestro equipo de exportación para lista de precios de fábrica, cotización de contenedor 40HQ y precios mayoristas de suelos SPC.",
     requestPriceList: "Solicitar lista de precios de fábrica",
     containerQuotation: "Cotización de contenedor",
     bulkOrderPricing: "Precio por pedido al por mayor",
   },
   ar: {
     title: "أسعار مباشرة من المصنع للموزعين والمقاولين",
-    text: "تواصل مع فريق التصدير للحصول على قائمة أسعار المصنع وعرض حاوية 40HQ وأسعار SPC بالجملة. رد خلال 24 ساعة.",
+    text: "تواصل مع فريق التصدير للحصول على قائمة أسعار المصنع وعرض حاوية 40HQ وأسعار SPC بالجملة.",
     requestPriceList: "طلب قائمة أسعار المصنع",
     containerQuotation: "عرض سعر الحاوية",
     bulkOrderPricing: "سعر الطلب بالجملة",
   },
   de: {
     title: "Direkt ab Werk — für Händler & Auftragnehmer",
-    text: "Kontaktieren Sie unser Exportteam für Werkspreisliste, 40HQ-Containerangebot und SPC-Großhandelspreise. Antwort innerhalb von 24 Stunden.",
+    text: "Kontaktieren Sie unser Exportteam für Werkspreisliste, 40HQ-Containerangebot und SPC-Großhandelspreise.",
     requestPriceList: "Werkspreisliste anfordern",
     containerQuotation: "Containerangebot",
     bulkOrderPricing: "Großhandelspreis",
@@ -235,42 +235,42 @@ const procurementLabels: Record<Locale, BlogProcurementLabels> = {
   },
   he: {
     title: "מחיר ישיר מהמפעל למפיצים וקבלנים",
-    text: "צור קשר עם צוות הייצוא לרשימת מחירי מפעל, הצעת מחיר למכולה 40HQ ומחירי SPC בכמות. מענה תוך 24 שעות.",
+    text: "צור קשר עם צוות הייצוא לרשימת מחירי מפעל, הצעת מחיר למכולה 40HQ ומחירי SPC בכמות.",
     requestPriceList: "בקש רשימת מחירי מפעל",
     containerQuotation: "הצעת מחיר למכולה",
     bulkOrderPricing: "מחיר הזמנה בכמות",
   },
   id: {
     title: "Harga Langsung Pabrik untuk Distributor & Kontraktor",
-    text: "Hubungi tim ekspor kami untuk daftar harga pabrik, penawaran kontainer 40HQ, dan harga SPC grosir. Balasan dalam 24 jam.",
+    text: "Hubungi tim ekspor kami untuk daftar harga pabrik, penawaran kontainer 40HQ, dan harga SPC grosir.",
     requestPriceList: "Minta Daftar Harga Pabrik",
     containerQuotation: "Penawaran Kontainer",
     bulkOrderPricing: "Harga Pesanan Bulk",
   },
   it: {
     title: "Prezzo diretto di fabbrica per distributori e appaltatori",
-    text: "Contatta il team export per listino prezzi di fabbrica, preventivo container 40HQ e prezzi SPC all'ingrosso. Risposta entro 24 ore.",
+    text: "Contatta il team export per listino prezzi di fabbrica, preventivo container 40HQ e prezzi SPC all'ingrosso.",
     requestPriceList: "Richiedi listino prezzi fabbrica",
     containerQuotation: "Preventivo container",
     bulkOrderPricing: "Prezzo ordine all'ingrosso",
   },
   ja: {
     title: "ディストリビューター・施工業者向け工場直供価格",
-    text: "工場価格表、40HQコンテナ見積、SPCフローリング大口価格は輸出チームまで。24時間以内に返信。",
+    text: "工場価格表、40HQコンテナ見積、SPCフローリング大口価格は輸出チームまで。",
     requestPriceList: "工場価格表を請求",
     containerQuotation: "コンテナ見積",
     bulkOrderPricing: "大口注文価格",
   },
   ko: {
     title: "유통업체·시공사를 위한 공장 직공급 가격",
-    text: "공장 가격표, 40HQ 컨테이너 견적, SPC 바닥재 대량 가격은 수출팀에 문의하세요. 24시간 내 회신.",
+    text: "공장 가격표, 40HQ 컨테이너 견적, SPC 바닥재 대량 가격은 수출팀에 문의하세요.",
     requestPriceList: "공장 가격표 요청",
     containerQuotation: "컨테이너 견적",
     bulkOrderPricing: "대량 주문 가격",
   },
   pt: {
     title: "Preço direto de fábrica para distribuidores e empreiteiros",
-    text: "Contacte a nossa equipa de exportação para lista de preços de fábrica, cotação de contentor 40HQ e preços SPC por grosso. Resposta em 24 horas.",
+    text: "Contacte a nossa equipa de exportação para lista de preços de fábrica, cotação de contentor 40HQ e preços SPC por grosso.",
     requestPriceList: "Pedir lista de preços de fábrica",
     containerQuotation: "Cotação de contentor",
     bulkOrderPricing: "Preço de encomenda por grosso",
@@ -291,14 +291,14 @@ const procurementLabels: Record<Locale, BlogProcurementLabels> = {
   },
   tr: {
     title: "Distribütörler ve müteahhitler için fabrikadan direkt fiyat",
-    text: "Fabrika fiyat listesi, 40HQ konteyner teklifi ve toplu SPC zemin fiyatları için ihracat ekibimizle iletişime geçin. 24 saat içinde yanıt.",
+    text: "Fabrika fiyat listesi, 40HQ konteyner teklifi ve toplu SPC zemin fiyatları için ihracat ekibimizle iletişime geçin.",
     requestPriceList: "Fabrika Fiyat Listesi İste",
     containerQuotation: "Konteyner Teklifi",
     bulkOrderPricing: "Toplu Sipariş Fiyatı",
   },
   vi: {
     title: "Giá trực tiếp từ nhà máy cho nhà phân phối & nhà thầu",
-    text: "Liên hệ đội xuất khẩu để nhận bảng giá nhà máy, báo giá container 40HQ và giá sàn SPC số lượng lớn. Phản hồi trong 24 giờ.",
+    text: "Liên hệ đội xuất khẩu để nhận bảng giá nhà máy, báo giá container 40HQ và giá sàn SPC số lượng lớn.",
     requestPriceList: "Yêu cầu bảng giá nhà máy",
     containerQuotation: "Báo giá container",
     bulkOrderPricing: "Giá đơn hàng số lượng lớn",

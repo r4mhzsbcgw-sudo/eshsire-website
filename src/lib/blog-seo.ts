@@ -41,7 +41,7 @@ const englishDescriptions: Record<string, string> = {
 
 function cleanText(value: string): string {
   return value
-    .replace(/\s*\|\s*Eshsire Group\s*$/g, "")
+    .replace(/\s*\|\s*(?:Eshsire Group|ESHSIRE)\s*$/gi, "")
     .replace(/\s*\|\s*spc flooring[^|]+/gi, "")
     .replace(/\s*\|\s*SPC[^|]+/g, "")
     .replace(/\s+/g, " ")

@@ -19,10 +19,10 @@ export const locales = [
 
 export type Locale = (typeof locales)[number];
 export const defaultLocale: Locale = "en";
-export const languageMenuLocales = ["zh", "en", "es", "fr", "ar", "ru"] as const;
+export const languageMenuLocales = locales;
 
-// Routes outside the reviewed release languages remain available with noindex.
-export const indexableLocales: readonly Locale[] = ["en", "ru"];
+// Preserve the languages already indexed on the public website.
+export const indexableLocales: readonly Locale[] = ["zh", "en", "es", "fr", "ar", "ru"];
 
 export function isIndexableLocale(locale: Locale): boolean {
   return indexableLocales.includes(locale);

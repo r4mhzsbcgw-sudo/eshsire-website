@@ -93,15 +93,15 @@ export function RussianInquiryForm({ preview, available }: { preview: boolean; a
     ["targetPort", "Город или порт доставки", "address-level2", 120],
   ] as const;
 
-  return <section id="quote-form" className="glass-card scroll-mt-32 p-5 sm:p-7">
+  return <section id="quote-form" className="brand-form">
     <h2 className="text-2xl font-bold">{intent === "samples" ? "Получить образцы" : intent === "price" ? "Запросить цену" : "Получить каталог и оптовый расчёт"}</h2>
-    {!available ? <p role="status" className="mt-5 text-industrial-light">
+    {!available ? <p role="status" className="mt-5 text-slate-700">
       {preview ? "Тестовая форма недоступна: тестовый канал приёма не подключён. Не вводите реальные данные." : "Форма временно недоступна. Воспользуйтесь контактами отдела продаж на этой странице."}
     </p> : status === "success" ? <p role="status" className="mt-5 text-accent">{preview ? "Тестовая заявка сохранена." : "Заявка принята. Отдел продаж свяжется с вами по указанному контакту."}</p> :
       <form action="/api/ru-inquiries" method="post" onSubmit={submit} className="ym-hide-content ym-disable-submit mt-4 space-y-4" aria-busy={status === "sending"}>
-        <noscript><p className="text-sm text-amber-200">Для отправки через форму включите JavaScript или свяжитесь с отделом продаж.</p></noscript>
-        {preview && <p className="rounded-lg border border-amber-300/30 p-3 text-sm text-amber-200">Тестовая версия: указывайте только вымышленные данные. Заявка помечается как [TEST].</p>}
-        <p className="text-sm text-industrial-light">Поля со звёздочкой обязательны. Для ответа достаточно одного способа связи.</p>
+        <noscript><p className="text-sm text-amber-900">Для отправки через форму включите JavaScript или свяжитесь с отделом продаж.</p></noscript>
+        {preview && <p className="rounded-lg border border-amber-300/30 p-3 text-sm text-amber-900">Тестовая версия: указывайте только вымышленные данные. Заявка помечается как [TEST].</p>}
+        <p className="text-sm text-slate-700">Поля со звёздочкой обязательны. Для ответа достаточно одного способа связи.</p>
         <div className="grid gap-4 sm:grid-cols-2">
           {fields.map(([name, label, autocomplete, limit]) => <label key={name} className="block text-sm">{label} *
             <input name={name} autoComplete={autocomplete} maxLength={limit} required className={input} />
@@ -142,7 +142,7 @@ export function RussianInquiryForm({ preview, available }: { preview: boolean; a
           <input type="checkbox" name="acknowledged" required className="mt-1" />
           <span>Я ознакомился с <Link href="/ru/privacy" target="_blank" className="underline">информацией об обработке данных</Link> для ответа на заявку. *</span>
         </label>
-        {error && <p role="alert" className="text-sm text-red-200">{error}</p>}
+        {error && <p role="alert" className="text-sm text-red-800">{error}</p>}
         <button disabled={status === "sending"} type="submit" className="w-full rounded bg-accent px-5 py-3 font-bold text-industrial-dark disabled:opacity-60 sm:w-auto">
           {status === "sending" ? "Отправляем…" : "Отправить заявку"}
         </button>

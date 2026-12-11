@@ -13,6 +13,8 @@ export const PRODUCT_INTERESTS = [
   "spc-flooring",
   "wpc-wall-panels",
   "bamboo-charcoal-wall-panels",
+  "bamboo-fibre-wall-panels",
+  "carbon-crystal-wall-panels",
   "spc-wall-panels",
   "pvc-ceiling-panels",
   "dryback-lvt",

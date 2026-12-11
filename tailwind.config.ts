@@ -10,15 +10,15 @@ const config: Config = {
     extend: {
       colors: {
         industrial: {
-          dark: "#1f2937",
-          slate: "#334155",
-          steel: "#475569",
-          mist: "#64748b",
-          light: "#94a3b8",
+          dark: "#102132",
+          slate: "#20384c",
+          steel: "#526a7d",
+          mist: "#aab7c3",
+          light: "#cad5dd",
         },
         accent: {
-          DEFAULT: "#f59e0b",
-          hover: "#d97706",
+          DEFAULT: "#d4ac81",
+          hover: "#e3c7a7",
         },
       },
       fontFamily: {
@@ -26,7 +26,7 @@ const config: Config = {
       },
       backgroundImage: {
         "industrial-gradient":
-          "linear-gradient(135deg, #1f2937 0%, #334155 50%, #1f2937 100%)",
+          "linear-gradient(135deg, #102132 0%, #20384c 50%, #102132 100%)",
         "metal-texture":
           "linear-gradient(180deg, rgba(255,255,255,0.06) 0%, transparent 50%, rgba(0,0,0,0.2) 100%)",
       },

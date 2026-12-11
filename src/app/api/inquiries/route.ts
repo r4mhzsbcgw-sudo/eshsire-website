@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { getClientIp, isRateLimited } from "@/lib/inquiries/guard";
 import { inquiryReceiver, persistInquiry, submissionIdPattern } from "@/lib/inquiries/durable-receiver";
+import { processInquirySubmission } from "@/lib/inquiries/process";
 import { isHoneypotTriggered, validateInquiryPayload } from "@/lib/inquiries/validate";
 
 export async function POST(request: Request) {
@@ -36,6 +37,18 @@ export async function POST(request: Request) {
   const { submissionId, intent } = body as Record<string, unknown>;
   if (typeof submissionId !== "string" || !submissionIdPattern.test(submissionId)) {
     return NextResponse.json({ ok: false, userMessage: "validation_error" }, { status: 400 });
+  }
+  // Preserve the current production webhook and notifications while the new
+  // durable receiver is awaiting approval. Preview never uses live delivery.
+  if (process.env.VERCEL_ENV === "production" && process.env.EN_INQUIRY_RECEIVER_APPROVED !== "1") {
+    const requestIntent = intent === "samples" || intent === "catalog" ? intent : "price";
+    const message = requestIntent === "price" ? validation.payload.message : `Request: ${requestIntent}\n${validation.payload.message}`.slice(0, 5000);
+    const result = await processInquirySubmission({ ...validation.payload, message });
+    if (!result.ok) return NextResponse.json({ ok: false, userMessage: "delivery_failed" }, { status: 503 });
+    return NextResponse.json({
+      ok: true, id: result.lead.id, received: true, firstReceipt: result.duplicate !== true,
+      test: false, userMessage: "success",
+    });
   }
   const receiver = inquiryReceiver("EN");
   if (!receiver) return NextResponse.json({ ok: false, userMessage: "delivery_failed" }, { status: 503 });

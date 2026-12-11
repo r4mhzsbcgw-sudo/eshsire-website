@@ -1,0 +1,16 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: eshsire_synthetic
+      POSTGRES_USER: synthetic
+      POSTGRES_PASSWORD: local-synthetic-only
+    ports:
+      - "127.0.0.1:55436:5432"
+    volumes:
+      - ./migrations/001-init.sql:/docker-entrypoint-initdb.d/001-init.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U synthetic -d eshsire_synthetic"]
+      interval: 2s
+      timeout: 2s
+      retries: 15

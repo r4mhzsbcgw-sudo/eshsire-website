@@ -26,9 +26,9 @@ export const CERTIFICATION_RECORDS: CertificationRecord[] = [
       es: "Suelos SPC, Paneles Murales, Accesorios",
     },
     issuer: {
-      en: "ESHSIRE QC Team",
-      zh: "ESHSIRE 质检团队",
-      es: "Equipo QC de ESHSIRE",
+      en: "Eshsire Group QC Team",
+      zh: "Eshsire Group 质检团队",
+      es: "Equipo QC de Eshsire Group",
     },
     dateOrValidity: {
       en: "Ongoing — per production batch",
@@ -55,20 +55,20 @@ export const CERTIFICATION_RECORDS: CertificationRecord[] = [
       es: "Suelos SPC",
     },
     issuer: {
-      en: "SGS / accredited labs (project dependent)",
-      zh: "SGS / 认可实验室（视项目而定）",
-      es: "SGS / laboratorios acreditados (según proyecto)",
+      en: "Verify on the report for the selected model",
+      zh: "查阅所选型号报告确认签发机构",
+      es: "Confirme el emisor en el informe del modelo elegido",
     },
     dateOrValidity: {
-      en: "Issued per product specification",
-      zh: "按产品规格出具",
-      es: "Emitido según especificación del producto",
+      en: "Check the actual report when available",
+      zh: "以可提供的实际报告为准",
+      es: "Consulte el informe disponible",
     },
     hasFile: false,
     scope: {
-      en: "Wear layer, fire resistance, formaldehyde and other market-specific tests arranged for confirmed orders.",
-      zh: "耐磨层、阻燃、甲醛等市场相关检测，可在确认订单后安排。",
-      es: "Capa de desgaste, resistencia al fuego, formaldehído y otras pruebas según mercado para pedidos confirmados.",
+      en: "Confirm the test method, model and destination requirements before using a report.",
+      zh: "使用报告前确认测试方法、对应型号及目的市场要求。",
+      es: "Confirme el método de prueba, el modelo y los requisitos de destino antes de usar un informe.",
     },
   },
 ];

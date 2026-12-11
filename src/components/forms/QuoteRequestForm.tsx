@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { products } from "@/content/product-specifications";
 import { usePathname } from "next/navigation";
 import { useLocale } from "@/context/LocaleContext";
-import { siteConfig } from "@/lib/config";
+import { getWhatsAppUrl, siteConfig } from "@/lib/config";
 import { trackEvent } from "@/lib/analytics";
 import { CUSTOMER_TYPES, PRODUCT_INTERESTS } from "@/lib/inquiries/types";
 
@@ -16,12 +16,6 @@ type QuoteRequestFormProps = {
 
 type FormOutcome = "idle" | "submitting" | "success" | "validation_error" | "delivery_failed";
 
-function getWhatsAppHref(): string {
-  const fromEnv = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER?.replace(/\D/g, "");
-  const num = fromEnv || siteConfig.whatsapp;
-  return `https://wa.me/${num}`;
-}
-
 export function QuoteRequestForm({
   sourcePage = "website",
   id = "quote-form",
@@ -30,6 +24,13 @@ export function QuoteRequestForm({
   const { locale, dict } = useLocale();
   const pathname = usePathname();
   const f = dict.contact.quoteForm;
+  const english = locale === "en";
+  const label = (value: string) => value.replace(/[ *]+$/, "");
+  const field = (name: string, title: string, options: React.InputHTMLAttributes<HTMLInputElement> = {}) => (
+    <label>{label(title)}{options.required && <span className="sr-only"> *</span>}
+      <input name={name} {...options} />
+    </label>
+  );
   const [status, setStatus] = useState<FormOutcome>("idle");
   const [ready, setReady] = useState(false);
   const [product, setProduct] = useState("");
@@ -61,6 +62,15 @@ export function QuoteRequestForm({
     }
 
     const productInterest = String(data.get("productInterest") ?? "");
+    const detail = (field: string, heading: string) => {
+      const value = String(data.get(field) ?? "").trim();
+      return value ? `${heading}: ${value}` : "";
+    };
+    const message = [
+      detail("specification", "Specification"),
+      detail("purchaseWindow", "Target order date"),
+      String(data.get("message") ?? "").trim(),
+    ].filter(Boolean).join("\n");
     const payload = {
       name: data.get("name"),
       company: data.get("company"),
@@ -73,7 +83,7 @@ export function QuoteRequestForm({
       oemNeeded: data.get("oemNeeded"),
       targetPrice: data.get("targetPrice"),
       customerType: data.get("customerType"),
-      message: data.get("message"),
+      message,
       website: data.get("website"),
       locale,
       intent,
@@ -121,146 +131,85 @@ export function QuoteRequestForm({
     }
   }
 
-  const inputClass =
-    "w-full rounded-lg border border-white/10 bg-white/5 px-4 py-3 text-sm text-white placeholder-industrial-mist outline-none backdrop-blur-sm transition-colors focus:border-accent focus:ring-1 focus:ring-accent";
-  const selectClass = `${inputClass} appearance-none`;
-
   if (status === "success") {
     return (
-      <div id={id} className="glass-card border border-accent/30 bg-accent/5 p-8 text-center">
-        <p className="text-xs font-semibold uppercase tracking-wider text-accent">{f.successLabel}</p>
-        <h3 className="mt-3 text-xl font-bold text-white md:text-2xl">{f.successTitle}</h3>
-        <p className="mt-3 text-sm leading-relaxed text-industrial-light md:text-base">{f.successMessage}</p>
-        <button
-          type="button"
-          onClick={() => { attempt.current = undefined; setStatus("idle"); }}
-          className="mt-6 text-sm font-semibold text-accent hover:underline"
-        >
-          {f.submitAnother}
-        </button>
+      <div id={id} className="brand-form" role="status">
+        <h3>{f.successTitle}</h3>
+        <p className="mt-2">{f.successMessage}</p>
+        <button type="button" onClick={() => { attempt.current = undefined; setStatus("idle"); }}
+          className="brand-text-link mt-4">{f.submitAnother}</button>
       </div>
     );
   }
 
-  const feedback = status === "validation_error" ? (
-      <div role="alert" className="mt-4 border border-amber-500/30 p-4">
-        <h3 className="text-xl font-bold text-white md:text-2xl">{f.validationErrorTitle}</h3>
-        <p className="mt-3 text-sm leading-relaxed text-industrial-light md:text-base">
-          {f.validationErrorMessage}
-        </p>
-      </div>
-    ) : status === "delivery_failed" ? (
-      <div role="alert" className="mt-4 border border-red-500/30 p-4">
-        <h3 className="text-xl font-bold text-white md:text-2xl">{f.deliveryFailedTitle}</h3>
-        <p className="mt-3 text-sm leading-relaxed text-industrial-light md:text-base">
-          {f.deliveryFailedMessage}
-        </p>
-        <div className="mt-6 flex flex-col items-stretch justify-center gap-3 sm:flex-row sm:items-center">
-          <a
-            href={getWhatsAppHref()}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center justify-center rounded-lg bg-[#25D366] px-6 py-3 text-sm font-bold text-white hover:opacity-90"
-          >
-            {f.contactWhatsApp}
-          </a>
-          <a
-            href={`mailto:${siteConfig.email}`}
-            className="inline-flex items-center justify-center rounded-lg border border-white/20 px-6 py-3 text-sm font-bold text-white hover:border-accent"
-          >
-            {f.contactEmail}
-          </a>
-        </div>
-      </div>
-    ) : null;
-
   return (
-    <form id={id} method="post" action="/api/inquiries" onSubmit={handleSubmit} className={`relative scroll-mt-28 glass-card ${compact ? "p-5 md:p-6" : "p-6 md:p-8"}`}>
-      {!compact && (
-        <>
-          <p className="text-xs font-semibold uppercase tracking-wider text-accent">{f.label}</p>
-          <h3 className="mt-2 text-xl font-bold text-white md:text-2xl">{f.title}</h3>
-          <p className="mt-2 text-sm text-industrial-mist">{f.subtitle}</p>
-        </>
-      )}
-
-      <div className={`grid grid-cols-1 gap-4 sm:grid-cols-2 ${compact ? "mt-0" : "mt-6"}`}>
-        <input name="name" required placeholder={f.name} className={inputClass} autoComplete="name" />
-        <input name="company" placeholder={f.company} className={inputClass} autoComplete="organization" />
-        <input name="email" type="email" placeholder={f.email} className={inputClass} autoComplete="email" />
-        <input name="whatsapp" placeholder={f.whatsapp} className={inputClass} autoComplete="tel" />
-        <input name="country" required placeholder={f.country} className={inputClass} autoComplete="country-name" />
-        <select name="customerType" required className={selectClass} defaultValue="">
-          <option value="" disabled className="bg-industrial-dark">
-            {f.selectCustomerType}
-          </option>
-          {CUSTOMER_TYPES.map((key) => (
-            <option key={key} value={key} className="bg-industrial-dark">
-              {f.customerTypes[key]}
-            </option>
-          ))}
-        </select>
-        <select name="productInterest" aria-label={f.selectProduct} required className={selectClass} value={product} onChange={event => setProduct(event.target.value)}>
-          <option value="" disabled className="bg-industrial-dark">
-            {f.selectProduct}
-          </option>
-          {PRODUCT_INTERESTS.map((key) => (
-            <option key={key} value={key} className="bg-industrial-dark">
-              {products.find(item => item.slug === key)?.name[0] ?? (f.products as Record<string, string>)[key] ?? "LVT Flooring"}
-            </option>
-          ))}
-        </select>
-        <label>Request type
-          <select name="intent" className={selectClass} value={intent} onChange={event => setIntent(event.target.value)}>
-            <option value="price" className="bg-industrial-dark">Quote</option>
-            <option value="samples" className="bg-industrial-dark">Samples</option>
-            <option value="catalog" className="bg-industrial-dark">Catalog</option>
+    <form id={id} method="post" action="/api/inquiries" onSubmit={handleSubmit} className="brand-form relative">
+      {!compact && <><h2>{f.title}</h2><p className="mt-2">{f.subtitle}</p></>}
+      <div className={`grid gap-4 sm:grid-cols-2 ${compact ? "" : "mt-6"}`}>
+        <label>{label(f.selectProduct)}
+          <select name="productInterest" required value={product} onChange={event => setProduct(event.target.value)}>
+            <option value="" disabled>{f.selectProduct}</option>
+            {PRODUCT_INTERESTS.map(key => <option key={key} value={key}>{
+              (f.products as Record<string, string>)[key] ?? products.find(item => item.slug === key)?.name[0] ?? "LVT Flooring"
+            }</option>)}
           </select>
         </label>
-        <input name="quantity" placeholder={f.quantity} className={inputClass} />
-        <input name="targetPort" placeholder={f.targetPort} className={inputClass} />
-        <select name="oemNeeded" className={selectClass} defaultValue="">
-          <option value="" className="bg-industrial-dark">
-            {f.oemNeeded}
-          </option>
-          <option value="yes" className="bg-industrial-dark">
-            {f.oemOptions.yes}
-          </option>
-          <option value="no" className="bg-industrial-dark">
-            {f.oemOptions.no}
-          </option>
-          <option value="unsure" className="bg-industrial-dark">
-            {f.oemOptions.unsure}
-          </option>
-        </select>
-        <input name="targetPrice" placeholder={f.targetPrice} className={inputClass} />
+        <label>{english ? "Request type" : f.label}
+          <select name="intent" value={intent} onChange={event => setIntent(event.target.value)}>
+            <option value="price">{english ? "Quote" : f.submit}</option>
+            <option value="samples">{english ? "Samples" : dict.nav.getCatalog + " / Samples"}</option>
+            <option value="catalog">{english ? "Catalog" : dict.nav.getCatalog}</option>
+          </select>
+        </label>
+        {field("quantity", f.quantity, { maxLength: 120 })}
+        {field("targetPort", f.targetPort, { maxLength: 120 })}
+        {field("name", f.name, { required: true, autoComplete: "name", maxLength: 120 })}
+        {field("company", f.company, { autoComplete: "organization", maxLength: 200 })}
+        {field("email", f.email, { type: "email", autoComplete: "email", maxLength: 254, "aria-describedby": id + "-contact" })}
+        {field("whatsapp", f.whatsapp, { type: "tel", autoComplete: "tel", maxLength: 32, "aria-describedby": id + "-contact" })}
+        <p id={id + "-contact"} className="text-sm sm:col-span-2">{f.contactHint}</p>
+        {field("country", f.country, { required: true, autoComplete: "country-name", maxLength: 100 })}
+        <label>{label(f.selectCustomerType)}
+          <select name="customerType" defaultValue="" required>
+            <option value="" disabled>{f.selectCustomerType}</option>
+            {CUSTOMER_TYPES.map(key => <option key={key} value={key}>{f.customerTypes[key]}</option>)}
+          </select>
+        </label>
+        <label className="sm:col-span-2">{english ? "Order details" : f.messagePlaceholder}
+          <textarea name="message" required rows={3} maxLength={4500} placeholder={f.messagePlaceholder} />
+        </label>
       </div>
-      <p className="mt-3 text-xs text-industrial-mist">{f.contactHint}</p>
-      <textarea
-        name="message"
-        required
-        rows={compact ? 3 : 4}
-        placeholder={f.messagePlaceholder}
-        className={`${inputClass} mt-4`}
-      />
-      <input
-        type="text"
-        name="website"
-        tabIndex={-1}
-        autoComplete="off"
-        aria-hidden="true"
-        className="pointer-events-none absolute left-[-9999px] h-0 w-0 opacity-0"
-      />
-      {feedback}
+      <details>
+        <summary>{english ? "Add specifications, timing or private label" : f.oemNeeded}</summary>
+        <div className="mt-3 grid gap-4 sm:grid-cols-2">
+          {english && field("specification", "SKU, dimensions or wear layer", { maxLength: 160 })}
+          {english && field("purchaseWindow", "Target order date", { maxLength: 100 })}
+          <label>{label(f.oemNeeded)}
+            <select name="oemNeeded" defaultValue="">
+              <option value="">—</option>
+              <option value="yes">{f.oemOptions.yes}</option>
+              <option value="no">{f.oemOptions.no}</option>
+              <option value="unsure">{f.oemOptions.unsure}</option>
+            </select>
+          </label>
+          {field("targetPrice", f.targetPrice, { maxLength: 80 })}
+        </div>
+      </details>
+      <input type="text" name="website" tabIndex={-1} autoComplete="off" aria-hidden="true"
+        className="pointer-events-none absolute h-0 w-0 opacity-0" />
+      {status === "validation_error" && <div role="alert"><strong>{f.validationErrorTitle}</strong><p>{f.validationErrorMessage}</p></div>}
+      {status === "delivery_failed" && <div role="alert">
+        <strong>{f.deliveryFailedTitle}</strong><p>{f.deliveryFailedMessage}</p>
+        <div className="brand-related">
+          <a className="brand-text-link" href={getWhatsAppUrl(locale)} target="_blank" rel="noopener noreferrer">{f.contactWhatsApp}</a>
+          <a className="brand-text-link" href={`mailto:${siteConfig.email}`}>{f.contactEmail}</a>
+        </div>
+      </div>}
       <noscript><a href={`mailto:${siteConfig.email}`}>{f.contactEmail}</a></noscript>
-      <button
-        type="submit"
-        disabled={!ready || status === "submitting"}
-        className="mt-4 w-full bg-accent py-3.5 text-sm font-bold uppercase tracking-wider text-industrial-dark transition-colors hover:bg-accent-hover disabled:cursor-not-allowed disabled:opacity-60 md:w-auto md:px-10"
-      >
-        {status === "submitting" ? f.submitting : f.submit}
+      <button type="submit" disabled={!ready || status === "submitting"} className="brand-action mt-4 disabled:opacity-60">
+        {status === "submitting" ? f.submitting : f.submit}<span aria-hidden="true">→</span>
       </button>
-      <p className="mt-3 text-xs leading-relaxed text-industrial-mist">{f.privacyNote}</p>
+      <p className="mt-3 text-xs">{f.privacyNote}</p>
     </form>
   );
 }

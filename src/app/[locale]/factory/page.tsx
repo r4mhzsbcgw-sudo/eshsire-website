@@ -1,5 +1,6 @@
+import { ManufacturerFactory } from "@/components/brand/ManufacturerFactory";
 import type { Metadata } from "next";
-import { RussianEditorial, russianMetadata } from "@/components/pages/RussianEditorial";
+import { russianMetadata } from "@/components/pages/RussianEditorial";
 import { russianPages } from "@/content/russian-products";
 import { FactoryContent } from "@/components/pages/FactoryContent";
 import { getDictionary } from "@/i18n/get-dictionary";
@@ -32,7 +33,6 @@ export default async function FactoryPage({
   const { locale: localeParam } = params;
   if (!isLocale(localeParam)) return null;
   const locale = localeParam as Locale;
-  if (locale === "ru") return <RussianEditorial path="/factory" page={russianPages["/factory"]} />;
   const dict = await getDictionary(locale);
 
   return (
@@ -40,11 +40,11 @@ export default async function FactoryPage({
       <WebPageJsonLd
         locale={locale}
         path="/factory"
-        name={dict.meta.seoTitles.factory}
-        description={dict.meta.pageDesc.factory}
+        name={locale === "ru" ? russianPages["/factory"].title : dict.meta.seoTitles.factory}
+        description={locale === "ru" ? russianPages["/factory"].description : dict.meta.pageDesc.factory}
       />
       <BreadcrumbJsonLd locale={locale} path="/factory" />
-      <FactoryContent />
+      {locale === "en" || locale === "ru" ? <ManufacturerFactory locale={locale} /> : <FactoryContent />}
     </>
   );
 }

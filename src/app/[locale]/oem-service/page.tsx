@@ -1,5 +1,6 @@
+import { ManufacturerResources } from "@/components/brand/ManufacturerResources";
 import type { Metadata } from "next";
-import { RussianEditorial, russianMetadata } from "@/components/pages/RussianEditorial";
+import { russianMetadata } from "@/components/pages/RussianEditorial";
 import { russianPages } from "@/content/russian-products";
 import { OemContent } from "@/components/pages/OemContent";
 import { getDictionary } from "@/i18n/get-dictionary";
@@ -32,7 +33,6 @@ export default async function OemPage({
   const { locale: localeParam } = params;
   if (!isLocale(localeParam)) return null;
   const locale = localeParam as Locale;
-  if (locale === "ru") return <RussianEditorial path="/oem-service" page={russianPages["/oem-service"]} />;
   const dict = await getDictionary(locale);
 
   return (
@@ -44,7 +44,7 @@ export default async function OemPage({
         description={dict.meta.pageDesc.oemService}
       />
       <BreadcrumbJsonLd locale={locale} path="/oem-service" />
-      <OemContent />
+      {locale === "en" || locale === "ru" ? <ManufacturerResources locale={locale} path="/oem-service" /> : <OemContent />}
     </>
   );
 }

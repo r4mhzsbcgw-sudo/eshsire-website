@@ -35,20 +35,29 @@ export async function POST(request: Request) {
   }
 
   const { submissionId, intent } = body as Record<string, unknown>;
-  if (typeof submissionId !== "string" || !submissionIdPattern.test(submissionId)) {
-    return NextResponse.json({ ok: false, userMessage: "validation_error" }, { status: 400 });
-  }
   // Preserve the current production webhook and notifications while the new
   // durable receiver is awaiting approval. Preview never uses live delivery.
   if (process.env.VERCEL_ENV === "production" && process.env.EN_INQUIRY_RECEIVER_APPROVED !== "1") {
+    if (submissionId !== undefined && (typeof submissionId !== "string" || !submissionIdPattern.test(submissionId))) {
+      return NextResponse.json({ ok: false, userMessage: "validation_error" }, { status: 400 });
+    }
     const requestIntent = intent === "samples" || intent === "catalog" ? intent : "price";
     const message = requestIntent === "price" ? validation.payload.message : `Request: ${requestIntent}\n${validation.payload.message}`.slice(0, 5000);
     const result = await processInquirySubmission({ ...validation.payload, message });
     if (!result.ok) return NextResponse.json({ ok: false, userMessage: "delivery_failed" }, { status: 503 });
     return NextResponse.json({
-      ok: true, id: result.lead.id, received: true, firstReceipt: result.duplicate !== true,
-      test: false, userMessage: "success",
+      ok: true,
+      id: result.lead.id,
+      createdAt: result.lead.createdAt,
+      received: submissionId !== undefined || result.duplicate !== true,
+      firstReceipt: result.duplicate !== true,
+      duplicate: result.duplicate ?? false,
+      test: false,
+      userMessage: "success",
     });
+  }
+  if (typeof submissionId !== "string" || !submissionIdPattern.test(submissionId)) {
+    return NextResponse.json({ ok: false, userMessage: "validation_error" }, { status: 400 });
   }
   const receiver = inquiryReceiver("EN");
   if (!receiver) return NextResponse.json({ ok: false, userMessage: "delivery_failed" }, { status: 503 });

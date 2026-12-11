@@ -5,7 +5,7 @@ import { QuoteRequestForm } from "@/components/forms/QuoteRequestForm";
 import { FadeIn } from "@/components/motion/FadeIn";
 import { Button } from "@/components/ui/Button";
 import { useLocale } from "@/context/LocaleContext";
-import { getWhatsAppUrl, siteConfig, getAddress } from "@/lib/config";
+import { getWhatsAppUrl, siteConfig } from "@/lib/config";
 import { contactImages } from "@/lib/images";
 
 export function ContactContent() {
@@ -44,10 +44,6 @@ export function ContactContent() {
               <div className="glass-card p-4">
                 <p className="text-xs uppercase tracking-wider text-industrial-mist">{dict.common.email}</p>
                 <a href={`mailto:${siteConfig.email}`} className="mt-1 block font-semibold hover:text-accent">{siteConfig.email}</a>
-              </div>
-              <div className="glass-card p-4">
-                <p className="text-xs uppercase tracking-wider text-industrial-mist">{dict.common.address}</p>
-                <p className="mt-1 text-sm leading-relaxed">{getAddress(locale)}</p>
               </div>
             </div>
             <Button href={getWhatsAppUrl(locale)} variant="whatsapp" external className="mt-8">

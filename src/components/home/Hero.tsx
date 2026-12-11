@@ -4,12 +4,15 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { useLocale } from "@/context/LocaleContext";
 import { homeCarouselSlides } from "@/lib/images";
+import { manufacturerPosition } from "@/config/manufacturer";
+import { localizedPath } from "@/i18n/navigation";
+import Link from "next/link";
 
 const INTERVAL_MS = 6000;
 const SWIPE_THRESHOLD_PX = 40;
 
 export function Hero() {
-  const { locale } = useLocale();
+  const { locale, dict } = useLocale();
   const [index, setIndex] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
   const touchStartX = useRef<number | null>(null);
@@ -18,16 +21,19 @@ export function Hero() {
     fallback: slide.fallback,
     alt: locale === "zh" ? slide.altZh : slide.altEn,
   }));
+  const count = slides.length + 1;
+  const slide = slides[index - 1];
+  const heading = manufacturerPosition[locale];
 
   const goTo = useCallback(
-    (nextIndex: number) => setIndex((nextIndex + slides.length) % slides.length),
-    [slides.length]
+    (nextIndex: number) => setIndex((nextIndex + count) % count),
+    [count]
   );
   const next = useCallback(() => goTo(index + 1), [goTo, index]);
   const prev = useCallback(() => goTo(index - 1), [goTo, index]);
 
   useEffect(() => {
-    if (isPaused) return;
+    if (isPaused || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const timer = window.setInterval(next, INTERVAL_MS);
     return () => window.clearInterval(timer);
   }, [isPaused, next]);
@@ -62,31 +68,36 @@ export function Hero() {
       aria-label="ESHSIRE company and product overview"
     >
       <div className="relative mx-auto w-full max-w-7xl px-2 sm:px-4 md:px-8">
-        <div className="relative aspect-[1672/941] w-full overflow-hidden rounded-lg bg-white">
-          <AnimatePresence mode="wait">
-            <motion.picture
-              key={slides[index].image}
+        <div className="relative aspect-[1672/941] min-h-[18rem] w-full overflow-hidden rounded-lg bg-white">
+          <h1 className="sr-only">{heading}</h1>
+          <AnimatePresence mode="wait" initial={false}>
+            {!slide ? <motion.div key="manufacturer" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
+              className="absolute inset-0 flex flex-col justify-center bg-gradient-to-br from-slate-950 via-blue-950 to-slate-800 px-12 pb-8 text-white sm:px-20 lg:px-28">
+              <p className="text-sm font-semibold uppercase tracking-[0.24em] text-sky-300 sm:text-lg">ESHSIRE · B2B</p>
+              <p aria-hidden="true" className="mt-3 max-w-4xl text-2xl font-bold leading-tight sm:text-4xl lg:text-6xl">{heading}</p>
+              <Link href={localizedPath(locale, "/contact") + "#quote-form"} className="mt-5 w-fit rounded-md bg-white px-4 py-3 text-sm font-semibold text-slate-900 hover:bg-sky-100 sm:mt-7">{dict.common.requestQuote}</Link>
+            </motion.div> : <motion.picture
+              key={slide.image}
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
               transition={{ duration: 0.45 }}
               className="absolute inset-0 block h-full w-full bg-white"
             >
-              <source srcSet={slides[index].image} type="image/webp" />
+              <source srcSet={slide.image} type="image/webp" />
               {/* Supplied artwork is already optimized; PNG is the WebP fallback. */}
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
-                src={slides[index].fallback}
-                alt={slides[index].alt}
+                src={slide.fallback}
+                alt={slide.alt}
                 width={1672}
                 height={941}
                 className="h-full w-full select-none object-contain object-center"
-                loading={index === 0 ? "eager" : "lazy"}
-                fetchPriority={index === 0 ? "high" : "auto"}
-                decoding={index === 0 ? "sync" : "async"}
+                loading="lazy"
+                decoding="async"
                 draggable={false}
               />
-            </motion.picture>
+            </motion.picture>}
           </AnimatePresence>
 
           <button
@@ -107,7 +118,7 @@ export function Hero() {
           </button>
 
           <div className="absolute bottom-2 left-1/2 z-20 flex -translate-x-1/2 gap-2 rounded-full bg-white/85 px-3 py-2 shadow-sm sm:bottom-3">
-            {slides.map((_, slideIndex) => (
+            {Array.from({ length: count }, (_, slideIndex) => (
               <button
                 key={slideIndex}
                 type="button"

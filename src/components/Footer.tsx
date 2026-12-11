@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useLocale } from "@/context/LocaleContext";
 import { localizedPath } from "@/i18n/navigation";
 import { LanguageLinks } from "@/components/LanguageSwitcher";
-import { getWhatsAppUrl, navHrefs, siteConfig, getAddress } from "@/lib/config";
+import { getWhatsAppUrl, navHrefs, siteConfig } from "@/lib/config";
 
 export function Footer() {
   const { locale, dict } = useLocale();
@@ -111,15 +111,11 @@ export function Footer() {
                 <span className="text-white">{dict.common.wechat}:</span> {siteConfig.wechat}
               </li>
               <li><a href={`mailto:${siteConfig.email}`} className="hover:text-accent">{siteConfig.email}</a></li>
-              {isRussian ? (
-                <li>
-                  <Link href="/ru/contact#quote-form" className="font-semibold text-accent hover:underline">
+              <li>
+                  <Link href={localizedPath(locale, "/contact") + "#quote-form"} className="font-semibold text-accent hover:underline">
                     {dict.common.requestQuote}
                   </Link>
-                </li>
-              ) : (
-                <li className="leading-relaxed">{getAddress(locale)}</li>
-              )}
+              </li>
             </ul>
           </div>
         </div>
@@ -138,7 +134,7 @@ export function Footer() {
             rel="noopener noreferrer"
             className="font-semibold text-[#25D366] hover:underline"
           >
-            +86 15313057097
+            {siteConfig.phone}
           </a>
         </p>
         <p className="mt-4 text-center text-xs text-industrial-mist">

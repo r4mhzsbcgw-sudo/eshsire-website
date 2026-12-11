@@ -45,7 +45,7 @@ export function CompanyIntroSection({ showViewMore = true }: { showViewMore?: bo
           )}
         </FadeIn>
 
-        <div className="grid grid-cols-2 items-stretch gap-12">
+        <div className="grid grid-cols-1 items-stretch gap-8 md:grid-cols-2 md:gap-12">
           {/* Left — copy */}
           <FadeIn className="relative flex flex-col justify-center pl-2">
             <p
@@ -55,7 +55,7 @@ export function CompanyIntroSection({ showViewMore = true }: { showViewMore?: bo
             >
               ESHSIRE
             </p>
-            <h2 className="relative font-serif text-6xl font-bold tracking-tight text-white">
+            <h2 className="relative font-serif text-3xl font-bold tracking-tight text-white md:text-5xl lg:text-6xl">
               {c.title}
             </h2>
             <p className="relative mt-6 text-base leading-relaxed text-industrial-light">

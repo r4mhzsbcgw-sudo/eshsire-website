@@ -15,7 +15,7 @@ export const post: BlogPost = {
     { type: "p", text: "SPC Flooring Factory Audit Checklist for Importers: normes QC avant expédition de conteneurs SPC — pour importateurs, grossistes, entrepreneurs et acheteurs de matériaux en Chine. Focus usine sols SPC : prix usine, efficacité conteneur, achats volume et visibilité supply chain. Évaluer fabricant sols SPC Chine et fournisseur gros sols Chine protège marges et réduit litiges." },
     { type: "h2", text: "Avantage usine Eshsire Group : pourquoi le direct" },
     imgBlock("/images/blog/editorial/01-industrial-factory-floor.jpg", "spc flooring factory — Industrial factory floor with automated production machinery", "Industrial manufacturing floor — use this reference when auditing real production capacity and line count"),
-    { type: "p", text: "Eshsire Group (Eshsire Group) : usine intégrée 6000㎡ SPC et panneaux à Pékin. Les distributeurs nous choisissent pour usine sols SPC vérifiable — sans reconditionnement broker — et programmes conteneur vers 30+ pays." },
+    { type: "p", text: "ESHSIRE fabrique les sols SPC dans sa propre usine en Chine. Pour les commandes B2B, nous validons la fiche technique et l’échantillon avant le contrôle qualité, l’emballage et l’expédition." },
     { type: "rich-p", segments: ["Consultez ", { link: "capacité usine et lignes de production Chine", href: "/factory" }] },
     { type: "p", text: "Direct fabricant sols SPC Chine économise 8–15 % marge FOB ; BOM verrouillé stabilise les couleurs. Photos hebdo, registres de chargement et packing m²/SKU standard pour commande en volume sols SPC." },
     { type: "rich-p", segments: ["Explorez ", { link: "panneaux muraux gros pour conteneurs mixtes", href: "/wall-panels" }] },

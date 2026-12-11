@@ -14,7 +14,7 @@ import { spcFlooringImages } from "@/lib/images";
 const ENGLISH_SPEC_ROWS = [
   { label: "Thickness", value: "4mm / 5mm / 6mm" },
   { label: "Wear Layer", value: "0.2mm / 0.3mm / 0.5mm" },
-  { label: "Size", value: "1220 x 184mm" },
+  { label: "Plank format", value: "Confirm length, width and tolerances on the selected model’s specification" },
   { label: "Surface", value: "Wood grain, stone look, EIR optional" },
   { label: "Backing", value: "IXPE optional" },
   { label: "Application", value: "Residential, distributor stock, commercial projects" },

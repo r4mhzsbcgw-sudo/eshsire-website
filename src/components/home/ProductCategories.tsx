@@ -42,7 +42,7 @@ export function ProductCategories() {
   ];
 
   return (
-    <section className="section-padding bg-industrial-slate/30">
+    <section id="product-categories" className="section-padding scroll-mt-28 bg-industrial-slate/30">
       <div className="mx-auto max-w-7xl">
         <SectionHeader label={p.label} title={p.title} description={p.description} centered />
         <div className="mt-16 grid-desktop-3">

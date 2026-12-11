@@ -762,7 +762,7 @@ const ARTICLES = {
           "type": "img",
           "src": "/images/home/factory/01-production.jpg",
           "alt": "خط إنتاج أرضيات SPC في مصنع الصين",
-          "caption": "خط إنتاج أرضيات SPC آلي في مصنع Eshsire، بكين"
+          "caption": "خط إنتاج أرضيات SPC آلي في مصنع Eshsire، الصين"
         },
         {
           "type": "h2",
@@ -838,7 +838,7 @@ const ARTICLES = {
           "type": "img",
           "src": "/images/home/factory/01-production.jpg",
           "alt": "SPC-Bodenbelag Fabrikproduktionslinie China",
-          "caption": "Automatisierte SPC-Produktionslinie in der Eshsire-Fabrik, Peking"
+          "caption": "Automatisierte SPC-Produktionslinie in der Eshsire-Fabrik, China"
         },
         {
           "type": "h2",
@@ -914,7 +914,7 @@ const ARTICLES = {
           "type": "img",
           "src": "/images/home/factory/01-production.jpg",
           "alt": "Ligne de production sol SPC usine Chine",
-          "caption": "Ligne de production SPC automatisée à l'usine Eshsire, Pékin"
+          "caption": "Ligne de production SPC automatisée à l'usine Eshsire, Chine"
         },
         {
           "type": "h2",
@@ -990,7 +990,7 @@ const ARTICLES = {
           "type": "img",
           "src": "/images/home/factory/01-production.jpg",
           "alt": "קו ייצור ריצוף SPC במפעל בסין",
-          "caption": "קו ייצור SPC אוטומטי במפעל Eshsire, בייג'ינג"
+          "caption": "קו ייצור SPC אוטומטי במפעל Eshsire, סין"
         },
         {
           "type": "h2",
@@ -1066,7 +1066,7 @@ const ARTICLES = {
           "type": "img",
           "src": "/images/home/factory/01-production.jpg",
           "alt": "Lini produksi lantai SPC pabrik China",
-          "caption": "Lini produksi SPC otomatis di pabrik Eshsire, Beijing"
+          "caption": "Lini produksi SPC otomatis di pabrik Eshsire, China"
         },
         {
           "type": "h2",
@@ -1142,7 +1142,7 @@ const ARTICLES = {
           "type": "img",
           "src": "/images/home/factory/01-production.jpg",
           "alt": "Linea produzione pavimento SPC fabbrica Cina",
-          "caption": "Linea produzione SPC automatizzata presso Eshsire, Pechino"
+          "caption": "Linea produzione SPC automatizzata presso Eshsire, Cina"
         },
         {
           "type": "h2",
@@ -1218,7 +1218,7 @@ const ARTICLES = {
           "type": "img",
           "src": "/images/home/factory/01-production.jpg",
           "alt": "中国SPCフローリング工場生産ライン",
-          "caption": "Eshsire北京工場のSPC自動生産ライン"
+          "caption": "Eshsire中国工場のSPC自動生産ライン"
         },
         {
           "type": "h2",
@@ -1294,7 +1294,7 @@ const ARTICLES = {
           "type": "img",
           "src": "/images/home/factory/01-production.jpg",
           "alt": "중국 SPC 바닥재 공장 생산 라인",
-          "caption": "Eshsire 베이징 공장 SPC 자동 생산 라인"
+          "caption": "Eshsire 중국 공장 SPC 자동 생산 라인"
         },
         {
           "type": "h2",
@@ -1370,7 +1370,7 @@ const ARTICLES = {
           "type": "img",
           "src": "/images/home/factory/01-production.jpg",
           "alt": "Linha de produção piso SPC fábrica China",
-          "caption": "Linha de produção SPC automatizada na fábrica Eshsire, Pequim"
+          "caption": "Linha de produção SPC automatizada na fábrica Eshsire, China"
         },
         {
           "type": "h2",
@@ -1446,7 +1446,7 @@ const ARTICLES = {
           "type": "img",
           "src": "/images/home/factory/01-production.jpg",
           "alt": "Производственная линия SPC-напольного покрытия завод Китай",
-          "caption": "Автоматизированная линия производства SPC на заводе Eshsire, Пекин"
+          "caption": "Автоматизированная линия производства SPC на заводе Eshsire, Китай"
         },
         {
           "type": "h2",
@@ -1522,7 +1522,7 @@ const ARTICLES = {
           "type": "img",
           "src": "/images/home/factory/01-production.jpg",
           "alt": "สายการผลิตพื้น SPC โรงงานจีน",
-          "caption": "สายการผลิต SPC อัตโนมัติที่โรงงาน Eshsire ปักกิ่ง"
+          "caption": "สายการผลิต SPC อัตโนมัติที่โรงงาน Eshsire จีน"
         },
         {
           "type": "h2",
@@ -1674,7 +1674,7 @@ const ARTICLES = {
           "type": "img",
           "src": "/images/home/factory/01-production.jpg",
           "alt": "Dây chuyền sản xuất sàn SPC nhà máy Trung Quốc",
-          "caption": "Dây chuyền sản xuất SPC tự động tại nhà máy Eshsire, Bắc Kinh"
+          "caption": "Dây chuyền sản xuất SPC tự động tại nhà máy Eshsire, Trung Quốc"
         },
         {
           "type": "h2",
@@ -2992,7 +2992,7 @@ const ARTICLES = {
       "blocks": [
         {
           "type": "p",
-          "text": "الموزّعون الذين يقيّمون مورّد أرضيات SPC في الصين يسألون غالباً عن موثوقية الشحن، وليس السعر فقط. انضباط تحميل الحاويات يؤثر على معدلات التلف ووثائق الجمارك وما إذا كان مستودعكم يستلم مزيج SKU الصحيح. يشرح هذا المقال عملية التحميل للتصدير لطلبات أرضيات 40HQ من مصنع بكين إلى الموانئ العالمية."
+          "text": "الموزّعون الذين يقيّمون مورّد أرضيات SPC في الصين يسألون غالباً عن موثوقية الشحن، وليس السعر فقط. انضباط تحميل الحاويات يؤثر على معدلات التلف ووثائق الجمارك وما إذا كان مستودعكم يستلم مزيج SKU الصحيح. يشرح هذا المقال عملية التحميل للتصدير لطلبات أرضيات 40HQ من مصنع الصين إلى الموانئ العالمية."
         },
         {
           "type": "h2",
@@ -3102,7 +3102,7 @@ const ARTICLES = {
       "blocks": [
         {
           "type": "p",
-          "text": "Händler, die einen SPC-Bodenbelag-Lieferanten in China bewerten, fragen oft nach Versandzuverlässigkeit, nicht nur nach Stückpreis. Containerverladungsdisziplin beeinflusst Beschädigungsraten, Zolldokumentation und ob Ihr Lager die richtige SKU-Mischung erhält. Dieser Artikel erklärt unseren Exportverladungsprozess für 40HQ-Bodenbelagaufträge von der Peking-Fabrik zu globalen Häfen."
+          "text": "Händler, die einen SPC-Bodenbelag-Lieferanten in China bewerten, fragen oft nach Versandzuverlässigkeit, nicht nur nach Stückpreis. Containerverladungsdisziplin beeinflusst Beschädigungsraten, Zolldokumentation und ob Ihr Lager die richtige SKU-Mischung erhält. Dieser Artikel erklärt unseren Exportverladungsprozess für 40HQ-Bodenbelagaufträge von der China-Fabrik zu globalen Häfen."
         },
         {
           "type": "h2",
@@ -3212,7 +3212,7 @@ const ARTICLES = {
       "blocks": [
         {
           "type": "p",
-          "text": "Les distributeurs évaluant un fournisseur de sol SPC en Chine s'interrogent souvent sur la fiabilité d'expédition, pas seulement le prix unitaire. La discipline de chargement conteneur affecte les taux de dommages, la documentation douanière et si votre entrepôt reçoit le bon mix SKU. Cet article explique notre processus de chargement export pour commandes sol 40HQ de l'usine de Pékin vers les ports mondiaux."
+          "text": "Les distributeurs évaluant un fournisseur de sol SPC en Chine s'interrogent souvent sur la fiabilité d'expédition, pas seulement le prix unitaire. La discipline de chargement conteneur affecte les taux de dommages, la documentation douanière et si votre entrepôt reçoit le bon mix SKU. Cet article explique notre processus de chargement export pour commandes sol 40HQ de l'usine de Chine vers les ports mondiaux."
         },
         {
           "type": "h2",
@@ -3322,7 +3322,7 @@ const ARTICLES = {
       "blocks": [
         {
           "type": "p",
-          "text": "מפיצים המעריכים ספק ריצוף SPC בסין שואלים לעתים קרובות על אמינות משלוח, לא רק מחיר יחידה. משמעת טעינת מכולה משפיעה על שיעורי נזק, מסמכי מכס והאם המחסן שלכם מקבל את תמהיל ה-SKU הנכון. מאמר זה מסביר את תהליך טעינת הייצוא שלנו להזמנות ריצוף 40HQ ממפעל בייג'ינג לנמלים עולמיים."
+          "text": "מפיצים המעריכים ספק ריצוף SPC בסין שואלים לעתים קרובות על אמינות משלוח, לא רק מחיר יחידה. משמעת טעינת מכולה משפיעה על שיעורי נזק, מסמכי מכס והאם המחסן שלכם מקבל את תמהיל ה-SKU הנכון. מאמר זה מסביר את תהליך טעינת הייצוא שלנו להזמנות ריצוף 40HQ ממפעל סין לנמלים עולמיים."
         },
         {
           "type": "h2",
@@ -3432,7 +3432,7 @@ const ARTICLES = {
       "blocks": [
         {
           "type": "p",
-          "text": "Distributor yang mengevaluasi pemasok lantai SPC di China sering menanyakan keandalan pengiriman, bukan hanya harga unit. Disiplin pemuatan kontainer memengaruhi tingkat kerusakan, dokumen bea cukai dan apakah gudang Anda menerima campuran SKU yang benar. Artikel ini menjelaskan proses pemuatan ekspor kami untuk pesanan lantai 40HQ dari pabrik Beijing ke pelabuhan global."
+          "text": "Distributor yang mengevaluasi pemasok lantai SPC di China sering menanyakan keandalan pengiriman, bukan hanya harga unit. Disiplin pemuatan kontainer memengaruhi tingkat kerusakan, dokumen bea cukai dan apakah gudang Anda menerima campuran SKU yang benar. Artikel ini menjelaskan proses pemuatan ekspor kami untuk pesanan lantai 40HQ dari pabrik China ke pelabuhan global."
         },
         {
           "type": "h2",
@@ -3542,7 +3542,7 @@ const ARTICLES = {
       "blocks": [
         {
           "type": "p",
-          "text": "I distributori che valutano un fornitore di pavimento SPC in Cina chiedono spesso affidabilità di spedizione, non solo prezzo unitario. La disciplina di carico container influisce su tassi di danno, documentazione doganale e se il vostro magazzino riceve il mix SKU corretto. Questo articolo spiega il nostro processo di carico export per ordini pavimento 40HQ dalla fabbrica di Pechino ai porti globali."
+          "text": "I distributori che valutano un fornitore di pavimento SPC in Cina chiedono spesso affidabilità di spedizione, non solo prezzo unitario. La disciplina di carico container influisce su tassi di danno, documentazione doganale e se il vostro magazzino riceve il mix SKU corretto. Questo articolo spiega il nostro processo di carico export per ordini pavimento 40HQ dalla fabbrica di Cina ai porti globali."
         },
         {
           "type": "h2",
@@ -3652,7 +3652,7 @@ const ARTICLES = {
       "blocks": [
         {
           "type": "p",
-          "text": "中国SPCフローリングサプライヤーを評価するディストリビューターは、単価だけでなく出荷信頼性を問うことが多いです。コンテナ積載規律は破損率、通関書類、倉庫が正しいSKUミックスを受け取れるかに影響します。本記事は北京工場から世界の港へ向ける40HQ床材輸出積載プロセスを説明します。"
+          "text": "中国SPCフローリングサプライヤーを評価するディストリビューターは、単価だけでなく出荷信頼性を問うことが多いです。コンテナ積載規律は破損率、通関書類、倉庫が正しいSKUミックスを受け取れるかに影響します。本記事は中国工場から世界の港へ向ける40HQ床材輸出積載プロセスを説明します。"
         },
         {
           "type": "h2",
@@ -3762,7 +3762,7 @@ const ARTICLES = {
       "blocks": [
         {
           "type": "p",
-          "text": "중국 SPC 바닥재 공급업체를 평가하는 유통업체는 단가뿐 아니라 출하 신뢰성을 자주 묻습니다. 컨테이너 적재 규율은 손상률, 통관 서류, 창고가 올바른 SKU 조합을 받는지에 영향을 줍니다. 본 문서는 베이징 공장에서 글로벌 항구로 가는 40HQ 바닥재 수출 적재 프로세스를 설명합니다."
+          "text": "중국 SPC 바닥재 공급업체를 평가하는 유통업체는 단가뿐 아니라 출하 신뢰성을 자주 묻습니다. 컨테이너 적재 규율은 손상률, 통관 서류, 창고가 올바른 SKU 조합을 받는지에 영향을 줍니다. 본 문서는 중국 공장에서 글로벌 항구로 가는 40HQ 바닥재 수출 적재 프로세스를 설명합니다."
         },
         {
           "type": "h2",
@@ -3872,7 +3872,7 @@ const ARTICLES = {
       "blocks": [
         {
           "type": "p",
-          "text": "Distribuidores avaliando um fornecedor de piso SPC na China frequentemente perguntam sobre confiabilidade de envio, não apenas preço unitário. A disciplina de carregamento de contêiner afeta taxas de dano, documentação alfandegária e se seu armazém recebe a mistura SKU correta. Este artigo explica nosso processo de carregamento export para pedidos piso 40HQ da fábrica em Pequim para portos globais."
+          "text": "Distribuidores avaliando um fornecedor de piso SPC na China frequentemente perguntam sobre confiabilidade de envio, não apenas preço unitário. A disciplina de carregamento de contêiner afeta taxas de dano, documentação alfandegária e se seu armazém recebe a mistura SKU correta. Este artigo explica nosso processo de carregamento export para pedidos piso 40HQ da fábrica em China para portos globais."
         },
         {
           "type": "h2",
@@ -3982,7 +3982,7 @@ const ARTICLES = {
       "blocks": [
         {
           "type": "p",
-          "text": "Дистрибьюторы, оценивающие поставщика SPC в Китае, часто спрашивают о надёжности отгрузки, а не только о цене за единицу. Дисциплина загрузки контейнера влияет на уровень повреждений, таможенные документы и получит ли ваш склад правильный микс SKU. Эта статья объясняет наш экспортный процесс загрузки для заказов напольного покрытия 40HQ с завода в Пекине в мировые порты."
+          "text": "Дистрибьюторы, оценивающие поставщика SPC в Китае, часто спрашивают о надёжности отгрузки, а не только о цене за единицу. Дисциплина загрузки контейнера влияет на уровень повреждений, таможенные документы и получит ли ваш склад правильный микс SKU. Эта статья объясняет наш экспортный процесс загрузки для заказов напольного покрытия 40HQ с завода в Китае в мировые порты."
         },
         {
           "type": "h2",
@@ -4092,7 +4092,7 @@ const ARTICLES = {
       "blocks": [
         {
           "type": "p",
-          "text": "ตัวแทนจำหน่ายที่ประเมินซัพพลายเออร์พื้น SPC ในจีนมักถามเรื่องความน่าเชื่อถือของการจัดส่ง ไม่ใช่แค่ราคาต่อหน่วย วินัยการบรรทุกตู้ส่งผลต่ออัตราความเสียหาย เอกสารศุลกากร และว่าคลังของคุณได้รับ SKU ที่ถูกต้องหรือไม่ บทความนี้อธิบายกระบวนการบรรทุกส่งออกสำหรับคำสั่งซื้อพื้น 40HQ จากโรงงานปักกิ่งไปยังท่าเรือทั่วโลก"
+          "text": "ตัวแทนจำหน่ายที่ประเมินซัพพลายเออร์พื้น SPC ในจีนมักถามเรื่องความน่าเชื่อถือของการจัดส่ง ไม่ใช่แค่ราคาต่อหน่วย วินัยการบรรทุกตู้ส่งผลต่ออัตราความเสียหาย เอกสารศุลกากร และว่าคลังของคุณได้รับ SKU ที่ถูกต้องหรือไม่ บทความนี้อธิบายกระบวนการบรรทุกส่งออกสำหรับคำสั่งซื้อพื้น 40HQ จากโรงงานจีนไปยังท่าเรือทั่วโลก"
         },
         {
           "type": "h2",
@@ -4312,7 +4312,7 @@ const ARTICLES = {
       "blocks": [
         {
           "type": "p",
-          "text": "Nhà phân phối đánh giá nhà cung cấp sàn SPC tại Trung Quốc thường hỏi về độ tin cậy giao hàng, không chỉ đơn giá. Kỷ luật xếp container ảnh hưởng tỷ lệ hư hỏng, chứng từ hải quan và liệu kho của bạn có nhận đúng mix SKU. Bài viết này giải thích quy trình xếp hàng xuất khẩu cho đơn sàn 40HQ từ nhà máy Bắc Kinh đến cảng toàn cầu."
+          "text": "Nhà phân phối đánh giá nhà cung cấp sàn SPC tại Trung Quốc thường hỏi về độ tin cậy giao hàng, không chỉ đơn giá. Kỷ luật xếp container ảnh hưởng tỷ lệ hư hỏng, chứng từ hải quan và liệu kho của bạn có nhận đúng mix SKU. Bài viết này giải thích quy trình xếp hàng xuất khẩu cho đơn sàn 40HQ từ nhà máy Trung Quốc đến cảng toàn cầu."
         },
         {
           "type": "h2",

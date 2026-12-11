@@ -34,6 +34,7 @@ if(process.argv[1]?.endsWith("/test.mjs")||process.argv[1]?.endsWith("\\test.mjs
     assert.ok(validate({...synthetic,thickness:"1.5",installation:"click"},cfg));
     assert.equal(validate({...synthetic,thickness:"99"},cfg),null);
     assert.equal(validate({...synthetic,installation:"self-set"},cfg),null);
+    assert.ok(validate({...synthetic,installation:"loose-lay",thickness:"2.5",layer:"custom"},cfg));
     const notice=await fetch(cfg.origin+"/privacy").then(r=>r.text());
     assert.match(notice,/not-published/);
     assert.equal((await post(synthetic,key,"https://outside.invalid")).status,403);

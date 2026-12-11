@@ -36,7 +36,7 @@ export function EnglishHomeConversionBar() {
 }
 
 const spcCards = [
-  ["Quick Specs", "4mm / 5mm / 6mm · 0.2mm / 0.3mm / 0.5mm wear layer · 1220 × 184mm · IXPE and multiple surfaces optional"],
+  ["Specification Checklist", "Compare total and core thickness, wear layer, plank format, surface and backing. Confirm actual values against the chosen model."],
   ["MOQ & Samples", "Ask for sample availability, trial-order quantity and the loading plan for your destination."],
   ["OEM / Private Label", "Private-label cartons, specification labels and distributor-focused collections are available for qualified orders."],
   ["Packing & Container Loading", "Confirm carton strength, pallet protection, loading quantity and mixed-container compatibility before production."],
@@ -89,7 +89,7 @@ export function EnglishWallPanelConversionSection() {
             </table>
           </div>
           <div className="mt-8 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-            <div className={card}><h3 className="font-bold text-white">Size & thickness</h3><p className="mt-2 text-sm text-industrial-light">400mm / 600mm widths; 2.8m / 2.9m lengths; confirm 7mm, 7.5mm, 8mm, 9mm or 25mm options by panel type.</p></div>
+            <div className={card}><h3 className="font-bold text-white">Size & thickness</h3><p className="mt-2 text-sm text-industrial-light">Share the usable width, cut length and mounting layout you need. Confirm dimensions and tolerances against the panel sample and specification.</p></div>
             <div className={card}><h3 className="font-bold text-white">Applications</h3><p className="mt-2 text-sm text-industrial-light">Hotels, apartments, retail, offices, residential renovation and commercial interiors.</p></div>
             <div className={card}><h3 className="font-bold text-white">Accessories & installation</h3><p className="mt-2 text-sm text-industrial-light">Corners, trims, skirting, clips, adhesive and compatible light-steel or PVC keel systems.</p></div>
             <div className={card}><h3 className="font-bold text-white">Samples / MOQ / OEM</h3><p className="mt-2 text-sm text-industrial-light">Request finish samples, trial-order options, OEM labels and packing requirements.</p></div>

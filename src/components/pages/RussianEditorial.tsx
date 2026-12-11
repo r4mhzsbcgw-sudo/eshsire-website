@@ -48,7 +48,7 @@ export function RussianEditorial({ page, path }: { page: RussianPage; path: stri
           )}
         </div>
         <div className="mt-12 grid gap-5 sm:grid-cols-2">
-          {page.sections.map(([heading, copy]) => <section key={heading} className="glass-card p-5 md:p-7">
+          {page.sections.map(([heading, copy], index) => <section key={heading} id={page.sectionIds?.[index]} className="glass-card scroll-mt-28 p-5 md:p-7">
             <h2 className="text-xl font-bold">{heading}</h2>
             <p className="mt-3 leading-relaxed text-industrial-light">{copy}</p>
           </section>)}

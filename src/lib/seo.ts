@@ -58,7 +58,7 @@ const DESCRIPTION_OVERRIDES: Record<string, string> = {
   "/accessories":
     "Order SPC flooring accessories including skirting boards, profiles, underlayment, and matching trims for commercial and residential projects.",
   "/spc-flooring/specs":
-    "Review SPC flooring specifications including thickness, wear layer, 1220 x 184mm plank size and optional IXPE padding for wholesale and project buyers.",
+    "Review SPC flooring thickness, wear layer, plank dimensions and backing, and confirm the specification for the selected model before ordering.",
 };
 
 function absoluteImageUrl(imagePath: string): string {

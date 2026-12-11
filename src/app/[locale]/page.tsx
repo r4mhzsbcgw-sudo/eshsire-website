@@ -19,6 +19,7 @@ import { getDictionary } from "@/i18n/get-dictionary";
 import { isLocale, type Locale } from "@/i18n/locales";
 import { buildPageMetadata } from "@/lib/seo";
 import { ruQuote } from "@/content/russian-products";
+import { manufacturerPosition } from "@/config/manufacturer";
 
 const ruTitle = "Производитель SPC и поставки LVT из Китая | ESHSIRE";
 const ruDescription = "Замковые покрытия SPC с завода ESHSIRE в Китае и оптовый подбор LVT по толщине, защитному слою и способу монтажа. Каталог, образцы и расчёт по вашему проекту.";
@@ -47,7 +48,7 @@ export default async function HomePage({ params }: { params: { locale: string } 
         <div className="mx-auto grid max-w-7xl items-center gap-8 md:grid-cols-2">
           <div>
             <p className="section-label">ESHSIRE</p>
-            <h1 className="mt-2 text-3xl font-bold md:text-5xl">Напольные покрытия для оптовых закупок из Китая</h1>
+            <h1 className="mt-2 text-3xl font-bold md:text-5xl">{manufacturerPosition.ru}</h1>
             <p className="mt-5 max-w-xl text-lg leading-relaxed text-industrial-light">{ruDescription}</p>
             <div className="mt-6 flex flex-wrap gap-3">
               <Button href="/ru/spc-flooring" variant="primary">Замковые покрытия SPC</Button>
@@ -68,6 +69,7 @@ export default async function HomePage({ params }: { params: { locale: string } 
               ["/ru/spc-flooring-for-distributors", "SPC оптом для дистрибьюторов", "Эталонный образец, карточка артикула, комплектация первой партии и повторный заказ."],
               ["/ru/lvt-flooring", "Подбор LVT", "Сравните толщину, защитный слой и способы монтажа. Спецификацию и образец уточняем по артикулу."],
               ["/ru/wall-panels", "Стеновые панели и комплектация", "Подбор материала, декоров и совместимых профилей по проекту."],
+              ["/ru/wall-panels#pvc-ceiling", "Потолочные панели из ПВХ", "Подбор панелей и профилей по плану потолка; размеры и упаковку сверяем до заказа."],
             ] as const).map(([href, label, copy]) => <Link href={href} key={href} className="glass-card block p-6 hover:border-accent">
               <h3 className="text-lg font-semibold text-accent">{label}</h3><p className="mt-3 text-industrial-light">{copy}</p>
             </Link>)}

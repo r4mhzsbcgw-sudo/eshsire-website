@@ -1,4 +1,4 @@
-import { siteConfig, getAddress } from "@/lib/config";
+import { siteConfig } from "@/lib/config";
 import type { Locale } from "@/i18n/locales";
 import { htmlLangMap } from "@/i18n/locales";
 import { getDictionary } from "@/i18n/get-dictionary";
@@ -20,11 +20,6 @@ export async function JsonLd({ locale }: { locale: Locale }) {
       url: siteConfig.url,
       email: siteConfig.email,
       telephone: siteConfig.phone,
-      address: {
-        "@type": "PostalAddress",
-        ...(!brandOnly && { streetAddress: getAddress(locale), addressLocality: "Beijing" }),
-        addressCountry: "CN",
-      },
       contactPoint: {
         "@type": "ContactPoint",
         name: siteConfig.contactPerson,

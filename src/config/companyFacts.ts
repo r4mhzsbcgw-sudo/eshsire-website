@@ -19,19 +19,19 @@ export const companyFacts = {
     },
   },
   factoryArea: {
-    value: "6000㎡",
+    value: "QC",
     label: {
-      en: "Production & Warehousing Facility",
-      zh: "生产与仓储基地",
-      es: "Instalación de Producción y Almacén",
-      fr: "Site de production et d’entreposage",
-      ar: "منشأة الإنتاج والتخزين",
-      ru: "Производство и склад",
+      en: "Batch Quality Checks",
+      zh: "批次质检",
+      es: "Control de calidad por lote",
+      fr: "Contrôles qualité par lot",
+      ar: "فحص الجودة حسب الدفعة",
+      ru: "Контроль качества партии",
     },
     headline: {
-      en: "6000㎡ Production & Warehousing Facility",
-      zh: "6000㎡ 生产与仓储基地",
-      es: "Instalación de producción y almacén de 6000㎡",
+      en: "Batch Quality Checks",
+      zh: "批次质检",
+      es: "Control de calidad por lote",
     },
   },
   exportMarkets: {
@@ -222,18 +222,7 @@ export function getFactoryPageStats(locale: Locale) {
     },
     {
       value: f.factoryArea.value,
-      label:
-        locale === "zh"
-          ? "工厂面积"
-          : locale === "es"
-            ? "Área de Fábrica"
-            : locale === "fr"
-              ? "Surface d’usine"
-              : locale === "ar"
-                ? "مساحة المصنع"
-                : locale === "ru"
-                  ? "Площадь завода"
-                  : "Factory Area",
+      label: tFact(locale, f.factoryArea.label),
     },
     {
       value: f.exportMarkets.value,

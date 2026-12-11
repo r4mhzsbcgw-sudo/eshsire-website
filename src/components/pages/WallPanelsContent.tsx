@@ -18,7 +18,8 @@ import { EnglishWallPanelConversionSection } from "./EnglishConversionBlocks";
 export function WallPanelsContent() {
   const { locale, dict } = useLocale();
   const d = dict.wallPanels;
-  const products = [...wallPanelCards[locale], ...d.items.slice(3)];
+  // The PVC range is already represented by the third localized lead card.
+  const products = [...wallPanelCards[locale], ...d.items.filter((_, index) => index === 3 || index === 5)];
   const productImages = [
     "/images/products/wall-panels/cards/spc-wall-panels.png",
     "/images/products/wall-panels/cards/wpc-wall-panels.png",
@@ -39,7 +40,7 @@ export function WallPanelsContent() {
           <div className="mt-16 grid-desktop-3">
             {products.map((p, i) => (
               <FadeIn key={`${i}-${p.name}`} delay={i * 0.1}>
-                <div className="glass-card-hover overflow-hidden">
+                <div id={i === 2 ? "pvc-ceiling" : undefined} className="glass-card-hover scroll-mt-28 overflow-hidden">
                   {productImages[i] && <div className="relative aspect-[4/3] bg-white">
                     <Image
                       src={productImages[i]}

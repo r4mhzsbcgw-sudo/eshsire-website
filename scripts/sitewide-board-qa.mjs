@@ -1,0 +1,176 @@
+import { spawn, execFileSync } from "node:child_process";
+import { mkdir, writeFile } from "node:fs/promises";
+import assert from "node:assert/strict";
+import { fixture, synthetic } from "../services/ru-leads/test.mjs";
+
+const { chromium } = await import(process.env.PLAYWRIGHT_MODULE ?? "playwright");
+const dir = "artifacts/sitewide-board-qa";
+const base = "http://127.0.0.1:3198";
+const localeList = ["en","zh","ar","de","es","fr","he","id","it","ja","ko","pt","ru","th","tr","vi"];
+const viewports = [["desktop",1440,900],["laptop",1366,768],["tablet",768,1024],["mobile",390,844]];
+const badCopy = /\b(?:shandong|linyi|beijing|nordeco|daxing|yishu|peking|pechino|pequim)\b|pékin|pekín|北京|山东|临沂|壹曙|шаньдун|линьи|пекин|베이징|בייג|بكين|ปักกิ่ง|bắc kinh|775\D{0,3}11\D{0,3}28|2750\s*[×xх]\s*1830|3269\s*(?:in stock|шт\.|库存)/iu;
+const routeNames = {home:"",products:"#product-categories",spc:"/spc-flooring",specs:"/spc-flooring/specs",
+  wholesale:"/spc-flooring-for-distributors",lvt:"/lvt-flooring",wall:"/wall-panels",pvc:"/wall-panels#pvc-ceiling",
+  about:"/about",factory:"/factory",contact:"/contact#quote-form",privacy:"/privacy",blog:"/blog",certifications:"/certifications"};
+const common = ["home","spc","specs","wall","pvc","about","factory","contact","blog","certifications"];
+const key = ["home","products","spc","specs","wholesale","wall","pvc","about","factory","contact","blog","certifications"];
+const ruKey = [...key.filter(k=>k!=="products"),"lvt","privacy"];
+const results = [];
+const problems = [];
+const links = new Set();
+await mkdir(dir,{recursive:true});
+
+const app=spawn(process.execPath,["node_modules/next/dist/bin/next","start","-H","127.0.0.1","-p","3198"],{
+  stdio:"ignore",env:{...process.env,VERCEL_ENV:"development",RU_LEAD_ENTRY_APPROVED:"0",RU_ANALYTICS_APPROVED:"0"},
+});
+const api = await fixture();
+let browser;
+try {
+  let ready=false;
+  for(let attempt=0;attempt<50&&!ready;attempt++){
+    try{ready=(await fetch(base+"/ru")).ok}catch{}
+    if(!ready)await new Promise(r=>setTimeout(r,250));
+  }
+  assert.ok(ready,"local website did not start");
+  // Never hand traffic to external providers or use their credentials.
+  const validOrigins=new Set([base,api.cfg.origin]);
+  browser=await chromium.launch({channel:process.env.PLAYWRIGHT_CHANNEL??"msedge"});
+  const inspect = async ([viewport,width,height], check, doForm) => {
+    const context=await browser.newContext({viewport:{width,height},reducedMotion:"reduce"});
+    await context.route(/^https?:\/\//,r=>validOrigins.has(new URL(r.request().url()).origin)?r.continue():r.abort());
+    const page = await context.newPage();
+    page.setDefaultTimeout(12000);
+    const errors=[];
+    page.on("pageerror",error=>errors.push(error.message));
+    const record=async(locale,name,path,origin=base,save=true) => {
+      errors.length=0;
+      try {
+        const response=path ? await page.goto(origin+path,{waitUntil:"domcontentloaded"}) : null;
+        assert.ok(!response || response.status()===200,`HTTP ${response?.status()}`);
+        if(path?.includes("#")) {
+          const id=path.split("#")[1];
+          const anchor=page.locator(`[id="${id}"]`).first();
+          await anchor.scrollIntoViewIfNeeded();
+        }
+        await page.evaluate(async()=>{await document.fonts.ready});
+        // Wait for initial Framer Motion transitions before reviewing pixels.
+        if(save) await page.waitForTimeout(350);
+        const data=await page.evaluate(()=>({
+          title:document.title,
+          lang:document.documentElement.lang,
+          overflow:document.documentElement.scrollWidth>innerWidth+1,
+          h1:document.querySelectorAll("h1").length,
+          text:[
+            document.body.innerText,document.title,
+            ...Array.from(document.querySelectorAll("img[alt]"),x=>x.alt),
+            ...Array.from(document.querySelectorAll('meta[name="description"],meta[property^="og:"]'),x=>x.content),
+            ...Array.from(document.querySelectorAll('script[type="application/ld+json"]'),x=>x.textContent),
+          ].join("\n"),
+          canonical:document.querySelector('link[rel="canonical"]')?.href??null,
+          hrefs:Array.from(document.querySelectorAll("main a[href]"),a=>a.href),
+        }));
+        assert.equal(data.lang.toLowerCase().split("-")[0],locale);
+        assert.equal(data.overflow,false,"horizontal overflow");
+        assert.equal(data.h1,1,"expected one H1");
+        assert.doesNotMatch(data.text,badCopy,"unapproved public content");
+        assert.deepEqual(errors,[],"JavaScript page errors");
+        if(origin===base && !path?.includes("#") && path!=="/ru/privacy") {
+          assert.ok(data.canonical?.startsWith("https://www.eshsire.com/"),"missing official canonical");
+        }
+        if(origin===base && viewport==="mobile"){
+          for(const href of data.hrefs){
+            const target=new URL(href);
+            if(target.origin===base && !target.pathname.startsWith("/api/") && !target.pathname.includes(".")){
+              links.add(target.pathname);
+            }
+          }
+        }
+        const screenshot=save?`${viewport}-${locale}-${name}.jpg`:null;
+        if(screenshot) await page.screenshot({path:`${dir}/${screenshot}`,type:"jpeg",quality:78,animations:"disabled",timeout:15000});
+        results.push({locale,viewport,name,path:path??new URL(page.url()).pathname,status:"pass",screenshot,canonical:data.canonical});
+      }catch(error){
+        const detail=error.code==="ERR_ASSERTION" ? error.message.split("\n")[0] : error.message;
+        problems.push({viewport,locale,name,path,detail});
+      }
+    };
+    for(const [locale,names,save] of check) {
+      for(const name of names) await record(locale,name,`/${locale}${routeNames[name]}`,base,save);
+      if(viewport==="mobile" && locale==="en" && save){
+        await page.goto(base+"/en");
+        await page.locator("header summary").click();
+        const menu=page.locator("header details nav");
+        await menu.getByRole("link",{name:"Contact",exact:true}).click();
+        await page.waitForURL(base+"/en/contact");
+        assert.equal(await page.locator("header details").getAttribute("open"),null);
+      }
+      if(save && ["ru","en","zh"].includes(locale)) {
+        await page.goto(base+`/${locale}/blog`,{waitUntil:"domcontentloaded"});
+        const article=await page.locator(`main a[href^="/${locale}/blog/"]`).first().getAttribute("href").catch(()=>null);
+        if(article) await record(locale,"blog-article",article);
+        else problems.push({viewport,locale,detail:"No accessible article from the blog index"});
+      }
+    }
+    if(doForm) {
+      await record("ru","intake","/?product=lvt",api.cfg.origin);
+      const form=page.locator("form");
+      await form.locator('[name="installation"]').selectOption("loose-lay");
+      await form.locator('[name="thickness"]').selectOption("2.5");
+      await form.locator('[name="layer"]').selectOption("0.5");
+      for(const field of ["company","country","contact","destination","quantity"])
+        await form.locator(`[name="${field}"]`).fill(synthetic[field]);
+      await form.locator('[name="acknowledged"]').check();
+      await page.route("**/api/leads",r=>r.fulfill({status:503,json:{ok:false,code:"unavailable"}}),{times:1});
+      await page.getByRole("button",{name:"Отправить заявку"}).click();
+      await page.getByText("Сохранение не подтверждено.",{exact:false}).waitFor();
+      assert.equal(await form.locator('[name="contact"]').inputValue(),synthetic.contact);
+      await record("ru","intake-failure",null,api.cfg.origin);
+      await page.getByRole("button",{name:"Отправить заявку"}).click();
+      await page.getByText("Тестовая заявка сохранена.",{exact:false}).waitFor();
+      await record("ru","intake-success",null,api.cfg.origin);
+    }
+    await context.close();
+  };
+  for(const size of viewports) {
+    const [view]=size;
+    const plans=[["en",key,true],["ru",ruKey,true],["zh",key,true]];
+    for(const l of localeList.filter(x=>!["en","ru","zh"].includes(x))) {
+      plans.push([l,["home"],true]);
+      if(view==="mobile") plans.push([l,common.filter(k=>k!=="home"),false]);
+    }
+    await inspect(size,plans,true);
+  }
+  const seo = await fetch(base+"/sitemap.xml").then(r=>r.text());
+  const sitemap=[...seo.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m=>new URL(m[1]).pathname);
+  const discovered=[...new Set([...links,...sitemap])].sort();
+  let checked=0;
+  for(let i=0;i<discovered.length;i+=10) await Promise.all(discovered.slice(i,i+10).map(async path=>{
+    try{
+      const r=await fetch(base+path,{signal:AbortSignal.timeout(30000)});
+      if(sitemap.includes(path)) assert.equal(r.url,base+path,"sitemap URL redirected");
+      assert.equal(r.status,200,`HTTP ${r.status}`);
+      const body=await r.text();
+      if(sitemap.includes(path)) {
+        const published=body.split("</head>",1)[0].replace(/<script\b[\s\S]*?<\/script>/gi,"");
+        assert.ok(published.includes(`href="https://www.eshsire.com${path}"`),"official URL missing from document head");
+        assert.doesNotMatch(published,badCopy,"unapproved metadata");
+      }
+      checked++;
+    }catch(error){problems.push({path,detail:error.message.split("\n")[0]});}
+  }));
+  const qaEnv={...process.env,RU_AUDIT_OUTPUT:dir+"/ru-seo.json"};
+  for(const qa of ["scripts/audit-ru-release.mjs","scripts/verify-sitemap.mjs"]){
+    try{execFileSync(process.execPath,[qa,base],{stdio:"inherit",env:qaEnv});}
+    catch(error){problems.push({qa,status:error.status});}
+  }
+  const summary={pagesOpened:results.length,screenshots:results.filter(x=>x.screenshot).length,sitemapUrls:sitemap.length,httpLinksPassed:checked,problems};
+  await writeFile(dir+"/results.json",JSON.stringify({summary,results},null,2));
+  await writeFile(dir+"/INDEX.md",["# ESHSIRE screenshot index", "", "Screenshots are from a local candidate build; the intake fixture uses synthetic data.", "",
+    "| Viewport | Language | Page | File |","| --- | --- | --- | --- |",
+    ...results.filter(r=>r.screenshot).map(r=>`| ${r.viewport} | ${r.locale} | \`${r.path}\` | [${r.name}](${r.screenshot}) |`),"","See results.json for URLs checked without screenshots, and any failures.",""].join("\n"));
+  console.log(JSON.stringify(summary));
+  assert.deepEqual(problems,[]);
+} finally {
+  await browser?.close();
+  app.kill();
+  await api.close();
+}

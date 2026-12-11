@@ -15,7 +15,7 @@ export const post: BlogPost = {
     { type: "p", text: "SPC Flooring Quality Control Before Shipment: carico container e logistica export pavimenti SPC — pour importateurs, grossistes, entrepreneurs et acheteurs de matériaux en Chine. Focus fabbrica pavimenti SPC : prix usine, efficacité conteneur, achats volume et visibilité supply chain. Évaluer produttore SPC Cina et fornitore ingrosso pavimenti Cina protège marges et réduit litiges." },
     { type: "h2", text: "Avantage usine Eshsire Group : pourquoi le direct" },
     imgBlock("/images/blog/editorial/01-industrial-factory-floor.jpg", "spc flooring supplier china — Industrial factory floor with automated production machinery", "Industrial manufacturing floor — use this reference when auditing real production capacity and line count"),
-    { type: "p", text: "Eshsire Group (Eshsire Group) : usine intégrée 6000㎡ SPC et panneaux à Pékin. Les distributeurs nous choisissent pour fabbrica pavimenti SPC vérifiable — sans reconditionnement broker — et programmes conteneur vers 30+ pays." },
+    { type: "p", text: "ESHSIRE produce pavimenti SPC nel proprio stabilimento in Cina. Per gli ordini B2B concordiamo specifica e campione prima di coordinare controllo qualità, imballaggio e spedizione." },
     { type: "rich-p", segments: ["Consulta ", { link: "capacità fabbrica e linee produzione Cina", href: "/factory" }] },
     { type: "p", text: "Direct produttore SPC Cina économise 8–15 % marge FOB ; BOM verrouillé stabilise les couleurs. Photos hebdo, registres de chargement et packing m²/SKU standard pour ordine all'ingrosso SPC." },
     { type: "rich-p", segments: ["Esplora ", { link: "pannelli murali all'ingrosso", href: "/wall-panels" }] },

@@ -19,12 +19,6 @@ function galleryLocal(folder: string, count: number) {
 /** Homepage hero carousel — media-library ids */
 export const homeCarouselSlides = [
   {
-    image: getMediaSrc("homepage-hero-01-factory"),
-    fallback: "/images/home/carousel/homepage-hero-01-factory.png",
-    altEn: "ESHSIRE professional manufacturer and production base in Linyi, Shandong",
-    altZh: "ESHSIRE 山东临沂生产基地与专业制造能力",
-  },
-  {
     image: getMediaSrc("homepage-hero-02-production-qc"),
     fallback: "/images/home/carousel/homepage-hero-02-production-qc.png",
     altEn: "ESHSIRE advanced production and strict quality control",

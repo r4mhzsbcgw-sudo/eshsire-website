@@ -15,7 +15,7 @@ export const post: BlogPost = {
     { type: "p", text: "SPC Flooring Supply for Hotel Project in Africa — Factory Case Study: поставки SPC для отелей и коммерческих проектов — для дистрибьюторов, оптовиков, подрядчиков и импортёров из Китая. Фокус фабрика SPC напольных покрытий: цены фабрики, контейнер, опт и прозрачность цепочки. Оценка производитель SPC Китай и оптовый поставщик напольных покрытий Китай защищает маржу." },
     { type: "h2", text: "Преимущество Eshsire Group: прямые поставки" },
     imgBlock("/images/blog/editorial/09-office-commercial-space.jpg", "SPC Flooring Supply for Hotel Project in Africa — Factory Case Study: поставки SPC для отелей и коммерческих проектов. B2B-руководство для дистрибьюторов: фабрика SPC напольных покрытий — Modern office interior — commercial traffic and wear-layer planning", "Офисный коммерческий трафик — подберите износный слой до фиксации SKU"),
-    { type: "p", text: "Eshsire Group — интегрированная фабрика 6000㎡ в Пекине. Выбирают нас за проверяемую фабрика SPC напольных покрытий и контейнерные программы в 30+ стран." },
+    { type: "p", text: "ESHSIRE производит покрытия SPC на собственном заводе в Китае. Перед оптовым заказом согласовываем спецификацию и образец, затем координируем контроль партии, упаковку и отгрузку." },
     { type: "rich-p", segments: ["Смотрите ", { link: "мощности фабрики и линии в Китае", href: "/factory" }] },
     { type: "p", text: "Прямой производитель SPC Китай экономит 8–15% FOB; BOM фиксирует цвет. Еженедельные фото и packing lists для оптовый заказ SPC." },
     { type: "rich-p", segments: ["Изучите ", { link: "оптовые стеновые панели для mix-контейнеров", href: "/wall-panels" }] },

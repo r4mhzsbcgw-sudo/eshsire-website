@@ -2,7 +2,6 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useState } from "react";
 import { useLocale } from "@/context/LocaleContext";
 import { localizedPath } from "@/i18n/navigation";
 import { navHrefs } from "@/lib/config";
@@ -11,13 +10,6 @@ import { LanguageSwitcher } from "@/components/LanguageSwitcher";
 export function Header() {
   const { locale, dict } = useLocale();
   const pathname = usePathname();
-  const [scrolled, setScrolled] = useState(false);
-
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 20);
-    window.addEventListener("scroll", onScroll);
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
 
   const navLabels: Record<(typeof navHrefs)[number]["key"], string> = {
     home: dict.nav.home,
@@ -52,11 +44,7 @@ export function Header() {
 
   return (
     <header
-      className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${
-        scrolled
-          ? "border-b border-white/10 bg-industrial-dark/90 shadow-industrial backdrop-blur-xl"
-          : "bg-transparent"
-      }`}
+      className="fixed inset-x-0 top-0 z-50 border-b border-white/10 bg-industrial-dark/95 backdrop-blur"
     >
       <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-6 py-4 md:px-12 lg:px-16">
         <Link href={localizedPath(locale, "/")} className="group shrink-0">
@@ -66,7 +54,7 @@ export function Header() {
           </span>
         </Link>
 
-        <nav className="flex min-w-0 flex-1 items-center justify-end gap-1 overflow-x-auto [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+        <nav className="hidden min-w-0 flex-1 items-center gap-1 overflow-x-auto [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden lg:flex">
           {navHrefs.map((link) => {
             const href = localizedPath(locale, link.href);
             const active = pathname === href || (link.href !== "/" && pathname.startsWith(href));
@@ -82,14 +70,31 @@ export function Header() {
               </Link>
             );
           })}
+        </nav>
+        <div className="flex shrink-0 items-center gap-1">
           <LanguageSwitcher />
+          <details className="lg:hidden">
+            <summary aria-label={locale === "zh" ? "网站导航" : "Site navigation"} className="ml-2 flex min-h-10 min-w-10 cursor-pointer list-none items-center justify-center rounded border border-white/20 text-white [&::-webkit-details-marker]:hidden">
+              <svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.5">
+                <path d="M3 5h14M3 10h14M3 15h14" />
+              </svg>
+            </summary>
+            <nav aria-label={locale === "zh" ? "网站导航" : "Site navigation"} className="absolute inset-x-0 top-full grid max-h-[65vh] grid-cols-2 gap-2 overflow-y-auto border-b border-white/10 bg-industrial-dark p-4">
+              {navHrefs.map(({ href, key }) => {
+                const target = localizedPath(locale, href);
+                return <Link key={key} href={target} aria-current={pathname === target ? "page" : undefined}
+                  onClick={event => event.currentTarget.closest("details")?.removeAttribute("open")}
+                  className="rounded border border-white/10 px-3 py-3 text-sm text-white hover:border-accent hover:text-accent">{navLabels[key]}</Link>;
+              })}
+            </nav>
+          </details>
           <Link
             href={localizedPath(locale, "/contact")}
-            className="ml-1 shrink-0 whitespace-nowrap border border-accent bg-accent/10 px-4 py-2 text-xs font-semibold text-accent transition-colors hover:bg-accent hover:text-industrial-dark md:ml-2 md:px-5 md:text-sm"
+            className="hidden whitespace-nowrap border border-accent bg-accent/10 px-3 py-2 text-xs font-semibold text-accent transition-colors hover:bg-accent hover:text-industrial-dark sm:inline-flex md:px-4 md:text-sm"
           >
             {dict.nav.getCatalog}
           </Link>
-        </nav>
+        </div>
       </div>
     </header>
   );

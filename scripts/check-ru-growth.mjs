@@ -134,6 +134,8 @@ try {
   const errors = [];
   page.on("pageerror", (error) => errors.push(error.message));
   await page.goto(lockedBase + "/");
+  assert.equal(await page.evaluate(() => typeof window.gtag), "undefined");
+  await page.getByRole("button", { name: "Allow Google Analytics" }).click();
   await page.waitForFunction(() => typeof window.gtag === "function");
   await page.getByRole("link", { name: /Русский/ }).click();
   await page.waitForURL(lockedBase + "/ru");

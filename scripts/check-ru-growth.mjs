@@ -169,6 +169,7 @@ try {
   assert.equal(await field("product").inputValue(), "lvt-flooring");
   assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
   const leadCount = () => page.evaluate(() => (window.dataLayer ?? []).filter((event) => event[0] === "event" && event[1] === "generate_lead").length);
+  await page.getByRole("button", { name: "Разрешить Google Analytics" }).click();
   await page.waitForFunction(() => typeof window.gtag === "function");
   await page.locator('aside a[href^="mailto:"]').evaluate((anchor) => {
     anchor.addEventListener("click", (event) => event.preventDefault(), { once: true });

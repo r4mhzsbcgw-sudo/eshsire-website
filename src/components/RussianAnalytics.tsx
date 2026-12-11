@@ -31,9 +31,9 @@ function hasConsent() {
   catch { return false; }
 }
 
-export function russianGoal(goal: Goal, product?: string) {
+export function russianGoal(goal: Goal, product?: string, intent?: "price" | "samples" | "catalog") {
   if (active && counter && hasConsent() && location.pathname.match(/^\/ru(?:\/|$)/)) {
-    if (product) window.ym?.(counter, "reachGoal", goal, { product });
+    if (product) window.ym?.(counter, "reachGoal", goal, { product, ...(intent && { request_intent: intent }) });
     else window.ym?.(counter, "reachGoal", goal);
   }
 }

@@ -204,13 +204,15 @@ try {
   await page.screenshot({ path: join(output, "inquiry-mobile.png"), fullPage: true, animations: "disabled" });
   let receipt = page.waitForResponse((response) => response.url().endsWith("/api/ru-inquiries"));
   await submit.click();
-  assert.equal((await receipt).status(), 503);
+  const rejected = await receipt;
+  assert.equal(rejected.status(), 503);
   await page.locator("#quote-form").getByRole("alert").waitFor();
   assert.equal(await field("email").inputValue(), "fixture@example.invalid");
   assert.equal(await leadCount(), 0);
   receipt = page.waitForResponse((response) => response.url().endsWith("/api/ru-inquiries"));
   await submit.click();
   const accepted = await receipt;
+  assert.equal(accepted.request().postDataJSON().submissionId, rejected.request().postDataJSON().submissionId);
   assert.deepEqual(await accepted.json(), { ok: true, received: true, firstReceipt: true, test: true });
   await page.getByText("Тестовая заявка сохранена.", { exact: true }).waitFor();
   assert.equal(await leadCount(), 0, "Preview must not inflate GA4 key events");
@@ -228,6 +230,33 @@ try {
   assert.equal(conflict.status(), 409);
   assert.deepEqual(await conflict.json(), { ok: false, code: "receipt_conflict" });
 
+  await page.goto(base + "/ru/contact?product=lvt-flooring&intent=samples");
+  for (const [name, value] of Object.entries({ name: "[TEST] Fixture", company: "Fixture LLC", country: "Тест", quantity: "250 м²", targetPort: "Тестовый город", email: "fixture@example.invalid" })) await field(name).fill(value);
+  await field("acknowledged").check();
+  const timedOut = page.waitForRequest(request => request.url().endsWith("/api/ru-inquiries") && request.method() === "POST");
+  await page.route("**/api/ru-inquiries", route => route.abort("timedout"), { times: 1 });
+  await submit.click();
+  const timedOutBody = (await timedOut).postDataJSON();
+  await page.locator("#quote-form").getByRole("alert").waitFor();
+  await page.route("**/api/ru-inquiries", route => route.abort("timedout"), { times: 1 });
+  const unchangedRetry = page.waitForRequest(request => request.url().endsWith("/api/ru-inquiries") && request.method() === "POST");
+  await submit.click();
+  assert.equal((await unchangedRetry).postDataJSON().submissionId, timedOutBody.submissionId);
+  await page.locator("#quote-form").getByRole("alert").waitFor();
+  await field("quantity").fill("500 м²");
+  await field("product").selectOption("dryback-lvt");
+  await field("intent").selectOption("price");
+  await field("whatsapp").fill("+12025550101");
+  receipt = page.waitForResponse(response => response.url().endsWith("/api/ru-inquiries"));
+  await submit.click();
+  const edited = await receipt;
+  const editedBody = edited.request().postDataJSON();
+  assert.notEqual(editedBody.submissionId, timedOutBody.submissionId);
+  assert.equal(editedBody.intent, "price");
+  assert.equal(editedBody.product, "dryback-lvt");
+  assert.equal((await edited.json()).firstReceipt, true);
+  assert.equal(records.size, 2);
+
   const noJs = await browser.newContext({ javaScriptEnabled: false });
   const fallback = await noJs.newPage();
   await fallback.goto(base + "/ru/contact?product=lvt-flooring");
@@ -242,11 +271,13 @@ try {
   await fallback.getByRole("button", { name: "Отправить заявку" }).click({ force: true });
   assert.equal((await native).method(), "POST");
   assert.equal(new URL((await native).url()).search, "");
-  assert.equal(records.size, 1);
+  assert.equal(records.size, 2);
   await noJs.close();
 
   // Isolated browser simulation of the live receipt, never sent to Google/Yandex.
   await page.goto(simulatedBase + "/ru/contact?product=lvt-flooring&diagnostic=fixture%40example.invalid");
+  assert.equal(await page.evaluate(() => typeof window.gtag), "undefined");
+  await page.getByRole("button", { name: "Разрешить Google Analytics" }).click();
   if (metricaConfigured) await page.getByRole("button", { name: "Разрешить Яндекс Метрику" }).click();
   let firstReceipt = true;
   await page.route("**/api/ru-inquiries", (route) => route.fulfill({ json: { ok: true, received: true, firstReceipt, test: false } }));

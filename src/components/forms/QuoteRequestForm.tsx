@@ -108,6 +108,7 @@ export function QuoteRequestForm({
           language: locale,
           cta_location: compact ? "quote_form_compact" : "quote_form",
           product_interest: productInterest,
+          request_intent: intent as "price" | "samples" | "catalog",
         });
       }
 

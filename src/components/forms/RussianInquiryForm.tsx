@@ -33,7 +33,7 @@ export function RussianInquiryForm({ preview, available }: { preview: boolean; a
   const search = useSearchParams();
   const preset = search.get("product") ?? "";
   const intentParam = search.get("intent");
-  const presetIntent = intentParam === "samples" || intentParam === "price" ? intentParam : "catalog";
+  const presetIntent: "samples" | "price" | "catalog" = intentParam === "samples" || intentParam === "price" ? intentParam : "catalog";
   const [intentSelection, setIntentSelection] = useState({ preset: presetIntent, value: presetIntent });
   const intent = intentSelection.preset === presetIntent ? intentSelection.value : presetIntent;
   const [selection, setSelection] = useState({ preset, value: preset });
@@ -41,7 +41,7 @@ export function RussianInquiryForm({ preview, available }: { preview: boolean; a
   const product = Object.prototype.hasOwnProperty.call(products, selected) ? selected : "";
   const [status, setStatus] = useState<"idle" | "sending" | "success">("idle");
   const [error, setError] = useState("");
-  const submitId = useRef("");
+  const attempt = useRef<{ fingerprint: string; id: string }>();
   const busy = useRef(false);
 
   useEffect(() => { rememberRussianAttribution(); }, [search]);
@@ -55,14 +55,18 @@ export function RussianInquiryForm({ preview, available }: { preview: boolean; a
       return;
     }
     busy.current = true;
-    submitId.current ||= crypto.randomUUID();
     setError("");
     setStatus("sending");
     try {
+      const payload = { ...fields, intent, acknowledged: fields.acknowledged === "on", attribution: russianAttribution() };
+      const fingerprint = JSON.stringify(payload);
+      if (attempt.current?.fingerprint !== fingerprint) {
+        attempt.current = { fingerprint, id: crypto.randomUUID() };
+      }
       const response = await fetch("/api/ru-inquiries", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ ...fields, intent, acknowledged: fields.acknowledged === "on", submissionId: submitId.current, attribution: russianAttribution() }),
+        body: JSON.stringify({ ...payload, submissionId: attempt.current.id }),
       });
       const result = await response.json();
       if (!response.ok || result?.ok !== true || result.received !== true) {
@@ -72,8 +76,8 @@ export function RussianInquiryForm({ preview, available }: { preview: boolean; a
       }
       setStatus("success");
       if (!preview && result.firstReceipt === true && result.test === false) {
-        trackEvent("generate_lead", { page_path: "/ru/contact", language: "ru", cta_location: "quote_form", product_interest: product });
-        russianGoal("lead_submit_success");
+        trackEvent("generate_lead", { page_path: "/ru/contact", language: "ru", cta_location: "quote_form", product_interest: product, request_intent: intent });
+        russianGoal("lead_submit_success", product, intent);
       }
     } catch {
       setError(errors.receiver_unavailable);

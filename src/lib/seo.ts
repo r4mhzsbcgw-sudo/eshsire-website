@@ -41,7 +41,7 @@ export const PAGE_OG_IMAGES: Record<string, string> = {
 };
 
 const TITLE_OVERRIDES: Record<string, string> = {
-  "": "Eshsire Group | SPC Flooring Manufacturer in China",
+  "": "ESHSIRE | SPC Flooring Manufacturer in China",
   "/spc-flooring": "SPC Flooring Manufacturer in China | Wholesale SPC Flooring Supplier",
   "/wall-panels": "WPC & Bamboo-Wood Fiber Wall Panels Manufacturer in China | Eshsire Group",
   "/accessories": "SPC Flooring Accessories | Eshsire Group",
@@ -49,10 +49,8 @@ const TITLE_OVERRIDES: Record<string, string> = {
 };
 
 const DESCRIPTION_OVERRIDES: Record<string, string> = {
-  "":
-    "Eshsire Group manufactures SPC flooring and wall panels in China for distributors, importers, contractors, and OEM private label projects.",
   "/spc-flooring":
-    "SPC flooring manufacturer in China for importers, distributors and project buyers. Compare 4mm, 5mm and 6mm waterproof SPC flooring with OEM packaging, quality inspection and export support.",
+    "SPC flooring from the ESHSIRE factory in China for distributors and project buyers. Confirm model specifications, packaging and sample requirements before ordering.",
   "/wall-panels":
     "Eshsire supplies WPC and bamboo-wood fiber integrated wall panels from China for distributors, contractors and interior projects, with PVC, fluted and ceiling panels plus matching accessories.",
   "/accessories":

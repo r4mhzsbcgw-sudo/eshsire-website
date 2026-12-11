@@ -6,7 +6,7 @@ export const post: BlogPost = {
   slot: "evening",
   title: "SPC Flooring Supply for Hotel Project in Africa — Factory Case Study: fornitura pavimenti SPC per hotel e progetti commerciali",
   metaTitle: "SPC Flooring Supply for Hotel Project in Africa —… | fabbrica pavimenti SPC | Eshsire Group",
-  description: "SPC Flooring Supply for Hotel Project in Africa — Factory Case Study: fornitura pavimenti SPC per hotel e progetti commerciali. Guida B2B per distributori: fabbrica pavimenti SPC, prezzi di fabbrica, ottimizzazione container e controllo supply chain dallin Cina.",
+  description: "SPC Flooring Supply for Hotel Project in Africa — Factory Case Study: fornitura pavimenti SPC per hotel e progetti commerciali. Guida B2B per distributori: fabbrica pavimenti SPC, prezzi di fabbrica, ottimizzazione dei carichi e controllo della filiera per gli acquisti in Cina.",
   date: "2026-06-05",
   readMinutes: 11,
   heroImage: "/images/blog/editorial/08-hotel-commercial-interior.jpg",

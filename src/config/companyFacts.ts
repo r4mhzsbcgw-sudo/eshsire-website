@@ -1,9 +1,10 @@
 import type { Locale } from "@/i18n/locales";
+import { manufacturingYears } from "./manufacturer";
 
 /** Canonical company facts — single source of truth for all public pages. */
 export const companyFacts = {
   manufacturingExperience: {
-    value: "30",
+    value: String(manufacturingYears),
     label: {
       en: "Manufacturing Experience",
       zh: "制造经验",
@@ -146,21 +147,18 @@ export function tFact<T extends LocalizedString>(locale: Locale, obj: T): string
   return obj.en;
 }
 
-function yearUnit(locale: Locale) {
-  if (locale === "zh") return "年";
-  if (locale === "es") return "Años";
-  if (locale === "fr") return "ans";
-  if (locale === "ar") return "عاماً";
-  if (locale === "ru") return "лет";
-  return "Years";
-}
+const yearUnit: Record<Locale, string> = {
+  en:" Years", zh:" 年", ar:" عامًا", de:" Jahre", es:" años", fr:" ans",
+  he:" שנים", id:" tahun", it:" anni", ja:"年", ko:"년", pt:" anos",
+  ru:" лет", th:" ปี", tr:" yıl", vi:" năm",
+};
 
 /** Four stat cards for homepage Factory Strength bar */
 export function getStatsBarItems(locale: Locale) {
   const f = companyFacts;
   return [
     {
-      value: `${f.manufacturingExperience.value} ${yearUnit(locale)}`,
+      value: f.manufacturingExperience.value + yearUnit[locale],
       label: tFact(locale, f.manufacturingExperience.label),
     },
     {
@@ -183,7 +181,7 @@ export function getAboutStats(locale: Locale) {
   const f = companyFacts;
   return [
     {
-      value: `${f.manufacturingExperience.value} ${yearUnit(locale)}`,
+      value: f.manufacturingExperience.value + yearUnit[locale],
       label: tFact(locale, f.manufacturingExperience.label),
     },
     {
@@ -206,19 +204,8 @@ export function getFactoryPageStats(locale: Locale) {
   const f = companyFacts;
   return [
     {
-      value: `${f.manufacturingExperience.value}${locale === "zh" ? "年" : "+"}`,
-      label:
-        locale === "zh"
-          ? "制造经验"
-          : locale === "es"
-            ? "Años de Fabricación"
-            : locale === "fr"
-              ? "Années de fabrication"
-              : locale === "ar"
-                ? "سنوات التصنيع"
-                : locale === "ru"
-                  ? "Лет производства"
-                  : "Years Manufacturing",
+      value: f.manufacturingExperience.value + yearUnit[locale],
+      label: tFact(locale, f.manufacturingExperience.label),
     },
     {
       value: f.factoryArea.value,

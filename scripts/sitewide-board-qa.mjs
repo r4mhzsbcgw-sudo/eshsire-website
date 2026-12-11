@@ -3,6 +3,8 @@ import { mkdir, writeFile } from "node:fs/promises";
 import assert from "node:assert/strict";
 import { fixture, synthetic } from "../services/ru-leads/test.mjs";
 import { disallowedClaims } from "./public-claims-qa.mjs";
+import { manufacturerDescription, manufacturerPosition, manufacturingExperience } from "../src/config/manufacturer.ts";
+import lvt from "../services/ru-leads/lvt-options.json" with { type: "json" };
 
 const { chromium } = await import(process.env.PLAYWRIGHT_MODULE ?? "playwright");
 const dir = "artifacts/sitewide-board-qa";
@@ -11,9 +13,9 @@ const localeList = ["en","zh","ar","de","es","fr","he","id","it","ja","ko","pt",
 const viewports = [["desktop",1440,900],["laptop",1366,768],["tablet",768,1024],["mobile",390,844]];
 const routeNames = {home:"",products:"#product-categories",spc:"/spc-flooring",specs:"/spc-flooring/specs",
   wholesale:"/spc-flooring-for-distributors",lvt:"/lvt-flooring",wall:"/wall-panels",pvc:"/wall-panels#pvc-ceiling",
-  about:"/about",factory:"/factory",contact:"/contact#quote-form",privacy:"/privacy",blog:"/blog",certifications:"/certifications"};
-const common = ["home","spc","specs","wall","pvc","about","factory","contact","blog","certifications"];
-const key = ["home","products","spc","specs","wholesale","wall","pvc","about","factory","contact","blog","certifications"];
+  accessories:"/accessories",oem:"/oem-service",about:"/about",factory:"/factory",contact:"/contact#quote-form",privacy:"/privacy",blog:"/blog",certifications:"/certifications"};
+const common = ["home","spc","specs","wall","pvc","accessories","oem","about","factory","contact","blog","certifications"];
+const key = ["home","products","spc","specs","wholesale","wall","pvc","accessories","oem","about","factory","contact","blog","certifications"];
 const ruKey = [...key.filter(k=>k!=="products"),"lvt","privacy"];
 const results = [];
 const problems = [];
@@ -69,6 +71,13 @@ try {
           canonical:document.querySelector('link[rel="canonical"]')?.href??null,
           hrefs:Array.from(document.querySelectorAll("main a[href]"),a=>a.href),
           publicContactLinks:Array.from(document.querySelectorAll("a[href]"),a=>a.getAttribute("href")).filter(x=>/^(mailto:|tel:)|whatsapp\.com|wa\.me\//i.test(x)),
+          brand:document.querySelector("footer [data-manufacturer-position]")?.textContent.trim(),
+          experience:document.querySelector("footer [data-manufacturing-experience]")?.textContent.trim(),
+          language:document.querySelector("header select")?.value,
+          description:document.querySelector('meta[name="description"]')?.content,
+          organizations:Array.from(document.querySelectorAll('script[type="application/ld+json"]')).flatMap(el=>{
+            try { return JSON.parse(el.textContent)["@graph"]??[]; } catch { return []; }
+          }).filter(node=>node["@type"]==="Organization"),
         }));
         assert.equal(data.lang.toLowerCase().split("-")[0],locale);
         assert.equal(data.overflow,false,"horizontal overflow");
@@ -77,7 +86,21 @@ try {
           assert.doesNotMatch(data.text+"\n"+data.publicContactLinks.join("\n"),pattern,`unapproved public content: ${rule}`);
         }
         assert.ok(!data.publicContactLinks.some(href=>/^(?:tel:)|whatsapp\.com|wa\.me\//i.test(href)),"unverified outgoing contact link");
-        if(origin===base)assert.ok(data.publicContactLinks.includes("mailto:jason@eshsiregroup.com"),"approved sales email missing");
+        if(origin===base){
+          assert.ok(data.publicContactLinks.includes("mailto:jason@eshsiregroup.com"),"approved sales email missing");
+          assert.equal(data.brand,manufacturerPosition[locale]);
+          assert.equal(data.experience,manufacturingExperience[locale]);
+          assert.equal(data.language,locale,"language selector mislabels active locale");
+          assert.ok(data.organizations.some(org=>org.name==="ESHSIRE" && org.description===manufacturerDescription(locale)
+            && org.email==="jason@eshsiregroup.com" && !org.telephone && !org.address),"visible and structured manufacturer identity diverged");
+          if(name==="home") assert.equal(data.description,manufacturerDescription(locale),"home SEO description differs from shared copy");
+          if(name==="lvt") {
+            assert.ok(lvt.installations.every(({label})=>data.text.includes(label)));
+            for(const values of [lvt.thicknesses,lvt.wearLayerExamples]) {
+              assert.ok(data.text.includes(values.map(x=>x.replace(".",",")).join(" / ")+" мм"));
+            }
+          }
+        }
         assert.deepEqual(errors,[],"JavaScript page errors");
         if(origin===base && !path?.includes("#") && path!=="/ru/privacy") {
           assert.ok(data.canonical?.startsWith("https://www.eshsire.com/"),"missing official canonical");
@@ -108,10 +131,10 @@ try {
         await page.waitForURL(base+"/en/contact");
         assert.equal(await page.locator("header details").getAttribute("open"),null);
       }
-      if(save && ["ru","en","zh"].includes(locale)) {
+      if((save && ["ru","en","zh","it"].includes(locale)) || (viewport==="mobile" && names.includes("blog"))){
         await page.goto(base+`/${locale}/blog`,{waitUntil:"domcontentloaded"});
         const article=await page.locator(`main a[href^="/${locale}/blog/"]`).first().getAttribute("href").catch(()=>null);
-        if(article) await record(locale,"blog-article",article);
+        if(article) await record(locale,"blog-article",article,base,save);
         else problems.push({viewport,locale,detail:"No accessible article from the blog index"});
       }
     }
@@ -135,6 +158,10 @@ try {
 
       await record("ru","intake","/?product=lvt",api.cfg.origin);
       const form=page.locator("form");
+      const optionValues=field=>form.locator(`select[name="${field}"] option`).evaluateAll(items=>items.map(x=>x.value).filter(Boolean));
+      assert.deepEqual(await optionValues("thickness"),lvt.thicknesses);
+      assert.deepEqual(await optionValues("layer"),[...lvt.wearLayerExamples,"custom"]);
+      assert.deepEqual(await optionValues("installation"),lvt.installations.map(({id})=>id));
       await form.locator('[name="installation"]').selectOption("loose-lay");
       await form.locator('[name="thickness"]').selectOption("2.5");
       await form.locator('[name="layer"]').selectOption("0.5");
@@ -154,8 +181,8 @@ try {
   };
   for(const size of viewports) {
     const [view]=size;
-    const plans=[["en",key,true],["ru",ruKey,true],["zh",key,true]];
-    for(const l of localeList.filter(x=>!["en","ru","zh"].includes(x))) {
+    const plans=[["en",key,true],["ru",ruKey,true],["zh",key,true],["it",key,true]];
+    for(const l of localeList.filter(x=>!["en","ru","zh","it"].includes(x))) {
       plans.push([l,["home"],true]);
       if(view==="mobile") plans.push([l,common.filter(k=>k!=="home"),false]);
     }

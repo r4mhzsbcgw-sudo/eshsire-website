@@ -203,7 +203,7 @@ export const trPack = createLocalePack({
   }),
   gallery: { expandHint: "Büyütmek için tıklayın", close: "Kapat", photoAlt: "Foto" },
   companyIntro: {
-    tagline: "ESHSIRE GROUP | 30+ YIL ÜRETİM MÜKEMMELLİĞİ",
+    tagline: "ESHSIRE | 30 yıllık üretim deneyimi",
     viewMore: "Daha fazla",
     title: "Avantajlarımız",
     description:
@@ -336,7 +336,7 @@ export const hePack = createLocalePack({
   }),
   gallery: { expandHint: "לחץ להגדלה", close: "סגור", photoAlt: "תמונה" },
   companyIntro: {
-    tagline: "ESHSIRE GROUP | 30+ שנות מצוינות ייצורית",
+    tagline: "ESHSIRE | 30 שנות ניסיון בייצור",
     viewMore: "עוד",
     title: "היתרונות שלנו",
     description:

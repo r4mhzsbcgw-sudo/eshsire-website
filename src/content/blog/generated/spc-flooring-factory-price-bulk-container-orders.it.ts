@@ -6,7 +6,7 @@ export const post: BlogPost = {
   slot: "afternoon",
   title: "Why SPC Flooring Factory Price in China Is Lower for Bulk Container O…: carico container e logistica export pavimenti SPC",
   metaTitle: "Why SPC Flooring Factory Price in China Is Lower … | fabbrica pavimenti SPC | Eshsire Group",
-  description: "Why SPC Flooring Factory Price in China Is Lower for Bulk Container O…: carico container e logistica export pavimenti SPC. Guida B2B per distributori: fabbrica pavimenti SPC, prezzi di fabbrica, ottimizzazione container e controllo supply chain dallin Cina.",
+  description: "Why SPC Flooring Factory Price in China Is Lower for Bulk Container O…: carico container e logistica export pavimenti SPC. Guida B2B per distributori: fabbrica pavimenti SPC, prezzi di fabbrica, ottimizzazione dei carichi e controllo della filiera per gli acquisti in Cina.",
   date: "2026-06-05",
   readMinutes: 11,
   heroImage: "/images/blog/editorial/01-industrial-factory-floor.jpg",

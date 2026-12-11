@@ -12,12 +12,12 @@ import { localizedPath } from "@/i18n/navigation";
 import { spcFlooringImages } from "@/lib/images";
 
 const ENGLISH_SPEC_ROWS = [
-  { label: "Thickness", value: "4mm / 5mm / 6mm" },
-  { label: "Wear Layer", value: "0.2mm / 0.3mm / 0.5mm" },
+  { label: "Thickness", value: "Confirm total and core thickness on the selected model’s specification" },
+  { label: "Wear layer", value: "Confirm the wear layer on the specification and match it to the intended use" },
   { label: "Plank format", value: "Confirm length, width and tolerances on the selected model’s specification" },
   { label: "Surface", value: "Wood grain, stone look, EIR optional" },
   { label: "Backing", value: "IXPE optional" },
-  { label: "Application", value: "Residential, distributor stock, commercial projects" },
+  { label: "Application", value: "Assess the model for the intended residential or commercial project" },
   { label: "Packaging", value: "Cartons and pallets" },
   { label: "OEM", value: "Private label carton support" },
 ];
@@ -29,11 +29,11 @@ const ENGLISH_SPECS_FAQ = {
   items: [
     {
       q: "What SPC flooring thickness is most common for wholesale orders?",
-      a: "4mm and 5mm are commonly used for wholesale and distributor orders. 6mm is often used for higher-value or commercial projects.",
+      a: "Compare the core and total thickness separately, then confirm the model and the requirements for your project.",
     },
     {
       q: "What wear layer should importers choose?",
-      a: "0.2mm is suitable for price-sensitive residential markets, 0.3mm is a balanced option for distributors, and 0.5mm is better for commercial or heavier-traffic areas.",
+      a: "Check the model documentation against the intended traffic and maintenance conditions rather than choosing by thickness alone.",
     },
     {
       q: "Can SPC flooring be supplied with IXPE padding?",

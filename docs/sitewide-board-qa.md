@@ -1,5 +1,23 @@
 # ESHSIRE 全站最终整改与视觉验收
 
+## PR #5 最终整改（2026-12-11）
+
+本次由当前 Codex 会话直接在 `codex/ru-growth-seo` 修改。开始时工作区干净、本地与远端均为 `3af128e1929f79861d79609742090446fd20508c`。沿用 [Draft PR #5](https://github.com/r4mhzsbcgw-sudo/eshsire-website/pull/5)，不创建 Board 任务、不合并、不部署生产或修改生产变量。候选 SHA、受保护 Preview、测试结果和下载链接记录在 PR 的最新验收说明。
+
+### 品牌、产品和联系口径
+
+- 在 `src/config/manufacturer.ts` 统一 16 语言的“中国自有工厂的地板制造商”和 **30 年制造经验**。首页 SEO、全站页脚和 Organization JSON-LD 使用同一份定位；修正 Factory 数字卡片的 `+`、各语言「30+／超过／至少」文案及语言选择器在非索引语言下显示错误语言的问题。可选语言扩展不改变 canonical、hreflang、robots 或 sitemap 的索引语言策略。
+- 意大利语修正覆盖首页、页脚、主要页面标题与 SEO、About、Factory 及联系表单，以及含 `dallin Cina` 的历史意大利语博客文案和旧生成模板。原文章 slug、日期、排期和链接未变。不同于本轮在线内容，历史 SEO 批量生成器在修改前已存在编码和语法问题，不属于站点构建或既有发布校验，也未运行它去重写历史文章。
+- 继续只公布 `jason@eshsiregroup.com`；检查页脚、产品 CTA、联系页、表单失败路径和结构化数据均不显示企业电话、WhatsApp、WeChat 或街道地址。移除缺乏资料的固定起订面积、全系列防火等级和冲突的固定交期，按型号和订单确认。博客中的采购示例不作为库存或型号承诺。继续保留 B2B 询价，不添加购物车、价格或结账。
+- 俄语 LVT 产品页、表单和校验共用 `services/ru-leads/lvt-options.json`：总厚度 1.5、2、2.5、3、4、5、6 mm；干背胶粘、自粘、自沉式（Loose Lay）、锁扣式；可定制耐磨层示例 0.2、0.3、0.5 mm。三组选项独立，不能视为在售组合；尺寸、起订量、包装、认证和供应状态以经确认型号为准。校验分别测试 112 组独立询价选项，不表示可生产组合。
+
+### 复测范围与可重复步骤
+
+- `node scripts/public-claims-qa.mjs` 扫描公开源码、博客、媒体文本元数据和相关生成模板；`npm run build`、`npm run lint`、`npm run typecheck`；`node --test services/ru-leads/test.mjs` 和真实 PostgreSQL 16 Docker CI。构建警告与外部服务阻塞不计作生产验收。
+- `node scripts/sitewide-board-qa.mjs`：16 个语言首页在桌面 1440、笔记本 1366、平板 768、手机 390 四档实际打开；英语、中文、意大利语、俄语重点页四档取图；其余 12 个语言重点页和一篇博客详情在手机打开。检查 SPC、规格、墙板、PVC、配件、OEM、About、Factory、Contact、页脚、博客、SEO 与结构化数据。俄语 LVT、隐私和独立表单的失败／成功，以及英语表单失败邮箱回退，也纳入四档。
+- 浏览器自动核对页脚定位、30 年文案、首页描述、Organization、当前语言、销售邮箱、LVT 分组选项及主要公开文案；另核对已发现内部链接、sitemap、canonical、hreflang、63 条既有重定向和 Yandex 验证文件。看 [GitHub Actions 截图检查](https://github.com/r4mhzsbcgw-sudo/eshsire-website/pull/5/checks) 的 ZIP；其中 `INDEX.md` 是文件索引，`results.json` 是逐路径结果，`ru-seo.json` 是俄语检验明细。组合次数不等于独立 URL。浏览器只访问当前候选构建和隔离合成夹具，不向真实账户发送数据。
+- 外部未验收：法律批准、俄境生产数据库及备份、MFA、SMTP 实收、告警送达和正式 GA4／Metrica 数据。仍保持门禁关闭；不得以 Docker、合成成功截图或 Preview 替代生产验收。
+
 ## 最终验收前修正（2026-12-11）
 
 本轮从最初候选 `1a57abb67c55f0c6934a54931665199023a75816` 开始，本地与远端一致、工作区干净。只更新同一个 [Draft PR #5](https://github.com/r4mhzsbcgw-sudo/eshsire-website/pull/5)。本轮实际 SHA、受 SSO 保护的 Preview 和远端截图直链记录在 PR 说明及 Board 回执；以候选提交对应记录为准。

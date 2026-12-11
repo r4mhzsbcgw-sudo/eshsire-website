@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { localizedPath, switchLocalePath } from "@/i18n/navigation";
-import { indexableLocales, localeLabels, type Locale } from "@/i18n/locales";
+import { indexableLocales, locales, localeLabels, type Locale } from "@/i18n/locales";
 import { useLocale } from "@/context/LocaleContext";
 import { shouldRedirectToPublishedEnglishQueuePost } from "@/content/blog/queue-redirects";
 
@@ -45,7 +45,7 @@ export function LanguageSwitcher() {
         className="max-w-[9.5rem] cursor-pointer appearance-none rounded border border-white/20 bg-white/10 py-1.5 pl-2 pr-7 text-xs font-semibold text-white backdrop-blur-sm focus:border-accent focus:outline-none"
         aria-label={locale === "ru" ? "Выбрать язык" : "Select language"}
       >
-        {indexableLocales.map((loc) => (
+        {locales.map((loc) => (
           <option key={loc} value={loc} className="bg-industrial-dark text-white">
             {localeLabels[loc].short} - {localeLabels[loc].nativeName}
           </option>

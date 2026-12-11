@@ -53,7 +53,7 @@ export const jaPack = createLocalePack({
   }),
   gallery: { expandHint: "クリックで拡大", close: "閉じる", photoAlt: "写真" },
   companyIntro: {
-    tagline: "ESHSIRE GROUP | 30年以上の製造実績",
+    tagline: "ESHSIRE | 30年の製造経験",
     viewMore: "もっと見る",
     title: "当社の強み",
     description:
@@ -185,7 +185,7 @@ export const koPack = createLocalePack({
   }),
   gallery: { expandHint: "클릭하여 확대", close: "닫기", photoAlt: "사진" },
   companyIntro: {
-    tagline: "ESHSIRE GROUP | 30년 이상 제조 우수성",
+    tagline: "ESHSIRE | 30년의 제조 경험",
     viewMore: "더 보기",
     title: "우리의 강점",
     description:
@@ -317,7 +317,7 @@ export const thPack = createLocalePack({
   }),
   gallery: { expandHint: "คลิกเพื่อขยาย", close: "ปิด", photoAlt: "รูป" },
   companyIntro: {
-    tagline: "ESHSIRE GROUP | 30+ ปีแห่งความเป็นเลิศด้านการผลิต",
+    tagline: "ESHSIRE | ประสบการณ์การผลิต 30 ปี",
     viewMore: "ดูเพิ่ม",
     title: "จุดแข็งของเรา",
     description:
@@ -449,7 +449,7 @@ export const viPack = createLocalePack({
   }),
   gallery: { expandHint: "Nhấp để phóng to", close: "Đóng", photoAlt: "Ảnh" },
   companyIntro: {
-    tagline: "ESHSIRE GROUP | 30+ NĂM XUẤT SẮC SẢN XUẤT",
+    tagline: "ESHSIRE | 30 năm kinh nghiệm sản xuất",
     viewMore: "Xem thêm",
     title: "Ưu điểm của chúng tôi",
     description:
@@ -581,7 +581,7 @@ export const idPack = createLocalePack({
   }),
   gallery: { expandHint: "Klik untuk memperbesar", close: "Tutup", photoAlt: "Foto" },
   companyIntro: {
-    tagline: "ESHSIRE GROUP | 30+ TAHUN KEUNGGULAN MANUFAKTUR",
+    tagline: "ESHSIRE | 30 tahun pengalaman produksi",
     viewMore: "Lihat lebih",
     title: "Keunggulan kami",
     description:

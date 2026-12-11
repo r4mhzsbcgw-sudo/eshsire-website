@@ -273,7 +273,7 @@ export const en = {
       "Fire Resistant Options",
       "UV Coating Wear Layer",
       "OEM Colors & Embossing",
-      "Custom Thickness 4mm–8mm",
+      "Thickness confirmed by model",
       "Anti-slip Surface Options",
     ],
     applicationsLabel: "Applications",
@@ -585,7 +585,7 @@ export const en = {
     items: [
       {
         q: "What is your MOQ for SPC flooring OEM orders?",
-        a: "MOQ varies by design — typically one container (about 2,000–3,000 sqm) for custom color OEM. Mixed trial orders are available for new partners.",
+        a: "Minimum quantities depend on the selected model, finish and packaging. Ask for the applicable MOQ and trial-order options in your quotation.",
       },
       {
         q: "How long is production lead time?",
@@ -648,18 +648,18 @@ export const en = {
     title: "SPC Flooring Technical Data",
     description: "Reference specifications for Eshsire Group SPC flooring. Custom thickness, wear layer, size and packaging available for OEM orders.",
     rows: [
-      { label: "Thickness", value: "3.5mm / 4mm / 5mm / 6mm / 8mm / 10mm" },
-      { label: "Wear Layer", value: "0.2mm / 0.3mm / 0.5mm / 0.7mm" },
+      { label: "Thickness", value: "Confirm total thickness and core thickness on the model specification" },
+      { label: "Wear Layer", value: "Verify the stated wear layer on the model specification" },
       {
         label: "Plank Sizes",
         value: "Confirm the plank dimensions, tolerances and carton coverage by model",
       },
       { label: "Lock System", value: "Click-lock (other systems available on request)" },
-      { label: "Waterproof", value: "100% waterproof rigid core" },
-      { label: "Fire Rating", value: "B1 (other ratings available on request)" },
+      { label: "Moisture performance", value: "Check the model’s documentation and installation conditions" },
+      { label: "Fire performance", value: "Confirm test results and their scope for the selected model" },
       { label: "Documentation", value: "Verify by model and destination market" },
-      { label: "MOQ", value: "One container ≈ 3,600 sqm (negotiable for trial orders)" },
-      { label: "Lead Time", value: "Samples: 3 days · Bulk production: 15 days (after sample approval)" },
+      { label: "MOQ", value: "Confirm by model, packaging and order" },
+      { label: "Lead Time", value: "Confirm sample timing and the production window in the quotation" },
     ],
   },
 };

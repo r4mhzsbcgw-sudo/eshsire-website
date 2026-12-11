@@ -6,7 +6,7 @@ export const post: BlogPost = {
   slot: "afternoon",
   title: "SPC Flooring Container Loading Strategies That Reduce Import Costs: carico container e logistica export pavimenti SPC",
   metaTitle: "SPC Flooring Container Loading Strategies That Re… | fabbrica pavimenti SPC | Eshsire Group",
-  description: "SPC Flooring Container Loading Strategies That Reduce Import Costs: carico container e logistica export pavimenti SPC. Guida B2B per distributori: fabbrica pavimenti SPC, prezzi di fabbrica, ottimizzazione container e controllo supply chain dallin Cina.",
+  description: "SPC Flooring Container Loading Strategies That Reduce Import Costs: carico container e logistica export pavimenti SPC. Guida B2B per distributori: fabbrica pavimenti SPC, prezzi di fabbrica, ottimizzazione dei carichi e controllo della filiera per gli acquisti in Cina.",
   date: "2026-06-07",
   readMinutes: 11,
   heroImage: "/images/blog/editorial/12-interior-design-showroom.jpg",

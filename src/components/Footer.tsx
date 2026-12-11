@@ -5,6 +5,7 @@ import { useLocale } from "@/context/LocaleContext";
 import { localizedPath } from "@/i18n/navigation";
 import { LanguageLinks } from "@/components/LanguageSwitcher";
 import { navHrefs, siteConfig } from "@/lib/config";
+import { manufacturerPosition, manufacturingExperience } from "@/config/manufacturer";
 
 export function Footer() {
   const { locale, dict } = useLocale();
@@ -48,8 +49,11 @@ export function Footer() {
           <div>
             <p className="text-2xl font-bold tracking-wide">ESHSIRE</p>
             {!isRussian && <p className="text-sm text-industrial-light">Group</p>}
-            <p className="mt-4 text-sm leading-relaxed text-industrial-light">
-              {isRussian ? "ESHSIRE — производитель из Китая." : dict.footer.tagline}
+            <p data-manufacturer-position className="mt-4 text-sm leading-relaxed text-industrial-light">
+              {manufacturerPosition[locale]}
+            </p>
+            <p data-manufacturing-experience className="mt-1 text-sm text-industrial-light">
+              {manufacturingExperience[locale]}
             </p>
             <div className="mt-6 flex gap-4">
               <a href={`mailto:${siteConfig.email}`} className="flex h-10 w-10 items-center justify-center rounded-full border border-white/20 bg-white/5 transition-colors hover:border-accent hover:text-accent" aria-label={dict.common.email}>

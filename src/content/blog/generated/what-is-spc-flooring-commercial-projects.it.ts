@@ -6,7 +6,7 @@ export const post: BlogPost = {
   slot: "morning",
   title: "What Is SPC Flooring and Why Contractors Choose It for Commercial Pro…: fornitura pavimenti SPC per hotel e progetti commerciali",
   metaTitle: "What Is SPC Flooring and Why Contractors Choose I… | fabbrica pavimenti SPC | Eshsire Group",
-  description: "What Is SPC Flooring and Why Contractors Choose It for Commercial Pro…: fornitura pavimenti SPC per hotel e progetti commerciali. Guida B2B per distributori: fabbrica pavimenti SPC, prezzi di fabbrica, ottimizzazione container e controllo supply chain dallin Cina.",
+  description: "What Is SPC Flooring and Why Contractors Choose It for Commercial Pro…: fornitura pavimenti SPC per hotel e progetti commerciali. Guida B2B per distributori: fabbrica pavimenti SPC, prezzi di fabbrica, ottimizzazione dei carichi e controllo della filiera per gli acquisti in Cina.",
   date: "2026-06-05",
   readMinutes: 11,
   heroImage: "/images/blog/editorial/09-office-commercial-space.jpg",

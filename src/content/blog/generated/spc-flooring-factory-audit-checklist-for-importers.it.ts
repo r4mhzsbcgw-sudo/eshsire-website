@@ -6,7 +6,7 @@ export const post: BlogPost = {
   slot: "evening",
   title: "SPC Flooring Factory Audit Checklist for Importers: standard QC prima della spedizione container SPC",
   metaTitle: "SPC Flooring Factory Audit Checklist for Importer… | fabbrica pavimenti SPC | Eshsire Group",
-  description: "SPC Flooring Factory Audit Checklist for Importers: standard QC prima della spedizione container SPC. Guida B2B per distributori: fabbrica pavimenti SPC, prezzi di fabbrica, ottimizzazione container e controllo supply chain dallin Cina.",
+  description: "SPC Flooring Factory Audit Checklist for Importers: standard QC prima della spedizione container SPC. Guida B2B per distributori: fabbrica pavimenti SPC, prezzi di fabbrica, ottimizzazione dei carichi e controllo della filiera per gli acquisti in Cina.",
   date: "2026-06-08",
   readMinutes: 11,
   heroImage: "/images/blog/editorial/12-interior-design-showroom.jpg",

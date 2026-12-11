@@ -9,6 +9,9 @@ export const disallowedClaims = {
   contacts: /153[\s().-]*1305[\s().-]*7097|(?:https?:\/\/)?(?:wa\.me|api\.whatsapp\.com)\/(?:send|\+?\d+)/iu,
   exportCount: /30\s*(?:\+|多个?|多個?|余|餘)?\s*(?:countries|países|paesi|pays|länder|cтраны|стран|국가|개국|カ国|ヶ国|个国家|個國家|国家|國家|دول|دولة|מדינות|ülke|quốc gia|negara|ประเทศ)/iu,
   responseWindow: /24[ \u00a0]*(?:hours?\b|heures?\b|horas?\b|stunden\b|ore\b|saat\b|jam\b|giờ|時間|시간|小时|小時|часа|שעות|ساعة|ชั่วโมง)/iu,
+  inflatedExperience: /\b30\s*\+|(?:over|more than|oltre|über|plus de|más de|mais de|более|أكثر من)\s+30\s*(?:years?|anni|Jahre|ans|años|anos|лет|عامًا|سنة)|30\s*年\s*以上|(?:超过|超過|逾)\s*30\s*年|30\s*년\s*이상/iu,
+  malformedItalian: /\bdallin\s+Cina\b/iu,
+  unsupportedCatalogueFacts: /\bInStock\b|(?:One container|一柜)\s*[≈约]\s*3[, .]?600|\bB1\s*\((?:other ratings|其他等级)|(?:Samples:\s*3 days|样品：\s*3 天)\s*[·•]/iu,
 };
 
 const root = fileURLToPath(new URL("../",import.meta.url));

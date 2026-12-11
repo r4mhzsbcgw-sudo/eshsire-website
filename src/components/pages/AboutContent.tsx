@@ -76,6 +76,22 @@ export function AboutContent() {
             processTitle: "Flujo de cooperación",
             process: ["Requisitos", "Muestras y cotización", "Embalaje", "Producción", "QC y carga", "Reórdenes"],
           }
+        : locale === "it"
+          ? {
+              eyebrow: "Chi siamo",
+              title: "Dal campione alla spedizione",
+              body: "ESHSIRE produce pavimenti nel proprio stabilimento in Cina e fornisce pavimenti SPC e pannelli a distributori, importatori e appaltatori.",
+              body2: "Concordiamo specifiche, campioni e imballaggio prima di avviare la produzione. Il nostro team coordina il controllo qualità e il carico.",
+              strengthsTitle: "Come supportiamo i clienti B2B",
+              strengths: [
+                { title: "Scelta del prodotto", desc: "Confrontiamo finiture, caratteristiche e campioni in base al progetto." },
+                { title: "Marchio del cliente", desc: "Concordiamo gli imballaggi e le etichette per il modello scelto." },
+                { title: "Controllo qualità", desc: "Definiamo le verifiche sui lotti prima della spedizione." },
+                { title: "Coordinamento delle spedizioni", desc: "Verifichiamo l’imballaggio, il piano di carico e i documenti richiesti." },
+              ],
+              processTitle: "Come lavoriamo",
+              process: ["Requisiti", "Campioni e preventivo", "Imballaggio", "Produzione", "Controllo e carico", "Riordino"],
+            }
         : locale === "ru"
         ? {
             eyebrow: "О компании",

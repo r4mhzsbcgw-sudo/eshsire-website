@@ -5,7 +5,7 @@ import {randomUUID} from "node:crypto";
 import {test} from "node:test";
 import {PGlite} from "@electric-sql/pglite";
 import {service} from "./http.mjs";
-import {validate,sendNext,purge,cleanupQuota,queueHealth} from "./core.mjs";
+import {validate,sendNext,purge,cleanupQuota,queueHealth,thicknesses,layers,installations} from "./core.mjs";
 
 export const synthetic={product:"lvt",name:"QA",company:"Synthetic Ltd",country:"RU",contact:"qa@example.invalid",destination:"QA",quantity:"QA",notes:"synthetic-not-a-real-lead",channel:"email",thickness:"6",installation:"dryback",layer:"0.3",acknowledged:true};
 export const migrate=await readFile(new URL("./migrations/001-init.sql",import.meta.url),"utf8");
@@ -35,6 +35,13 @@ if(process.argv[1]?.endsWith("/test.mjs")||process.argv[1]?.endsWith("\\test.mjs
     assert.equal(validate({...synthetic,thickness:"99"},cfg),null);
     assert.equal(validate({...synthetic,installation:"self-set"},cfg),null);
     assert.ok(validate({...synthetic,installation:"loose-lay",thickness:"2.5",layer:"custom"},cfg));
+    assert.deepEqual(thicknesses,["1.5","2","2.5","3","4","5","6"]);
+    assert.deepEqual(layers,["0.2","0.3","0.5","custom"]);
+    assert.deepEqual(installations,["dryback","self-adhesive","loose-lay","click"]);
+    for(const thickness of thicknesses) for(const layer of layers) for(const installation of installations){
+      const parsed=validate({...synthetic,thickness,layer,installation},cfg);
+      assert.ok(parsed,`independent request preferences must be accepted: ${thickness}/${layer}/${installation}`);
+    }
     const notice=await fetch(cfg.origin+"/privacy").then(r=>r.text());
     assert.match(notice,/not-published/);
     assert.equal((await post(synthetic,key,"https://outside.invalid")).status,403);

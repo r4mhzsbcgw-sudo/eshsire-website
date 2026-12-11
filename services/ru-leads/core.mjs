@@ -1,9 +1,11 @@
 import { createHmac, randomUUID } from "node:crypto";
 
 export const statuses = ["NEW","CONTACTED","QUOTED","SAMPLE_SENT","NEGOTIATING","WON","LOST"];
-export const thicknesses = ["1.5","2","2.5","3","4","5","6"];
-export const layers = ["0.2","0.3","0.5","custom"];
-export const installations = ["dryback","self-adhesive","loose-lay","click"];
+import lvt from "./lvt-options.json" with { type: "json" };
+
+export const thicknesses = lvt.thicknesses;
+export const layers = [...lvt.wearLayerExamples,"custom"];
+export const installations = lvt.installations.map(({id})=>id);
 export const uuid = /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
 export const hmac = (key, data) => createHmac("sha256",key).update(data).digest("hex");
 

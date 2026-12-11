@@ -366,7 +366,7 @@ export const es: Dictionary = {
   },
   footer: {
     tagline:
-      "Fabricante profesional de suelos SPC y paneles murales de China. OEM y ODM para socios B2B globales desde hace más de 30 años.",
+      "ESHSIRE fabrica suelos en su propia planta en China. 30 años de experiencia en fabricación y servicios OEM y ODM para clientes B2B.",
     copyright: "Todos los derechos reservados.",
     seoLine: "Fabricante SPC | OEM paneles murales | Exportación China",
   },

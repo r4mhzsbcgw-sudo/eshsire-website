@@ -1,16 +1,12 @@
 import { siteConfig } from "@/lib/config";
 import type { Locale } from "@/i18n/locales";
 import { htmlLangMap } from "@/i18n/locales";
-import { getDictionary } from "@/i18n/get-dictionary";
+import { manufacturerDescription } from "@/config/manufacturer";
 
-export async function JsonLd({ locale }: { locale: Locale }) {
-  const dict = await getDictionary(locale);
+export function JsonLd({ locale }: { locale: Locale }) {
   const orgId = `${siteConfig.url}/#organization`;
-  const brandOnly = locale === "ru";
-  const name = brandOnly ? "ESHSIRE" : siteConfig.name;
-  const description = brandOnly
-    ? "ESHSIRE — производитель из Китая. Поставки SPC-покрытий и стеновых панелей для оптовых покупателей."
-    : dict.meta.siteDescription;
+  const name = siteConfig.name;
+  const description = manufacturerDescription(locale);
 
   const graph = [
     {

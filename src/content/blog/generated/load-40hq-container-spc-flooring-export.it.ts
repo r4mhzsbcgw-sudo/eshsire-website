@@ -6,7 +6,7 @@ export const post: BlogPost = {
   slot: "evening",
   title: "How We Load 40HQ Containers of SPC Flooring for Export Orders: carico container e logistica export pavimenti SPC",
   metaTitle: "How We Load 40HQ Containers of SPC Flooring for E… | fabbrica pavimenti SPC | Eshsire Group",
-  description: "How We Load 40HQ Containers of SPC Flooring for Export Orders: carico container e logistica export pavimenti SPC. Guida B2B per distributori: fabbrica pavimenti SPC, prezzi di fabbrica, ottimizzazione container e controllo supply chain dallin Cina.",
+  description: "How We Load 40HQ Containers of SPC Flooring for Export Orders: carico container e logistica export pavimenti SPC. Guida B2B per distributori: fabbrica pavimenti SPC, prezzi di fabbrica, ottimizzazione dei carichi e controllo della filiera per gli acquisti in Cina.",
   date: "2026-06-05",
   readMinutes: 11,
   heroImage: "/images/blog/editorial/06-container-port-logistics.jpg",

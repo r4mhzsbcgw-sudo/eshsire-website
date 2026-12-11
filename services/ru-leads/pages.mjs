@@ -1,4 +1,5 @@
 import { statuses, thicknesses, layers } from "./core.mjs";
+import lvt from "./lvt-options.json" with { type: "json" };
 const layout=(title,body,script)=>`<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>${title} — ESHSIRE</title>
 <style>*{box-sizing:border-box}body{margin:0;color:#edf2fb;background:#131b29;font:16px/1.55 system-ui}main{margin:auto;max-width:920px;padding:clamp(16px,5vw,55px)}form,section{padding:clamp(16px,4vw,30px);background:#202c40;border:1px solid #526077;border-radius:12px}fieldset,legend,.grid,label,input,textarea,select{min-inline-size:0}select{width:100%}legend{overflow-wrap:anywhere}label{display:grid;gap:6px;margin:12px 0}input,textarea,select,button{max-width:100%;padding:10px;border:1px solid #91a1b6;border-radius:6px;font:inherit}button{background:#ffdd85;color:#18170f;font-weight:700;cursor:pointer}a{color:#ffdd85}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 16px}pre{white-space:pre-wrap;overflow-wrap:anywhere}#result{min-height:2em}[hidden]{display:none!important}@media(max-width:600px){.grid{grid-template-columns:1fr}}</style><main><p>ESHSIRE · B2B</p><h1>${title}</h1>${body}</main>${script?`<script src="${script}" defer></script>`:""}</html>`;
 const options=(items)=>items.map(([k,v])=>`<option value="${k}">${v}</option>`).join("");
@@ -15,7 +16,7 @@ export const formPage=(cfg,product)=>layout("Запрос оптового пр�
     <fieldset id="lvt" hidden><legend>Параметры LVT подбираются отдельно</legend><div class="grid">
     <label>Толщина, мм<select name="thickness">${empty}${options(thicknesses.map(v=>[v,v.replace(".",",")]))}</select></label>
     <label>Защитный слой, мм<select name="layer">${empty}${options(layers.map(v=>[v,v==="custom"?"По запросу":v.replace(".",",")]))}</select></label>
-    <label>Тип монтажа<select name="installation">${empty}${options([["dryback","Клеевая плитка"],["self-adhesive","Самоклеящаяся плитка"],["loose-lay","Свободная укладка (Loose Lay)"],["click","Замковая плитка"]])}</select></label></div></fieldset>
+    <label>Тип монтажа<select name="installation">${empty}${options(lvt.installations.map(({id,label})=>[id,label]))}</select></label></div></fieldset>
     <label>Требования к партии<textarea name="notes" maxlength="1500"></textarea></label>
     <label hidden>Сайт<input name="website" tabindex="-1" autocomplete="off"></label>
     ${cfg.test?'<p>Тестовое уведомление: заявки не являются коммерческими и не отправляются в аналитику.</p>':'<a href="/privacy" target="_blank" rel="noopener">Уведомление об обработке данных</a>'}

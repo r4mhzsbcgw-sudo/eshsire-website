@@ -6,7 +6,7 @@ export const post: BlogPost = {
   slot: "afternoon",
   title: "The Real Cost of Delayed Flooring Shipments: carico container e logistica export pavimenti SPC",
   metaTitle: "The Real Cost of Delayed Flooring Shipments: cari… | fabbrica pavimenti SPC | Eshsire Group",
-  description: "The Real Cost of Delayed Flooring Shipments: carico container e logistica export pavimenti SPC. Guida B2B per distributori: fabbrica pavimenti SPC, prezzi di fabbrica, ottimizzazione container e controllo supply chain dallin Cina.",
+  description: "The Real Cost of Delayed Flooring Shipments: carico container e logistica export pavimenti SPC. Guida B2B per distributori: fabbrica pavimenti SPC, prezzi di fabbrica, ottimizzazione dei carichi e controllo della filiera per gli acquisti in Cina.",
   date: "2026-06-08",
   readMinutes: 11,
   heroImage: "/images/blog/editorial/12-interior-design-showroom.jpg",

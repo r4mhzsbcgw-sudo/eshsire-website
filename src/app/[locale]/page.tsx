@@ -19,7 +19,7 @@ import { getDictionary } from "@/i18n/get-dictionary";
 import { isLocale, type Locale } from "@/i18n/locales";
 import { buildPageMetadata } from "@/lib/seo";
 import { ruQuote } from "@/content/russian-products";
-import { manufacturerPosition } from "@/config/manufacturer";
+import { manufacturerDescription, manufacturerPosition } from "@/config/manufacturer";
 
 const ruTitle = "Производитель SPC и поставки LVT из Китая | ESHSIRE";
 const ruDescription = "Замковые покрытия SPC с завода ESHSIRE в Китае и оптовый подбор LVT по толщине, защитному слою и способу монтажа. Каталог, образцы и расчёт по вашему проекту.";
@@ -36,7 +36,7 @@ export async function generateMetadata({
     locale,
     path: "",
     title: locale === "ru" ? ruTitle : dict.meta.siteTitle,
-    description: locale === "ru" ? ruDescription : dict.meta.siteDescription,
+    description: manufacturerDescription(locale),
   });
 }
 

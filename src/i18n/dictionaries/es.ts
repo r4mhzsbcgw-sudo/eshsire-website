@@ -28,7 +28,7 @@ export const es: Dictionary = {
       ...en.meta.seoTitles,
       spcFlooring: "Fabricante de Suelos SPC en China | OEM Mayorista | ESHSIRE",
       wallPanels: "Proveedor de Paneles SPC China | Mármol UV | ESHSIRE",
-      factory: "Fábrica SPC Shandong 6000㎡ | Producción y QC | ESHSIRE",
+      factory: "Fábrica SPC Shandong | Producción y QC | ESHSIRE",
       oemService: "OEM ODM Suelos SPC | Embalaje Personalizado | ESHSIRE",
       about: "Sobre ESHSIRE | 30 Años Fabricante SPC en China",
       contact: "Contacto ESHSIRE | Catálogo y Cotización SPC | WhatsApp",
@@ -55,11 +55,11 @@ export const es: Dictionary = {
       wallPanels:
         "Paneles murales SPC, mármol UV y materiales decorativos de China. Precio directo de fábrica para distribuidores mundiales.",
       factory:
-        "Visite nuestra fábrica SPC de 6000㎡ en Shandong: líneas de producción, QC, almacén y carga de contenedores. Socio exportador de confianza.",
+        "Visite nuestra fábrica SPC de en Shandong: líneas de producción, QC, almacén y carga de contenedores. Socio exportador de confianza.",
       oemService:
         "OEM/ODM personalizado de suelos SPC con marca privada, diseño de embalaje y branding. MOQ bajo para distribuidores globales.",
       about:
-        "ESHSIRE — 30 años fabricando suelos SPC y materiales decorativos en Shandong, China. Exportación a más de 30 países.",
+        "ESHSIRE — 30 años fabricando suelos SPC y materiales decorativos en Shandong, China. Exportación a mercados internacionales.",
       contact:
         "Contacte a Jason para catálogo, muestras y cotización OEM de suelos SPC. WhatsApp +86 15313057097 — respuesta en 24 horas.",
       accessories:
@@ -118,7 +118,7 @@ export const es: Dictionary = {
     viewMore: "Ver más",
     title: "Nuestras ventajas",
     description:
-      "ESHSIRE opera una planta de 6000㎡ en Shandong con líneas profesionales de suelos SPC y paneles murales, equipos de QC dedicados y personal de exportación con experiencia para socios B2B globales.",
+      "ESHSIRE opera una planta de en Shandong con líneas profesionales de suelos SPC y paneles murales, equipos de QC dedicados y personal de exportación con experiencia para socios B2B globales.",
     description2:
       "Nos enfocamos en calidad estable, flexibilidad OEM/ODM y entrega puntual a Europa, Oriente Medio, Sudeste Asiático y más.",
     playVideo: "Reproducir video corporativo",
@@ -183,7 +183,7 @@ export const es: Dictionary = {
       label: "Fábrica",
       title: "Fortaleza manufacturera en la que puede confiar",
       description:
-        "Instalación de 6000㎡ con líneas profesionales, sistemas de QC y capacidad de exportación global.",
+        "Instalación de con líneas profesionales, sistemas de QC y capacidad de exportación global.",
       qualityTitle: "Inspección de calidad",
       qualityTests: [
         "Prueba de fábrica",
@@ -209,7 +209,7 @@ export const es: Dictionary = {
         { title: "Soporte de documentación", desc: "La documentación relevante puede proporcionarse según las especificaciones confirmadas." },
         { title: "Control de costos de fábrica", desc: "La fabricación y coordinación de suministro ayudan a mejorar estabilidad de precio y eficiencia." },
         { title: "Soporte técnico experto", desc: "Muestras y guía de instalación para sus proyectos" },
-        { title: "Entrega global fiable", desc: "Entrega puntual a más de 30 países" },
+        { title: "Entrega global fiable", desc: "Entrega puntual a mercados internacionales" },
       ],
     },
     global: {

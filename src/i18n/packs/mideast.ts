@@ -20,7 +20,7 @@ export const arPack = createLocalePack({
     ...pagesAr,
     spcFlooring: "أرضيات SPC مقاومة للماء من ESHSIRE. نظام click-lock، تصدير عالمي.",
     wallPanels: "ألواح SPC ورخام UV ومواد ديكور داخلية — ESHSIRE الصين.",
-    factory: "مصنع SPC 6000㎡ في شاندونغ. خطوط إنتاج، مراقبة جودة، مستودع وتحميل حاويات.",
+    factory: "مصنع SPC في شاندونغ. خطوط إنتاج، مراقبة جودة، مستودع وتحميل حاويات.",
     oemService: "تصنيع OEM وODM لأرضيات SPC والألواح. تغليف وعلامة تجارية خاصة.",
     about: "عن ESHSIRE — 30 عاماً من التصنيع في شاندونغ.",
     contact: "تواصل مع ESHSIRE للكتالوج والعرض. Jason — واتساب +86 15313057097.",
@@ -57,7 +57,7 @@ export const arPack = createLocalePack({
     viewMore: "عرض المزيد",
     title: "مزايانا",
     description:
-      "تدير ESHSIRE منشأة 6000㎡ في شاندونغ مع خطوط أرضيات SPC وألواح جدارية وفرق مراقبة جودة وطاقم تصدير لشركاء B2B العالميين.",
+      "تدير ESHSIRE منشأة في شاندونغ مع خطوط أرضيات SPC وألواح جدارية وفرق مراقبة جودة وطاقم تصدير لشركاء B2B العالميين.",
     description2: "نركز على جودة مستقرة ومرونة OEM/ODM وتسليم في الوقت إلى أوروبا والشرق الأوسط وجنوب شرق آسيا.",
     playVideo: "تشغيل فيديو الشركة",
   },
@@ -100,7 +100,7 @@ export const arPack = createLocalePack({
   factory: {
     label: "المصنع",
     title: "قوة تصنيع يمكن الوثوق بها",
-    description: "منشأة 6000㎡ مع خطوط احترافية ومراقبة جودة وتصدير عالمي.",
+    description: "منشأة مع خطوط احترافية ومراقبة جودة وتصدير عالمي.",
     items: ["خط الإنتاج", "فحص الجودة", "المستودع", "تحميل الحاويات", "تغليف OEM", "خبرة التصدير"],
   },
   why: {
@@ -112,7 +112,7 @@ export const arPack = createLocalePack({
       { title: "شهادات كاملة", desc: "CE/Floorscore — أسواق عالمية" },
       { title: "سعر مباشر من المصنع", desc: "هوامش أفضل" },
       { title: "دعم فني", desc: "عينات وإرشاد تركيب" },
-      { title: "تسليم عالمي موثوق", desc: "في الوقت إلى 30+ دولة" },
+      { title: "تسليم عالمي موثوق", desc: "في الوقت إلى دولة" },
     ],
   },
   global: {
@@ -164,13 +164,13 @@ const pagesTr = {
 export const trPack = createLocalePack({
   siteTitle: "ESHSIRE | Çin SPC Zemin ve Duvar Paneli Üreticisi",
   siteDescription:
-    "ESHSIRE — Shandong’da 30 yıl SPC zemin ve duvar paneli OEM. Su geçirmez, yangına dayanıklı. 30+ ülkeye ihracat.",
+    "ESHSIRE — Shandong’da 30 yıl SPC zemin ve duvar paneli OEM. Su geçirmez, yangına dayanıklı. ülkeye ihracat.",
   pages: pagesTr,
   pageDesc: {
     ...pagesTr,
     spcFlooring: "ESHSIRE ticari su geçirmez SPC zemin OEM. Click-lock, dünya ihracatı.",
     wallPanels: "SPC paneller, UV mermer ve dekoratif malzemeler — ESHSIRE Çin.",
-    factory: "Shandong 6000㎡ SPC fabrikası. Üretim hatları, KK, depo ve konteyner yükleme.",
+    factory: "Shandong SPC fabrikası. Üretim hatları, KK, depo ve konteyner yükleme.",
     oemService: "SPC zemin ve panel OEM/ODM üretimi. Özel ambalaj ve private label.",
     about: "ESHSIRE hakkında — Shandong’da 30 yıl üretim.",
     contact: "Katalog ve teklif için ESHSIRE. Jason — WhatsApp +86 15313057097.",
@@ -207,7 +207,7 @@ export const trPack = createLocalePack({
     viewMore: "Daha fazla",
     title: "Avantajlarımız",
     description:
-      "ESHSIRE, küresel B2B ortakları için Shandong’da 6000㎡ tesis, SPC zemin ve duvar paneli hatları, KK ekipleri ve ihracat personeli işletir.",
+      "ESHSIRE, küresel B2B ortakları için Shandong’da tesis, SPC zemin ve duvar paneli hatları, KK ekipleri ve ihracat personeli işletir.",
     description2: "Kararlı kalite, OEM/ODM esnekliği ve Avrupa, Orta Doğu, Güneydoğu Asya'ya zamanında teslimat.",
     playVideo: "Şirket videosunu oynat",
   },
@@ -233,7 +233,7 @@ export const trPack = createLocalePack({
   factory: {
     label: "Fabrika",
     title: "Güvenilir üretim gücü",
-    description: "6000㎡ tesis, profesyonel hatlar, KK ve küresel ihracat.",
+    description: "tesis, profesyonel hatlar, KK ve küresel ihracat.",
     items: ["Üretim hattı", "Kalite kontrol", "Depo", "Konteyner yükleme", "OEM ambalaj", "İhracat deneyimi"],
   },
   why: {
@@ -245,7 +245,7 @@ export const trPack = createLocalePack({
       { title: "Tam sertifikalar", desc: "CE/Floorscore — küresel pazarlar" },
       { title: "Fabrikadan fiyat", desc: "Daha iyi marjlar" },
       { title: "Teknik destek", desc: "Numune ve montaj rehberi" },
-      { title: "Güvenilir küresel teslimat", desc: "30+ ülkeye zamanında" },
+      { title: "Güvenilir küresel teslimat", desc: "ülkeye zamanında" },
     ],
   },
   global: {
@@ -297,13 +297,13 @@ const pagesHe = {
 export const hePack = createLocalePack({
   siteTitle: "ESHSIRE | יצרנית ריצוף SPC ופאנלים בסין",
   siteDescription:
-    "ESHSIRE — 30 שנות ייצור OEM של ריצוף SPC ופאנלים בשאנדונג. עמיד במים ולאש. ייצוא ל-30+ מדינות.",
+    "ESHSIRE — 30 שנות ייצור OEM של ריצוף SPC ופאנלים בשאנדונג. עמיד במים ולאש. ייצוא ל-מדינות.",
   pages: pagesHe,
   pageDesc: {
     ...pagesHe,
     spcFlooring: "ריצוף SPC מסחרי עמיד במים מ-ESHSIRE. Click-lock, ייצוא עולמי.",
     wallPanels: "פאנלי SPC, שיש UV וחומרי קישוט פנים — ESHSIRE סין.",
-    factory: "מפעל SPC 6000㎡ בשאנדונג. קווי ייצור, בקרת איכות, מחסן וטעינת מכולות.",
+    factory: "מפעל SPC בשאנדונג. קווי ייצור, בקרת איכות, מחסן וטעינת מכולות.",
     oemService: "ייצור OEM/ODM ריצוף SPC ופאנלים. אריזה ומותג פרטי.",
     about: "אודות ESHSIRE — 30 שנות ייצור בשאנדונג.",
     contact: "צרו קשר עם ESHSIRE לקטלוג והצעת מחיר. Jason — WhatsApp +86 15313057097.",
@@ -340,7 +340,7 @@ export const hePack = createLocalePack({
     viewMore: "עוד",
     title: "היתרונות שלנו",
     description:
-      "ESHSIRE מפעילה מתקן 6000㎡ בשאנדונג עם קווי ריצוף SPC ופאנלים, צוותי QC וצוות ייצוא לשותפי B2B גלובליים.",
+      "ESHSIRE מפעילה מתקן בשאנדונג עם קווי ריצוף SPC ופאנלים, צוותי QC וצוות ייצוא לשותפי B2B גלובליים.",
     description2: "איכות יציבה, גמישות OEM/ODM ואספקה בזמן לאירופה, המזרח התיכון ודרום מזרח אסיה.",
     playVideo: "הפעל סרטון החברה",
   },
@@ -365,7 +365,7 @@ export const hePack = createLocalePack({
   factory: {
     label: "מפעל",
     title: "כוח ייצור אמין",
-    description: "מתקן 6000㎡ עם קווים מקצועיים, QC וייצוא גלובלי.",
+    description: "מתקן עם קווים מקצועיים, QC וייצוא גלובלי.",
     items: ["קו ייצור", "בקרת איכות", "מחסן", "טעינת מכולות", "אריזת OEM", "ניסיון ייצוא"],
   },
   why: {
@@ -377,7 +377,7 @@ export const hePack = createLocalePack({
       { title: "אישורים מלאים", desc: "CE/Floorscore — שווקים גלובליים" },
       { title: "מחיר ישיר מהמפעל", desc: "שיפור שוליים" },
       { title: "תמיכה טכנית", desc: "דוגמיות והנחיית התקנה" },
-      { title: "אספקה גלובלית אמינה", desc: "בזמן ל-30+ מדינות" },
+      { title: "אספקה גלובלית אמינה", desc: "בזמן ל-מדינות" },
     ],
   },
   global: {

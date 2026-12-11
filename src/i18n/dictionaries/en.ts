@@ -22,13 +22,13 @@ export const en = {
     seoTitles: {
       spcFlooring: "Wholesale Click-Lock SPC Flooring in China | ESHSIRE",
       wallPanels: "WPC & Bamboo-Wood Fiber Wall Panels from China | ESHSIRE",
-      factory: "SPC Flooring Factory Shandong 6000㎡ | Production & QC | ESHSIRE",
+      factory: "SPC Flooring Production and Quality Control | ESHSIRE",
       oemService: "SPC Flooring OEM ODM | Custom Packaging & Private Label | ESHSIRE",
       about: "About ESHSIRE | 30 Years SPC Flooring Manufacturer China",
       contact: "Contact ESHSIRE | SPC Flooring Catalog & Quote | WhatsApp",
       accessories: "Flooring & Wall Panel Accessories | Skirting & Profiles | ESHSIRE",
       faq: "SPC Flooring FAQ | OEM MOQ, Shipping & Certifications | ESHSIRE",
-      certifications: "ISO CE SGS Certifications | SPC Flooring Manufacturer | ESHSIRE",
+      certifications: "Product Test Documentation and Quality Checks | ESHSIRE",
       blog: "SPC Flooring Blog | Import Guides & Supplier Tips | ESHSIRE",
       spcSpecs: "SPC Flooring Specifications | Thickness & Sizes | ESHSIRE",
     },
@@ -51,11 +51,11 @@ export const en = {
       wallPanels:
         "WPC and bamboo-wood fiber integrated wall panels from China for distributors, contractors and interior projects, with PVC, decorative and ceiling panels plus matching accessories.",
       factory:
-        "Tour our 6000㎡ Shandong SPC flooring factory — production lines, QC lab, warehouse and container loading. Trusted export partner since 30+ years.",
+        "Tour our Shandong SPC flooring factory — production lines, QC lab, warehouse and container loading. Trusted export partner since 30+ years.",
       oemService:
         "Custom SPC flooring OEM/ODM with private label, packaging design and branding. Low MOQ, flexible orders for global distributors.",
       about:
-        "ESHSIRE — 30 years manufacturing SPC flooring and interior decorative materials in Shandong, China. Serving 30+ export markets.",
+        "ESHSIRE — 30 years manufacturing SPC flooring and interior decorative materials in Shandong, China. Serving export markets.",
       contact:
         "Contact Jason for SPC flooring catalog, samples and OEM quotation. WhatsApp +86 15313057097 — response within 24 hours.",
       accessories:
@@ -63,7 +63,7 @@ export const en = {
       faq:
         "Answers about SPC flooring OEM MOQ, lead time, shipping terms, certifications and samples from ESHSIRE China manufacturer.",
       certifications:
-        "ESHSIRE SPC flooring meets ISO, CE, SGS and international quality standards. Documentation support for global import and projects.",
+        "Ask for test reports by product series, destination market and project requirement.",
       blog:
         "Practical guides for flooring distributors importing SPC from China — supplier selection, quality control, and common mistakes to avoid.",
       spcSpecs:
@@ -132,7 +132,7 @@ export const en = {
     viewMore: "View More",
     title: "Our Advantages",
     description:
-      "ESHSIRE operates a 6000㎡ manufacturing facility in Shandong with professional SPC flooring and wall panel production lines, dedicated QC teams and experienced export staff serving global B2B partners.",
+      "ESHSIRE operates a manufacturing facility in Shandong with professional SPC flooring and wall panel production lines, dedicated QC teams and experienced export staff serving global B2B partners.",
     description2:
       "We focus on stable quality, OEM/ODM flexibility and on-time delivery to Europe, the Middle East, Southeast Asia and beyond.",
     playVideo: "Play Company Video",
@@ -195,7 +195,7 @@ export const en = {
       label: "Factory",
       title: "Manufacturing Strength You Can Trust",
       description:
-        "6000㎡ facility with professional lines, QC systems and global export capability.",
+        "facility with professional lines, QC systems and global export capability.",
       qualityTitle: "Quality Inspection",
       qualityTests: [
         "Factory test",
@@ -221,7 +221,7 @@ export const en = {
         { title: "Product Documentation Support", desc: "Relevant product documentation can be provided based on confirmed specifications." },
         { title: "Factory-Based Cost Control", desc: "Manufacturing and supply-chain coordination help improve pricing stability and order efficiency." },
         { title: "Expert Technical Support", desc: "Samples & installation guidance for your projects" },
-        { title: "Reliable Global Delivery", desc: "On-time delivery to 30+ countries worldwide" },
+        { title: "Reliable Global Delivery", desc: "On-time delivery to countries worldwide" },
       ],
     },
     global: {
@@ -410,7 +410,7 @@ export const en = {
       { title: "Custom Specifications", desc: "Thickness, wear layer, embossing, colors and dimensions tailored to your market." },
       { title: "ODM Product Development", desc: "New product development with sampling and mold support." },
       { title: "Packaging Design", desc: "Retail boxes, master cartons and pallet configuration for export." },
-      { title: "Quality Documentation", desc: "Test reports, CE/SGS certificates and compliance support." },
+      { title: "Product Documentation", desc: "Request the applicable test report or certificate for your selected SKU and market." },
       { title: "Logistics Support", desc: "FOB/CIF terms, container loading and shipping coordination." },
     ],
     processLabel: "Process",
@@ -434,7 +434,7 @@ export const en = {
     storyDesc:
       "ESHSIRE has grown from a local flooring workshop to an international OEM manufacturer, exporting SPC flooring, wall panels and decorative materials to over 30 countries.",
     storyP2:
-      "Our Beijing sales office supports buyers, and we operate a 6000㎡ production facility in Shandong with professional lines, dedicated QC teams and experienced export staff. We partner with distributors, contractors and brand owners across Europe, the Middle East, Southeast Asia and South America.",
+      "Our Beijing sales office supports buyers, and we operate a production facility in Shandong with professional lines, dedicated QC teams and experienced export staff. We partner with distributors, contractors and brand owners across Europe, the Middle East, Southeast Asia and South America.",
     storyContact: "Contact {name} at {email} for partnership discussions, factory visits and long-term supply agreements.",
     missionLabel: "Mission",
     missionTitle: "What We Stand For",
@@ -593,7 +593,7 @@ export const en = {
       },
       {
         q: "Do you provide CE, ISO or SGS certificates?",
-        a: "Yes. We support CE, ISO and SGS test reports for SPC flooring and can provide documentation for import clearance and project tenders.",
+        a: "Share the SKU and required standard. We can check whether there is a matching report or certificate and confirm its scope before you order.",
       },
       {
         q: "Can I get samples before placing a bulk order?",
@@ -657,7 +657,7 @@ export const en = {
       { label: "Lock System", value: "Click-lock (other systems available on request)" },
       { label: "Waterproof", value: "100% waterproof rigid core" },
       { label: "Fire Rating", value: "B1 (other ratings available on request)" },
-      { label: "Certifications", value: "CE / ISO / SGS / Floorscore (market dependent)" },
+      { label: "Test documentation", value: "Verify availability and scope by SKU and destination market" },
       { label: "MOQ", value: "Confirmed by SKU, decor and packaging on your quote" },
       { label: "Lead Time", value: "Samples: typically 7–15 days · Bulk production: typically 20–30 days after sample approval" },
     ],

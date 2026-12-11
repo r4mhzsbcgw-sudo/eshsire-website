@@ -6,14 +6,16 @@ import { useEffect, useRef, useState, type FormEvent } from "react";
 import { trackEvent } from "@/lib/analytics";
 import { rememberRussianAttribution, russianAttribution } from "@/lib/ru-attribution";
 import { russianGoal } from "@/components/RussianAnalytics";
+import { products as catalog } from "@/content/product-specifications";
 
-const products = {
+const products: Record<string, string> = {
   "spc-flooring": "Замковые покрытия SPC",
   "lvt-flooring": "Плитка LVT",
   "wall-panels": "Стеновые панели",
   "accessories": "Комплектующие",
   "oem": "Упаковка под своей маркой",
   "mixed-container": "Смешанный заказ",
+  ...Object.fromEntries(catalog.map(product => [product.slug, product.name[1]])),
 };
 
 const errors: Record<string, string> = {
@@ -31,7 +33,9 @@ export function RussianInquiryForm({ preview, available }: { preview: boolean; a
   const search = useSearchParams();
   const preset = search.get("product") ?? "";
   const intentParam = search.get("intent");
-  const intent = intentParam === "samples" || intentParam === "price" ? intentParam : "catalog";
+  const presetIntent = intentParam === "samples" || intentParam === "price" ? intentParam : "catalog";
+  const [intentSelection, setIntentSelection] = useState({ preset: presetIntent, value: presetIntent });
+  const intent = intentSelection.preset === presetIntent ? intentSelection.value : presetIntent;
   const [selection, setSelection] = useState({ preset, value: preset });
   const selected = selection.preset === preset ? selection.value : preset;
   const product = Object.prototype.hasOwnProperty.call(products, selected) ? selected : "";
@@ -102,6 +106,13 @@ export function RussianInquiryForm({ preview, available }: { preview: boolean; a
             <select name="product" value={product} onChange={(event) => setSelection({ preset, value: event.target.value })} className={input} required>
               <option value="" disabled>Выберите продукт</option>
               {Object.entries(products).map(([value, label]) => <option key={value} value={value}>{label}</option>)}
+            </select>
+          </label>
+          <label className="block text-sm">Тип заявки
+            <select name="intent" className={input} value={intent} onChange={event => setIntentSelection({ preset: presetIntent, value: event.target.value as typeof intent })}>
+              <option value="price">Расчёт цены</option>
+              <option value="samples">Образцы</option>
+              <option value="catalog">Каталог</option>
             </select>
           </label>
           <label className="block text-sm">Электронная почта<input name="email" type="email" autoComplete="email" maxLength={254} className={input} /></label>

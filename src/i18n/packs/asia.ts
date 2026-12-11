@@ -82,7 +82,7 @@ export const jaPack = createLocalePack({
   factory: {
     label: "工場",
     title: "信頼できる製造力",
-    description: "6000㎡、専門ライン、QC、グローバル輸出体制。",
+    description: "、専門ライン、QC、グローバル輸出体制。",
     items: ["生産ライン", "品質検査", "倉庫", "コンテナ積込", "OEM梱包", "輸出経験"],
   },
   why: {
@@ -152,7 +152,7 @@ export const koPack = createLocalePack({
     ...pagesKo,
     spcFlooring: "ESHSIRE 상업용 방수 SPC 바닥재 OEM. 클릭락, 전 세계 수출.",
     wallPanels: "SPC 벽 패널, UV 대리석, 인테리어 소재 — ESHSIRE 중국.",
-    factory: "산둥 6000㎡ SPC 공장. 생산라인, QC, 창고, 컨테이너 적재.",
+    factory: "산둥 SPC 공장. 생산라인, QC, 창고, 컨테이너 적재.",
     oemService: "SPC·벽 패널 OEM/ODM. 맞춤 포장·프라이빗 라벨.",
     about: "ESHSIRE 소개 — 산둥 30년 제조.",
     contact: "카탈로그·견적 문의. Jason — WhatsApp +86 15313057097.",
@@ -189,7 +189,7 @@ export const koPack = createLocalePack({
     viewMore: "더 보기",
     title: "우리의 강점",
     description:
-      "ESHSIRE은 산둥 6000㎡ 공장에서 SPC·벽 패널 라인, QC, 수출팀으로 글로벌 B2B 파트너를 지원합니다.",
+      "ESHSIRE은 산둥 공장에서 SPC·벽 패널 라인, QC, 수출팀으로 글로벌 B2B 파트너를 지원합니다.",
     description2: "안정적 품질, OEM/ODM 유연성, 유럽·중동·동남아 등 정시 납품.",
     playVideo: "회사 소개 영상 재생",
   },
@@ -214,7 +214,7 @@ export const koPack = createLocalePack({
   factory: {
     label: "공장",
     title: "신뢰할 수 있는 제조 역량",
-    description: "6000㎡, 전문 라인, QC, 글로벌 수출.",
+    description: ", 전문 라인, QC, 글로벌 수출.",
     items: ["생산 라인", "품질 검사", "창고", "컨테이너 적재", "OEM 포장", "수출 경험"],
   },
   why: {
@@ -278,13 +278,13 @@ const pagesTh = {
 export const thPack = createLocalePack({
   siteTitle: "ESHSIRE | ผู้ผลิตพื้น SPC และแผ่นผนังจากจีน",
   siteDescription:
-    "ESHSIRE — ผลิต OEM พื้น SPC และแผ่นผนังในซานตง 30 ปี กันน้ำ ทนไฟ ส่งออก 30+ ประเทศ",
+    "ESHSIRE — ผลิต OEM พื้น SPC และแผ่นผนังในซานตง 30 ปี กันน้ำ ทนไฟ ส่งออก ประเทศ",
   pages: pagesTh,
   pageDesc: {
     ...pagesTh,
     spcFlooring: "พื้น SPC กันน้ำระดับพาณิชย์ OEM จาก ESHSIRE",
     wallPanels: "แผ่น SPC หิน UV และวัสดุตกแต่งภายใน — ESHSIRE จีน",
-    factory: "โรงงาน SPC 6000㎡ ซานตง สายการผลิต QC คลังสินค้า",
+    factory: "โรงงาน SPC ซานตง สายการผลิต QC คลังสินค้า",
     oemService: "ผลิต OEM/ODM พื้น SPC และแผ่นผนัง บรรจุภัณฑ์ตามแบรนด์",
     about: "เกี่ยวกับ ESHSIRE — ผลิตในซานตง 30 ปี",
     contact: "ติดต่อ ESHSIRE ขอแคตตาล็อกและใบเสนอราคา Jason WhatsApp +86 15313057097",
@@ -321,7 +321,7 @@ export const thPack = createLocalePack({
     viewMore: "ดูเพิ่ม",
     title: "จุดแข็งของเรา",
     description:
-      "ESHSIRE ดำเนินโรงงาน 6000㎡ ในซานตง พร้อมสายการผลิต SPC แผ่นผนัง ทีม QC และทีมส่งออกสำหรับพาร์ทเนอร์ B2B ทั่วโลก",
+      "ESHSIRE ดำเนินโรงงาน ในซานตง พร้อมสายการผลิต SPC แผ่นผนัง ทีม QC และทีมส่งออกสำหรับพาร์ทเนอร์ B2B ทั่วโลก",
     description2: "มุ่งคุณภาพคงที่ ความยืดหยุ่น OEM/ODM และส่งตรงเวลาไปยุโรป ตะวันออกกลาง อาเซียน",
     playVideo: "เล่นวิดีโอบริษัท",
   },
@@ -346,7 +346,7 @@ export const thPack = createLocalePack({
   factory: {
     label: "โรงงาน",
     title: "กำลังการผลิตที่เชื่อถือได้",
-    description: "โรงงาน 6000㎡ สายการผลิต QC และส่งออกทั่วโลก",
+    description: "โรงงาน สายการผลิต QC และส่งออกทั่วโลก",
     items: ["สายการผลิต", "ตรวจสอบคุณภาพ", "คลังสินค้า", "บรรทุกตู้", "บรรจุ OEM", "ประสบการณ์ส่งออก"],
   },
   why: {
@@ -358,7 +358,7 @@ export const thPack = createLocalePack({
       { title: "รับรองครบ", desc: "CE/Floorscore พร้อมตลาดโลก" },
       { title: "ราคาจากโรงงาน", desc: "เพิ่มกำไร" },
       { title: "สนับสนุนเทคนิค", desc: "ตัวอย่างและคู่มือติดตั้ง" },
-      { title: "จัดส่งโลกเสถียร", desc: "ตรงเวลา 30+ ประเทศ" },
+      { title: "จัดส่งโลกเสถียร", desc: "ตรงเวลา ประเทศ" },
     ],
   },
   global: {
@@ -410,13 +410,13 @@ const pagesVi = {
 export const viPack = createLocalePack({
   siteTitle: "ESHSIRE | Nhà sản xuất sàn SPC & tấm tường Trung Quốc",
   siteDescription:
-    "ESHSIRE — 30 năm OEM sàn SPC và tấm tường tại Sơn Đông. Chống nước, chống cháy. Xuất khẩu 30+ quốc gia.",
+    "ESHSIRE — 30 năm OEM sàn SPC và tấm tường tại Sơn Đông. Chống nước, chống cháy. Xuất khẩu quốc gia.",
   pages: pagesVi,
   pageDesc: {
     ...pagesVi,
     spcFlooring: "Sàn SPC chống nước thương mại OEM từ ESHSIRE.",
     wallPanels: "Tấm SPC, đá UV và vật liệu trang trí — ESHSIRE Trung Quốc.",
-    factory: "Nhà máy SPC 6000㎡ Sơn Đông. Dây chuyền, QC, kho và xếp container.",
+    factory: "Nhà máy SPC Sơn Đông. Dây chuyền, QC, kho và xếp container.",
     oemService: "Sản xuất OEM/ODM sàn SPC và tấm tường. Bao bì và nhãn riêng.",
     about: "Về ESHSIRE — 30 năm sản xuất tại Sơn Đông.",
     contact: "Liên hệ ESHSIRE lấy catalogue và báo giá. Jason — WhatsApp +86 15313057097.",
@@ -453,7 +453,7 @@ export const viPack = createLocalePack({
     viewMore: "Xem thêm",
     title: "Ưu điểm của chúng tôi",
     description:
-      "ESHSIRE vận hành nhà máy 6000㎡ tại Sơn Đông với dây chuyền sàn SPC, tấm tường, QC và đội xuất khẩu cho đối tác B2B toàn cầu.",
+      "ESHSIRE vận hành nhà máy tại Sơn Đông với dây chuyền sàn SPC, tấm tường, QC và đội xuất khẩu cho đối tác B2B toàn cầu.",
     description2: "Chất lượng ổn định, linh hoạt OEM/ODM và giao hàng đúng hạn đến châu Âu, Trung Đông, Đông Nam Á.",
     playVideo: "Phát video công ty",
   },
@@ -478,7 +478,7 @@ export const viPack = createLocalePack({
   factory: {
     label: "Nhà máy",
     title: "Năng lực sản xuất đáng tin cậy",
-    description: "Nhà máy 6000㎡ với dây chuyền, QC và xuất khẩu toàn cầu.",
+    description: "Nhà máy với dây chuyền, QC và xuất khẩu toàn cầu.",
     items: ["Dây chuyền", "Kiểm tra chất lượng", "Kho", "Xếp container", "Bao bì OEM", "Kinh nghiệm xuất khẩu"],
   },
   why: {
@@ -490,7 +490,7 @@ export const viPack = createLocalePack({
       { title: "Chứng nhận đầy đủ", desc: "CE/Floorscore — thị trường toàn cầu" },
       { title: "Giá trực tiếp nhà máy", desc: "Tăng biên lợi nhuận" },
       { title: "Hỗ trợ kỹ thuật", desc: "Mẫu và hướng dẫn thi công" },
-      { title: "Giao hàng toàn cầu", desc: "Đúng hạn 30+ quốc gia" },
+      { title: "Giao hàng toàn cầu", desc: "Đúng hạn quốc gia" },
     ],
   },
   global: {
@@ -548,7 +548,7 @@ export const idPack = createLocalePack({
     ...pagesId,
     spcFlooring: "Lantai SPC tahan air komersial OEM dari ESHSIRE.",
     wallPanels: "Panel SPC, marmer UV, dan material dekoratif — ESHSIRE China.",
-    factory: "Pabrik SPC 6000㎡ di Shandong. Lini produksi, QC, gudang, muat kontainer.",
+    factory: "Pabrik SPC di Shandong. Lini produksi, QC, gudang, muat kontainer.",
     oemService: "Manufaktur OEM/ODM lantai SPC dan panel. Kemasan dan private label.",
     about: "Tentang ESHSIRE — 30 tahun manufaktur di Shandong.",
     contact: "Hubungi ESHSIRE untuk katalog dan penawaran. Jason — WhatsApp +86 15313057097.",
@@ -585,7 +585,7 @@ export const idPack = createLocalePack({
     viewMore: "Lihat lebih",
     title: "Keunggulan kami",
     description:
-      "ESHSIRE mengoperasikan fasilitas 6000㎡ di Shandong dengan lini lantai SPC, panel dinding, tim QC, dan staf ekspor untuk mitra B2B global.",
+      "ESHSIRE mengoperasikan fasilitas di Shandong dengan lini lantai SPC, panel dinding, tim QC, dan staf ekspor untuk mitra B2B global.",
     description2: "Fokus kualitas stabil, fleksibilitas OEM/ODM, dan pengiriman tepat waktu ke Eropa, Timur Tengah, Asia Tenggara.",
     playVideo: "Putar video perusahaan",
   },
@@ -611,7 +611,7 @@ export const idPack = createLocalePack({
   factory: {
     label: "Pabrik",
     title: "Kekuatan manufaktur terpercaya",
-    description: "Fasilitas 6000㎡ dengan lini profesional, QC, dan ekspor global.",
+    description: "Fasilitas dengan lini profesional, QC, dan ekspor global.",
     items: ["Lini produksi", "Inspeksi kualitas", "Gudang", "Muat kontainer", "Kemasan OEM", "Pengalaman ekspor"],
   },
   why: {

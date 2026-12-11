@@ -4,6 +4,7 @@ import Script from "next/script";
 import { useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
 import { rememberRussianAttribution } from "@/lib/ru-attribution";
+import { products } from "@/content/product-specifications";
 
 const preferenceKey = "eshsire_ru_metrica_v1";
 const signal = "eshsire-metrica-preference";
@@ -11,7 +12,13 @@ const idText = process.env.NEXT_PUBLIC_YANDEX_METRICA_ID ?? "";
 const counter = /^\d{5,12}$/.test(idText) ? Number(idText) : 0;
 type Goal = "lead_submit_success" | "whatsapp_click" | "email_click" | "phone_click" | "catalog_download" | "product_page_view";
 type Tag = (...args: unknown[]) => void;
-const productPaths = new Set(["/ru/spc-flooring", "/ru/spc-flooring-for-distributors", "/ru/lvt-flooring", "/ru/wall-panels"]);
+const productPaths = new Map([
+  ["/ru/spc-flooring-for-distributors", "spc-flooring"],
+  ["/ru/lvt-flooring", "lvt-flooring"],
+  ["/ru/wall-panels", "wall-panels"],
+  ...products.map(product => ["/ru" + product.path, product.slug] as const),
+]);
+let active = false;
 
 declare global {
   interface Window {
@@ -24,8 +31,11 @@ function hasConsent() {
   catch { return false; }
 }
 
-export function russianGoal(goal: Goal) {
-  if (counter && hasConsent() && location.pathname.match(/^\/ru(?:\/|$)/)) window.ym?.(counter, "reachGoal", goal);
+export function russianGoal(goal: Goal, product?: string) {
+  if (active && counter && hasConsent() && location.pathname.match(/^\/ru(?:\/|$)/)) {
+    if (product) window.ym?.(counter, "reachGoal", goal, { product });
+    else window.ym?.(counter, "reachGoal", goal);
+  }
 }
 
 export function RussianAnalytics({ approved }: { approved: boolean }) {
@@ -47,6 +57,7 @@ export function RussianAnalytics({ approved }: { approved: boolean }) {
 
   useEffect(() => {
     rememberRussianAttribution();
+    active = false;
     if (!approved || !counter || !allowed || !hasConsent() || !/^\/ru(?:\/|$)/.test(pathname)) return;
     if (!initialized.current) {
       if (!window.ym) {
@@ -57,10 +68,13 @@ export function RussianAnalytics({ approved }: { approved: boolean }) {
       window.ym(counter, "init", { defer: true, clickmap: false, trackLinks: false, webvisor: false, trackHash: false, ecommerce: false, sendTitle: false, childIframe: false });
       initialized.current = true;
     }
+    active = true;
     if (prior.current === pathname) return;
     window.ym?.(counter, "hit", location.origin + pathname, { referer: prior.current ? location.origin + prior.current : location.origin });
-    if (productPaths.has(pathname)) russianGoal("product_page_view");
+    const product = productPaths.get(pathname);
+    if (product) russianGoal("product_page_view", product);
     prior.current = pathname;
+    return () => { active = false; };
   }, [approved, allowed, pathname]);
 
   useEffect(() => {

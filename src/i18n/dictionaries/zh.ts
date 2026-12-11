@@ -23,7 +23,7 @@ export const zh: Dictionary = {
     seoTitles: {
       spcFlooring: "中国 SPC 地板制造商 | OEM 批发出口 | ESHSIRE",
       wallPanels: "中国 SPC 墙板供应商 | UV 大理石板 | ESHSIRE",
-      factory: "山东 SPC 地板工厂 6000㎡ | 生产线与质检 | ESHSIRE",
+      factory: "山东 SPC 地板工厂 | 生产线与质检 | ESHSIRE",
       oemService: "SPC 地板 OEM/ODM 定制 | 专属包装贴牌 | ESHSIRE",
       about: "关于 ESHSIRE | 30 年 SPC 地板制造经验",
       contact: "联系 ESHSIRE | SPC 地板目录与报价 | WhatsApp",
@@ -52,11 +52,11 @@ export const zh: Dictionary = {
       wallPanels:
         "SPC 墙板、UV 大理石板及室内装饰材，中国工厂直供，面向全球经销商与工程项目。",
       factory:
-        "参观山东 6000㎡ SPC 地板工厂：生产线、质检实验室、仓储与装柜出口，30 年出口经验。",
+        "参观山东 SPC 地板工厂：生产线、质检实验室、仓储与装柜出口，30 年出口经验。",
       oemService:
         "SPC 地板 OEM/ODM 定制，专属包装、品牌设计与贴牌生产，低起订量，灵活订单。",
       about:
-        "ESHSIRE — 山东 30 年 SPC 地板与室内装饰材制造商，产品出口 30+ 国家。",
+        "ESHSIRE — 山东 30 年 SPC 地板与室内装饰材制造商，产品出口 国家。",
       contact:
         "联系 Jason 获取 SPC 地板目录、样品与 OEM 报价。WhatsApp +86 15313057097，24 小时内回复。",
       accessories:
@@ -131,7 +131,7 @@ export const zh: Dictionary = {
     viewMore: "了解更多",
     title: "我们的优势",
     description:
-      "ESHSIRE 位于山东，拥有 6000㎡ 生产基地、专业 SPC 地板与墙板生产线、严格质检团队及丰富出口经验，服务全球 B2B 客户。",
+      "ESHSIRE 位于山东，拥有 生产基地、专业 SPC 地板与墙板生产线、严格质检团队及丰富出口经验，服务全球 B2B 客户。",
     description2:
       "我们专注于稳定品质、OEM/ODM 灵活定制，以及面向欧洲、中东、东南亚等市场的准时交付。",
     playVideo: "播放公司介绍视频",
@@ -192,7 +192,7 @@ export const zh: Dictionary = {
     factory: {
       label: "工厂",
       title: "值得信赖的制造实力",
-      description: "6000㎡ 生产基地，专业生产线、质检体系与全球出口能力。",
+      description: "生产基地，专业生产线、质检体系与全球出口能力。",
       qualityTitle: "质量检验",
       qualityTests: ["工厂检测", "耐磨抗刮测试", "耐油污测试", "阻燃测试"],
       items: ["生产线", "质量检验", "仓储", "装柜发货", "OEM 包装", "出口经验"],
@@ -358,9 +358,9 @@ export const zh: Dictionary = {
     storyLabel: "我们的故事",
     storyTitle: "30 年制造积淀",
     storyDesc:
-      "ESHSIRE 从本地地板工坊成长为国际 OEM 制造商，SPC 地板、墙板及装饰材料出口 30+ 国家。",
+      "ESHSIRE 从本地地板工坊成长为国际 OEM 制造商，SPC 地板、墙板及装饰材料出口 国家。",
     storyP2:
-      "销售办公室位于北京，工厂位于山东，占地 6000㎡，拥有专业生产线、质检团队与出口经验。合作伙伴遍布欧洲、中东、东南亚与南美。",
+      "销售办公室位于北京，工厂位于山东，占地 ，拥有专业生产线、质检团队与出口经验。合作伙伴遍布欧洲、中东、东南亚与南美。",
     storyContact: "合作洽谈、参观工厂及长期供货协议，请联系 {name}：{email}。",
     missionLabel: "使命",
     missionTitle: "我们的坚持",

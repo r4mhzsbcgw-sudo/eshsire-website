@@ -19,7 +19,7 @@ export const companyFacts = {
     },
   },
   factoryArea: {
-    value: "6000㎡",
+    value: "",
     label: {
       en: "Production & Warehousing Facility",
       zh: "生产与仓储基地",
@@ -29,13 +29,13 @@ export const companyFacts = {
       ru: "Производство и склад",
     },
     headline: {
-      en: "6000㎡ Production & Warehousing Facility",
-      zh: "6000㎡ 生产与仓储基地",
-      es: "Instalación de producción y almacén de 6000㎡",
+      en: "Production & Warehousing Facility",
+      zh: "生产与仓储基地",
+      es: "Instalación de producción y almacén de ",
     },
   },
   exportMarkets: {
-    value: "30+",
+    value: "",
     label: {
       en: "Export Countries & Regions",
       zh: "出口国家和地区",
@@ -45,9 +45,9 @@ export const companyFacts = {
       ru: "Страны и регионы экспорта",
     },
     headline: {
-      en: "Exported to 30+ Countries and Regions",
-      zh: "出口 30+ 个国家和地区",
-      es: "Exportación a más de 30 países y regiones",
+      en: "International Export Support",
+      zh: "出口 个国家和地区",
+      es: "Soporte de exportación internacional",
     },
   },
   oemOdm: {

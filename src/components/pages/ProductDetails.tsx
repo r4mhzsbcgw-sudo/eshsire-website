@@ -16,7 +16,7 @@ export function ProductDetails({ product, locale, standalone = false }: {
   const t = (en: string, russian: string) => ru ? russian : en;
   const Heading = standalone ? "h1" : "h2";
   const Subhead = standalone ? "h2" : "h3";
-  const quote = `/${locale}/contact#quote-form`;
+  const inquiry = `/${locale}/contact?product=${product.slug}&intent=`;
   const isLvt = product.slug.endsWith("-lvt");
   return (
     <section className={`section-padding ${standalone ? "pt-32 sm:pt-36" : ""}`}>
@@ -26,8 +26,8 @@ export function ProductDetails({ product, locale, standalone = false }: {
             <Heading className="text-3xl font-bold">{product.name[l]}</Heading>
             <p>{product.description[l]}</p>
             <div className="flex flex-wrap gap-3">
-              <Button href={quote}>{t("Request a Quote", "Запросить расчёт")}</Button>
-              <Button href={quote} variant="outline">{t("Request Samples", "Запросить образцы")}</Button>
+              <Button href={inquiry + "price#quote-form"}>{t("Request a Quote", "Запросить расчёт")}</Button>
+              <Button href={inquiry + "samples#quote-form"} variant="outline">{t("Request Samples", "Запросить образцы")}</Button>
               <Button href={getWhatsAppUrl(locale, product.name[l])} variant="whatsapp" external>WhatsApp</Button>
             </div>
           </div>

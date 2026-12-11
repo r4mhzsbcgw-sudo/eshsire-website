@@ -28,5 +28,5 @@ export const indexableRoutes = [
   "/applications/easy-maintenance-public-spaces",
   "/applications/interior-wall-panel-solutions",
   "/blog",
-  ...productDetailRoutes.map(({ path }) => path),
+  ...productDetailRoutes.filter(({ image, specs }) => image && specs.length > 0).map(({ path }) => path),
 ].map((path) => ({ path, locales: indexableLocales }));

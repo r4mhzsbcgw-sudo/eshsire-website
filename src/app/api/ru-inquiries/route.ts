@@ -2,12 +2,13 @@ import { NextResponse } from "next/server";
 import { getClientIp, isRateLimited } from "@/lib/inquiries/guard";
 import { russianReceiver } from "@/lib/inquiries/russian-receiver";
 import { cleanRussianAttribution } from "@/lib/ru-attribution";
+import { PRODUCT_INTERESTS } from "@/lib/inquiries/types";
 
 function reply(status: number, code: string) {
   return NextResponse.json({ ok: false, code }, { status, headers: { "Cache-Control": "no-store" } });
 }
 
-const products = new Set(["spc-flooring", "lvt-flooring", "wall-panels", "accessories", "oem", "mixed-container"]);
+const products = new Set<string>(PRODUCT_INTERESTS);
 const fieldLengths = {
   name: 120, company: 160, country: 100, product: 32, quantity: 120, targetPort: 120,
   email: 254, whatsapp: 32, thickness: 80, wearLayer: 80, installation: 40, color: 100, purchaseTime: 120, notes: 2000,

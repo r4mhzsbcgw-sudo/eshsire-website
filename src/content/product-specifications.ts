@@ -47,11 +47,11 @@ export const products: readonly Product[] = [
     slug: "spc-wall-panels", path: "/products/spc-wall-panels",
     name: ["SPC Wall Panels", "Стеновые панели SPC"],
     description: ["Decorative rigid SPC panels specified for walls.", "Жёсткие декоративные панели SPC для стен."],
-    installation: ["Specify wall substrate, mounting system and edge treatment before ordering.", "До заказа уточните основание стены, систему крепления и обработку кромок."],
+    installation: ["The 3 mm panel does not support click-lock installation. Confirm compatible mounting and edge treatment for the exact SKU.", "Панели толщиной 3 мм не поддерживают замковый монтаж. Уточните крепление и обработку кромок для выбранного артикула."],
     use: ["Decorative interior walls and coordinated finishes for projects.", "Декоративные стены и согласованная отделка внутренних помещений."],
     finish: ["Compare the decor and sheen with matching trim samples.", "Сравните декор и блеск с образцами подходящих планок."],
     image: "/images/products/wall-panels/cards/spc-wall-panels.png",
-    specs: [],
+    specs: [[["Panel format", "Формат панели"], "1220 × 2800 mm"], [["Thickness", "Толщина"], "3 / 6 mm"]],
   },
   {
     slug: "pvc-ceiling-panels", path: "/products/pvc-ceiling-panels",
@@ -70,7 +70,7 @@ export const products: readonly Product[] = [
     installation: ["Dryback has no factory-applied adhesive. Use a compatible adhesive and verify substrate preparation, moisture and open time for the SKU.", "Клеевой слой на плитку не нанесён. Подберите совместимый клей и проверьте подготовку, влажность основания и открытое время по инструкции артикула."],
     use: ["Residential or commercial interiors with model-specific load and adhesive approval.", "Жилые или коммерческие помещения при подтверждении допустимой нагрузки и клея."],
     finish: ["Confirm design, texture and sheen using an approved sample.", "Согласуйте рисунок, текстуру и блеск по образцу."],
-    specs: [[["Quoted thickness options", "Толщина по типовым предложениям"], "2 / 3 mm"], [["Common quoted wear layer", "Защитный слой по типовым предложениям"], "0.3 mm"]],
+    specs: [[["Quoted thickness options", "Толщина по типовым предложениям"], "2 / 3 mm"], [["Common quoted wear layer", "Защитный слой по типовым предложениям"], "0.3 mm"], [["Maximum series format", "Максимальный формат серии"], "914.4 × 1219.2 mm"]],
   },
   {
     slug: "self-adhesive-lvt", path: "/products/self-adhesive-lvt",
@@ -79,7 +79,7 @@ export const products: readonly Product[] = [
     installation: ["Peel the liner and place the tile on a suitable prepared substrate. Confirm the primer and installation instructions for the SKU.", "Снимите защитную плёнку и уложите плитку на подходящее подготовленное основание. Уточните требования к грунтовке по инструкции артикула."],
     use: ["Interior renovation where the product instructions approve the substrate and intended use.", "Ремонт помещений при соответствии основания и условий эксплуатации инструкции изделия."],
     finish: ["Confirm the top surface and adhesive backing on the exact sample.", "Проверьте поверхность и клеевой слой на образце выбранной модели."],
-    specs: [[["Series thickness range", "Толщина в линейке"], "5 / 6 mm"]],
+    specs: [[["Series thickness range", "Толщина в линейке"], "5 / 6 mm"], [["Maximum series format", "Максимальный формат серии"], "914.4 × 914.4 mm"]],
   },
   {
     slug: "accessories", path: "/accessories",

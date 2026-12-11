@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { unstable_noStore as noStore } from "next/cache";
 import Link from "next/link";
-import { getWhatsAppUrl, siteConfig } from "@/lib/config";
+import { siteConfig } from "@/lib/config";
 import { ContactContent } from "@/components/pages/ContactContent";
 import { getDictionary } from "@/i18n/get-dictionary";
 import { isLocale, type Locale } from "@/i18n/locales";
@@ -58,8 +58,6 @@ export default async function ContactPage({
             <h2 className="text-xl font-bold">Отдел продаж ESHSIRE</h2>
             <ul className="mt-4 space-y-4 break-words text-accent">
               <li><a href={`mailto:${siteConfig.email}`}>{siteConfig.email}</a></li>
-              <li><a href={getWhatsAppUrl("ru")} target="_blank" rel="noopener noreferrer">Написать в WhatsApp</a></li>
-              <li><a href={`tel:${siteConfig.phone.replace(/\s/g, "")}`}>{siteConfig.phone}</a></li>
             </ul>
             <p className="mt-4 text-sm text-industrial-light">Параметры, минимальный объём и сроки подтверждаем по выбранной позиции.</p>
           </aside>

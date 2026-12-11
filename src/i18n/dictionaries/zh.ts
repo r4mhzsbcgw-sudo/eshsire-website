@@ -26,7 +26,7 @@ export const zh: Dictionary = {
       factory: "中国 SPC 地板工厂｜生产与质检｜ESHSIRE",
       oemService: "SPC 地板 OEM/ODM 定制 | 专属包装贴牌 | Eshsire Group",
       about: "关于 Eshsire Group | 30 年 SPC 地板制造经验",
-      contact: "联系 Eshsire Group | SPC 地板目录与报价 | WhatsApp",
+      contact: "联系 Eshsire Group | SPC 地板目录与报价",
       accessories: "SPC 地板配件 | 踢脚线收边条 | Eshsire Group",
       faq: "SPC 地板常见问题 | OEM 起订量与出口 | Eshsire Group",
       certifications: "型号检测资料与工厂质检｜ESHSIRE",
@@ -58,7 +58,7 @@ export const zh: Dictionary = {
       about:
         "ESHSIRE 是拥有中国自有地板制造工厂的制造商，服务经销商、进口商和工程客户。",
       contact:
-        "联系 Jason 获取 SPC 地板目录、样品与 OEM 报价。WhatsApp +86 15313057097，24 小时内回复。",
+        "联系 Jason 获取 SPC 地板目录、样品与 OEM 报价。。",
       accessories:
         "踢脚线、收边条、地垫与安装配件，颜色可与 SPC 地板配套定制，服务全球工程项目。",
       faq:
@@ -223,13 +223,13 @@ export const zh: Dictionary = {
     },
     cta: {
       title: "正在寻找可靠的 SPC 地板供应商？",
-      description: "联系 Jason 及团队获取目录、样品与 OEM 报价，24 小时内回复。",
+      description: "联系 Jason 及团队获取目录、样品与 OEM 报价。",
     },
     quoteSection: {
       label: "获取报价",
       title: "提交询价 · 可视化跟单服务",
       description:
-        "告诉我们产品、数量和目标市场。跟单团队 24 小时内回复，并说明如何用图片和视频同步订单进度。",
+        "告诉我们产品、数量和目标市场。跟单团队会说明如何用图片和视频同步订单进度。",
     },
   },
   spcFlooring: {
@@ -316,7 +316,7 @@ export const zh: Dictionary = {
         },
         {
           q: "如何索取样品和报价？",
-          a: "通过询盘表单或 WhatsApp 告知墙板类型、数量、目的市场及 OEM 需求，团队 24 小时内回复。",
+          a: "通过询盘表单或邮件 告知墙板类型、数量、目的市场及 OEM 需求。",
         },
       ],
     },
@@ -358,7 +358,7 @@ export const zh: Dictionary = {
     storyLabel: "我们的故事",
     storyTitle: "30 年制造积淀",
     storyDesc:
-      "Eshsire Group 从本地地板工坊成长为国际 OEM 制造商，SPC 地板、墙板及装饰材料出口 30+ 国家。",
+      "Eshsire Group 从本地地板工坊成长为国际 OEM 制造商，SPC 地板、墙板及装饰材料面向国际市场。",
     storyP2:
       "我们在中国拥有自有地板制造工厂，为经销商、承包商和品牌方协调生产、质检、包装及出货。",
     storyContact: "合作洽谈、参观工厂及长期供货协议，请联系 {name}：{email}。",
@@ -374,10 +374,10 @@ export const zh: Dictionary = {
     galleryDesc: "走进 Eshsire Group — 生产、质检、仓储与出口实景。",
   },
   contact: {
-    heroSubtitle: "获取目录、样品与 OEM 报价，24 小时内回复。",
+    heroSubtitle: "获取目录、样品与 OEM 报价。",
     getInTouch: "取得联系",
     sendInquiry: "提交询价",
-    formDesc: "填写表单或通过 WhatsApp 直接联系 {name}，回复更快。",
+    formDesc: "填写表单或通过邮件直接联系 {name}。",
     quoteForm: {
       label: "获取报价",
       title: "提交工厂报价需求",
@@ -417,13 +417,13 @@ export const zh: Dictionary = {
       successLabel: "已提交",
       successTitle: "感谢提交，我们已收到您的询价",
       successMessage:
-        "跟单团队将在 24 小时内联系您，并说明我们如何同步样品、生产、包装和装柜等关键节点的图片与视频。",
+        "跟单团队会审阅您的询盘，并说明我们如何同步样品、生产、包装和装柜等关键节点的图片与视频。",
       fallbackSuccessTitle: "感谢提交",
       fallbackSuccessMessage: "Your inquiry has been submitted. Our team will contact you soon.",
       validationErrorTitle: "请检查表单",
       validationErrorMessage: "部分字段缺失或格式不正确，请修改后重试。",
       deliveryFailedTitle: "提交暂时未能完成",
-      deliveryFailedMessage: "提交暂时未能完成，请通过 WhatsApp 或邮箱直接联系我们。",
+      deliveryFailedMessage: "提交暂时未能完成，请通过邮箱直接联系我们。",
       contactWhatsApp: "WhatsApp 联系",
       contactEmail: "发送邮件",
       submitAnother: "再次提交询价",
@@ -443,7 +443,7 @@ export const zh: Dictionary = {
       },
       message: "项目详情 *",
       messagePlaceholder: "数量、规格、目标市场、交期...",
-      submit: "通过 WhatsApp 提交询价",
+      submit: "提交询价",
       thanks: "感谢提交！也可发送邮件至",
     },
   },
@@ -490,7 +490,7 @@ export const zh: Dictionary = {
       { q: "SPC 地板 OEM 起订量是多少？", a: "因花色而异，定制颜色通常为一柜（约 2000–3000 ㎡）。新合作伙伴可申请混色试单。" },
       { q: "生产交期多长？", a: "样品确认后标准生产约 15–25 天，旺季会提前告知排期。" },
       { q: "可以索取哪些产品文件？", a: "请提供所选型号和目的市场，我们会核对可提供的文件及其适用范围。" },
-      { q: "大货前能否寄样？", a: "可以，全球寄样。请通过 WhatsApp 联系 Jason 选样并确认运费。" },
+      { q: "大货前能否寄样？", a: "可以，全球寄样。请邮件联系 Jason 选样并确认运费。" },
       { q: "支持哪些贸易条款？", a: "贸易条款和装货港以报价确认为准，团队协助安排装柜与出口单证。" },
       { q: "是否支持定制包装与贴牌？", a: "支持 OEM 包装、条码、说明书及自有品牌，详见 OEM 服务页。" },
     ],
@@ -520,7 +520,7 @@ export const zh: Dictionary = {
     listSubtitle: "面向从中国采购 SPC 地板与墙板的经销商实用指南。",
     readTimeUnit: "分钟阅读",
     ctaTitle: "联系 ESHSIRE 获取样品与报价",
-    ctaDesc: "网站：eshsire.com · WhatsApp：+86 15313057097 · 邮箱：jason@eshsiregroup.com",
+    ctaDesc: "网站：eshsire.com · 邮箱：jason@eshsiregroup.com",
     whatsappInquiry: "WhatsApp 咨询",
     emailUs: "邮件联系",
     getFreeQuote: "免费获取报价",

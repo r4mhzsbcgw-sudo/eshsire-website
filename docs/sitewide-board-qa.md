@@ -1,5 +1,35 @@
 # ESHSIRE 全站最终整改与视觉验收
 
+## 最终验收前修正（2026-12-11）
+
+本轮从最初候选 `1a57abb67c55f0c6934a54931665199023a75816` 开始，本地与远端一致、工作区干净。只更新同一个 [Draft PR #5](https://github.com/r4mhzsbcgw-sudo/eshsire-website/pull/5)。本轮实际 SHA、受 SSO 保护的 Preview 和远端截图直链记录在 PR 说明及 Board 回执；以候选提交对应记录为准。
+
+- 土耳其语站点描述及 About 摘要已经改为自然的「Çin’deki kendi fabrikamız / 自有工厂在中国」。同时扫描 16 语言公开正文、博客、SEO/结构化数据、图片 alt 与媒体元数据、生成模板。北京时区的内部调度注释和队列备注不是制造地点，保留；原地名轮播资产未恢复。
+- 已确认公开销售邮箱 `jason@eshsiregroup.com` 保留。未找到独立、已批准的来源分别确认电话、WhatsApp 和 WeChat；README 和历史配置示例只说明曾经这么写，不是审批。三种对外入口、号码和结构化数据均移除，表单失败只给已确认邮箱。客户自行提供的联系字段不是公司公开号码。三种渠道待 Jason 分别确认。未发送实际邮件，不把销售邮箱保留等同于新系统 SMTP 实收。
+- 未找到经批准的出口国家数量来源，「30+ 国家和地区」改为不含数字的国际出口支持；已确认的 30 年制造经验保留。联系方式与博客 CTA 中无依据的 24 小时回复承诺已删除；询盘和报价依原流程，不承诺固定回复时间。
+- 统计口径：工作区曾显示 236 个文件、+690/−484，是单轮工作区的展示；Git 的 `1a57abb^` → `1a57abb` 是 238 个文件、同样 +690/−484（差额对应两个删除的二进制 WebP/PNG，只计文件，不计文本行）。整改前 GitHub PR 的 `main` → `1a57abb` 显示 296 个文件、+3027/−576，包含历次提交。最终 PR 按 GitHub 的完整分支比较统计：311 个文件、+3399/−934。
+
+### 本轮视觉矩阵与截图下载
+
+| 覆盖范围 | 桌面 1440×900、笔记本 1366×768、平板 768×1024、手机 390×844 | 仅手机额外打开 |
+| --- | --- | --- |
+| 16 个语言首页 | en、zh、ar、de、es、fr、he、id、it、ja、ko、pt、ru、th、tr、vi 均四档并截图 | — |
+| 英文、中文重点页面 | 产品分类、SPC、SPC 规格、批发、墙板、PVC 锚点、About、Factory、联系、博客目录与一篇详情、资料页均四档并截图 | 英文移动端菜单点击验证 |
+| 俄语重点页面 | SPC、SPC 规格、批发、LVT、墙板、PVC 锚点、About、Factory、联系、隐私、博客目录与一篇详情、资料页均四档并截图 | — |
+| 其余 13 种语言 | 首页已计入第一行 | SPC、SPC 规格、墙板、PVC 锚点、About、Factory、联系、博客目录、资料页；执行浏览器检查，不逐页截图 |
+| 表单状态 | 俄语独立表单、注入失败后重试、隔离夹具成功；英语公共表单失败后仅出现已确认邮箱 | — |
+
+「检查次数」是页面或状态与分辨率的组合，不等于独立页面数量。截图包由 [PR 的 GitHub Actions 检查](https://github.com/r4mhzsbcgw-sudo/eshsire-website/pull/5/checks) 生成，名为 `eshsire-pr5-acceptance-screenshots`，根目录 `INDEX.md` 逐张列出截图，`results.json` 记录浏览器测试及未截图的页面，`ru-seo.json` 记录俄语专项。GitHub 下载需要登录且有仓库读取权限，保留 30 天；图片不进入 Git。流水线在同一候选 SHA 的本地服务上生成，既不是受保护 Vercel Preview 截图，也不调用真实数据端点。
+
+### 证据分层
+
+- 本地：`node scripts/public-claims-qa.mjs`、`npm run build`、`npm run lint`、`npm run typecheck`、`node --test services/ru-leads/test.mjs`、统计同意拦截测试和四档浏览器 QA，后两者只用合成数据。
+- GitHub Actions：同一 PR HEAD 的截图 QA 独立构建执行并上传，具体跑次、状态和下载地址见 PR 说明。PostgreSQL 工作流为隔离测试，不代表俄境生产库验证。
+- Vercel Preview：只测试候选提交的受保护 Preview，不访问或修改生产。验证目标为 noindex、未加载正式统计、俄语接收关闭，以及土耳其语元数据、联系邮箱和无未核实号码。
+- 外部仍阻塞：律师批准的文本、处理依据、保留期限和第 22/12 条程序；实际俄罗斯数据库及备份地点、MFA 网关、SMTP 实收、生产告警和 GA4/Metrica 后台收数。无真实询盘、邮件或统计发送；门禁保持关闭。
+
+## 上一轮记录（历史基线）
+
 范围：Vercel Board「ESHSIRE 官网全站最终整改与视觉验收」与 [GitHub PR #5](https://github.com/r4mhzsbcgw-sudo/eshsire-website/pull/5)。开工时复核远端和本地均为 `3dd810941dd88790fa03acf12a9881eafcbf1de4`，目标仅为 `codex/ru-growth-seo`。本次不合并、不部署生产、不改生产变量，也不启用真实询盘或俄语统计。
 
 ## 本次更改与事实来源
@@ -18,7 +48,7 @@
 - `node scripts/sitewide-board-qa.mjs`：桌面 1440×900、笔记本 1366×768、平板 768×1024、手机 390×844。脚本用真实浏览器，覆盖 16 个语言首页的四档布局；中/英/俄的核心页四档逐页打开；其他语言的 SPC、规格、墙板、PVC、About、Factory、Contact、博客和资料页额外在手机浏览器打开。俄语 LVT、隐私与独立表单失败/重试/成功在四档验证。独立表单成功写入的是隔离合成夹具；并非正式库或邮箱验收。PVC 是页内锚点，不是新 URL。
 - 浏览器截图与精确索引由脚本生成到 `artifacts/sitewide-board-qa/INDEX.md`，结构化测试结果在 `results.json`。交付 ZIP 含截图、索引与机器结果。未截图的网站链接和 sitemap 页面使用 HTTP/metadata 检查，不声称逐页人工视觉验收。脚本同时运行 `audit-ru-release.mjs` 与 `verify-sitemap.mjs`。
 
-测试记录（2026-12-11）：构建、lint、类型检查及 PGlite 通过；PG 16.11 原生实测 12 条连接、3 个 Worker 和恢复 9 条合成数据。浏览器验收矩阵 341 次页面/状态检查，224 张截图；HTTP 检查 829 个链接目标，含 433 条 sitemap URL（224 篇已到期英文排期文章）。俄语专项 37 个 canonical 页面、169 条 hreflang 关系和 63 条旧跳转无异常；Yandex 验证文件未修改。构建仍提示旧 Browserslist 数据及英文未来 12 个完整发布日的库存预警；未改排期。
+历史测试记录（2026-12-11）：PG 16.11 原生实测 12 条连接、3 个 Worker 和恢复 9 条合成数据。上一轮浏览器为 341 次页面/状态检查、224 张截图，不是独立 URL 的数量；此前 HTTP 检查 829 个链接目标，含 433 条 sitemap URL。报告顶部及 PR 说明记录最终验收前的候选和证据。
 
 ## 发布门槛与回滚预案（均未执行）
 

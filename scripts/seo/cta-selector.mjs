@@ -4,7 +4,7 @@
 const CTA_BY_TYPE = {
   profit: {
     en: { title: "Get Distributor Margin Worksheet", text: "Request our factory-level pricing model and margin calculator for SPC container programs.", variant: "b2b-procurement" },
-    zh: { title: "获取经销商利润计算表", text: "索取工厂级定价模型与 SPC 整柜利润测算表，24 小时内回复。", variant: "b2b-procurement" },
+    zh: { title: "获取经销商利润计算表", text: "索取工厂级定价模型与 SPC 整柜利润测算表。", variant: "b2b-procurement" },
     es: { title: "Obtener hoja de márgenes", text: "Solicite nuestro modelo de precios de fábrica y calculadora de margen para programas SPC.", variant: "b2b-procurement" },
     de: { title: "Margen-Rechner anfordern", text: "Fordern Sie unser Fabrikpreismodell und Margen-Arbeitsblatt für SPC-Container an.", variant: "b2b-procurement" },
     fr: { title: "Obtenir feuille de marge", text: "Demandez notre modèle prix usine et calculateur de marge pour programmes SPC.", variant: "b2b-procurement" },
@@ -13,7 +13,7 @@ const CTA_BY_TYPE = {
   },
   logistics: {
     en: { title: "Contact Eshsire Group", text: "Contact Eshsire Group to get an SPC flooring quotation, OEM packaging support, daily production updates, and a practical container loading plan based on weight, product mix, and shipment requirements.", variant: "b2b-procurement" },
-    zh: { title: "获取 40HQ 整柜装柜方案", text: "索取混装 SKU 整柜方案、平方米优化与出口单证清单，24 小时内回复。", variant: "b2b-procurement" },
+    zh: { title: "获取 40HQ 整柜装柜方案", text: "索取混装 SKU 整柜方案、平方米优化与出口单证清单。", variant: "b2b-procurement" },
     es: { title: "Plan de carga contenedor 40HQ", text: "Solicite plan de contenedor mixto con optimización m² y checklist de exportación.", variant: "b2b-procurement" },
     de: { title: "40HQ-Beladeplan anfordern", text: "Fordern Sie Misch-SKU-Containerplan mit m²-Optimierung und Export-Checkliste an.", variant: "b2b-procurement" },
     fr: { title: "Plan chargement 40HQ", text: "Demandez plan conteneur mixte avec optimisation m² et checklist export.", variant: "b2b-procurement" },
@@ -22,7 +22,7 @@ const CTA_BY_TYPE = {
   },
   supplier: {
     en: { title: "Request Factory Quotation", text: "Get factory price list, MOQ matrix and supplier verification checklist from our export team.", variant: "b2b-procurement" },
-    zh: { title: "获取工厂报价", text: "索取工厂价目表、MOQ 矩阵与供应商核实清单，24 小时内回复。", variant: "b2b-procurement" },
+    zh: { title: "获取工厂报价", text: "索取工厂价目表、MOQ 矩阵与供应商核实清单。", variant: "b2b-procurement" },
     es: { title: "Solicitar cotización de fábrica", text: "Obtenga lista de precios, matriz MOQ y checklist de verificación de proveedor.", variant: "b2b-procurement" },
     de: { title: "Fabrikangebot anfordern", text: "Erhalten Sie Preisliste, MOQ-Matrix und Lieferanten-Checkliste vom Exportteam.", variant: "b2b-procurement" },
     fr: { title: "Demander devis usine", text: "Obtenez liste de prix, matrice MOQ et checklist vérification fournisseur.", variant: "b2b-procurement" },

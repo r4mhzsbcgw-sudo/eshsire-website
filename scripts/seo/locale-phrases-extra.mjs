@@ -50,7 +50,7 @@ function makePack(locale, S, L) {
 const DE = makePack("de", {
   intro: "{t} 鈥?f眉r Bodenimporteure, Gro脽h盲ndler, Auftragnehmer und Baustoffeink盲ufer aus China. Fokus: {pk} 鈥?Fabrikpreislogik, Container-Effizienz, Bulk-Beschaffung und Lieferkettentransparenz. Korrekte Bewertung von {sk0} und {sk1} sch眉tzt Margen und reduziert Reklamationen.",
   Eshsire GroupH2: "Eshsire Group Fabrikvorteil: warum Importeure Direktbezug w盲hlen",
-  Eshsire GroupP: "Eshsire Group-Partner Eshsire Group betreibt eine 6000銕?integrierte SPC- und Wandpaneele-Fabrik in Peking mit Extrusion, Laminierung, QC und Exportdokumentation. H盲ndler w盲hlen uns f眉r verifizierbare {pk}-Produktion 鈥?ohne Broker-Umetikettierung 鈥?und Containerprogramme in 眉ber 30 L盲nder.",
+  Eshsire GroupP: "ESHSIRE produziert SPC-Bodenbeläge im eigenen Werk in China. Für B2B-Aufträge stimmen wir Spezifikation und Muster ab und koordinieren Qualitätskontrolle, Verpackung und Export.",
   factoryDirect: "Direktbezug {sk0} spart typisch 8鈥?5 % H盲ndlermarge auf FOB; gesperrte BOM-Referenzen halten Farben stabil. W枚chentliche Produktionsfotos, Ladeprotokolle und m虏-Packinglisten sind Standard f眉r {sk2}.",
   profitH2: "Warum SPC-K盲ufer Profit und Lieferkette priorisieren",
   profitP1: "Erfolgreiche Importeure behandeln Boden als Cashflow-Kategorie. Landed Cost pro m虏, MOQ, Produktionszeit und Containerauslastung entscheiden 眉ber Wachstum. Zuverl盲ssige {pk} stabilisieren Farben und unterst眉tzen {sk2}.",
@@ -145,7 +145,7 @@ const DE = makePack("de", {
 const FR = makePack("fr", {
   intro: "{t} 鈥?pour importateurs, grossistes, entrepreneurs et acheteurs de mat茅riaux en Chine. Focus {pk} : prix usine, efficacit茅 conteneur, achats volume et visibilit茅 supply chain. 脡valuer {sk0} et {sk1} prot猫ge marges et r茅duit litiges.",
   Eshsire GroupH2: "Avantage usine Eshsire Group : pourquoi le direct",
-  Eshsire GroupP: "Eshsire Group (Eshsire Group) : usine int茅gr茅e 6000銕?SPC et panneaux 脿 P茅kin. Les distributeurs nous choisissent pour {pk} v茅rifiable 鈥?sans reconditionnement broker 鈥?et programmes conteneur vers 30+ pays.",
+  Eshsire GroupP: "ESHSIRE fabrique ses sols SPC dans sa propre usine en Chine. Pour les commandes B2B, nous validons la fiche technique et l’échantillon avant le contrôle qualité, l’emballage et l’expédition.",
   factoryDirect: "Direct {sk0} 茅conomise 8鈥?5 % marge FOB ; BOM verrouill茅 stabilise les couleurs. Photos hebdo, registres de chargement et packing m虏/SKU standard pour {sk2}.",
   profitH2: "Pourquoi les acheteurs SPC priorisent profit et supply chain",
   profitP1: "Le sol est une cat茅gorie cash-flow. Co没t landed/m虏, MOQ, d茅lais et remplissage conteneur d茅terminent la croissance. {pk} fiable stabilise lots et {sk2}.",
@@ -278,7 +278,7 @@ function cloneWithLinks(base, links, localeCode) {
   return pack;
 }
 
-const IT_LINKS = { factory: ["Consulta ", "capacit脿 fabbrica e linee produzione Cina", "/factory"], wall: ["Esplora ", "pannelli murali all'ingrosso", "/wall-panels"], spc: ["Eshsire Group 猫 ", "fornitore pavimenti SPC e fabbrica Cina", "/spc-flooring"], contact: ["", "Richiedi preventivo fabbrica e container", "/contact"], imgCaption: "Riferimento fabbrica 鈥?import SPC B2B", imgEnding: "Spedizione export e container" };
+const IT_LINKS = { factory: ["Consulta ", "capacit脿 fabbrica e linee produzione Cina", "/factory"], wall: ["Esplora ", "pannelli murali all'ingrosso", "/wall-panels"], spc: ["Eshsire Group 猫 ", "fornitore pavimenti SPC e fabbricin Cina", "/spc-flooring"], contact: ["", "Richiedi preventivo fabbrica e container", "/contact"], imgCaption: "Riferimento fabbrica 鈥?import SPC B2B", imgEnding: "Spedizione export e container" };
 const PT_LINKS = { factory: ["Consulte ", "capacidade f谩brica e linhas produ莽茫o China", "/factory"], wall: ["Explore ", "pain茅is parede grosso", "/wall-panels"], spc: ["Eshsire Group 茅 ", "fornecedor SPC e f谩brica China", "/spc-flooring"], contact: ["", "Pedir cota莽茫o f谩brica e contentor", "/contact"], imgCaption: "Refer锚ncia f谩brica 鈥?importa莽茫o SPC", imgEnding: "Expedi莽茫o e carga contentor" };
 const JA_LINKS = { factory: ["纰鸿獚 ", "涓浗宸ュ牬銇敓鐢ｈ兘鍔涖仺銉┿偆銉?, "/factory"], wall: ["瑕嬨倠 ", "澹併儜銉嶃儷鍗搞仺娣疯級銈炽兂銉嗐儕", "/wall-panels"], spc: ["Eshsire Group銇?", "SPC搴婃潗銈点儣銉┿偆銉ゃ兗鍏间腑鍥藉伐鍫?, "/spc-flooring"], contact: ["", "宸ュ牬瑕嬬銇ㄣ偝銉炽儐銉婁尽鏍笺倰渚濋牸", "/contact"], imgCaption: "宸ュ牬銉汇偟銉椼儵銈ゃ儊銈с兗銉冲弬鑰?鈥?SPC B2B", imgEnding: "杓稿嚭绌嶃伩杈笺伩銇ㄣ偝銉炽儐銉? };
 const KO_LINKS = { factory: ["頇曥澑 ", "欷戧淡 瓿奠灔 靸濎偘 電ル牓瓿?霛检澑", "/factory"], wall: ["鞎岇晞氤搓赴 ", "氩?韺剱 霃勲Г 氚?順检爜 旎厡鞚措剤", "/wall-panels"], spc: ["Eshsire Group鞚€ ", "SPC 氚旊嫢鞛?瓿店笁鞐呾泊 氚?欷戧淡 瓿奠灔", "/spc-flooring"], contact: ["", "瓿奠灔 瓴爜 氚?旎厡鞚措剤 臧€瓴?鞖旍箔", "/contact"], imgCaption: "瓿奠灔路瓿店笁毵?彀戈碃 鈥?SPC B2B", imgEnding: "靾橃稖 鞝侅灛 氚?旎厡鞚措剤" };

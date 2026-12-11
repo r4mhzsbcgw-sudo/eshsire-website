@@ -31,7 +31,7 @@ export const es: Dictionary = {
       factory: "Fábrica propia de suelos SPC en China | Producción y control | ESHSIRE",
       oemService: "OEM ODM Suelos SPC | Embalaje Personalizado | Eshsire Group",
       about: "Sobre Eshsire Group | 30 Años Fabricante SPC en China",
-      contact: "Contacto Eshsire Group | Catálogo y Cotización SPC | WhatsApp",
+      contact: "Contacto Eshsire Group | Catálogo y Cotización SPC",
       accessories: "Accesorios SPC | Zócalos y Perfiles | Eshsire Group",
       faq: "FAQ Suelos SPC | OEM MOQ y Exportación | Eshsire Group",
       certifications: "Documentación por modelo y control de calidad | ESHSIRE",
@@ -59,9 +59,9 @@ export const es: Dictionary = {
       oemService:
         "OEM/ODM personalizado de suelos SPC con marca privada, diseño de embalaje y branding. MOQ bajo para distribuidores globales.",
       about:
-        "Eshsire Group — 30 años fabricando suelos SPC y materiales decorativos en China. Exportación a más de 30 países.",
+        "Eshsire Group — 30 años fabricando suelos SPC y materiales decorativos en China. Soporte para pedidos internacionales.",
       contact:
-        "Contacte a Jason para catálogo, muestras y cotización OEM de suelos SPC. WhatsApp +86 15313057097 — respuesta en 24 horas.",
+        "Contacte a Jason para catálogo, muestras y cotización OEM de suelos SPC.",
       accessories:
         "Zócalos, perfiles de transición, base y accesorios de instalación para proyectos SPC. Colores OEM disponibles.",
       faq:
@@ -209,7 +209,7 @@ export const es: Dictionary = {
         { title: "Soporte de documentación", desc: "La documentación relevante puede proporcionarse según las especificaciones confirmadas." },
         { title: "Control de costos de fábrica", desc: "La fabricación y coordinación de suministro ayudan a mejorar estabilidad de precio y eficiencia." },
         { title: "Soporte técnico experto", desc: "Muestras y guía de instalación para sus proyectos" },
-        { title: "Entrega global fiable", desc: "Entrega puntual a más de 30 países" },
+        { title: "Entrega global fiable", desc: "Coordinación de envíos internacionales" },
       ],
     },
     global: {
@@ -238,7 +238,7 @@ export const es: Dictionary = {
     cta: {
       title: "¿Busca un proveedor fiable de suelos SPC?",
       description:
-        "Contacte a Jason y nuestro equipo para catálogo, muestras y cotización OEM. Respuesta en 24 horas.",
+        "Contacte a Jason y nuestro equipo para catálogo, muestras y cotización OEM.",
     },
   },
   spcFlooring: {
@@ -319,14 +319,14 @@ export const es: Dictionary = {
   },
   contact: {
     ...en.contact,
-    heroSubtitle: "Catálogo, muestras y cotización OEM. Respondemos en 24 horas.",
+    heroSubtitle: "Catálogo, muestras y cotización OEM.",
     getInTouch: "Póngase en contacto",
     sendInquiry: "Envíe su consulta",
     quoteForm: {
       ...en.contact.quoteForm,
       label: "Cotización",
       title: "Solicitar precio de fábrica",
-      subtitle: "Nuestro equipo de seguimiento responderá en 24 horas.",
+      subtitle: "Nuestro equipo revisará su consulta.",
       name: "Nombre *",
       email: "Correo *",
       whatsapp: "WhatsApp *",
@@ -339,14 +339,14 @@ export const es: Dictionary = {
       submit: "Enviar solicitud de cotización",
       submitting: "Enviando...",
       successTitle: "Gracias — recibimos su consulta",
-      successMessage: "Nuestro equipo le contactará en 24 horas.",
+      successMessage: "Nuestro equipo revisará su consulta.",
       fallbackSuccessTitle: "Gracias",
       fallbackSuccessMessage: "Your inquiry has been submitted. Our team will contact you soon.",
       validationErrorTitle: "Revise el formulario",
       validationErrorMessage: "Algunos campos faltan o no son válidos. Corrija e intente de nuevo.",
       deliveryFailedTitle: "No pudimos entregar su consulta",
       deliveryFailedMessage:
-        "Su consulta no pudo enviarse en este momento. Contáctenos directamente por WhatsApp o correo.",
+        "Su consulta no pudo enviarse en este momento. Contáctenos directamente por correo electrónico.",
       contactWhatsApp: "WhatsApp",
       contactEmail: "Correo",
       submitAnother: "Enviar otra consulta",
@@ -360,7 +360,7 @@ export const es: Dictionary = {
       selectProduct: "Seleccione producto",
       message: "Detalles del proyecto *",
       messagePlaceholder: "Cantidad, especificaciones, mercado destino...",
-      submit: "Enviar consulta por WhatsApp",
+      submit: "Enviar consulta",
       thanks: "¡Gracias! También contáctenos en",
     },
   },
@@ -376,7 +376,7 @@ export const es: Dictionary = {
     listSubtitle: "Guías prácticas para distribuidores que importan suelos SPC y paneles desde China.",
     readTimeUnit: "min de lectura",
     ctaTitle: "Contacte a ESHSIRE para muestras y cotización",
-    ctaDesc: "Web: eshsire.com · WhatsApp: +86 15313057097 · Email: jason@eshsiregroup.com",
+    ctaDesc: "Web: eshsire.com · Email: jason@eshsiregroup.com",
     whatsappInquiry: "Consulta por WhatsApp",
     emailUs: "Enviar email",
     getFreeQuote: "Cotización gratis",

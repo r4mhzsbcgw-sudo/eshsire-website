@@ -25,7 +25,7 @@ export const en = {
       factory: "China SPC Flooring Factory | Production & Quality Control | ESHSIRE",
       oemService: "SPC Flooring OEM ODM | Custom Packaging & Private Label | Eshsire Group",
       about: "About Eshsire Group | 30 Years SPC Flooring Manufacturer China",
-      contact: "Contact Eshsire Group | SPC Flooring Catalog & Quote | WhatsApp",
+      contact: "Contact Eshsire Group | SPC Flooring Catalog & Quote",
       accessories: "SPC Flooring Accessories | Skirting & Profiles | Eshsire Group",
       faq: "SPC Flooring FAQ | OEM MOQ, Shipping & Certifications | Eshsire Group",
       certifications: "Model-Specific Test Reports and Quality Control | ESHSIRE",
@@ -57,7 +57,7 @@ export const en = {
       about:
         "ESHSIRE is a Chinese flooring manufacturer with its own factory, supplying distributors, importers and project buyers.",
       contact:
-        "Contact Jason for SPC flooring catalog, samples and OEM quotation. WhatsApp +86 15313057097 — response within 24 hours.",
+        "Contact Jason for SPC flooring catalog, samples and OEM quotation.",
       accessories:
         "Skirting boards, transition profiles, underlayment and installation accessories for SPC flooring projects. OEM matching colors available.",
       faq:
@@ -221,7 +221,7 @@ export const en = {
         { title: "Product Documentation Support", desc: "Relevant product documentation can be provided based on confirmed specifications." },
         { title: "Factory-Based Cost Control", desc: "Manufacturing and supply-chain coordination help improve pricing stability and order efficiency." },
         { title: "Expert Technical Support", desc: "Samples & installation guidance for your projects" },
-        { title: "Reliable Global Delivery", desc: "On-time delivery to 30+ countries worldwide" },
+        { title: "Reliable Global Delivery", desc: "Export coordination for international buyers" },
       ],
     },
     global: {
@@ -250,13 +250,13 @@ export const en = {
     cta: {
       title: "Looking For A Reliable SPC Flooring Supplier?",
       description:
-        "Contact Jason and our team for catalog, samples and OEM quotation. Response within 24 hours.",
+        "Contact Jason and our team for catalog, samples and OEM quotation.",
     },
     quoteSection: {
       label: "Get a Quote",
       title: "Request Factory Pricing with Visual Follow-up",
       description:
-        "Share your product, quantity, and target market. Our follow-up team responds within 24 hours and explains how we document your order with photos and videos.",
+        "Share your product, quantity, and target market. Our follow-up team explains how we document your order with photos and videos.",
     },
   },
   spcFlooring: {
@@ -387,7 +387,7 @@ export const en = {
         },
         {
           q: "How do I request samples and quotation?",
-          a: "Contact us via the inquiry form or WhatsApp with panel type, quantity, destination market and any OEM requirements. Our team responds within 24 hours.",
+          a: "Contact us via the inquiry form or email with panel type, quantity, destination market and any OEM requirements.",
         },
       ],
     },
@@ -432,7 +432,7 @@ export const en = {
     storyLabel: "Our Story",
     storyTitle: "30 Years of Manufacturing Excellence",
     storyDesc:
-      "Eshsire Group has grown from a local flooring workshop to an international OEM manufacturer, exporting SPC flooring, wall panels and decorative materials to over 30 countries.",
+      "Eshsire Group has grown from a local flooring workshop to an international OEM manufacturer, exporting SPC flooring, wall panels and decorative materials to international markets.",
     storyP2:
       "Our own flooring factory in China supports production and quality checks. We coordinate packaging and shipment with distributors, contractors and brand owners.",
     storyContact: "Contact {name} at {email} for partnership discussions, factory visits and long-term supply agreements.",
@@ -449,11 +449,11 @@ export const en = {
       "A look inside Eshsire Group — production, quality control, warehousing and export operations.",
   },
   contact: {
-    heroSubtitle: "Get catalog, samples and OEM quotation. We respond within 24 hours.",
+    heroSubtitle: "Get catalog, samples and OEM quotation.",
     getInTouch: "Get In Touch",
     sendInquiry: "Send Your Inquiry",
     formDesc:
-      "Fill out the form or contact {name} directly via WhatsApp for fastest response.",
+      "Fill out the form or contact {name} directly by email.",
     quoteForm: {
       label: "Get a Quote",
       title: "Request Factory Pricing",
@@ -494,14 +494,14 @@ export const en = {
       successLabel: "Submitted",
       successTitle: "Thank you — we received your inquiry",
       successMessage:
-        "Our follow-up team will contact you within 24 hours. We will also explain how we share sample, production, packaging, and loading updates for your order.",
+        "Our follow-up team will review your inquiry. We will also explain how we share sample, production, packaging, and loading updates for your order.",
       fallbackSuccessTitle: "Thank you",
       fallbackSuccessMessage: "Your inquiry has been submitted. Our team will contact you soon.",
       validationErrorTitle: "Please check your form",
       validationErrorMessage: "Some fields are missing or invalid. Please review and try again.",
       deliveryFailedTitle: "Could not deliver your inquiry",
       deliveryFailedMessage:
-        "Your inquiry could not be delivered at the moment. Please contact us directly by WhatsApp or email.",
+        "Your inquiry could not be delivered at the moment. Please contact us directly by email.",
       contactWhatsApp: "Chat on WhatsApp",
       contactEmail: "Email us",
       submitAnother: "Submit another inquiry",
@@ -521,7 +521,7 @@ export const en = {
       },
       message: "Project Details *",
       messagePlaceholder: "Quantity, specifications, destination market...",
-      submit: "Send Inquiry via WhatsApp",
+      submit: "Send inquiry",
       thanks: "Thank you! Also reach us at",
     },
   },
@@ -597,7 +597,7 @@ export const en = {
       },
       {
         q: "Can I get samples before placing a bulk order?",
-        a: "Yes. We ship physical samples globally. Contact Jason via WhatsApp for sample selection and shipping cost.",
+        a: "Yes. We ship physical samples globally. Contact Jason by email for sample selection and shipping cost.",
       },
       {
         q: "What shipping terms do you offer?",
@@ -634,7 +634,7 @@ export const en = {
     listSubtitle: "Expert guides for flooring distributors sourcing SPC and wall panels from China.",
     readTimeUnit: "min read",
     ctaTitle: "Contact ESHSIRE for Samples & Quotation",
-    ctaDesc: "Website: eshsire.com · WhatsApp: +86 15313057097 · Email: jason@eshsiregroup.com",
+    ctaDesc: "Website: eshsire.com · Email: jason@eshsiregroup.com",
     whatsappInquiry: "WhatsApp Inquiry",
     emailUs: "Email Us",
     getFreeQuote: "Get Free Quote",

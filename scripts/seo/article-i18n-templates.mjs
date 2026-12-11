@@ -114,7 +114,7 @@ const CONTENT = {
       ],
       captionQc: "",
       ctaDefault:
-        "Share target thickness, wear layer and container volume for factory price list and 40HQ quotation within 24 hours.",
+        "Share target thickness, wear layer and container volume for factory price list and 40HQ quotation.",
     },
     evening: {
       intro: (title) =>
@@ -170,7 +170,7 @@ const CONTENT = {
         "海运费与目的港费用",
       ],
       captionQc: "",
-      ctaDefault: "提供目标厚度、耐磨层与整柜方量，24 小时内回复工厂价目表与 40HQ 报价。",
+      ctaDefault: "提供目标厚度、耐磨层与整柜方量，以便核对工厂价目表与 40HQ 报价。",
     },
     evening: {
       intro: (title) =>
@@ -227,7 +227,7 @@ const CONTENT = {
       ],
       captionQc: "",
       ctaDefault:
-        "Indique grosor, capa de desgaste y volumen de contenedor para lista de precios y cotización 40HQ en 24 horas.",
+        "Indique grosor, capa de desgaste y volumen de contenedor para lista de precios y cotización 40HQ.",
     },
     evening: {
       intro: (title) =>

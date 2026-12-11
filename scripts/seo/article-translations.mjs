@@ -36,7 +36,7 @@ const TEMPLATE_CONTENT = {
         "الشحن البحري والرسوم في الوجهة",
       ],
       captionQc: "",
-      ctaDefault: "أرسل السماكة المستهدفة وطبقة التآكل وحجم الحاوية للحصول على قائمة أسعار وعرض 40HQ خلال 24 ساعة.",
+      ctaDefault: "أرسل السماكة المستهدفة وطبقة التآكل وحجم الحاوية لطلب قائمة الأسعار وعرض 40HQ.",
     },
     evening: {
       intro: (title) =>
@@ -91,7 +91,7 @@ const TEMPLATE_CONTENT = {
         "Seefracht und Zielgebühren",
       ],
       captionQc: "",
-      ctaDefault: "Nennen Sie Zielstärke, Nutzschicht und Containervolumen — Fabrikpreisliste und 40HQ-Angebot innerhalb von 24 Stunden.",
+      ctaDefault: "Nennen Sie Zielstärke, Nutzschicht und Containervolumen — Fabrikpreisliste und 40HQ-Angebot.",
     },
     evening: {
       intro: (title) =>
@@ -201,7 +201,7 @@ const TEMPLATE_CONTENT = {
         "הובלה ימית וחיובים ביעד",
       ],
       captionQc: "",
-      ctaDefault: "שלחו עובי יעד, שכבת שחיקה ונפח מכולה — מחירון וציטוט 40HQ תוך 24 שעות.",
+      ctaDefault: "שלחו עובי יעד, שכבת שחיקה ונפח מכולה — מחירון וציטוט 40HQ.",
     },
     evening: {
       intro: (title) =>
@@ -256,11 +256,11 @@ const TEMPLATE_CONTENT = {
         "Freight laut dan biaya tujuan",
       ],
       captionQc: "",
-      ctaDefault: "Kirim ketebalan target, wear layer, dan volume kontainer — daftar harga dan penawaran 40HQ dalam 24 jam.",
+      ctaDefault: "Kirim ketebalan target, wear layer, dan volume kontainer — daftar harga dan penawaran 40HQ.",
     },
     evening: {
       intro: (title) =>
-        `${title}. Distributor yang mengevaluasi pemasok SPC di China membutuhkan visibilitas QC produksi, staging gudang, dan pemuatan kontainer — bukan hanya harga unit.`,
+        `${title}. Distributor yang mengevaluasi pemasok SPC di Tiongkok membutuhkan visibilitas QC produksi, staging gudang, dan pemuatan kontainer — bukan hanya harga unit.`,
       h2Supply: "Pra-pemuatan: produksi dan QC",
       pSupply:
         "Setiap batch ekspor melewati QC inline saat ekstrusi dan inspeksi pra-kemas sebelum masuk gudang. Hanya palet yang dilepas yang layak dimuat ke kontainer.",
@@ -311,7 +311,7 @@ const TEMPLATE_CONTENT = {
         "Nolo marittimo e oneri a destinazione",
       ],
       captionQc: "",
-      ctaDefault: "Indicate spessore target, strato di usura e volume container — listino e preventivo 40HQ entro 24 ore.",
+      ctaDefault: "Indicate spessore target, strato di usura e volume container — listino e preventivo 40HQ.",
     },
     evening: {
       intro: (title) =>
@@ -366,7 +366,7 @@ const TEMPLATE_CONTENT = {
         "海上運賃と仕向地費用",
       ],
       captionQc: "",
-      ctaDefault: "目標厚み、耐磨層、コンテナ容量を共有いただければ24時間以内に工場価格表と40HQ見積を返信します。",
+      ctaDefault: "目標厚み、耐磨層、コンテナ容量を共有いただければ工場価格表と40HQ見積を返信します。",
     },
     evening: {
       intro: (title) =>
@@ -421,7 +421,7 @@ const TEMPLATE_CONTENT = {
         "해상 운임 및 목적지 비용",
       ],
       captionQc: "",
-      ctaDefault: "목표 두께, 내마모층, 컨테이너 용량을 알려주시면 24시간 내 공장 가격표와 40HQ 견적을 드립니다.",
+      ctaDefault: "목표 두께, 내마모층, 컨테이너 용량을 알려주시면 공장 가격표와 40HQ 견적을 드립니다.",
     },
     evening: {
       intro: (title) =>
@@ -476,7 +476,7 @@ const TEMPLATE_CONTENT = {
         "Frete marítimo e encargos no destino",
       ],
       captionQc: "",
-      ctaDefault: "Indique espessura alvo, camada de desgaste e volume de contêiner — lista de preços e cotação 40HQ em 24 horas.",
+      ctaDefault: "Indique espessura alvo, camada de desgaste e volume de contêiner — lista de preços e cotação 40HQ.",
     },
     evening: {
       intro: (title) =>
@@ -586,7 +586,7 @@ const TEMPLATE_CONTENT = {
         "ค่าขนส่งทางทะเลและค่าใช้จ่ายปลายทาง",
       ],
       captionQc: "",
-      ctaDefault: "แจ้งความหนาเป้าหมาย wear layer และปริมาตรตู้ — รายการราคาและใบเสนอราคา 40HQ ภายใน 24 ชั่วโมง",
+      ctaDefault: "แจ้งความหนาเป้าหมาย ชั้นกันสึก และปริมาตรตู้ เพื่อขอรายการราคาและใบเสนอราคา 40HQ",
     },
     evening: {
       intro: (title) =>
@@ -641,7 +641,7 @@ const TEMPLATE_CONTENT = {
         "Deniz navlun ve varış masrafları",
       ],
       captionQc: "",
-      ctaDefault: "Hedef kalınlık, aşınma tabakası ve konteyner hacmini paylaşın — 24 saat içinde fiyat listesi ve 40HQ teklifi.",
+      ctaDefault: "Hedef kalınlık, aşınma tabakası ve konteyner hacmini paylaşın — fiyat listesi ve 40HQ teklifi.",
     },
     evening: {
       intro: (title) =>
@@ -696,7 +696,7 @@ const TEMPLATE_CONTENT = {
         "Cước biển và phí đích",
       ],
       captionQc: "",
-      ctaDefault: "Gửi độ dày mục tiêu, lớp chống mài mòn và thể tích container — bảng giá và báo giá 40HQ trong 24 giờ.",
+      ctaDefault: "Gửi độ dày mục tiêu, lớp chống mài mòn và thể tích container — bảng giá và báo giá 40HQ.",
     },
     evening: {
       intro: (title) =>
@@ -1043,7 +1043,7 @@ const ARTICLES = {
       "blocks": [
         {
           "type": "p",
-          "text": "Lantai SPC (Stone Plastic Composite) adalah produk vinil berinti kaku yang dirancang untuk lalu lintas komersial, lingkungan tahan air dan pemasangan cepat. Bagi kontraktor, distributor dan importir bahan bangunan, SPC telah menjadi SKU inti karena pasokan langsung dari pabrik di China menurunkan biaya per m² sambil menjaga kualitas stabil untuk jadwal proyek."
+          "text": "Lantai SPC (Stone Plastic Composite) adalah produk vinil berinti kaku yang dirancang untuk lalu lintas komersial, lingkungan tahan air dan pemasangan cepat. Bagi kontraktor, distributor dan importir bahan bangunan, SPC telah menjadi SKU inti karena pasokan langsung dari pabrik di Tiongkok menurunkan biaya per m² sambil menjaga kualitas stabil untuk jadwal proyek."
         },
         {
           "type": "h2",
@@ -1074,7 +1074,7 @@ const ARTICLES = {
         },
         {
           "type": "p",
-          "text": "Pembeli proyek membandingkan total biaya sampai tujuan, bukan hanya dekorasi. SPC menawarkan stabilitas dimensi lebih baik di gedung ber-AC dan tingkat panggilan balik lebih rendah pada instalasi besar. Saat bersumber dari produsen lantai SPC di China, pesanan grosir biasanya mencapai harga per m² lebih rendah daripada penawaran perusahaan perdagangan berlapis."
+          "text": "Pembeli proyek membandingkan total biaya sampai tujuan, bukan hanya dekorasi. SPC menawarkan stabilitas dimensi lebih baik di gedung ber-AC dan tingkat panggilan balik lebih rendah pada instalasi besar. Saat bersumber dari produsen lantai SPC di Tiongkok, pesanan grosir biasanya mencapai harga per m² lebih rendah daripada penawaran perusahaan perdagangan berlapis."
         },
         {
           "type": "h3",
@@ -1114,7 +1114,7 @@ const ARTICLES = {
     },
     "it": {
       "title": "Cos'è il pavimento SPC e perché gli appaltatori lo scelgono per progetti commerciali",
-      "metaTitle": "Cos'è il pavimento SPC? Guida progetti commerciali | Fabbrica Cina",
+      "metaTitle": "Cos'è il pavimento SPC? Guida progetti commerciali | Fabbricin Cina",
       "description": "Pavimento SPC spiegato per appaltatori e distributori: struttura nucleo rigido, prestazioni impermeabili, logica prezzi di fabbrica e fornitura all'ingrosso da produttori cinesi.",
       "blocks": [
         {
@@ -1141,7 +1141,7 @@ const ARTICLES = {
         {
           "type": "img",
           "src": "/images/home/factory/01-production.jpg",
-          "alt": "Linea produzione pavimento SPC fabbrica Cina",
+          "alt": "Linea produzione pavimento SPC fabbricin Cina",
           "caption": "Linea produzione SPC automatizzata presso Eshsire, Cina"
         },
         {
@@ -1169,7 +1169,7 @@ const ARTICLES = {
         {
           "type": "img",
           "src": "/images/home/factory/02-quality.jpg",
-          "alt": "Ispezione QC pavimento SPC fabbrica Cina",
+          "alt": "Ispezione QC pavimento SPC fabbricin Cina",
           "caption": "Controllo qualità prima della spedizione ordine all'ingrosso"
         },
         {
@@ -1598,7 +1598,7 @@ const ARTICLES = {
           "type": "img",
           "src": "/images/home/factory/01-production.jpg",
           "alt": "SPC zemin kaplaması fabrika üretim hattı Çin",
-          "caption": "Eshsire fabrikası Pekin'de otomatik SPC üretim hattı"
+          "caption": "ESHSIRE’ın Çin’deki fabrikasında otomatik SPC üretim hattı"
         },
         {
           "type": "h2",
@@ -2111,7 +2111,7 @@ const ARTICLES = {
       ]
     },
     "id": {
-      "title": "Mengapa Harga Pabrik Lantai SPC di China Lebih Rendah untuk Pesanan Kontainer Grosir",
+      "title": "Mengapa Harga Pabrik Lantai SPC di Tiongkok Lebih Rendah untuk Pesanan Kontainer Grosir",
       "metaTitle": "Harga Pabrik Lantai SPC China | Panduan Biaya Grosir & Kontainer",
       "description": "Cara kerja harga pabrik lantai SPC China untuk distributor: biaya produksi, MOQ, pemuatan kontainer 40HQ dan penghematan grosir vs perusahaan perdagangan.",
       "blocks": [
@@ -2214,7 +2214,7 @@ const ARTICLES = {
       "blocks": [
         {
           "type": "p",
-          "text": "Gli importatori che cercano il prezzo SPC al m² o il prezzo pavimento container di solito confrontano preventivi FOB di fabbrica con i margini dei distributori locali. La Cina resta la principale base produttiva perché le fabbriche SPC integrate combinano acquisto materie prime, estrusione e logistica export su larga scala — soprattutto su ordini container 40HQ completi."
+          "text": "Gli importatori che cercano il prezzo SPC al m² o il prezzo pavimento container di solito confrontano preventivi FOB di fabbrica con i margini dei distributori locali. Lin Cina resta la principale base produttiva perché le fabbriche SPC integrate combinano acquisto materie prime, estrusione e logistica export su larga scala — soprattutto su ordini container 40HQ completi."
         },
         {
           "type": "h2",
@@ -2299,7 +2299,7 @@ const ARTICLES = {
         {
           "type": "img",
           "src": "/images/home/factory/05-oem.jpg",
-          "alt": "Imballaggio OEM pavimento SPC ordine ingrosso fabbrica Cina",
+          "alt": "Imballaggio OEM pavimento SPC ordine ingrosso fabbricin Cina",
           "caption": "Imballaggio cartone OEM per ordini private label distributore"
         }
       ]
@@ -3432,7 +3432,7 @@ const ARTICLES = {
       "blocks": [
         {
           "type": "p",
-          "text": "Distributor yang mengevaluasi pemasok lantai SPC di China sering menanyakan keandalan pengiriman, bukan hanya harga unit. Disiplin pemuatan kontainer memengaruhi tingkat kerusakan, dokumen bea cukai dan apakah gudang Anda menerima campuran SKU yang benar. Artikel ini menjelaskan proses pemuatan ekspor kami untuk pesanan lantai 40HQ dari pabrik China ke pelabuhan global."
+          "text": "Distributor yang mengevaluasi pemasok lantai SPC di Tiongkok sering menanyakan keandalan pengiriman, bukan hanya harga unit. Disiplin pemuatan kontainer memengaruhi tingkat kerusakan, dokumen bea cukai dan apakah gudang Anda menerima campuran SKU yang benar. Artikel ini menjelaskan proses pemuatan ekspor kami untuk pesanan lantai 40HQ dari pabrik China ke pelabuhan global."
         },
         {
           "type": "h2",
@@ -3872,7 +3872,7 @@ const ARTICLES = {
       "blocks": [
         {
           "type": "p",
-          "text": "Distribuidores avaliando um fornecedor de piso SPC na China frequentemente perguntam sobre confiabilidade de envio, não apenas preço unitário. A disciplina de carregamento de contêiner afeta taxas de dano, documentação alfandegária e se seu armazém recebe a mistura SKU correta. Este artigo explica nosso processo de carregamento export para pedidos piso 40HQ da fábrica em China para portos globais."
+          "text": "Distribuidores avaliando um fornecedor de piso SPC na China frequentemente perguntam sobre confiabilidade de envio, não apenas preço unitário. A disciplina de carregamento de contêiner afeta taxas de dano, documentação alfandegária e se seu armazém recebe a mistura SKU correta. Este artigo explica nosso processo de carregamento export para pedidos piso 40HQ da fábrica na China para portos globais."
         },
         {
           "type": "h2",
@@ -4202,7 +4202,7 @@ const ARTICLES = {
       "blocks": [
         {
           "type": "p",
-          "text": "Çin'de bir SPC zemin kaplaması tedarikçisini değerlendiren distribütörler genellikle yalnızca birim fiyatı değil, sevkiyat güvenilirliğini sorar. Konteyner yükleme disiplini hasar oranlarını, gümrük belgelerini ve deponuzun doğru SKU karışımını alıp almadığını etkiler. Bu makale, Pekin fabrikasından küresel limanlara 40HQ zemin siparişleri için ihracat yükleme sürecimizi açıklar."
+          "text": "Çin’de bir SPC zemin kaplaması tedarikçisini değerlendiren distribütörler genellikle yalnızca birim fiyatı değil, sevkiyat güvenilirliğini de sorar. Konteyner yükleme disiplini hasar oranlarını, gümrük belgelerini ve deponuzun doğru ürün karışımını alıp almadığını etkiler. Bu makale, Çin’deki fabrikamızdan sevk edilen 40HQ zemin kaplaması siparişlerinin yükleme sürecini açıklar."
         },
         {
           "type": "h2",

@@ -6,7 +6,7 @@ import { FadeIn } from "@/components/motion/FadeIn";
 import { useLocale } from "@/context/LocaleContext";
 import type { Locale } from "@/i18n/locales";
 import { localizedPath } from "@/i18n/navigation";
-import { getWhatsAppUrl, siteConfig } from "@/lib/config";
+import { getSalesEmailUrl, siteConfig } from "@/lib/config";
 import { getBlogProcurementLabels } from "@/content/blog/b2b-blocks";
 import type { BlogBlock, BlogPost } from "@/content/blog/types";
 
@@ -150,9 +150,7 @@ function ArticleCta({
             {labels.requestPriceList}
           </Link>
           <a
-            href={getWhatsAppUrl(locale, "Hello, I need a 40HQ container quotation for SPC flooring.")}
-            target="_blank"
-            rel="noopener noreferrer"
+            href={getSalesEmailUrl("40HQ SPC flooring quotation")}
             className="inline-block border border-white/20 px-6 py-3 text-sm font-semibold text-white hover:border-accent hover:text-accent"
           >
             {labels.containerQuotation}
@@ -174,14 +172,6 @@ function ArticleCta({
         <h2 className="text-xl font-bold text-white md:text-2xl">{title}</h2>
         <p className="mx-auto mt-3 max-w-xl text-sm text-industrial-light md:text-base">{text}</p>
         <div className="mt-6 flex flex-col items-stretch justify-center gap-3 sm:flex-row sm:items-center sm:gap-4">
-          <a
-            href={getWhatsAppUrl(locale)}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-block border border-accent bg-accent px-6 py-3 text-sm font-semibold text-industrial-dark hover:bg-white"
-          >
-            {dict.blog.whatsappInquiry}
-          </a>
           <a
             href={`mailto:${siteConfig.email}`}
             className="inline-block border border-white/20 px-6 py-3 text-sm font-semibold text-white hover:border-accent hover:text-accent"
@@ -211,12 +201,10 @@ function ArticleCta({
           {locale === "ru" ? dict.common.requestQuote : dict.common.requestCatalog}
         </Link>
         <a
-          href={getWhatsAppUrl(locale)}
-          target="_blank"
-          rel="noopener noreferrer"
+          href={getSalesEmailUrl()}
           className="inline-block border border-white/20 px-6 py-3 text-sm font-semibold text-white hover:border-accent hover:text-accent"
         >
-          WhatsApp {siteConfig.phone}
+          {dict.blog.emailUs}
         </a>
       </div>
     </div>

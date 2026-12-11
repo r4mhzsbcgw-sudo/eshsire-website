@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
-import { WhatsAppFloat } from "@/components/WhatsAppFloat";
 import { JsonLd } from "@/components/JsonLd";
 import { LocaleProvider } from "@/context/LocaleContext";
 import { getDictionary } from "@/i18n/get-dictionary";
@@ -74,7 +73,6 @@ export default async function LocaleLayout({
         <main>{children}</main>
         <Footer />
         {locale === "ru" && <RussianAnalytics approved={process.env.RU_ANALYTICS_APPROVED === "1" && process.env.VERCEL_ENV === "production"} />}
-        <WhatsAppFloat />
       </LocaleProvider>
     </div>
   );

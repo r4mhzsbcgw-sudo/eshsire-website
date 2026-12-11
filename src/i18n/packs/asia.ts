@@ -14,7 +14,7 @@ const pagesJa = {
 export const jaPack = createLocalePack({
   siteTitle: "Eshsire Group | 中国SPCフローリング・壁パネルメーカー",
   siteDescription:
-    "Eshsire Group — 中国で30年のSPC床材・壁パネルOEM製造。防水・耐火。30カ国以上に輸出。",
+    "Eshsire Group — 中国で30年のSPC床材・壁パネルOEM製造。防水・耐火。海外向けの出荷を支援。",
   pages: pagesJa,
   pageDesc: {
     ...pagesJa,
@@ -23,7 +23,7 @@ export const jaPack = createLocalePack({
     factory: "中国SPC工場。生産ライン、QC、倉庫、コンテナ積み込み。",
     oemService: "SPC床材・壁パネルのOEM/ODM。カスタム梱包・プライベートブランド。",
     about: "Eshsire Groupについて — 中国で30年の製造実績。",
-    contact: "カタログ・見積はEshsire Groupへ。Jason — WhatsApp +86 15313057097。",
+    contact: "カタログ・見積はEshsire Groupへ。",
   },
   nav: navFrom({
     home: "ホーム",
@@ -94,7 +94,7 @@ export const jaPack = createLocalePack({
       { title: "製品別の書類", desc: "対象製品と適用範囲をご確認ください" },
       { title: "工場直送価格", desc: "利益率向上" },
       { title: "技術サポート", desc: "サンプル・施工ガイド" },
-      { title: "安定した世界配送", desc: "30カ国以上に納期厳守" },
+      { title: "安定した世界配送", desc: "海外向けの出荷を調整" },
     ],
   },
   global: {
@@ -107,7 +107,7 @@ export const jaPack = createLocalePack({
   video: { label: "工場見学", title: "生産現場を見る", description: "厳格QCのSPC・壁パネルライン。" },
   cta: {
     title: "信頼できるSPC床材サプライヤーをお探しですか？",
-    description: "Jasonへカタログ・サンプル・OEM見積。24時間以内に返信。",
+    description: "Jasonへカタログ・サンプル・OEM見積。",
   },
   footer: {
     tagline: "中国のプロSPC床材・壁パネルメーカー。世界B2B向けOEM/ODM。",
@@ -116,7 +116,7 @@ export const jaPack = createLocalePack({
   },
   productList: ["SPC床材", "SPC壁パネル", "UV大理石パネル", "内装デコ材"],
   contact: {
-    heroSubtitle: "カタログ・サンプル・OEM見積。24時間以内返信。",
+    heroSubtitle: "カタログ・サンプル・OEM見積。",
     getInTouch: "お問い合わせ",
     sendInquiry: "お問い合わせ送信",
     form: formFrom({
@@ -127,7 +127,7 @@ export const jaPack = createLocalePack({
       selectProduct: "製品を選択",
       message: "プロジェクト詳細 *",
       placeholder: "数量、仕様、仕向国...",
-      submit: "WhatsAppで送信",
+      submit: "問い合わせを送信",
       thanks: "ありがとうございます。こちらでもご連絡ください：",
     }),
   },
@@ -146,7 +146,7 @@ const pagesKo = {
 export const koPack = createLocalePack({
   siteTitle: "Eshsire Group | 중국 SPC 바닥재·벽 패널 제조사",
   siteDescription:
-    "Eshsire Group — 중국에서 30년 SPC 바닥재·벽 패널 OEM. 방수·내화. 30개국 이상 수출.",
+    "Eshsire Group — 중국에서 30년 SPC 바닥재·벽 패널 OEM. 방수·내화. 해외 수출 지원.",
   pages: pagesKo,
   pageDesc: {
     ...pagesKo,
@@ -155,7 +155,7 @@ export const koPack = createLocalePack({
     factory: "중국 SPC 공장. 생산라인, QC, 창고, 컨테이너 적재.",
     oemService: "SPC·벽 패널 OEM/ODM. 맞춤 포장·프라이빗 라벨.",
     about: "Eshsire Group 소개 — 중국 30년 제조.",
-    contact: "카탈로그·견적 문의. Jason — WhatsApp +86 15313057097.",
+    contact: "카탈로그·견적 문의.",
   },
   nav: navFrom({
     home: "홈",
@@ -226,7 +226,7 @@ export const koPack = createLocalePack({
       { title: "모델별 문서", desc: "적용 모델과 범위를 확인하세요" },
       { title: "공장 직거래가", desc: "마진 향상" },
       { title: "기술 지원", desc: "샘플·시공 가이드" },
-      { title: "안정적 글로벌 납품", desc: "30개국 이상 정시 납품" },
+      { title: "안정적 글로벌 납품", desc: "해외 납품 일정 협의" },
     ],
   },
   global: {
@@ -239,7 +239,7 @@ export const koPack = createLocalePack({
   video: { label: "공장 투어", title: "생산 현장 보기", description: "엄격한 QC의 SPC·패널 라인." },
   cta: {
     title: "신뢰할 수 있는 SPC 바닥재 공급업체를 찾고 계신가요?",
-    description: "Jason에게 카탈로그·샘플·OEM 견적 문의. 24시간 내 응답.",
+    description: "Jason에게 카탈로그·샘플·OEM 견적 문의.",
   },
   footer: {
     tagline: "중국 전문 SPC·벽 패널 제조사. 글로벌 B2B OEM/ODM.",
@@ -248,7 +248,7 @@ export const koPack = createLocalePack({
   },
   productList: ["SPC 바닥재", "SPC 벽 패널", "UV 대리석 패널", "인테리어 소재"],
   contact: {
-    heroSubtitle: "카탈로그·샘플·OEM 견적. 24시간 내 응답.",
+    heroSubtitle: "카탈로그·샘플·OEM 견적.",
     getInTouch: "연락하기",
     sendInquiry: "문의 보내기",
     form: formFrom({
@@ -259,7 +259,7 @@ export const koPack = createLocalePack({
       selectProduct: "제품 선택",
       message: "프로젝트 상세 *",
       placeholder: "수량, 사양, 목적 시장...",
-      submit: "WhatsApp으로 보내기",
+      submit: "문의 보내기",
       thanks: "감사합니다. 다음으로도 연락 가능:",
     }),
   },
@@ -278,7 +278,7 @@ const pagesTh = {
 export const thPack = createLocalePack({
   siteTitle: "Eshsire Group | ผู้ผลิตพื้น SPC และแผ่นผนังจากจีน",
   siteDescription:
-    "Eshsire Group — ผลิต OEM พื้น SPC และแผ่นผนังในจีน 30 ปี กันน้ำ ทนไฟ ส่งออก 30+ ประเทศ",
+    "Eshsire Group — ผลิต OEM พื้น SPC และแผ่นผนังในจีน 30 ปี กันน้ำ ทนไฟ สนับสนุนการส่งออกทั่วโลก",
   pages: pagesTh,
   pageDesc: {
     ...pagesTh,
@@ -287,7 +287,7 @@ export const thPack = createLocalePack({
     factory: "โรงงาน SPC จีน สายการผลิต QC คลังสินค้า",
     oemService: "ผลิต OEM/ODM พื้น SPC และแผ่นผนัง บรรจุภัณฑ์ตามแบรนด์",
     about: "เกี่ยวกับ Eshsire Group — ผลิตในจีน 30 ปี",
-    contact: "ติดต่อ Eshsire Group ขอแคตตาล็อกและใบเสนอราคา Jason WhatsApp +86 15313057097",
+    contact: "ติดต่อ Eshsire Group ขอแคตตาล็อกและใบเสนอราคา",
   },
   nav: navFrom({
     home: "หน้าแรก",
@@ -358,7 +358,7 @@ export const thPack = createLocalePack({
       { title: "เอกสารตามรุ่น", desc: "ตรวจสอบรุ่นและขอบเขตที่เกี่ยวข้อง" },
       { title: "ราคาจากโรงงาน", desc: "เพิ่มกำไร" },
       { title: "สนับสนุนเทคนิค", desc: "ตัวอย่างและคู่มือติดตั้ง" },
-      { title: "จัดส่งโลกเสถียร", desc: "ตรงเวลา 30+ ประเทศ" },
+      { title: "จัดส่งโลกเสถียร", desc: "ประสานงานการจัดส่งระหว่างประเทศ" },
     ],
   },
   global: {
@@ -391,7 +391,7 @@ export const thPack = createLocalePack({
       selectProduct: "เลือกผลิตภัณฑ์",
       message: "รายละเอียดโครงการ *",
       placeholder: "ปริมาณ สเปก ตลาดปลายทาง...",
-      submit: "ส่งผ่าน WhatsApp",
+      submit: "ส่งคำขอ",
       thanks: "ขอบคุณ ติดต่อเราได้ที่",
     }),
   },
@@ -410,7 +410,7 @@ const pagesVi = {
 export const viPack = createLocalePack({
   siteTitle: "Eshsire Group | Nhà sản xuất sàn SPC & tấm tường Trung Quốc",
   siteDescription:
-    "Eshsire Group — 30 năm OEM sàn SPC và tấm tường tại Trung Quốc. Chống nước, chống cháy. Xuất khẩu 30+ quốc gia.",
+    "Eshsire Group — 30 năm OEM sàn SPC và tấm tường tại Trung Quốc. Chống nước, chống cháy. Hỗ trợ xuất khẩu quốc tế.",
   pages: pagesVi,
   pageDesc: {
     ...pagesVi,
@@ -419,7 +419,7 @@ export const viPack = createLocalePack({
     factory: "Nhà máy SPC Trung Quốc. Dây chuyền, QC, kho và xếp container.",
     oemService: "Sản xuất OEM/ODM sàn SPC và tấm tường. Bao bì và nhãn riêng.",
     about: "Về Eshsire Group — 30 năm sản xuất tại Trung Quốc.",
-    contact: "Liên hệ Eshsire Group lấy catalogue và báo giá. Jason — WhatsApp +86 15313057097.",
+    contact: "Liên hệ Eshsire Group lấy catalogue và báo giá.",
   },
   nav: navFrom({
     home: "Trang chủ",
@@ -490,7 +490,7 @@ export const viPack = createLocalePack({
       { title: "Hồ sơ theo mẫu", desc: "Xác nhận hồ sơ và phạm vi áp dụng" },
       { title: "Giá trực tiếp nhà máy", desc: "Tăng biên lợi nhuận" },
       { title: "Hỗ trợ kỹ thuật", desc: "Mẫu và hướng dẫn thi công" },
-      { title: "Giao hàng toàn cầu", desc: "Đúng hạn 30+ quốc gia" },
+      { title: "Giao hàng toàn cầu", desc: "Điều phối giao hàng quốc tế" },
     ],
   },
   global: {
@@ -503,7 +503,7 @@ export const viPack = createLocalePack({
   video: { label: "Tham quan nhà máy", title: "Xem sản xuất", description: "Dây chuyền SPC và tấm tường với QC nghiêm." },
   cta: {
     title: "Đang tìm nhà cung cấp sàn SPC uy tín?",
-    description: "Liên hệ Jason lấy catalogue, mẫu và báo giá OEM. Phản hồi trong 24 giờ.",
+    description: "Liên hệ Jason lấy catalogue, mẫu và báo giá OEM.",
   },
   footer: {
     tagline: "Nhà sản xuất sàn SPC và tấm tường chuyên nghiệp từ Trung Quốc. OEM/ODM B2B toàn cầu.",
@@ -512,7 +512,7 @@ export const viPack = createLocalePack({
   },
   productList: ["Sàn SPC", "Tấm tường SPC", "Tấm đá UV", "Vật liệu trang trí nội thất"],
   contact: {
-    heroSubtitle: "Catalogue, mẫu và báo giá OEM. Phản hồi trong 24 giờ.",
+    heroSubtitle: "Catalogue, mẫu và báo giá OEM.",
     getInTouch: "Liên hệ",
     sendInquiry: "Gửi yêu cầu",
     form: formFrom({
@@ -523,7 +523,7 @@ export const viPack = createLocalePack({
       selectProduct: "Chọn sản phẩm",
       message: "Chi tiết dự án *",
       placeholder: "Số lượng, thông số, thị trường...",
-      submit: "Gửi qua WhatsApp",
+      submit: "Gửi yêu cầu",
       thanks: "Cảm ơn! Liên hệ thêm tại",
     }),
   },
@@ -542,16 +542,16 @@ const pagesId = {
 export const idPack = createLocalePack({
   siteTitle: "Eshsire Group | Produsen Lantai SPC & Panel Dinding China",
   siteDescription:
-    "Eshsire Group — 30 tahun OEM lantai SPC dan panel dinding di China. Tahan air, tahan api. Ekspor ke 30+ negara.",
+    "Eshsire Group — 30 tahun OEM lantai SPC dan panel dinding di Tiongkok. Tahan air, tahan api. Dukungan ekspor internasional.",
   pages: pagesId,
   pageDesc: {
     ...pagesId,
     spcFlooring: "Lantai SPC tahan air komersial OEM dari Eshsire Group.",
     wallPanels: "Panel SPC, marmer UV, dan material dekoratif — Eshsire Group China.",
-    factory: "Pabrik SPC di China. Lini produksi, QC, gudang, muat kontainer.",
+    factory: "Pabrik SPC di Tiongkok. Lini produksi, QC, gudang, muat kontainer.",
     oemService: "Manufaktur OEM/ODM lantai SPC dan panel. Kemasan dan private label.",
-    about: "Tentang Eshsire Group — 30 tahun manufaktur di China.",
-    contact: "Hubungi Eshsire Group untuk katalog dan penawaran. Jason — WhatsApp +86 15313057097.",
+    about: "Tentang Eshsire Group — 30 tahun manufaktur di Tiongkok.",
+    contact: "Hubungi Eshsire Group untuk katalog dan penawaran.",
   },
   nav: navFrom({
     home: "Beranda",
@@ -585,7 +585,7 @@ export const idPack = createLocalePack({
     viewMore: "Lihat lebih",
     title: "Keunggulan kami",
     description:
-      "Eshsire Group mengoperasikan fasilitas di China dengan lini lantai SPC, panel dinding, tim QC, dan staf ekspor untuk mitra B2B global.",
+      "Eshsire Group mengoperasikan fasilitas di Tiongkok dengan lini lantai SPC, panel dinding, tim QC, dan staf ekspor untuk mitra B2B global.",
     description2: "Fokus kualitas stabil, fleksibilitas OEM/ODM, dan pengiriman tepat waktu ke Eropa, Timur Tengah, Asia Tenggara.",
     playVideo: "Putar video perusahaan",
   },
@@ -623,7 +623,7 @@ export const idPack = createLocalePack({
       { title: "Dokumen per model", desc: "Periksa dokumen dan cakupan yang berlaku" },
       { title: "Harga langsung pabrik", desc: "Margin lebih baik" },
       { title: "Dukungan teknis", desc: "Sampel dan panduan pemasangan" },
-      { title: "Pengiriman global andal", desc: "Tepat waktu ke 30+ negara" },
+      { title: "Pengiriman global andal", desc: "Koordinasi pengiriman internasional" },
     ],
   },
   global: {
@@ -636,7 +636,7 @@ export const idPack = createLocalePack({
   video: { label: "Tur pabrik", title: "Lihat produksi kami", description: "Lini SPC dan panel dengan QC ketat." },
   cta: {
     title: "Mencari pemasok lantai SPC terpercaya?",
-    description: "Hubungi Jason untuk katalog, sampel, dan penawaran OEM. Respon dalam 24 jam.",
+    description: "Hubungi Jason untuk katalog, sampel, dan penawaran OEM.",
   },
   footer: {
     tagline: "Produsen profesional lantai SPC dan panel dari China. OEM & ODM untuk mitra B2B global.",
@@ -645,7 +645,7 @@ export const idPack = createLocalePack({
   },
   productList: ["Lantai SPC", "Panel dinding SPC", "Panel marmer UV", "Material dekoratif interior"],
   contact: {
-    heroSubtitle: "Katalog, sampel, penawaran OEM. Respon dalam 24 jam.",
+    heroSubtitle: "Katalog, sampel, penawaran OEM.",
     getInTouch: "Hubungi kami",
     sendInquiry: "Kirim pertanyaan Anda",
     form: formFrom({
@@ -656,7 +656,7 @@ export const idPack = createLocalePack({
       selectProduct: "Pilih produk",
       message: "Detail proyek *",
       placeholder: "Jumlah, spesifikasi, pasar tujuan...",
-      submit: "Kirim via WhatsApp",
+      submit: "Kirim permintaan",
       thanks: "Terima kasih! Hubungi juga di",
     }),
   },

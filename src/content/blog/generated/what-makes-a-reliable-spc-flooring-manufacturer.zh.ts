@@ -15,7 +15,7 @@ export const post: BlogPost = {
     { type: "p", text: "What Makes a Reliable SPC Flooring Manufacturer：中国 SPC 地板工厂直供与工厂级定价——本文面向从中国采购的地板经销商、批发商、工程承包商及建材进口商。核心采购视角是SPC地板工厂：工厂定价逻辑、集装箱运输效率、大货批量采购与供应链透明度，而非装饰潮流。正确评估中国SPC地板制造商和中国地板批发供应商，进口商才能保护利润、减少索赔并缩短补货周期。" },
     { type: "h2", text: "Eshsire Group 工厂优势：进口商为何转向直供" },
     imgBlock("/images/blog/editorial/01-industrial-factory-floor.jpg", "spc flooring supplier china — Industrial factory floor with automated production machinery", "Industrial manufacturing floor — use this reference when auditing real production capacity and line count"),
-    { type: "p", text: "ESHSIRE 在中国拥有自有地板制造工厂，提供 SPC 地板生产、质检与出口单证支持。当经销商需要可验证生产的SPC地板工厂——而非贸易商换标贴牌——以及面向非洲、中东、欧洲和东南亚 30 多个国家的整柜项目时，会选择我们。" },
+    { type: "p", text: "ESHSIRE 在中国拥有自有地板制造工厂，提供 SPC 地板生产、质检与出口单证支持。当经销商需要可验证生产的SPC地板工厂——而非贸易商换标贴牌——以及面向国际市场的整柜项目时，会选择我们。" },
     { type: "rich-p", segments: ["查看 ", { link: "中国地板工厂生产能力与生产线", href: "/factory" }] },
     { type: "p", text: "工厂直供中国SPC地板制造商通常可省去 FOB 报价中 8–15% 的贸易商加价；锁定 BOM 参考可保持零售与工程渠道批次颜色稳定。每周生产照片、装柜记录及按 SKU 的平方米装箱单，是专业进口商对重复SPC地板大货批量订单的基本要求。" },
     { type: "rich-p", segments: ["了解 ", { link: "墙板批发供应与混装整柜方案", href: "/wall-panels" }] },
@@ -58,6 +58,6 @@ export const post: BlogPost = {
     { type: "p", text: "采购深度分析 1：评估中国SPC地板制造商与SPC地板工厂的专业买家，应对三种场景压力测试报价——单色整柜、混色 40HQ 及紧急 LCL 补货。每种场景记录生产天数、QC 暂扣风险、运费每平方米及扣除索赔后的预期毛利。签约年度协议前运行此分析，可避免只优化 FOB 而忽视物流与库存持有成本的陷阱。愿意分享挤出排产、原材料交期与装柜日历的工厂伙伴，在您跨区扩大 SPC 地板进口量时应优先考虑。" },
     imgBlock("/images/blog/editorial/06-container-port-logistics.jpg", "spc flooring supplier china — Shipping containers at port — ocean freight in landed-cost planning", "Port container yard — ocean freight is a major variable in landed cost per sqm"),
     internalLinksBlock("zh"),
-    { type: "cta", variant: "b2b-procurement", title: "获取工厂报价", text: "索取工厂价目表、MOQ 矩阵与供应商核实清单，24 小时内回复。" },
+    { type: "cta", variant: "b2b-procurement", title: "获取工厂报价", text: "索取工厂价目表、MOQ 矩阵与供应商核实清单。" },
   ],
 };

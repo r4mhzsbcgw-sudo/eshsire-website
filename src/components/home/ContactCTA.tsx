@@ -4,7 +4,7 @@ import Link from "next/link";
 import { FadeIn } from "@/components/motion/FadeIn";
 import { useLocale } from "@/context/LocaleContext";
 import { localizedPath } from "@/i18n/navigation";
-import { getWhatsAppUrl } from "@/lib/config";
+import { getSalesEmailUrl } from "@/lib/config";
 
 export function ContactCTA() {
   const { locale, dict } = useLocale();
@@ -21,15 +21,13 @@ export function ContactCTA() {
         <FadeIn>
           <h2 className="text-5xl font-bold tracking-tight">{c.title}</h2>
           <p className="mx-auto mt-4 max-w-xl text-industrial-light">{c.description}</p>
-          <div className="mt-10 flex flex-row items-center justify-center gap-4">
+          <div className="mt-10 flex flex-wrap items-center justify-center gap-4">
             <a
-              href={getWhatsAppUrl(locale)}
-              target="_blank"
-              rel="noopener noreferrer"
+              href={getSalesEmailUrl()}
               data-contact-location="final_cta"
-              className={`${btnBase} border border-[#25D366] bg-[#25D366] text-white hover:bg-[#20bd5a]`}
+              className={`${btnBase} border border-accent bg-accent text-industrial-dark hover:bg-white`}
             >
-              {dict.common.whatsapp}
+              {dict.common.email}
             </a>
             <Link
               href={localizedPath(locale, "/contact")}

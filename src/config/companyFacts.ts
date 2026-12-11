@@ -35,19 +35,19 @@ export const companyFacts = {
     },
   },
   exportMarkets: {
-    value: "30+",
+    value: "B2B",
     label: {
-      en: "Export Countries & Regions",
-      zh: "出口国家和地区",
-      es: "Países y Regiones de Exportación",
-      fr: "Pays et régions d’exportation",
-      ar: "دول ومناطق التصدير",
-      ru: "Страны и регионы экспорта",
+      en: "International Export Support",
+      zh: "全球出口支持",
+      es: "Soporte de exportación internacional",
+      fr: "Accompagnement export international",
+      ar: "دعم التصدير الدولي",
+      ru: "Сопровождение международных поставок",
     },
     headline: {
-      en: "Exported to 30+ Countries and Regions",
-      zh: "出口 30+ 个国家和地区",
-      es: "Exportación a más de 30 países y regiones",
+      en: "International Export Support",
+      zh: "全球出口支持",
+      es: "Soporte de exportación internacional",
     },
   },
   oemOdm: {
@@ -226,18 +226,7 @@ export function getFactoryPageStats(locale: Locale) {
     },
     {
       value: f.exportMarkets.value,
-      label:
-        locale === "zh"
-          ? "出口国家"
-          : locale === "es"
-            ? "Países de Exportación"
-            : locale === "fr"
-              ? "Pays d’exportation"
-              : locale === "ar"
-                ? "دول التصدير"
-                : locale === "ru"
-                  ? "Страны экспорта"
-                  : "Export Countries",
+      label: tFact(locale, f.exportMarkets.label),
     },
     {
       value: locale === "zh" ? "全程" : locale === "es" ? "Integral" : "End-to-end",

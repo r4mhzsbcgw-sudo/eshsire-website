@@ -4,7 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useLocale } from "@/context/LocaleContext";
 import { localizedPath } from "@/i18n/navigation";
-import { getWhatsAppUrl } from "@/lib/config";
+import { getSalesEmailUrl } from "@/lib/config";
 import {
   appLocale,
   localizeProjectApplication,
@@ -17,7 +17,7 @@ const copy = {
     applications: "Applications",
     requestQuote: "Request Solution Quote",
     catalog: "Get Catalog",
-    whatsapp: "WhatsApp Jason",
+    salesEmail: "Email Jason",
     who: "Who This Solution Is For",
     options: "Recommended Product Options",
     support: "How Eshsire Supports This Scenario",
@@ -34,7 +34,7 @@ const copy = {
     applications: "应用方案",
     requestQuote: "获取方案报价",
     catalog: "获取产品目录",
-    whatsapp: "WhatsApp 联系 Jason",
+    salesEmail: "发邮件给 Jason",
     who: "适合哪些采购场景",
     options: "推荐产品选项",
     support: "Eshsire 如何支持这个场景",
@@ -51,7 +51,7 @@ const copy = {
     applications: "Aplicaciones",
     requestQuote: "Solicitar cotización",
     catalog: "Obtener catálogo",
-    whatsapp: "WhatsApp Jason",
+    salesEmail: "Escribir a Jason",
     who: "Para quién es esta solución",
     options: "Opciones de producto recomendadas",
     support: "Cómo Eshsire apoya este escenario",
@@ -129,12 +129,11 @@ export function ApplicationDetailContent({ application }: { application: Project
                   {t.catalog}
                 </Link>
                 <a
-                  href={getWhatsAppUrl(locale, quoteMessage)}
+                  href={getSalesEmailUrl(quoteMessage)}
                   className="rounded border border-accent/50 px-5 py-3 text-sm font-bold text-accent transition-colors hover:bg-accent hover:text-industrial-dark"
-                  target="_blank"
                   rel="noreferrer"
                 >
-                  {t.whatsapp}
+                  {t.salesEmail}
                 </a>
               </div>
             </div>
@@ -205,12 +204,11 @@ export function ApplicationDetailContent({ application }: { application: Project
                   {localized.cta}
                 </Link>
                 <a
-                  href={getWhatsAppUrl(locale, quoteMessage)}
+                  href={getSalesEmailUrl(quoteMessage)}
                   className="rounded border border-accent/50 px-5 py-3 text-sm font-bold text-accent transition-colors hover:bg-accent hover:text-industrial-dark"
-                  target="_blank"
                   rel="noreferrer"
                 >
-                  {t.whatsapp}
+                  {t.salesEmail}
                 </a>
               </div>
             </div>

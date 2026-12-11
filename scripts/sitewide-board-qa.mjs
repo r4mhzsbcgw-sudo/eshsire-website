@@ -2,13 +2,13 @@ import { spawn, execFileSync } from "node:child_process";
 import { mkdir, writeFile } from "node:fs/promises";
 import assert from "node:assert/strict";
 import { fixture, synthetic } from "../services/ru-leads/test.mjs";
+import { disallowedClaims } from "./public-claims-qa.mjs";
 
 const { chromium } = await import(process.env.PLAYWRIGHT_MODULE ?? "playwright");
 const dir = "artifacts/sitewide-board-qa";
 const base = "http://127.0.0.1:3198";
 const localeList = ["en","zh","ar","de","es","fr","he","id","it","ja","ko","pt","ru","th","tr","vi"];
 const viewports = [["desktop",1440,900],["laptop",1366,768],["tablet",768,1024],["mobile",390,844]];
-const badCopy = /\b(?:shandong|linyi|beijing|nordeco|daxing|yishu|peking|pechino|pequim)\b|pékin|pekín|北京|山东|临沂|壹曙|шаньдун|линьи|пекин|베이징|בייג|بكين|ปักกิ่ง|bắc kinh|775\D{0,3}11\D{0,3}28|2750\s*[×xх]\s*1830|3269\s*(?:in stock|шт\.|库存)/iu;
 const routeNames = {home:"",products:"#product-categories",spc:"/spc-flooring",specs:"/spc-flooring/specs",
   wholesale:"/spc-flooring-for-distributors",lvt:"/lvt-flooring",wall:"/wall-panels",pvc:"/wall-panels#pvc-ceiling",
   about:"/about",factory:"/factory",contact:"/contact#quote-form",privacy:"/privacy",blog:"/blog",certifications:"/certifications"};
@@ -34,7 +34,7 @@ try {
   assert.ok(ready,"local website did not start");
   // Never hand traffic to external providers or use their credentials.
   const validOrigins=new Set([base,api.cfg.origin]);
-  browser=await chromium.launch({channel:process.env.PLAYWRIGHT_CHANNEL??"msedge"});
+  browser=await chromium.launch({channel:process.env.PLAYWRIGHT_CHANNEL ?? (process.platform==="win32" ? "msedge" : undefined)});
   const inspect = async ([viewport,width,height], check, doForm) => {
     const context=await browser.newContext({viewport:{width,height},reducedMotion:"reduce"});
     await context.route(/^https?:\/\//,r=>validOrigins.has(new URL(r.request().url()).origin)?r.continue():r.abort());
@@ -68,11 +68,16 @@ try {
           ].join("\n"),
           canonical:document.querySelector('link[rel="canonical"]')?.href??null,
           hrefs:Array.from(document.querySelectorAll("main a[href]"),a=>a.href),
+          publicContactLinks:Array.from(document.querySelectorAll("a[href]"),a=>a.getAttribute("href")).filter(x=>/^(mailto:|tel:)|whatsapp\.com|wa\.me\//i.test(x)),
         }));
         assert.equal(data.lang.toLowerCase().split("-")[0],locale);
         assert.equal(data.overflow,false,"horizontal overflow");
         assert.equal(data.h1,1,"expected one H1");
-        assert.doesNotMatch(data.text,badCopy,"unapproved public content");
+        for(const [rule,pattern] of Object.entries(disallowedClaims)){
+          assert.doesNotMatch(data.text+"\n"+data.publicContactLinks.join("\n"),pattern,`unapproved public content: ${rule}`);
+        }
+        assert.ok(!data.publicContactLinks.some(href=>/^(?:tel:)|whatsapp\.com|wa\.me\//i.test(href)),"unverified outgoing contact link");
+        if(origin===base)assert.ok(data.publicContactLinks.includes("mailto:jason@eshsiregroup.com"),"approved sales email missing");
         assert.deepEqual(errors,[],"JavaScript page errors");
         if(origin===base && !path?.includes("#") && path!=="/ru/privacy") {
           assert.ok(data.canonical?.startsWith("https://www.eshsire.com/"),"missing official canonical");
@@ -111,6 +116,23 @@ try {
       }
     }
     if(doForm) {
+      // Intercept the standard form; never send a notification or call a real receiver.
+      await page.goto(base+"/en/contact");
+      const publicForm=page.locator("#quote-form");
+      await publicForm.locator('[name="name"]').fill("Synthetic QA");
+      await publicForm.locator('[name="email"]').fill("qa@example.invalid");
+      await publicForm.locator('[name="country"]').fill("QA");
+      await publicForm.locator('[name="customerType"]').selectOption("distributor");
+      await publicForm.locator('[name="productInterest"]').selectOption("spc-flooring");
+      await publicForm.locator('[name="message"]').fill("Synthetic failure screenshot only");
+      await page.route("**/api/inquiries",r=>r.fulfill({status:503,json:{ok:false,userMessage:"delivery_failed"}}),{times:1});
+      await publicForm.locator('button[type="submit"]').click();
+      await publicForm.getByText("Could not deliver your inquiry").waitFor();
+      assert.equal(await publicForm.locator("a").count(),1);
+      assert.equal(await publicForm.locator("a").getAttribute("href"),"mailto:jason@eshsiregroup.com");
+      await publicForm.scrollIntoViewIfNeeded();
+      await record("en","inquiry-email-fallback",null);
+
       await record("ru","intake","/?product=lvt",api.cfg.origin);
       const form=page.locator("form");
       await form.locator('[name="installation"]').selectOption("loose-lay");
@@ -152,7 +174,9 @@ try {
       if(sitemap.includes(path)) {
         const published=body.split("</head>",1)[0].replace(/<script\b[\s\S]*?<\/script>/gi,"");
         assert.ok(published.includes(`href="https://www.eshsire.com${path}"`),"official URL missing from document head");
-        assert.doesNotMatch(published,badCopy,"unapproved metadata");
+        for(const [rule,pattern] of Object.entries(disallowedClaims)){
+          assert.doesNotMatch(published,pattern,`unapproved metadata: ${rule}`);
+        }
       }
       checked++;
     }catch(error){problems.push({path,detail:error.message.split("\n")[0]});}

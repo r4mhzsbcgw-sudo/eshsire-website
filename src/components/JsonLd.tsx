@@ -19,11 +19,9 @@ export async function JsonLd({ locale }: { locale: Locale }) {
       name,
       url: siteConfig.url,
       email: siteConfig.email,
-      telephone: siteConfig.phone,
       contactPoint: {
         "@type": "ContactPoint",
         name: siteConfig.contactPerson,
-        telephone: siteConfig.phone,
         email: siteConfig.email,
         contactType: "sales",
         availableLanguage: ["English", "Chinese"],

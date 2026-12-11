@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { deploymentRobots } from "@/lib/robots";
 import { notFound } from "next/navigation";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
@@ -34,9 +35,9 @@ export async function generateMetadata({
       template: "%s | " + siteConfig.name,
     },
     description: dict.meta.siteDescription,
-    robots: indexable
+    robots: deploymentRobots(indexable
       ? { index: true, follow: true }
-      : { index: false, follow: true },
+      : { index: false, follow: true }),
   };
 }
 

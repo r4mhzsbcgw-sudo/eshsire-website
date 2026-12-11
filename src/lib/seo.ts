@@ -3,6 +3,7 @@ import type { Locale } from "@/i18n/locales";
 import { htmlLangMap, ogLocaleMap } from "@/i18n/locales";
 import { indexableRoutes } from "@/lib/indexable-routes";
 import { siteConfig } from "@/lib/config";
+import { deploymentRobots } from "@/lib/robots";
 
 /** Normalize route suffix: "" for home, "/spc-flooring" for subpages */
 export function normalizePath(path: string): string {
@@ -100,9 +101,9 @@ export function buildPageMetadata({
   return {
     title: { absolute: pageTitle },
     description: pageDescription,
-    robots: availableLocales.includes(locale)
+    robots: deploymentRobots(availableLocales.includes(locale)
       ? { index: true, follow: true }
-      : { index: false, follow: true },
+      : { index: false, follow: true }),
     alternates: buildAlternates(locale, suffix, availableLocales),
     openGraph: {
       type: "website",

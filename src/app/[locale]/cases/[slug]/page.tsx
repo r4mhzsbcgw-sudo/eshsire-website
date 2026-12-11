@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { deploymentRobots } from "@/lib/robots";
 import { notFound, permanentRedirect } from "next/navigation";
 import { ProjectDetailContent } from "@/components/pages/ProjectDetailContent";
 import { BreadcrumbJsonLd, ProjectJsonLd } from "@/components/seo/StructuredData";
@@ -29,7 +30,7 @@ export async function generateMetadata({
   if (!resolved) return {};
   if (locale === "ru" && russianProcessPages[resolved]) return {
     ...russianMetadata(`/cases/${resolved}`, russianProcessPages[resolved]),
-    robots: { index: false, follow: true },
+    robots: deploymentRobots({ index: false, follow: true }),
   };
   const project = getProject(resolved, locale as Locale);
   if (!project) return {};
@@ -42,7 +43,7 @@ export async function generateMetadata({
       description: project.metaDescription,
       ogImage: CASE_OG_IMAGE,
     }),
-    robots: { index: false, follow: true },
+    robots: deploymentRobots({ index: false, follow: true }),
   };
 }
 

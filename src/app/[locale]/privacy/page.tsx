@@ -1,4 +1,5 @@
 import { notFound } from "next/navigation";
+import { deploymentRobots } from "@/lib/robots";
 import { RussianEditorial, russianMetadata } from "@/components/pages/RussianEditorial";
 import type { RussianPage } from "@/content/russian-products";
 
@@ -15,7 +16,7 @@ const page: RussianPage = {
 };
 
 export function generateMetadata({ params }: { params: { locale: string } }) {
-  return params.locale === "ru" ? { ...russianMetadata(path, page, true), robots: { index: false, follow: true } } : {};
+  return params.locale === "ru" ? { ...russianMetadata(path, page, true), robots: deploymentRobots({ index: false, follow: true }) } : {};
 }
 
 export default function PrivacyPage({ params }: { params: { locale: string } }) {

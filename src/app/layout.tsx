@@ -2,9 +2,11 @@ import type { Metadata, Viewport } from "next";
 import { headers } from "next/headers";
 import { htmlLangMap, isLocale, isRtlLocale } from "@/i18n/locales";
 import { GoogleAnalytics } from "@/components/GoogleAnalytics";
+import { deploymentRobots } from "@/lib/robots";
 import "./globals.css";
 
 export const metadata: Metadata = {
+  robots: deploymentRobots(),
   verification: {
     google: "epNaoeeL6g2fK5kvynreug20_6rc-dVjy9UGE4GxXe4",
   },

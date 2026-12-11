@@ -248,9 +248,15 @@ function BlogInternalLinks({ post, locale }: { post: BlogPost; locale: Locale })
       <aside className="mt-12 border-t border-white/10 pt-8">
         <h2 className="text-xl font-bold text-white">Полезные страницы</h2>
         <div className="mt-4 flex flex-wrap gap-4 text-sm font-semibold text-accent">
-          <Link href="/ru/blog">Все статьи о закупке SPC</Link>
+          <Link href="/ru/blog">Все статьи о закупках</Link>
+          {post.productCategory === "Стеновые панели" ? <>
+            <Link href="/ru/wall-panels">Стеновые панели</Link>
+            <Link href="/ru/wall-panel-supplier-china">Поставщик стеновых панелей из Китая</Link>
+          </> : <>
           <Link href="/ru/spc-flooring/specs">Характеристики SPC</Link>
+          <Link href="/ru/spc-flooring">Замковые покрытия SPC</Link>
           <Link href="/ru/spc-flooring-for-distributors">Каталог и условия оптовых поставок</Link>
+          </>}
         </div>
       </aside>
     );
@@ -261,8 +267,8 @@ function BlogInternalLinks({ post, locale }: { post: BlogPost; locale: Locale })
     ? post.internalLinks.map((href) => ({ href: href.replace(/^\/(en|zh|es)/, ""), label: href }))
     : [
         { href: "/spc-flooring", label: "SPC flooring specifications and OEM options" },
-        { href: "/about", label: "About Eshsire Group factory capability" },
-        { href: "/contact", label: "Contact Eshsire Group for samples and quotation" },
+        { href: "/about", label: "About ESHSIRE factory capability" },
+        { href: "/contact", label: "Contact ESHSIRE for samples and quotation" },
       ];
 
   return (
@@ -296,13 +302,13 @@ function BlogInternalLinks({ post, locale }: { post: BlogPost; locale: Locale })
   );
 }
 
-export function BlogPostContent({ post }: { post: BlogPost }) {
+export function BlogPostContent({ post, contentLocale }: { post: BlogPost; contentLocale: Locale }) {
   const { locale, dict } = useLocale();
   const contentsLabel = locale === "ru" ? "Содержание" : "Table of contents";
   const toc = post.blocks.filter((block): block is Extract<BlogBlock, { type: "h2" }> => block.type === "h2");
 
   return (
-    <article className="section-padding">
+    <article lang={contentLocale === locale ? undefined : contentLocale} dir={contentLocale === "en" ? "ltr" : undefined} className="section-padding">
       <div className="mx-auto max-w-3xl">
         <FadeIn>
           <p className="section-label">{dict.blog.label}</p>
@@ -310,7 +316,7 @@ export function BlogPostContent({ post }: { post: BlogPost }) {
             {post.title}
           </h1>
           <p className="mt-4 text-sm text-industrial-mist">
-            {post.date} | {post.author ?? "Eshsire Group"} | {post.readMinutes} {dict.blog.readTimeUnit}
+            {post.date} | {post.author ?? "ESHSIRE"} | {post.readMinutes} {dict.blog.readTimeUnit}
           </p>
           {post.productCategory && (
             <span className="mt-4 inline-flex rounded border border-accent/30 bg-accent/10 px-3 py-1 text-xs font-semibold uppercase tracking-wide text-accent">

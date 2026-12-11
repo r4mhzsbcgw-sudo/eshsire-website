@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 import type { Locale } from "@/i18n/locales";
-import { indexableLocales, ogLocaleMap, isIndexableLocale } from "@/i18n/locales";
+import { htmlLangMap, ogLocaleMap } from "@/i18n/locales";
+import { indexableRoutes } from "@/lib/indexable-routes";
 import { siteConfig } from "@/lib/config";
+import { deploymentRobots } from "@/lib/robots";
 
 /** Normalize route suffix: "" for home, "/spc-flooring" for subpages */
 export function normalizePath(path: string): string {
@@ -14,14 +16,16 @@ export function pageUrl(locale: Locale, path: string): string {
   return `${siteConfig.url}/${locale}${suffix}`;
 }
 
-export function buildAlternates(locale: Locale, path: string): Metadata["alternates"] {
+export function buildAlternates(locale: Locale, path: string, availableLocales: readonly Locale[]): Metadata["alternates"] {
   const suffix = normalizePath(path);
   return {
     canonical: `${siteConfig.url}/${locale}${suffix}`,
-    languages: Object.fromEntries([
-      ...indexableLocales.map((loc) => [loc, `${siteConfig.url}/${loc}${suffix}`]),
-      ["x-default", `${siteConfig.url}/en${suffix}`],
-    ]),
+    ...(availableLocales.length > 1 && availableLocales.includes(locale) && {
+      languages: Object.fromEntries([
+        ...availableLocales.map((loc) => [htmlLangMap[loc], pageUrl(loc, suffix)]),
+        ...(availableLocales.includes("en") ? [["x-default", pageUrl("en", suffix)]] : []),
+      ]),
+    }),
   };
 }
 
@@ -41,20 +45,20 @@ export const PAGE_OG_IMAGES: Record<string, string> = {
 };
 
 const TITLE_OVERRIDES: Record<string, string> = {
-  "": "Eshsire Group | SPC Flooring Manufacturer in China",
+  "": "ESHSIRE | Flooring and Wall Panels for Wholesale Buyers",
   "/spc-flooring": "SPC Flooring Manufacturer in China | Wholesale SPC Flooring Supplier",
-  "/wall-panels": "WPC & Bamboo-Wood Fiber Wall Panels Manufacturer in China | Eshsire Group",
-  "/accessories": "SPC Flooring Accessories | Eshsire Group",
+  "/wall-panels": "Interior WPC and Bamboo-Wood Fiber Wall Panels | ESHSIRE",
+  "/accessories": "SPC Flooring Accessories | ESHSIRE",
   "/spc-flooring/specs": "SPC Flooring Specs Guide | Thickness, Wear Layer, IXPE Padding",
 };
 
 const DESCRIPTION_OVERRIDES: Record<string, string> = {
   "":
-    "Eshsire Group manufactures SPC flooring and wall panels in China for distributors, importers, contractors, and OEM private label projects.",
+    "Explore flooring and wall panels from ESHSIRE, a China-based manufacturer. Compare product categories and request samples or a private-label quote for your market.",
   "/spc-flooring":
     "SPC flooring manufacturer in China for importers, distributors and project buyers. Compare 4mm, 5mm and 6mm waterproof SPC flooring with OEM packaging, quality inspection and export support.",
   "/wall-panels":
-    "Eshsire supplies WPC and bamboo-wood fiber integrated wall panels from China for distributors, contractors and interior projects, with PVC, fluted and ceiling panels plus matching accessories.",
+    "Compare interior wall panels, decorative finishes and matching trims for wholesale orders. Review ceiling panels separately and request samples for your project.",
   "/accessories":
     "Order SPC flooring accessories including skirting boards, profiles, underlayment, and matching trims for commercial and residential projects.",
   "/spc-flooring/specs":
@@ -71,12 +75,16 @@ export function buildPageMetadata({
   title,
   description,
   ogImage,
+  contentLocale = locale,
+  availableLocales = indexableRoutes.find((route) => route.path === normalizePath(path))?.locales ?? [],
 }: {
   locale: Locale;
   path: string;
   title: string;
   description: string;
   ogImage?: string;
+  contentLocale?: Locale;
+  availableLocales?: readonly Locale[];
 }): Metadata {
   const suffix = normalizePath(path);
   const url = pageUrl(locale, suffix);
@@ -93,13 +101,13 @@ export function buildPageMetadata({
   return {
     title: { absolute: pageTitle },
     description: pageDescription,
-    robots: isIndexableLocale(locale)
+    robots: deploymentRobots(availableLocales.includes(locale)
       ? { index: true, follow: true }
-      : { index: false, follow: true },
-    alternates: buildAlternates(locale, suffix),
+      : { index: false, follow: true }),
+    alternates: buildAlternates(locale, suffix, availableLocales),
     openGraph: {
       type: "website",
-      locale: ogLocaleMap[locale],
+      locale: ogLocaleMap[contentLocale],
       url,
       siteName: siteConfig.name,
       title: pageTitle,

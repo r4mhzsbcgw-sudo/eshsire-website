@@ -105,7 +105,7 @@ function queueEntryToBlogPost(entry: BlogQueueEntry): BlogPost {
     approvedForPublish: entry.approvedForPublish,
     isPlaceholder: false,
     language: "en",
-    author: "Jason | Eshsire Group",
+    author: "Jason | ESHSIRE",
     productCategory: entry.category,
     targetKeyword: entry.targetKeyword,
     internalLinks: entry.internalLinks.map((link) =>

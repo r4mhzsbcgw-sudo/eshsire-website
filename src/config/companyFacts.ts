@@ -19,7 +19,7 @@ export const companyFacts = {
     },
   },
   factoryArea: {
-    value: "6000㎡",
+    value: "",
     label: {
       en: "Production & Warehousing Facility",
       zh: "生产与仓储基地",
@@ -29,13 +29,13 @@ export const companyFacts = {
       ru: "Производство и склад",
     },
     headline: {
-      en: "6000㎡ Production & Warehousing Facility",
-      zh: "6000㎡ 生产与仓储基地",
-      es: "Instalación de producción y almacén de 6000㎡",
+      en: "Production & Warehousing Facility",
+      zh: "生产与仓储基地",
+      es: "Instalación de producción y almacén de ",
     },
   },
   exportMarkets: {
-    value: "30+",
+    value: "",
     label: {
       en: "Export Countries & Regions",
       zh: "出口国家和地区",
@@ -45,9 +45,9 @@ export const companyFacts = {
       ru: "Страны и регионы экспорта",
     },
     headline: {
-      en: "Exported to 30+ Countries and Regions",
-      zh: "出口 30+ 个国家和地区",
-      es: "Exportación a más de 30 países y regiones",
+      en: "International Export Support",
+      zh: "出口 个国家和地区",
+      es: "Soporte de exportación internacional",
     },
   },
   oemOdm: {
@@ -116,9 +116,9 @@ export const companyFacts = {
       es: "30 años de experiencia | OEM/ODM | Control de Calidad | Soporte de Exportación Global",
     },
     description: {
-      en: "Eshsire Group manufactures SPC flooring and interior wall panel solutions for distributors, importers and project buyers. We combine factory production, OEM customization, quality inspection, mixed-container planning and export delivery coordination in one workflow.",
-      zh: "Eshsire Group 专注 SPC 地板、室内墙板及配套建材制造，为经销商、进口商和工程客户提供 OEM 定制、质量检验、混装规划、生产进度可视化和出口交付支持。",
-      es: "Eshsire Group fabrica suelos SPC y paneles murales interiores para distribuidores, importadores y compradores de proyectos. Combinamos producción en fábrica, personalización OEM, inspección de calidad, planificación de contenedores mixtos y coordinación de exportación en un solo flujo.",
+      en: "ESHSIRE manufactures SPC flooring and interior wall panel solutions for distributors, importers and project buyers. We combine factory production, OEM customization, quality inspection, mixed-container planning and export delivery coordination in one workflow.",
+      zh: "ESHSIRE 专注 SPC 地板、室内墙板及配套建材制造，为经销商、进口商和工程客户提供 OEM 定制、质量检验、混装规划、生产进度可视化和出口交付支持。",
+      es: "ESHSIRE fabrica suelos SPC y paneles murales interiores para distribuidores, importadores y compradores de proyectos. Combinamos producción en fábrica, personalización OEM, inspección de calidad, planificación de contenedores mixtos y coordinación de exportación en un solo flujo.",
     },
   },
   factoryCoordination: {

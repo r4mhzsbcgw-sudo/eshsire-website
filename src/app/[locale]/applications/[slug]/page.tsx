@@ -3,7 +3,6 @@ import { notFound } from "next/navigation";
 import { ApplicationDetailContent } from "@/components/pages/ApplicationDetailContent";
 import {
   ApplicationBreadcrumbJsonLd,
-  ApplicationFaqJsonLd,
   WebPageJsonLd,
 } from "@/components/seo/StructuredData";
 import {
@@ -14,6 +13,8 @@ import {
 import { getDictionary } from "@/i18n/get-dictionary";
 import { isLocale, locales, type Locale } from "@/i18n/locales";
 import { buildPageMetadata } from "@/lib/seo";
+import { RussianEditorial, russianMetadata } from "@/components/pages/RussianEditorial";
+import { russianPages } from "@/content/russian-products";
 
 export function generateStaticParams() {
   return locales.flatMap((locale) =>
@@ -30,6 +31,8 @@ export async function generateMetadata({
   if (!isLocale(locale)) return {};
   const application = getProjectApplication(slug);
   if (!application) return {};
+  const path = `/applications/${application.slug}`;
+  if (locale === "ru" && russianPages[path]) return russianMetadata(path, russianPages[path]);
   const localized = localizeProjectApplication(application, locale);
   return buildPageMetadata({
     locale,
@@ -50,6 +53,8 @@ export default async function ApplicationPage({
   const locale = localeParam as Locale;
   const application = getProjectApplication(slug);
   if (!application) notFound();
+  const path = `/applications/${application.slug}`;
+  if (locale === "ru" && russianPages[path]) return <RussianEditorial path={path} page={russianPages[path]} />;
   const localized = localizeProjectApplication(application, locale);
   await getDictionary(locale);
 
@@ -62,7 +67,6 @@ export default async function ApplicationPage({
         description={localized.metaDescription}
       />
       <ApplicationBreadcrumbJsonLd locale={locale} application={application} />
-      <ApplicationFaqJsonLd locale={locale} application={application} />
       <ApplicationDetailContent application={application} />
     </>
   );

@@ -1,9 +1,13 @@
 import type { Metadata } from "next";
+import { ProductDetails } from "@/components/pages/ProductDetails";
+import { products } from "@/content/product-specifications";
+import Link from "next/link";
+import { RussianEditorial, russianMetadata } from "@/components/pages/RussianEditorial";
+import { russianPages } from "@/content/russian-products";
 import { SpcFlooringContent } from "@/components/pages/SpcFlooringContent";
 import {
   BreadcrumbJsonLd,
   CollectionPageJsonLd,
-  FaqJsonLd,
   ProductJsonLd,
 } from "@/components/seo/StructuredData";
 import { getDictionary } from "@/i18n/get-dictionary";
@@ -18,6 +22,7 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { locale } = params;
   if (!isLocale(locale)) return {};
+  if (locale === "ru") return russianMetadata("/spc-flooring", russianPages["/spc-flooring"]);
   const dict = await getDictionary(locale);
   return buildPageMetadata({
     locale,
@@ -35,12 +40,13 @@ export default async function SpcFlooringPage({
   const { locale: localeParam } = params;
   if (!isLocale(localeParam)) return null;
   const locale = localeParam as Locale;
+  const product = products.find(({ slug }) => slug === "spc-flooring")!;
+  if (locale === "ru") return <><RussianEditorial path="/spc-flooring" page={russianPages["/spc-flooring"]} /><ProductDetails product={product} locale="ru" /></>;
   const dict = await getDictionary(locale);
 
   return (
     <>
       <BreadcrumbJsonLd locale={locale} path="/spc-flooring" />
-      <FaqJsonLd locale={locale} path="/spc-flooring" />
       {locale === "en" ? (
         <CollectionPageJsonLd
           locale={locale}
@@ -66,6 +72,8 @@ export default async function SpcFlooringPage({
         />
       )}
       <SpcFlooringContent />
+      {locale === "en" && <ProductDetails product={product} locale="en" />}
+      {locale === "en" && <p className="section-padding text-center">Need a bonded floor instead? <Link href="/en/lvt-flooring" className="text-accent">Compare dryback and self-adhesive LVT</Link>.</p>}
     </>
   );
 }

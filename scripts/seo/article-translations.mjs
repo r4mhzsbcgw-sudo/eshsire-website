@@ -762,7 +762,7 @@ const ARTICLES = {
           "type": "img",
           "src": "/images/home/factory/01-production.jpg",
           "alt": "خط إنتاج أرضيات SPC في مصنع الصين",
-          "caption": "خط إنتاج أرضيات SPC آلي في مصنع Eshsire، بكين"
+          "caption": "خط إنتاج أرضيات SPC آلي في مصنع Eshsire، شاندونغ"
         },
         {
           "type": "h2",
@@ -838,7 +838,7 @@ const ARTICLES = {
           "type": "img",
           "src": "/images/home/factory/01-production.jpg",
           "alt": "SPC-Bodenbelag Fabrikproduktionslinie China",
-          "caption": "Automatisierte SPC-Produktionslinie in der Eshsire-Fabrik, Peking"
+          "caption": "Automatisierte SPC-Produktionslinie in der Eshsire-Fabrik, Shandong"
         },
         {
           "type": "h2",
@@ -914,7 +914,7 @@ const ARTICLES = {
           "type": "img",
           "src": "/images/home/factory/01-production.jpg",
           "alt": "Ligne de production sol SPC usine Chine",
-          "caption": "Ligne de production SPC automatisée à l'usine Eshsire, Pékin"
+          "caption": "Ligne de production SPC automatisée à l'usine Eshsire, Shandong"
         },
         {
           "type": "h2",
@@ -990,7 +990,7 @@ const ARTICLES = {
           "type": "img",
           "src": "/images/home/factory/01-production.jpg",
           "alt": "קו ייצור ריצוף SPC במפעל בסין",
-          "caption": "קו ייצור SPC אוטומטי במפעל Eshsire, בייג'ינג"
+          "caption": "קו ייצור SPC אוטומטי במפעל Eshsire, שאנדונג"
         },
         {
           "type": "h2",
@@ -1066,7 +1066,7 @@ const ARTICLES = {
           "type": "img",
           "src": "/images/home/factory/01-production.jpg",
           "alt": "Lini produksi lantai SPC pabrik China",
-          "caption": "Lini produksi SPC otomatis di pabrik Eshsire, Beijing"
+          "caption": "Lini produksi SPC otomatis di pabrik Eshsire, Shandong"
         },
         {
           "type": "h2",
@@ -1142,7 +1142,7 @@ const ARTICLES = {
           "type": "img",
           "src": "/images/home/factory/01-production.jpg",
           "alt": "Linea produzione pavimento SPC fabbrica Cina",
-          "caption": "Linea produzione SPC automatizzata presso Eshsire, Pechino"
+          "caption": "Linea produzione SPC automatizzata presso Eshsire, Shandong"
         },
         {
           "type": "h2",
@@ -1218,7 +1218,7 @@ const ARTICLES = {
           "type": "img",
           "src": "/images/home/factory/01-production.jpg",
           "alt": "中国SPCフローリング工場生産ライン",
-          "caption": "Eshsire北京工場のSPC自動生産ライン"
+          "caption": "Eshsire山東工場のSPC自動生産ライン"
         },
         {
           "type": "h2",
@@ -1294,7 +1294,7 @@ const ARTICLES = {
           "type": "img",
           "src": "/images/home/factory/01-production.jpg",
           "alt": "중국 SPC 바닥재 공장 생산 라인",
-          "caption": "Eshsire 베이징 공장 SPC 자동 생산 라인"
+          "caption": "Eshsire 산둥 공장 SPC 자동 생산 라인"
         },
         {
           "type": "h2",
@@ -1370,7 +1370,7 @@ const ARTICLES = {
           "type": "img",
           "src": "/images/home/factory/01-production.jpg",
           "alt": "Linha de produção piso SPC fábrica China",
-          "caption": "Linha de produção SPC automatizada na fábrica Eshsire, Pequim"
+          "caption": "Linha de produção SPC automatizada na fábrica Eshsire, Shandong"
         },
         {
           "type": "h2",
@@ -1446,7 +1446,7 @@ const ARTICLES = {
           "type": "img",
           "src": "/images/home/factory/01-production.jpg",
           "alt": "Производственная линия SPC-напольного покрытия завод Китай",
-          "caption": "Автоматизированная линия производства SPC на заводе Eshsire, Пекин"
+          "caption": "Автоматизированная линия производства SPC на заводе Eshsire, Шаньдун"
         },
         {
           "type": "h2",
@@ -1522,7 +1522,7 @@ const ARTICLES = {
           "type": "img",
           "src": "/images/home/factory/01-production.jpg",
           "alt": "สายการผลิตพื้น SPC โรงงานจีน",
-          "caption": "สายการผลิต SPC อัตโนมัติที่โรงงาน Eshsire ปักกิ่ง"
+          "caption": "สายการผลิต SPC อัตโนมัติที่โรงงาน Eshsire ซานตง"
         },
         {
           "type": "h2",
@@ -1598,7 +1598,7 @@ const ARTICLES = {
           "type": "img",
           "src": "/images/home/factory/01-production.jpg",
           "alt": "SPC zemin kaplaması fabrika üretim hattı Çin",
-          "caption": "Eshsire fabrikası Pekin'de otomatik SPC üretim hattı"
+          "caption": "Eshsire fabrikası Shandong’da otomatik SPC üretim hattı"
         },
         {
           "type": "h2",
@@ -1674,7 +1674,7 @@ const ARTICLES = {
           "type": "img",
           "src": "/images/home/factory/01-production.jpg",
           "alt": "Dây chuyền sản xuất sàn SPC nhà máy Trung Quốc",
-          "caption": "Dây chuyền sản xuất SPC tự động tại nhà máy Eshsire, Bắc Kinh"
+          "caption": "Dây chuyền sản xuất SPC tự động tại nhà máy Eshsire, Sơn Đông"
         },
         {
           "type": "h2",
@@ -1807,7 +1807,7 @@ const ARTICLES = {
             "تأكيد عنوان المصنع وصور خط الإنتاج",
             "طلب بيانات اختبار طبقة التآكل والسماكة",
             "الاتفاق على علامة الكرتون وملصق OEM قبل الإنتاج",
-            "تخطيط 15–25 يوم إنتاج + هامش الشحن",
+            "تخطيط 20–30 يوم إنتاج + هامش الشحن",
             "تثبيت جدول تحميل الحاوية قبل موسم الذروة"
           ]
         },
@@ -1904,7 +1904,7 @@ const ARTICLES = {
             "Fabrikadresse und Produktionslinienfotos bestätigen",
             "Nutzschicht- und Stärketestdaten anfordern",
             "Kartonmarkierung und OEM-Etikett vor Produktion vereinbaren",
-            "15–25 Tage Produktion + Versandpuffer einplanen",
+            "20–30 Tage Produktion + Versandpuffer einplanen",
             "Containerverladungsplan vor Hochsaison festlegen"
           ]
         },
@@ -2001,7 +2001,7 @@ const ARTICLES = {
             "Confirmer adresse usine et photos ligne de production",
             "Demander données test couche d'usure et épaisseur",
             "Convenir marquage carton et étiquette OEM avant production",
-            "Prévoir 15–25 jours production + marge expédition",
+            "Prévoir 20–30 jours production + marge expédition",
             "Verrouiller planning chargement conteneur avant haute saison"
           ]
         },
@@ -2098,7 +2098,7 @@ const ARTICLES = {
             "אשרו כתובת מפעל ותמונות קו ייצור",
             "בקשו נתוני בדיקת שכבת שחיקה ועובי",
             "הסכימו סימון קרטון ותווית OEM לפני ייצור",
-            "תכננו 15–25 יום ייצור + מרווח משלוח",
+            "תכננו 20–30 יום ייצור + מרווח משלוח",
             "נעלו לוח זמנים טעינת מכולה לפני עונת שיא"
           ]
         },
@@ -2195,7 +2195,7 @@ const ARTICLES = {
             "Konfirmasi alamat pabrik dan foto lini produksi",
             "Minta data uji lapisan aus dan ketebalan",
             "Sepakati penandaan karton dan label OEM sebelum produksi",
-            "Rencanakan 15–25 hari produksi + buffer pengiriman",
+            "Rencanakan 20–30 hari produksi + buffer pengiriman",
             "Kunci jadwal pemuatan kontainer sebelum musim puncak"
           ]
         },
@@ -2292,7 +2292,7 @@ const ARTICLES = {
             "Confermare indirizzo fabbrica e foto linea produzione",
             "Richiedere dati test strato usura e spessore",
             "Concordare marcatura cartone ed etichetta OEM prima produzione",
-            "Pianificare 15–25 giorni produzione + buffer spedizione",
+            "Pianificare 20–30 giorni produzione + buffer spedizione",
             "Bloccare programma carico container prima alta stagione"
           ]
         },
@@ -2389,7 +2389,7 @@ const ARTICLES = {
             "工場住所と生産ライン写真を確認",
             "耐摩耗層・厚み試験データを請求",
             "生産前にカートン表示とOEMラベルを合意",
-            "15–25日生産＋出荷バッファを計画",
+            "20–30日生産＋出荷バッファを計画",
             "繁忙期前にコンテナ積載スケジュールを確定"
           ]
         },
@@ -2486,7 +2486,7 @@ const ARTICLES = {
             "공장 주소 및 생산 라인 사진 확인",
             "마모층 및 두께 시험 데이터 요청",
             "생산 전 카톤 마킹 및 OEM 라벨 합의",
-            "15–25일 생산 + 운송 버퍼 계획",
+            "20–30일 생산 + 운송 버퍼 계획",
             "성수기 전 컨테이너 적재 일정 확정"
           ]
         },
@@ -2583,7 +2583,7 @@ const ARTICLES = {
             "Confirmar endereço da fábrica e fotos da linha de produção",
             "Solicitar dados de teste de camada de desgaste e espessura",
             "Acordar marcação de cartão e etiqueta OEM antes da produção",
-            "Planejar 15–25 dias produção + margem de envio",
+            "Planejar 20–30 dias produção + margem de envio",
             "Fixar cronograma de carregamento de contêiner antes da alta temporada"
           ]
         },
@@ -2680,7 +2680,7 @@ const ARTICLES = {
             "Подтвердить адрес завода и фото производственной линии",
             "Запросить данные тестов защитного слоя и толщины",
             "Согласовать маркировку короба и OEM-этикетку до производства",
-            "Заложить 15–25 дней производства + буфер на доставку",
+            "Заложить 20–30 дней производства + буфер на доставку",
             "Зафиксировать график загрузки контейнера до пикового сезона"
           ]
         },
@@ -2777,7 +2777,7 @@ const ARTICLES = {
             "ยืนยันที่อยู่โรงงานและภาพสายการผลิต",
             "ขอข้อมูลทดสอบชั้นสึกหรอและความหนา",
             "ตกลงเครื่องหมายกล่องและฉลาก OEM ก่อนผลิต",
-            "วางแผน 15–25 วันผลิต + สำรองการขนส่ง",
+            "วางแผน 20–30 วันผลิต + สำรองการขนส่ง",
             "ล็อกตารางบรรทุกตู้ก่อนช่วงไฮซีซัน"
           ]
         },
@@ -2874,7 +2874,7 @@ const ARTICLES = {
             "Fabrika adresi ve üretim hattı fotoğraflarını onaylayın",
             "Aşınma tabakası ve kalınlık test verilerini isteyin",
             "Üretim öncesi karton işaretleme ve OEM etiketini kararlaştırın",
-            "15–25 gün üretim + sevkiyat tamponu planlayın",
+            "20–30 gün üretim + sevkiyat tamponu planlayın",
             "Yoğun sezon öncesi konteyner yükleme programını kilitleyin"
           ]
         },
@@ -2971,7 +2971,7 @@ const ARTICLES = {
             "Xác nhận địa chỉ nhà máy và ảnh dây chuyền sản xuất",
             "Yêu cầu dữ liệu thử lớp chống mài và độ dày",
             "Thống nhất ký hiệu thùng và nhãn OEM trước sản xuất",
-            "Lên kế hoạch 15–25 ngày sản xuất + đệm vận chuyển",
+            "Lên kế hoạch 20–30 ngày sản xuất + đệm vận chuyển",
             "Khóa lịch xếp container trước mùa cao điểm"
           ]
         },
@@ -2992,7 +2992,7 @@ const ARTICLES = {
       "blocks": [
         {
           "type": "p",
-          "text": "الموزّعون الذين يقيّمون مورّد أرضيات SPC في الصين يسألون غالباً عن موثوقية الشحن، وليس السعر فقط. انضباط تحميل الحاويات يؤثر على معدلات التلف ووثائق الجمارك وما إذا كان مستودعكم يستلم مزيج SKU الصحيح. يشرح هذا المقال عملية التحميل للتصدير لطلبات أرضيات 40HQ من مصنع بكين إلى الموانئ العالمية."
+          "text": "الموزّعون الذين يقيّمون مورّد أرضيات SPC في الصين يسألون غالباً عن موثوقية الشحن، وليس السعر فقط. انضباط تحميل الحاويات يؤثر على معدلات التلف ووثائق الجمارك وما إذا كان مستودعكم يستلم مزيج SKU الصحيح. يشرح هذا المقال عملية التحميل للتصدير لطلبات أرضيات 40HQ من مصنع شاندونغ إلى الموانئ العالمية."
         },
         {
           "type": "h2",
@@ -3102,7 +3102,7 @@ const ARTICLES = {
       "blocks": [
         {
           "type": "p",
-          "text": "Händler, die einen SPC-Bodenbelag-Lieferanten in China bewerten, fragen oft nach Versandzuverlässigkeit, nicht nur nach Stückpreis. Containerverladungsdisziplin beeinflusst Beschädigungsraten, Zolldokumentation und ob Ihr Lager die richtige SKU-Mischung erhält. Dieser Artikel erklärt unseren Exportverladungsprozess für 40HQ-Bodenbelagaufträge von der Peking-Fabrik zu globalen Häfen."
+          "text": "Händler, die einen SPC-Bodenbelag-Lieferanten in China bewerten, fragen oft nach Versandzuverlässigkeit, nicht nur nach Stückpreis. Containerverladungsdisziplin beeinflusst Beschädigungsraten, Zolldokumentation und ob Ihr Lager die richtige SKU-Mischung erhält. Dieser Artikel erklärt unseren Exportverladungsprozess für 40HQ-Bodenbelagaufträge von der Shandong-Fabrik zu globalen Häfen."
         },
         {
           "type": "h2",
@@ -3212,7 +3212,7 @@ const ARTICLES = {
       "blocks": [
         {
           "type": "p",
-          "text": "Les distributeurs évaluant un fournisseur de sol SPC en Chine s'interrogent souvent sur la fiabilité d'expédition, pas seulement le prix unitaire. La discipline de chargement conteneur affecte les taux de dommages, la documentation douanière et si votre entrepôt reçoit le bon mix SKU. Cet article explique notre processus de chargement export pour commandes sol 40HQ de l'usine de Pékin vers les ports mondiaux."
+          "text": "Les distributeurs évaluant un fournisseur de sol SPC en Chine s'interrogent souvent sur la fiabilité d'expédition, pas seulement le prix unitaire. La discipline de chargement conteneur affecte les taux de dommages, la documentation douanière et si votre entrepôt reçoit le bon mix SKU. Cet article explique notre processus de chargement export pour commandes sol 40HQ de l'usine de Shandong vers les ports mondiaux."
         },
         {
           "type": "h2",
@@ -3322,7 +3322,7 @@ const ARTICLES = {
       "blocks": [
         {
           "type": "p",
-          "text": "מפיצים המעריכים ספק ריצוף SPC בסין שואלים לעתים קרובות על אמינות משלוח, לא רק מחיר יחידה. משמעת טעינת מכולה משפיעה על שיעורי נזק, מסמכי מכס והאם המחסן שלכם מקבל את תמהיל ה-SKU הנכון. מאמר זה מסביר את תהליך טעינת הייצוא שלנו להזמנות ריצוף 40HQ ממפעל בייג'ינג לנמלים עולמיים."
+          "text": "מפיצים המעריכים ספק ריצוף SPC בסין שואלים לעתים קרובות על אמינות משלוח, לא רק מחיר יחידה. משמעת טעינת מכולה משפיעה על שיעורי נזק, מסמכי מכס והאם המחסן שלכם מקבל את תמהיל ה-SKU הנכון. מאמר זה מסביר את תהליך טעינת הייצוא שלנו להזמנות ריצוף 40HQ ממפעל שאנדונג לנמלים עולמיים."
         },
         {
           "type": "h2",
@@ -3432,7 +3432,7 @@ const ARTICLES = {
       "blocks": [
         {
           "type": "p",
-          "text": "Distributor yang mengevaluasi pemasok lantai SPC di China sering menanyakan keandalan pengiriman, bukan hanya harga unit. Disiplin pemuatan kontainer memengaruhi tingkat kerusakan, dokumen bea cukai dan apakah gudang Anda menerima campuran SKU yang benar. Artikel ini menjelaskan proses pemuatan ekspor kami untuk pesanan lantai 40HQ dari pabrik Beijing ke pelabuhan global."
+          "text": "Distributor yang mengevaluasi pemasok lantai SPC di China sering menanyakan keandalan pengiriman, bukan hanya harga unit. Disiplin pemuatan kontainer memengaruhi tingkat kerusakan, dokumen bea cukai dan apakah gudang Anda menerima campuran SKU yang benar. Artikel ini menjelaskan proses pemuatan ekspor kami untuk pesanan lantai 40HQ dari pabrik Shandong ke pelabuhan global."
         },
         {
           "type": "h2",
@@ -3542,7 +3542,7 @@ const ARTICLES = {
       "blocks": [
         {
           "type": "p",
-          "text": "I distributori che valutano un fornitore di pavimento SPC in Cina chiedono spesso affidabilità di spedizione, non solo prezzo unitario. La disciplina di carico container influisce su tassi di danno, documentazione doganale e se il vostro magazzino riceve il mix SKU corretto. Questo articolo spiega il nostro processo di carico export per ordini pavimento 40HQ dalla fabbrica di Pechino ai porti globali."
+          "text": "I distributori che valutano un fornitore di pavimento SPC in Cina chiedono spesso affidabilità di spedizione, non solo prezzo unitario. La disciplina di carico container influisce su tassi di danno, documentazione doganale e se il vostro magazzino riceve il mix SKU corretto. Questo articolo spiega il nostro processo di carico export per ordini pavimento 40HQ dalla fabbrica di Shandong ai porti globali."
         },
         {
           "type": "h2",
@@ -3652,7 +3652,7 @@ const ARTICLES = {
       "blocks": [
         {
           "type": "p",
-          "text": "中国SPCフローリングサプライヤーを評価するディストリビューターは、単価だけでなく出荷信頼性を問うことが多いです。コンテナ積載規律は破損率、通関書類、倉庫が正しいSKUミックスを受け取れるかに影響します。本記事は北京工場から世界の港へ向ける40HQ床材輸出積載プロセスを説明します。"
+          "text": "中国SPCフローリングサプライヤーを評価するディストリビューターは、単価だけでなく出荷信頼性を問うことが多いです。コンテナ積載規律は破損率、通関書類、倉庫が正しいSKUミックスを受け取れるかに影響します。本記事は山東工場から世界の港へ向ける40HQ床材輸出積載プロセスを説明します。"
         },
         {
           "type": "h2",
@@ -3762,7 +3762,7 @@ const ARTICLES = {
       "blocks": [
         {
           "type": "p",
-          "text": "중국 SPC 바닥재 공급업체를 평가하는 유통업체는 단가뿐 아니라 출하 신뢰성을 자주 묻습니다. 컨테이너 적재 규율은 손상률, 통관 서류, 창고가 올바른 SKU 조합을 받는지에 영향을 줍니다. 본 문서는 베이징 공장에서 글로벌 항구로 가는 40HQ 바닥재 수출 적재 프로세스를 설명합니다."
+          "text": "중국 SPC 바닥재 공급업체를 평가하는 유통업체는 단가뿐 아니라 출하 신뢰성을 자주 묻습니다. 컨테이너 적재 규율은 손상률, 통관 서류, 창고가 올바른 SKU 조합을 받는지에 영향을 줍니다. 본 문서는 산둥 공장에서 글로벌 항구로 가는 40HQ 바닥재 수출 적재 프로세스를 설명합니다."
         },
         {
           "type": "h2",
@@ -3872,7 +3872,7 @@ const ARTICLES = {
       "blocks": [
         {
           "type": "p",
-          "text": "Distribuidores avaliando um fornecedor de piso SPC na China frequentemente perguntam sobre confiabilidade de envio, não apenas preço unitário. A disciplina de carregamento de contêiner afeta taxas de dano, documentação alfandegária e se seu armazém recebe a mistura SKU correta. Este artigo explica nosso processo de carregamento export para pedidos piso 40HQ da fábrica em Pequim para portos globais."
+          "text": "Distribuidores avaliando um fornecedor de piso SPC na China frequentemente perguntam sobre confiabilidade de envio, não apenas preço unitário. A disciplina de carregamento de contêiner afeta taxas de dano, documentação alfandegária e se seu armazém recebe a mistura SKU correta. Este artigo explica nosso processo de carregamento export para pedidos piso 40HQ da fábrica em Shandong para portos globais."
         },
         {
           "type": "h2",
@@ -3982,7 +3982,7 @@ const ARTICLES = {
       "blocks": [
         {
           "type": "p",
-          "text": "Дистрибьюторы, оценивающие поставщика SPC в Китае, часто спрашивают о надёжности отгрузки, а не только о цене за единицу. Дисциплина загрузки контейнера влияет на уровень повреждений, таможенные документы и получит ли ваш склад правильный микс SKU. Эта статья объясняет наш экспортный процесс загрузки для заказов напольного покрытия 40HQ с завода в Пекине в мировые порты."
+          "text": "Дистрибьюторы, оценивающие поставщика SPC в Китае, часто спрашивают о надёжности отгрузки, а не только о цене за единицу. Дисциплина загрузки контейнера влияет на уровень повреждений, таможенные документы и получит ли ваш склад правильный микс SKU. Эта статья объясняет наш экспортный процесс загрузки для заказов напольного покрытия 40HQ с завода в провинции Шаньдун в мировые порты."
         },
         {
           "type": "h2",
@@ -4092,7 +4092,7 @@ const ARTICLES = {
       "blocks": [
         {
           "type": "p",
-          "text": "ตัวแทนจำหน่ายที่ประเมินซัพพลายเออร์พื้น SPC ในจีนมักถามเรื่องความน่าเชื่อถือของการจัดส่ง ไม่ใช่แค่ราคาต่อหน่วย วินัยการบรรทุกตู้ส่งผลต่ออัตราความเสียหาย เอกสารศุลกากร และว่าคลังของคุณได้รับ SKU ที่ถูกต้องหรือไม่ บทความนี้อธิบายกระบวนการบรรทุกส่งออกสำหรับคำสั่งซื้อพื้น 40HQ จากโรงงานปักกิ่งไปยังท่าเรือทั่วโลก"
+          "text": "ตัวแทนจำหน่ายที่ประเมินซัพพลายเออร์พื้น SPC ในจีนมักถามเรื่องความน่าเชื่อถือของการจัดส่ง ไม่ใช่แค่ราคาต่อหน่วย วินัยการบรรทุกตู้ส่งผลต่ออัตราความเสียหาย เอกสารศุลกากร และว่าคลังของคุณได้รับ SKU ที่ถูกต้องหรือไม่ บทความนี้อธิบายกระบวนการบรรทุกส่งออกสำหรับคำสั่งซื้อพื้น 40HQ จากโรงงานซานตงไปยังท่าเรือทั่วโลก"
         },
         {
           "type": "h2",
@@ -4202,7 +4202,7 @@ const ARTICLES = {
       "blocks": [
         {
           "type": "p",
-          "text": "Çin'de bir SPC zemin kaplaması tedarikçisini değerlendiren distribütörler genellikle yalnızca birim fiyatı değil, sevkiyat güvenilirliğini sorar. Konteyner yükleme disiplini hasar oranlarını, gümrük belgelerini ve deponuzun doğru SKU karışımını alıp almadığını etkiler. Bu makale, Pekin fabrikasından küresel limanlara 40HQ zemin siparişleri için ihracat yükleme sürecimizi açıklar."
+          "text": "Çin'de bir SPC zemin kaplaması tedarikçisini değerlendiren distribütörler genellikle yalnızca birim fiyatı değil, sevkiyat güvenilirliğini sorar. Konteyner yükleme disiplini hasar oranlarını, gümrük belgelerini ve deponuzun doğru SKU karışımını alıp almadığını etkiler. Bu makale, Shandong fabrikasından küresel limanlara 40HQ zemin siparişleri için ihracat yükleme sürecimizi açıklar."
         },
         {
           "type": "h2",
@@ -4312,7 +4312,7 @@ const ARTICLES = {
       "blocks": [
         {
           "type": "p",
-          "text": "Nhà phân phối đánh giá nhà cung cấp sàn SPC tại Trung Quốc thường hỏi về độ tin cậy giao hàng, không chỉ đơn giá. Kỷ luật xếp container ảnh hưởng tỷ lệ hư hỏng, chứng từ hải quan và liệu kho của bạn có nhận đúng mix SKU. Bài viết này giải thích quy trình xếp hàng xuất khẩu cho đơn sàn 40HQ từ nhà máy Bắc Kinh đến cảng toàn cầu."
+          "text": "Nhà phân phối đánh giá nhà cung cấp sàn SPC tại Trung Quốc thường hỏi về độ tin cậy giao hàng, không chỉ đơn giá. Kỷ luật xếp container ảnh hưởng tỷ lệ hư hỏng, chứng từ hải quan và liệu kho của bạn có nhận đúng mix SKU. Bài viết này giải thích quy trình xếp hàng xuất khẩu cho đơn sàn 40HQ từ nhà máy Sơn Đông đến cảng toàn cầu."
         },
         {
           "type": "h2",

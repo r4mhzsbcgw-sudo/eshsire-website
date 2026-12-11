@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { deploymentRobots } from "@/lib/robots";
 import { notFound, permanentRedirect } from "next/navigation";
 import { ProjectDetailContent } from "@/components/pages/ProjectDetailContent";
 import { BreadcrumbJsonLd, ProjectJsonLd } from "@/components/seo/StructuredData";
@@ -7,6 +8,8 @@ import { LEGACY_PROJECT_SLUG_REDIRECTS, resolveCaseSlug } from "@/content/projec
 import { getDictionary, getDictionarySync } from "@/i18n/get-dictionary";
 import { isLocale, locales, type Locale } from "@/i18n/locales";
 import { buildPageMetadata } from "@/lib/seo";
+import { RussianEditorial, russianMetadata } from "@/components/pages/RussianEditorial";
+import { russianProcessPages } from "@/content/russian-products";
 
 const CASE_OG_IMAGE = "/images/home/factory/02-quality.jpg";
 
@@ -25,6 +28,10 @@ export async function generateMetadata({
   if (!isLocale(locale)) return {};
   const resolved = resolveCaseSlug(slug);
   if (!resolved) return {};
+  if (locale === "ru" && russianProcessPages[resolved]) return {
+    ...russianMetadata(`/cases/${resolved}`, russianProcessPages[resolved]),
+    robots: deploymentRobots({ index: false, follow: true }),
+  };
   const project = getProject(resolved, locale as Locale);
   if (!project) return {};
   const dict = getDictionarySync(locale as Locale);
@@ -32,11 +39,11 @@ export async function generateMetadata({
     ...buildPageMetadata({
       locale,
       path: `/cases/${resolved}`,
-      title: `${project.title} — ${dict.home.projects.detailPageLabel} | Eshsire Group`,
+      title: `${project.title} — ${dict.home.projects.detailPageLabel} | ESHSIRE`,
       description: project.metaDescription,
       ogImage: CASE_OG_IMAGE,
     }),
-    robots: { index: false, follow: true },
+    robots: deploymentRobots({ index: false, follow: true }),
   };
 }
 
@@ -51,6 +58,7 @@ export default async function CasePage({
   const resolved = resolveCaseSlug(slug);
   if (!resolved) notFound();
   if (resolved !== slug) permanentRedirect(`/${locale}/cases/${resolved}`);
+  if (locale === "ru" && russianProcessPages[resolved]) return <RussianEditorial path={`/cases/${resolved}`} page={russianProcessPages[resolved]} />;
   const project = getProject(resolved, locale);
   if (!project) notFound();
   await getDictionary(locale);

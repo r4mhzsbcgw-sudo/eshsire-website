@@ -30,20 +30,37 @@ export function Header() {
     contact: dict.nav.contact,
   };
 
+  if (locale === "ru") {
+    const links = [
+      ["/ru/spc-flooring", "SPC"], ["/ru/lvt-flooring", "LVT"],
+      ["/ru/wall-panels", "Панели"], ["/ru/factory", "Завод"],
+      ["/ru/blog", "Блог"], ["/ru/contact#quote-form", "Запросить цену"],
+    ];
+    return <header className="fixed inset-x-0 top-0 z-50 border-b border-white/10 bg-industrial-dark/95 backdrop-blur">
+      <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-2 sm:px-8">
+        <Link href="/ru" className="shrink-0 text-xl font-bold tracking-wide text-white">ESHSIRE</Link>
+        <nav aria-label="Разделы сайта" className="hidden flex-wrap items-center gap-3 md:flex">
+          {links.map(([href, label]) => <Link key={href} href={href} aria-current={pathname === href ? "page" : undefined} className="px-1 py-2 text-sm hover:text-accent">{label}</Link>)}
+        </nav>
+        <LanguageSwitcher />
+      </div>
+      <nav aria-label="Разделы сайта" className="flex flex-wrap items-center justify-center gap-x-3 px-2 pb-2 md:hidden">
+        {links.map(([href, label]) => <Link key={href} href={href} aria-current={pathname === href ? "page" : undefined} className="py-1 text-xs hover:text-accent">{label}</Link>)}
+      </nav>
+    </header>;
+  }
+
   return (
     <header
       className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${
         scrolled
           ? "border-b border-white/10 bg-industrial-dark/90 shadow-industrial backdrop-blur-xl"
-          : "bg-transparent"
+          : "border-b border-white/10 bg-industrial-dark"
       }`}
     >
       <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-6 py-4 md:px-12 lg:px-16">
         <Link href={localizedPath(locale, "/")} className="group shrink-0">
           <span className="text-xl font-bold tracking-wide text-white">ESHSIRE</span>
-          <span className="mt-0.5 block text-[10px] font-medium uppercase tracking-[0.25em] text-industrial-light group-hover:text-accent">
-            Group
-          </span>
         </Link>
 
         <nav className="flex min-w-0 flex-1 items-center justify-end gap-1 overflow-x-auto [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
@@ -62,6 +79,7 @@ export function Header() {
               </Link>
             );
           })}
+          {locale === "en" && <Link href="/en/lvt-flooring" className="shrink-0 px-2.5 py-2 text-sm hover:text-accent" aria-current={pathname === "/en/lvt-flooring" ? "page" : undefined}>LVT Flooring</Link>}
           <LanguageSwitcher />
           <Link
             href={localizedPath(locale, "/contact")}

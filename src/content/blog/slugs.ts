@@ -1,4 +1,4 @@
-/** AUTO-GENERATED 鈥?Eshsire Group V2 calendar + manual posts */
+/** AUTO-GENERATED 鈥?ESHSIRE V2 calendar + manual posts */
 export const blogSlugs = [
   "spc-flooring-thickness-guide-for-distributors",
   "4mm-vs-5mm-vs-6mm-spc-flooring",

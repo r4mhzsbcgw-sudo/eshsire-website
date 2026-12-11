@@ -2,14 +2,11 @@ import { siteConfig, getAddress } from "@/lib/config";
 import type { Locale } from "@/i18n/locales";
 import { htmlLangMap } from "@/i18n/locales";
 import { getDictionary } from "@/i18n/get-dictionary";
-import { headers } from "next/headers";
-import { isRussianDailySlug } from "@/content/blog/russian-daily";
 
 export async function JsonLd({ locale }: { locale: Locale }) {
   const dict = await getDictionary(locale);
   const orgId = `${siteConfig.url}/#organization`;
-  const slug = locale === "ru" ? headers().get("x-pathname")?.match(/^\/ru\/blog\/([^/]+)\/?$/)?.[1] : undefined;
-  const brandOnly = slug !== undefined && isRussianDailySlug(slug);
+  const brandOnly = locale === "ru";
   const name = brandOnly ? "ESHSIRE" : siteConfig.name;
   const description = brandOnly
     ? "ESHSIRE — производитель из Китая. Поставки SPC-покрытий и стеновых панелей для оптовых покупателей."
@@ -23,11 +20,24 @@ export async function JsonLd({ locale }: { locale: Locale }) {
       url: siteConfig.url,
       email: siteConfig.email,
       telephone: siteConfig.phone,
-      address: {
-        "@type": "PostalAddress",
-        ...(!brandOnly && { streetAddress: getAddress(locale), addressLocality: "Beijing" }),
-        addressCountry: "CN",
-      },
+      address: { "@type": "PostalAddress", addressCountry: "CN" },
+      ...(!brandOnly && {
+        location: {
+          "@type": "Place",
+          name: dict.nav.factory,
+          address: { "@type": "PostalAddress", addressRegion: "Shandong", addressCountry: "CN" },
+        },
+        department: {
+          "@type": "Organization",
+          name: dict.common.address,
+          address: {
+            "@type": "PostalAddress",
+            streetAddress: getAddress(locale),
+            addressLocality: "Beijing",
+            addressCountry: "CN",
+          },
+        },
+      }),
       contactPoint: {
         "@type": "ContactPoint",
         name: siteConfig.contactPerson,

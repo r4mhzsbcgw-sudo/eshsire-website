@@ -7,6 +7,7 @@ import {
 } from "@/i18n/locales";
 import { shouldRedirectToPublishedEnglishQueuePost } from "@/content/blog/queue-redirects";
 import { RUSSIAN_REVIEW_HEADER, RUSSIAN_REVIEW_PARAM } from "@/content/blog/russian-daily-schedule.mjs";
+import { previewRobotsTag } from "@/lib/robots";
 
 const MIXED_CONTAINER_REDIRECT_LOCALES = new Set([
   "zh",
@@ -66,11 +67,27 @@ function withSeoHeaders(
     });
   nextResponse.headers.set("x-locale", locale);
   nextResponse.headers.set("x-pathname", pathname);
+  if (locale === "ru") nextResponse.headers.set("Referrer-Policy", "no-referrer");
+  if (process.env.VERCEL_ENV === "preview") {
+    nextResponse.headers.set("X-Robots-Tag", previewRobotsTag);
+  }
   return nextResponse;
 }
 
 export function middleware(request: NextRequest) {
   const { pathname } = request.nextUrl;
+
+  if (process.env.VERCEL_ENV === "preview" && pathname === "/robots.txt") {
+    return withSeoHeaders(request, new NextResponse("User-agent: *\nDisallow: /\n", {
+      headers: { "Content-Type": "text/plain; charset=utf-8", "Cache-Control": "no-store" },
+    }));
+  }
+
+  if (process.env.VERCEL_ENV === "preview" && pathname === "/yandex_c5327cb1c1ee64c2.html") {
+    return withSeoHeaders(request, new NextResponse("Not Found", {
+      status: 404, headers: { "Content-Type": "text/plain; charset=utf-8" },
+    }));
+  }
 
   if (pathname === "/sitemap.xml" || pathname === "/ru/blog" || pathname.startsWith("/ru/blog/")) {
     const requestHeaders = new Headers(request.headers);
@@ -78,9 +95,7 @@ export function middleware(request: NextRequest) {
     if (process.env.VERCEL_ENV === "preview") {
       const reviewTime = request.nextUrl.searchParams.get(RUSSIAN_REVIEW_PARAM);
       if (reviewTime) requestHeaders.set(RUSSIAN_REVIEW_HEADER, reviewTime);
-      const response = withSeoHeaders(request, undefined, requestHeaders);
-      response.headers.set("X-Robots-Tag", "noindex, nofollow");
-      return response;
+      return withSeoHeaders(request, undefined, requestHeaders);
     }
   }
 
@@ -127,5 +142,5 @@ export function middleware(request: NextRequest) {
 }
 
 export const config = {
-  matcher: ["/((?!_next|api|favicon.ico|robots.txt).*)"],
+  matcher: ["/robots.txt", "/((?!_next|api|favicon.ico|robots.txt).*)"],
 };

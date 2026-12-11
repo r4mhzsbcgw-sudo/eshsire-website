@@ -13,18 +13,18 @@ const pagesDe = {
 };
 
 export const dePack = createLocalePack({
-  siteTitle: "Eshsire Group | SPC-Boden & Wandpaneel Hersteller China",
+  siteTitle: "ESHSIRE | SPC-Boden & Wandpaneel Hersteller China",
   siteDescription:
-    "Eshsire Group — 30 Jahre OEM-Hersteller für SPC-Böden und Wandpaneele aus Peking. Wasserdicht, feuerbeständig. Export in über 30 Länder.",
+    "ESHSIRE — 30 Jahre OEM-Hersteller für SPC-Böden und Wandpaneele aus Shandong. Wasserdicht, feuerbeständig. Export in über 30 Länder.",
   pages: pagesDe,
   pageDesc: {
     ...pagesDe,
-    spcFlooring: "Gewerbliche wasserdichte SPC-Böden OEM von Eshsire Group. Klickverbindung, feuerbeständig, weltweiter Export.",
-    wallPanels: "SPC-Wandpaneele, UV-Marmor und dekorative Innenmaterialien von Eshsire Group China.",
-    factory: "6000㎡ SPC-Bodenfabrik in Peking. Produktionslinien, QC, Lager und Containerverladung.",
+    spcFlooring: "Gewerbliche wasserdichte SPC-Böden OEM von ESHSIRE. Klickverbindung, feuerbeständig, weltweiter Export.",
+    wallPanels: "SPC-Wandpaneele, UV-Marmor und dekorative Innenmaterialien von ESHSIRE China.",
+    factory: "SPC-Bodenfabrik in Shandong. Produktionslinien, QC, Lager und Containerverladung.",
     oemService: "OEM & ODM Fertigung von SPC-Böden und Wandpaneelen. Individuelle Verpackung und Private Label.",
-    about: "Über Eshsire Group — 30 Jahre Fertigung von SPC-Böden und Dekormaterialien in Peking.",
-    contact: "Kontaktieren Sie Eshsire Group für Katalog und Angebot. Jason — WhatsApp +86 15313057097.",
+    about: "Über ESHSIRE — 30 Jahre Fertigung von SPC-Böden und Dekormaterialien in Shandong.",
+    contact: "Kontaktieren Sie ESHSIRE für Katalog und Angebot. Jason — WhatsApp +86 15313057097.",
   },
   nav: navFrom({
     home: "Start",
@@ -46,7 +46,7 @@ export const dePack = createLocalePack({
     contactPerson: "Ansprechpartner",
     email: "E-Mail",
     phone: "Telefon",
-    address: "Adresse",
+    address: "Vertriebsbüro",
     products: "Produkte",
     quickLinks: "Links",
     contactTitle: "Kontakt",
@@ -57,14 +57,14 @@ export const dePack = createLocalePack({
     viewMore: "Mehr anzeigen",
     title: "Unsere Vorteile",
     description:
-      "Eshsire Group betreibt eine 6000㎡ Produktionsstätte in Peking mit professionellen SPC-Boden- und Wandpaneellinien, QC-Teams und erfahrenem Exportpersonal für globale B2B-Partner.",
+      "ESHSIRE betreibt eine Produktionsstätte in Shandong mit professionellen SPC-Boden- und Wandpaneellinien, QC-Teams und erfahrenem Exportpersonal für globale B2B-Partner.",
     description2:
       "Fokus auf stabile Qualität, OEM/ODM-Flexibilität und pünktliche Lieferung nach Europa, Naher Osten, Südostasien und darüber hinaus.",
     playVideo: "Firmenvideo abspielen",
   },
   whatsapp: {
     defaultMessage:
-      "Hallo Eshsire Group, ich interessiere mich für SPC-Böden / Wandpaneele. Bitte Katalog und Angebot senden.",
+      "Hallo ESHSIRE, ich interessiere mich für SPC-Böden / Wandpaneele. Bitte Katalog und Angebot senden.",
     inquiryHeader: "*Anfrage von der Eshsire-Website*",
     name: "Name",
     company: "Firma",
@@ -84,12 +84,12 @@ export const dePack = createLocalePack({
   factory: {
     label: "Fabrik",
     title: "Manufacturing-Stärke, der Sie vertrauen können",
-    description: "6000㎡ Anlage mit professionellen Linien, QC-Systemen und globaler Exportkapazität.",
+    description: "Anlage mit professionellen Linien, QC-Systemen und globaler Exportkapazität.",
     items: ["Produktionslinie", "Qualitätsprüfung", "Lager", "Containerverladung", "OEM-Verpackung", "Exporterfahrung"],
   },
   why: {
     label: "Vorteile",
-    title: "Warum Eshsire Group",
+    title: "Warum ESHSIRE",
     items: [
       { title: "Gewerbequalität", desc: "Konstante Qualität für Großprojekte" },
       { title: "Niedrige MOQ & flexible Bestellungen", desc: "Test- und Mischbestellungen möglich" },
@@ -150,18 +150,18 @@ const pagesFr = {
 };
 
 export const frPack = createLocalePack({
-  siteTitle: "Eshsire Group | Fabricant sol SPC & panneaux muraux Chine",
+  siteTitle: "ESHSIRE | Fabricant sol SPC & panneaux muraux Chine",
   siteDescription:
-    "Eshsire Group — 30 ans de fabrication OEM de sols SPC et panneaux muraux à Pékin. Imperméable, résistant au feu. Export vers 30+ pays.",
+    "ESHSIRE — 30 ans de fabrication OEM de sols SPC et panneaux muraux dans le Shandong. Imperméable, résistant au feu. Export vers pays.",
   pages: pagesFr,
   pageDesc: {
     ...pagesFr,
-    spcFlooring: "Sol SPC imperméable grade commercial OEM par Eshsire Group. Click-lock, export mondial.",
-    wallPanels: "Panneaux SPC, marbre UV et matériaux décoratifs intérieurs — Eshsire Group Chine.",
-    factory: "Usine SPC 6000㎡ à Pékin. Lignes de production, QC, entrepôt et chargement conteneurs.",
+    spcFlooring: "Sol SPC imperméable grade commercial OEM par ESHSIRE. Click-lock, export mondial.",
+    wallPanels: "Panneaux SPC, marbre UV et matériaux décoratifs intérieurs — ESHSIRE Chine.",
+    factory: "Usine SPC dans le Shandong. Lignes de production, QC, entrepôt et chargement conteneurs.",
     oemService: "Fabrication OEM & ODM sols SPC et panneaux. Emballage et marque personnalisés.",
-    about: "À propos d'Eshsire Group — 30 ans de fabrication à Pékin.",
-    contact: "Contactez Eshsire Group pour catalogue et devis. Jason — WhatsApp +86 15313057097.",
+    about: "À propos d'ESHSIRE — 30 ans de fabrication dans le Shandong.",
+    contact: "Contactez ESHSIRE pour catalogue et devis. Jason — WhatsApp +86 15313057097.",
   },
   nav: navFrom({
     home: "Accueil",
@@ -183,7 +183,7 @@ export const frPack = createLocalePack({
     contactPerson: "Contact",
     email: "E-mail",
     phone: "Téléphone",
-    address: "Adresse",
+    address: "Bureau commercial",
     products: "Produits",
     quickLinks: "Liens",
     contactTitle: "Contact",
@@ -194,14 +194,14 @@ export const frPack = createLocalePack({
     viewMore: "Voir plus",
     title: "Nos avantages",
     description:
-      "Eshsire Group exploite une usine de 6000㎡ à Pékin avec des lignes SPC et panneaux muraux, équipes QC et personnel export pour partenaires B2B mondiaux.",
+      "ESHSIRE exploite une usine de dans le Shandong avec des lignes SPC et panneaux muraux, équipes QC et personnel export pour partenaires B2B mondiaux.",
     description2:
       "Qualité stable, flexibilité OEM/ODM et livraison à temps vers l'Europe, le Moyen-Orient, l'Asie du Sud-Est et au-delà.",
     playVideo: "Lire la vidéo entreprise",
   },
   whatsapp: {
     defaultMessage:
-      "Bonjour Eshsire Group, je suis intéressé par sols SPC / panneaux muraux. Merci d'envoyer catalogue et devis.",
+      "Bonjour ESHSIRE, je suis intéressé par sols SPC / panneaux muraux. Merci d'envoyer catalogue et devis.",
     inquiryHeader: "*Demande depuis le site Eshsire*",
     name: "Nom",
     company: "Société",
@@ -239,19 +239,19 @@ export const frPack = createLocalePack({
   factory: {
     label: "Usine",
     title: "Puissance industrielle de confiance",
-    description: "Site 6000㎡ avec lignes pro, QC et capacité d'export mondiale.",
+    description: "Site avec lignes pro, QC et capacité d'export mondiale.",
     items: ["Ligne de production", "Contrôle qualité", "Entrepôt", "Chargement conteneur", "Emballage OEM", "Expérience export"],
   },
   why: {
     label: "Avantages",
-    title: "Pourquoi Eshsire Group",
+    title: "Pourquoi ESHSIRE",
     items: [
       { title: "Qualité commerciale", desc: "Qualité constante pour grands projets" },
       { title: "MOQ bas & commandes flexibles", desc: "Essais et mix possibles" },
       { title: "Certifications complètes", desc: "CE/Floorscore — marchés mondiaux" },
       { title: "Prix direct usine", desc: "Marges améliorées" },
       { title: "Support technique", desc: "Échantillons et guide pose" },
-      { title: "Livraison mondiale fiable", desc: "Livraison à temps dans 30+ pays" },
+      { title: "Livraison mondiale fiable", desc: "Livraison à temps dans pays" },
     ],
   },
   global: {
@@ -305,18 +305,18 @@ const pagesIt = {
 };
 
 export const itPack = createLocalePack({
-  siteTitle: "Eshsire Group | Produttore pavimenti SPC e pannelli murali Cina",
+  siteTitle: "ESHSIRE | Produttore pavimenti SPC e pannelli murali Cina",
   siteDescription:
-    "Eshsire Group — 30 anni OEM di pavimenti SPC e pannelli murali a Pechino. Impermeabile, resistente al fuoco. Export in oltre 30 paesi.",
+    "ESHSIRE — 30 anni OEM di pavimenti SPC e pannelli murali nello Shandong. Impermeabile, resistente al fuoco. Export in oltre 30 paesi.",
   pages: pagesIt,
   pageDesc: {
     ...pagesIt,
-    spcFlooring: "Pavimenti SPC impermeabili commerciali OEM da Eshsire Group. Click-lock, export mondiale.",
-    wallPanels: "Pannelli SPC, marmo UV e materiali decorativi da Eshsire Group Cina.",
-    factory: "Fabbrica SPC 6000㎡ a Pechino. Linee produzione, QC, magazzino e carico container.",
+    spcFlooring: "Pavimenti SPC impermeabili commerciali OEM da ESHSIRE. Click-lock, export mondiale.",
+    wallPanels: "Pannelli SPC, marmo UV e materiali decorativi da ESHSIRE Cina.",
+    factory: "Fabbrica SPC nello Shandong. Linee produzione, QC, magazzino e carico container.",
     oemService: "Produzione OEM & ODM pavimenti SPC e pannelli. Packaging e private label.",
-    about: "Su Eshsire Group — 30 anni di produzione a Pechino.",
-    contact: "Contatta Eshsire Group per catalogo e preventivo. Jason — WhatsApp +86 15313057097.",
+    about: "Su ESHSIRE — 30 anni di produzione nello Shandong.",
+    contact: "Contatta ESHSIRE per catalogo e preventivo. Jason — WhatsApp +86 15313057097.",
   },
   nav: navFrom({
     home: "Home",
@@ -338,7 +338,7 @@ export const itPack = createLocalePack({
     contactPerson: "Referente",
     email: "Email",
     phone: "Telefono",
-    address: "Indirizzo",
+    address: "Ufficio vendite",
     products: "Prodotti",
     quickLinks: "Link",
     contactTitle: "Contatti",
@@ -349,14 +349,14 @@ export const itPack = createLocalePack({
     viewMore: "Vedi altro",
     title: "I nostri vantaggi",
     description:
-      "Eshsire Group gestisce uno stabilimento di 6000㎡ a Pechino con linee SPC e pannelli murali, team QC e staff export per partner B2B globali.",
+      "ESHSIRE gestisce uno stabilimento di nello Shandong con linee SPC e pannelli murali, team QC e staff export per partner B2B globali.",
     description2:
       "Qualità stabile, flessibilità OEM/ODM e consegna puntuale in Europa, Medio Oriente, Sud-est asiatico e oltre.",
     playVideo: "Riproduci video aziendale",
   },
   whatsapp: {
     defaultMessage:
-      "Salve Eshsire Group, sono interessato a pavimenti SPC / pannelli murali. Inviate catalogo e preventivo.",
+      "Salve ESHSIRE, sono interessato a pavimenti SPC / pannelli murali. Inviate catalogo e preventivo.",
     inquiryHeader: "*Richiesta dal sito Eshsire*",
     name: "Nome",
     company: "Azienda",
@@ -376,19 +376,19 @@ export const itPack = createLocalePack({
   factory: {
     label: "Fabbrica",
     title: "Forza produttiva di cui fidarsi",
-    description: "Impianto 6000㎡ con linee professionali, QC e export globale.",
+    description: "Impianto con linee professionali, QC e export globale.",
     items: ["Linea produzione", "Controllo qualità", "Magazzino", "Carico container", "Packaging OEM", "Esperienza export"],
   },
   why: {
     label: "Vantaggi",
-    title: "Perché Eshsire Group",
+    title: "Perché ESHSIRE",
     items: [
       { title: "Qualità commerciale", desc: "Qualità costante per grandi progetti" },
       { title: "MOQ basso e ordini flessibili", desc: "Ordini prova e misti disponibili" },
       { title: "Certificazioni complete", desc: "CE/Floorscore per mercati globali" },
       { title: "Prezzo diretto fabbrica", desc: "Migliori margini" },
       { title: "Supporto tecnico", desc: "Campioni e guida installazione" },
-      { title: "Consegna globale affidabile", desc: "Consegna puntuale in 30+ paesi" },
+      { title: "Consegna globale affidabile", desc: "Consegna puntuale in paesi" },
     ],
   },
   global: {
@@ -442,18 +442,18 @@ const pagesPt = {
 };
 
 export const ptPack = createLocalePack({
-  siteTitle: "Eshsire Group | Fabricante de pisos SPC e painéis na China",
+  siteTitle: "ESHSIRE | Fabricante de pisos SPC e painéis na China",
   siteDescription:
-    "Eshsire Group — 30 anos de fabricação OEM de pisos SPC e painéis em Pequim. Impermeável, resistente ao fogo. Exportação para 30+ países.",
+    "ESHSIRE — 30 anos de fabricação OEM de pisos SPC e painéis em Shandong. Impermeável, resistente ao fogo. Exportação para países.",
   pages: pagesPt,
   pageDesc: {
     ...pagesPt,
-    spcFlooring: "Pisos SPC impermeáveis comerciais OEM da Eshsire Group. Click-lock, exportação mundial.",
-    wallPanels: "Painéis SPC, mármore UV e materiais decorativos — Eshsire Group China.",
-    factory: "Fábrica SPC 6000㎡ em Pequim. Linhas de produção, QC, armazém e carregamento.",
+    spcFlooring: "Pisos SPC impermeáveis comerciais OEM da ESHSIRE. Click-lock, exportação mundial.",
+    wallPanels: "Painéis SPC, mármore UV e materiais decorativos — ESHSIRE China.",
+    factory: "Fábrica SPC em Shandong. Linhas de produção, QC, armazém e carregamento.",
     oemService: "Fabricação OEM e ODM de pisos SPC e painéis. Embalagem e marca personalizada.",
-    about: "Sobre a Eshsire Group — 30 anos de fabricação em Pequim.",
-    contact: "Contate a Eshsire Group para catálogo e cotação. Jason — WhatsApp +86 15313057097.",
+    about: "Sobre a ESHSIRE — 30 anos de fabricação em Shandong.",
+    contact: "Contate a ESHSIRE para catálogo e cotação. Jason — WhatsApp +86 15313057097.",
   },
   nav: navFrom({
     home: "Início",
@@ -475,7 +475,7 @@ export const ptPack = createLocalePack({
     contactPerson: "Contato",
     email: "E-mail",
     phone: "Telefone",
-    address: "Endereço",
+    address: "Escritório de vendas",
     products: "Produtos",
     quickLinks: "Links",
     contactTitle: "Contato",
@@ -486,14 +486,14 @@ export const ptPack = createLocalePack({
     viewMore: "Ver mais",
     title: "Nossas vantagens",
     description:
-      "A Eshsire Group opera uma instalação de 6000㎡ em Pequim com linhas de pisos SPC e painéis, equipes de QC e equipe de exportação para parceiros B2B globais.",
+      "A ESHSIRE opera uma instalação de em Shandong com linhas de pisos SPC e painéis, equipes de QC e equipe de exportação para parceiros B2B globais.",
     description2:
       "Foco em qualidade estável, flexibilidade OEM/ODM e entrega pontual para Europa, Oriente Médio, Sudeste Asiático e além.",
     playVideo: "Reproduzir vídeo da empresa",
   },
   whatsapp: {
     defaultMessage:
-      "Olá Eshsire Group, tenho interesse em pisos SPC / painéis. Por favor enviem catálogo e cotação.",
+      "Olá ESHSIRE, tenho interesse em pisos SPC / painéis. Por favor enviem catálogo e cotação.",
     inquiryHeader: "*Consulta do site Eshsire*",
     name: "Nome",
     company: "Empresa",
@@ -513,19 +513,19 @@ export const ptPack = createLocalePack({
   factory: {
     label: "Fábrica",
     title: "Força industrial em que pode confiar",
-    description: "Instalação de 6000㎡ com linhas profissionais, QC e exportação global.",
+    description: "Instalação de com linhas profissionais, QC e exportação global.",
     items: ["Linha de produção", "Inspeção de qualidade", "Armazém", "Carregamento de contêiner", "Embalagem OEM", "Experiência em exportação"],
   },
   why: {
     label: "Vantagens",
-    title: "Por que Eshsire Group",
+    title: "Por que ESHSIRE",
     items: [
       { title: "Qualidade comercial", desc: "Qualidade consistente para grandes projetos" },
       { title: "MOQ baixo e pedidos flexíveis", desc: "Pedidos teste e mistos disponíveis" },
       { title: "Certificações completas", desc: "CE/Floorscore — mercados globais" },
       { title: "Preço direto da fábrica", desc: "Melhore suas margens" },
       { title: "Suporte técnico", desc: "Amostras e orientação de instalação" },
-      { title: "Entrega global confiável", desc: "Entrega pontual em 30+ países" },
+      { title: "Entrega global confiável", desc: "Entrega pontual em países" },
     ],
   },
   global: {
@@ -581,16 +581,16 @@ const pagesRu = {
 const ruBasePack = createLocalePack({
   siteTitle: "Производитель SPC-покрытий в Китае | ESHSIRE",
   siteDescription:
-    "ESHSIRE производит SPC-покрытия и стеновые панели в провинции Шаньдун. Каталог, образцы и оптовый расчёт для импортёров, дистрибьюторов и проектов.",
+    "ESHSIRE — производитель из Китая. Замковые SPC-покрытия, плитка LVT и стеновые панели: каталог, образцы и расчёт для оптовых покупателей.",
   pages: pagesRu,
   pageDesc: {
     ...pagesRu,
     spcFlooring: "Замковые SPC-покрытия от производителя из Китая. Сравните толщину, защитный слой, декоры и опции IXPE для оптовых заказов.",
     spcSpecs: "Характеристики SPC ESHSIRE: толщина, защитный слой, размеры, замки, подложка IXPE и упаковка для оптовых поставок.",
-    wallPanels: "SPC панели, UV мрамор и декоративные материалы — Eshsire Group Китай.",
-    factory: "Производство SPC-покрытий ESHSIRE в провинции Шаньдун: контроль качества, упаковка и погрузка.",
+    wallPanels: "SPC панели, UV мрамор и декоративные материалы — ESHSIRE Китай.",
+    factory: "Производство SPC-покрытий ESHSIRE в Китае: контроль качества, упаковка и погрузка.",
     oemService: "OEM и ODM производство SPC пола и панелей. Индивидуальная упаковка и private label.",
-    about: "ESHSIRE: производство в провинции Шаньдун и торговая компания Beijing Yishu Technology Co., Ltd. в Пекине.",
+    about: "ESHSIRE — производитель из Китая и партнёр дистрибьюторов напольных покрытий.",
     contact: "Запросите каталог, образцы и оптовый расчёт SPC-покрытий. Сообщите город поставки, объём и характеристики.",
     blog: "Руководства для оптовых покупателей SPC: как выбрать конструкцию, сравнить EIR и тиснение и рассчитать стоимость поставки.",
   },
@@ -625,14 +625,14 @@ const ruBasePack = createLocalePack({
     viewMore: "Подробнее",
     title: "Наши преимущества",
     description:
-      "ESHSIRE производит SPC-покрытия и стеновые панели в провинции Шаньдун. Продажами и экспортом занимается Beijing Yishu Technology Co., Ltd. в Пекине.",
+      "ESHSIRE производит SPC-покрытия и стеновые панели в Китае.",
     description2:
       "Стабильное качество, гибкость OEM/ODM и своевременная поставка в Европу, Ближний Восток, ЮВА и другие регионы.",
     playVideo: "Смотреть видео компании",
   },
   whatsapp: {
     defaultMessage:
-      "Здравствуйте Eshsire Group, интересуют SPC пол / стеновые панели. Пожалуйста, пришлите каталог и цену.",
+      "Здравствуйте ESHSIRE, интересуют SPC пол / стеновые панели. Пожалуйста, пришлите каталог и цену.",
     inquiryHeader: "*Запрос с сайта Eshsire*",
     name: "Имя",
     company: "Компания",
@@ -644,7 +644,7 @@ const ruBasePack = createLocalePack({
   hero: {
     title: "SPC-покрытия от производителя из Китая",
     subtitle:
-      "Собственное производство в провинции Шаньдун. Поставки для дистрибьюторов, импортёров и коммерческих проектов.",
+      "Производство в Китае. Поставки для дистрибьюторов, импортёров и коммерческих проектов.",
     trustPoints: [
       "Производство SPC-полов и стеновых панелей",
       "OEM-упаковка и private label",
@@ -670,19 +670,19 @@ const ruBasePack = createLocalePack({
   factory: {
     label: "Завод",
     title: "Производственная мощь, которой можно доверять",
-    description: "Собственный завод в провинции Шаньдун: производство, контроль партий, упаковка и погрузка.",
+    description: "Завод в Китае: производство, контроль партий, упаковка и погрузка.",
     items: ["Производственная линия", "Контроль качества", "Склад", "Погрузка контейнеров", "OEM упаковка", "Опыт экспорта"],
   },
   why: {
     label: "Преимущества",
-    title: "Почему Eshsire Group",
+    title: "Почему ESHSIRE",
     items: [
       { title: "Коммерческое качество", desc: "Стабильное качество для крупных проектов" },
       { title: "Пробные и смешанные заказы", desc: "Минимальный объём и набор декоров согласуем по спецификации." },
       { title: "Документы по модели", desc: "Уточним, какие протоколы испытаний и документы доступны для выбранного изделия." },
       { title: "Цена с завода", desc: "Прямые поставки для лучшей маржи" },
       { title: "Техподдержка", desc: "Образцы и руководство по монтажу" },
-      { title: "Надёжная доставка", desc: "Своевременно в 30+ стран" },
+      { title: "Надёжная доставка", desc: "Своевременно в стран" },
     ],
   },
   global: {
@@ -735,8 +735,8 @@ export const ruPack = {
       ...en.meta.seoTitles,
       spcFlooring: "Замковые SPC-покрытия из Китая | Характеристики и декоры ESHSIRE",
       spcSpecs: "Характеристики SPC | Толщина, защитный слой и IXPE | ESHSIRE",
-      factory: "Завод SPC в провинции Шаньдун | ESHSIRE",
-      about: "О компании ESHSIRE | Производство в Шаньдуне",
+      factory: "Завод SPC в Китае | ESHSIRE",
+      about: "О компании ESHSIRE | Производство в Китае",
       contact: "Запросить каталог и оптовый расчёт SPC | ESHSIRE",
       blog: "SPC оптом: статьи для импортёров и дистрибьюторов | ESHSIRE",
     },
@@ -744,14 +744,14 @@ export const ruPack = {
       ...en.meta.headings,
       spcFlooring: "Замковые SPC-покрытия от производителя",
       spcSpecs: "Технические характеристики SPC-покрытий",
-      factory: "Завод ESHSIRE в провинции Шаньдун",
+      factory: "Завод ESHSIRE в Китае",
       about: "О компании ESHSIRE",
       contact: "Каталог, образцы и оптовый расчёт",
       blog: "Как выбрать и заказать SPC оптом",
     },
   },
-  nav: { ...en.nav, ...ruBasePack.nav, accessories: "Аксессуары", menu: "Меню", blog: "Статьи" },
-  common: { ...en.common, ...ruBasePack.common, requestQuote: "Запросить расчёт", relatedPages: "Полезные страницы", resources: "Материалы" },
+  nav: { ...en.nav, ...ruBasePack.nav, accessories: "Аксессуары", menu: "Меню", blog: "Статьи", faq: "Частые вопросы", certifications: "Документы" },
+  common: { ...en.common, ...ruBasePack.common, eshsireGroup: "ESHSIRE", email: "Электронная почта", requestQuote: "Запросить расчёт", relatedPages: "Полезные страницы", resources: "Материалы", notFoundTitle: "Страница не найдена", notFoundDesc: "Проверьте адрес или вернитесь на главную страницу.", backHome: "На главную" },
   related: {
     spcFlooring: "Посмотреть SPC-покрытия",
     wallPanels: "Посмотреть стеновые панели",
@@ -782,7 +782,7 @@ export const ruPack = {
     heroSubtitle: "Подберите толщину, защитный слой, декор и подложку для ассортимента или конкретного проекта.",
     productLabel: "Продукция",
     productTitle: "SPC-покрытия с жёсткой основой",
-    productDesc: "ESHSIRE производит замковые покрытия SPC в провинции Шаньдун. Помогаем импортёрам и дистрибьюторам сравнить спецификации, подобрать образцы и согласовать упаковку под собственной маркой.",
+    productDesc: "ESHSIRE производит замковые покрытия SPC в Китае. Помогаем импортёрам и дистрибьюторам сравнить спецификации, подобрать образцы и согласовать упаковку под собственной маркой.",
     specs: [
       "Ходовые варианты 4, 5 и 6 мм",
       "Защитный слой 0,2–0,7 мм в зависимости от модели",
@@ -828,7 +828,7 @@ export const ruPack = {
     ],
   },
   factoryPage: {
-    heroSubtitle: "Собственное производство SPC и стеновых панелей в провинции Шаньдун, Китай.",
+    heroSubtitle: "Производство SPC и стеновых панелей в Китае.",
     capabilitiesLabel: "Производство",
     capabilitiesTitle: "От производства до погрузки",
     capabilitiesDesc: "Согласуем контроль партии, маркировку, экспортную упаковку и план погрузки до отправки.",

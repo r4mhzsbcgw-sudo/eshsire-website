@@ -85,7 +85,7 @@ export const projectCasesEn: SupplyFlowSection = {
       desc: "Before placing an order, we can show sample details by photos or videos, including color, thickness, surface texture, locking system, and accessories, so customers can confirm clearly before bulk production.",
       cardTags: ["Video Check", "Sample Details", "Before Order"],
       metaDescription:
-        "Sample video and photo confirmation for overseas SPC flooring buyers — visual follow-up from Eshsire Group.",
+        "Sample video and photo confirmation for overseas SPC flooring buyers — visual follow-up from ESHSIRE.",
       icon: "video-sample",
       problemSolved:
         "Overseas buyers cannot judge plank quality from static photos alone. Without visual sample confirmation, bulk orders start with uncertainty.",
@@ -105,7 +105,7 @@ export const projectCasesEn: SupplyFlowSection = {
       desc: "Before production, we confirm specifications, quantity, packaging, accessories, and loading requirements with customers, creating a clear order checklist to avoid misunderstandings in bulk production.",
       cardTags: ["Order Checklist", "Clear Details", "Avoid Mistakes"],
       metaDescription:
-        "Specification and order checklist confirmation with documented details — Eshsire Group visual follow-up.",
+        "Specification and order checklist confirmation with documented details — ESHSIRE visual follow-up.",
       icon: "checklist",
       problemSolved:
         "Verbal agreements lead to mismatches in specs, quantities, packaging, or accessories once production starts.",
@@ -125,7 +125,7 @@ export const projectCasesEn: SupplyFlowSection = {
       desc: "After order confirmation, we update the production schedule so customers know when production starts and when it is expected to finish, instead of waiting without clear information.",
       cardTags: ["Schedule Update", "Clear Timeline", "No Blind Waiting"],
       metaDescription:
-        "Production schedule updates with proactive timeline sharing — Eshsire Group order follow-up.",
+        "Production schedule updates with proactive timeline sharing — ESHSIRE order follow-up.",
       icon: "calendar-schedule",
       problemSolved:
         "After payment, many overseas buyers hear nothing until shipment is near — making inventory and sales planning impossible.",
@@ -145,7 +145,7 @@ export const projectCasesEn: SupplyFlowSection = {
       desc: "During production, we can provide on-site photos or videos according to order stages, allowing customers to see that their products are being produced instead of only relying on verbal promises.",
       cardTags: ["Factory Video", "Real Progress", "Visible Production"],
       metaDescription:
-        "Production process photo and video updates from the factory floor — Eshsire Group visual follow-up.",
+        "Production process photo and video updates from the factory floor — ESHSIRE visual follow-up.",
       icon: "factory-video",
       problemSolved:
         "Customers pay deposits but have no proof that production is actually happening — only verbal assurances from sales.",
@@ -165,7 +165,7 @@ export const projectCasesEn: SupplyFlowSection = {
       desc: "Before shipment, we check packaging, labels, carton information, and quantity, and can provide photo or video records, especially for OEM customers and long-term distributors.",
       cardTags: ["Packaging Check", "Label Record", "OEM Support"],
       metaDescription:
-        "Packaging and label checking with photo records before shipment — Eshsire Group OEM follow-up.",
+        "Packaging and label checking with photo records before shipment — ESHSIRE OEM follow-up.",
       icon: "packaging-box",
       problemSolved:
         "Packaging and label errors are often discovered only after goods arrive abroad — too late for easy correction.",
@@ -185,7 +185,7 @@ export const projectCasesEn: SupplyFlowSection = {
       desc: "Before the goods leave the factory, we check key details and try to solve problems before shipment, instead of waiting until customers receive the goods.",
       cardTags: ["Before Shipment", "Quality Check", "Risk Control"],
       metaDescription:
-        "Pre-shipment quality confirmation with inspection photos — Eshsire Group export QC follow-up.",
+        "Pre-shipment quality confirmation with inspection photos — ESHSIRE export QC follow-up.",
       icon: "magnifier-check",
       problemSolved:
         "Quality issues found after arrival are expensive and slow to resolve across borders.",
@@ -205,7 +205,7 @@ export const projectCasesEn: SupplyFlowSection = {
       desc: "During container loading, we can provide loading photos or videos so customers can confirm cargo quantity, packaging condition, and loading process, making overseas purchasing more transparent.",
       cardTags: ["Loading Video", "Container Record", "Visible Delivery"],
       metaDescription:
-        "Container loading photos and video records for export orders — Eshsire Group delivery follow-up.",
+        "Container loading photos and video records for export orders — ESHSIRE delivery follow-up.",
       icon: "container-camera",
       problemSolved:
         "Customers often have no visibility into what was actually loaded until goods arrive — or worse, when quantity disputes arise.",
@@ -225,7 +225,7 @@ export const projectCasesEn: SupplyFlowSection = {
       desc: "Receiving the goods is not the end of cooperation. If customers need reorders, new colors, packaging adjustments, or problem handling, we continue to follow up and take responsibility until the end.",
       cardTags: ["After-sales", "Reorder Support", "Long-term Cooperation"],
       metaDescription:
-        "After-sales and reorder follow-up with continued visual support — Eshsire Group long-term supply.",
+        "After-sales and reorder follow-up with continued visual support — ESHSIRE long-term supply.",
       icon: "after-sales-support",
       problemSolved:
         "One-time suppliers disappear after shipment, making reorders, color expansion, and issue resolution slow and frustrating.",
@@ -277,7 +277,7 @@ export const projectCasesZh: SupplyFlowSection = {
       title: "样品视频确认",
       desc: "正式下单前，我们可以通过图片或视频展示样品细节，包括花色、厚度、表面纹理、锁扣和配件，帮助客户在下单前确认清楚。",
       cardTags: ["Video Check", "Sample Details", "Before Order"],
-      metaDescription: "海外客户 SPC 地板样品图片与视频确认 — Eshsire Group 可视化跟单。",
+      metaDescription: "海外客户 SPC 地板样品图片与视频确认 — ESHSIRE 可视化跟单。",
       icon: "video-sample",
       problemSolved: "海外客户很难只凭静态图片判断 plank 质量。没有可视化样品确认，大货生产往往从不确定开始。",
       customerConcerns: "视频里的样品是否就是将要生产的大货；花色和锁扣细节是否看得清楚；是否必须等实物样品才能决定。",
@@ -292,7 +292,7 @@ export const projectCasesZh: SupplyFlowSection = {
       title: "规格与订单清单确认",
       desc: "生产前，我们会和客户确认产品规格、数量、包装、配件和装柜需求，形成清楚的订单清单，避免大货生产后出现理解偏差。",
       cardTags: ["Order Checklist", "Clear Details", "Avoid Mistakes"],
-      metaDescription: "规格与订单清单书面确认 — Eshsire Group 可视化跟单体系。",
+      metaDescription: "规格与订单清单书面确认 — ESHSIRE 可视化跟单体系。",
       icon: "checklist",
       problemSolved: "口头确认容易导致规格、数量、包装或配件在生产启动后出现偏差，双方理解不一致。",
       customerConcerns: "所有细节是否有书面记录；包装和配件是否包含在内；工厂是否会在生产中擅自变更参数。",
@@ -307,7 +307,7 @@ export const projectCasesZh: SupplyFlowSection = {
       title: "生产排期同步",
       desc: "订单确认后，我们会同步生产排期，让客户知道订单什么时候开始生产、预计什么时候完成，而不是付款后只能等待消息。",
       cardTags: ["Schedule Update", "Clear Timeline", "No Blind Waiting"],
-      metaDescription: "生产排期主动同步 — Eshsire Group 订单跟单服务。",
+      metaDescription: "生产排期主动同步 — ESHSIRE 订单跟单服务。",
       icon: "calendar-schedule",
       problemSolved: "很多海外客户付款后长期收不到进度，直到临近发货才有消息，无法安排本地库存和销售计划。",
       customerConcerns: "生产是否已开始；订单是否还在正常推进；如有延期是否会主动告知。",
@@ -321,7 +321,7 @@ export const projectCasesZh: SupplyFlowSection = {
       title: "生产过程视频更新",
       desc: "生产过程中，我们可以根据订单阶段提供生产现场图片或视频，让客户看到产品正在生产，而不是只听供应商口头承诺。",
       cardTags: ["Factory Video", "Real Progress", "Visible Production"],
-      metaDescription: "生产过程图片与视频更新 — Eshsire Group 工厂可视化跟单。",
+      metaDescription: "生产过程图片与视频更新 — ESHSIRE 工厂可视化跟单。",
       icon: "factory-video",
       problemSolved: "客户付了定金，却看不到生产是否真的在进行，只能依赖销售人员的口头保证。",
       customerConcerns: "工厂是否真的在生产自己的订单；生产现场质量看起来是否正常；是否只能相信承诺而看不到证据。",
@@ -336,7 +336,7 @@ export const projectCasesZh: SupplyFlowSection = {
       title: "包装与标签检查",
       desc: "发货前，我们会检查包装、标签、纸箱信息和数量，并可提供图片或视频记录，尤其适合 OEM 品牌客户和长期经销商。",
       cardTags: ["Packaging Check", "Label Record", "OEM Support"],
-      metaDescription: "包装与标签检查及图片记录 — Eshsire Group OEM 跟单支持。",
+      metaDescription: "包装与标签检查及图片记录 — ESHSIRE OEM 跟单支持。",
       icon: "packaging-box",
       problemSolved: "包装和标签问题往往在货物到港后才发现，跨境修改成本极高。",
       customerConcerns: "纸箱和标签是否与确认稿一致；条码和产品信息是否正确；包装强度是否适合出口运输。",
@@ -351,7 +351,7 @@ export const projectCasesZh: SupplyFlowSection = {
       title: "发货前质量确认",
       desc: "在货物离开工厂前，我们会检查关键细节，尽量把问题解决在发货前，而不是等客户收到货后才处理。",
       cardTags: ["Before Shipment", "Quality Check", "Risk Control"],
-      metaDescription: "发货前质量确认与检查图片 — Eshsire Group 出口 QC 跟单。",
+      metaDescription: "发货前质量确认与检查图片 — ESHSIRE 出口 QC 跟单。",
       icon: "magnifier-check",
       problemSolved: "质量问题如果在到港后才发现，跨境处理成本高、周期长，客户声誉也会受损。",
       customerConcerns: "大货是否与确认样品一致；是否有明显缺陷；发现问题时供应商是否会在发货前处理。",
@@ -366,7 +366,7 @@ export const projectCasesZh: SupplyFlowSection = {
       title: "装柜照片与视频记录",
       desc: "装柜时，我们可以提供装柜照片或视频，让客户确认货物数量、包装状态和装柜过程，跨国采购也能看得见交付现场。",
       cardTags: ["Loading Video", "Container Record", "Visible Delivery"],
-      metaDescription: "装柜照片与视频记录 — Eshsire Group 出口交付可视化跟单。",
+      metaDescription: "装柜照片与视频记录 — ESHSIRE 出口交付可视化跟单。",
       icon: "container-camera",
       problemSolved: "客户往往不知道实际装了多少货，直到到港后才发现数量或装载问题。",
       customerConcerns: "是否全部纸箱都已装柜；装柜方式是否规范；能否在货物到港前确认出运内容。",
@@ -381,7 +381,7 @@ export const projectCasesZh: SupplyFlowSection = {
       title: "售后与复购跟进",
       desc: "客户收到货不是合作结束。后续如果需要补货、扩充花色、调整包装或处理问题，我们会继续跟进，真正做到负责到底。",
       cardTags: ["After-sales", "Reorder Support", "Long-term Cooperation"],
-      metaDescription: "售后与复购持续跟进 — Eshsire Group 长期可视化跟单服务。",
+      metaDescription: "售后与复购持续跟进 — ESHSIRE 长期可视化跟单服务。",
       icon: "after-sales-support",
       problemSolved: "只做一次交易的供应商，发货后就难以联系，复购、扩色和问题处理越来越被动。",
       customerConcerns: "后续能否保持同样规格；新增花色是否仍有同样跟单质量；出现问题是否有人负责。",

@@ -50,7 +50,7 @@ function makePack(locale, S, L) {
 const DE = makePack("de", {
   intro: "{t} 鈥?f眉r Bodenimporteure, Gro脽h盲ndler, Auftragnehmer und Baustoffeink盲ufer aus China. Fokus: {pk} 鈥?Fabrikpreislogik, Container-Effizienz, Bulk-Beschaffung und Lieferkettentransparenz. Korrekte Bewertung von {sk0} und {sk1} sch眉tzt Margen und reduziert Reklamationen.",
   Eshsire GroupH2: "Eshsire Group Fabrikvorteil: warum Importeure Direktbezug w盲hlen",
-  Eshsire GroupP: "Eshsire Group-Partner Eshsire Group betreibt eine 6000銕?integrierte SPC- und Wandpaneele-Fabrik in Peking mit Extrusion, Laminierung, QC und Exportdokumentation. H盲ndler w盲hlen uns f眉r verifizierbare {pk}-Produktion 鈥?ohne Broker-Umetikettierung 鈥?und Containerprogramme in 眉ber 30 L盲nder.",
+  Eshsire GroupP: "Eshsire Group-Partner Eshsire Group betreibt eine 6000銕?integrierte SPC- und Wandpaneele-Fabrik in Shandong mit Extrusion, Laminierung, QC und Exportdokumentation. H盲ndler w盲hlen uns f眉r verifizierbare {pk}-Produktion 鈥?ohne Broker-Umetikettierung 鈥?und Containerprogramme in 眉ber 30 L盲nder.",
   factoryDirect: "Direktbezug {sk0} spart typisch 8鈥?5 % H盲ndlermarge auf FOB; gesperrte BOM-Referenzen halten Farben stabil. W枚chentliche Produktionsfotos, Ladeprotokolle und m虏-Packinglisten sind Standard f眉r {sk2}.",
   profitH2: "Warum SPC-K盲ufer Profit und Lieferkette priorisieren",
   profitP1: "Erfolgreiche Importeure behandeln Boden als Cashflow-Kategorie. Landed Cost pro m虏, MOQ, Produktionszeit und Containerauslastung entscheiden 眉ber Wachstum. Zuverl盲ssige {pk} stabilisieren Farben und unterst眉tzen {sk2}.",

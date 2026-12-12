@@ -6,9 +6,7 @@ import { useRef, useState } from "react";
 import { FadeIn } from "@/components/motion/FadeIn";
 import { useLocale } from "@/context/LocaleContext";
 import { localizedPath } from "@/i18n/navigation";
-import { aboutImages } from "@/lib/images";
-
-const COMPANY_VIDEO = "/videos/company-intro.mp4";
+import { aboutImages, factoryVideoSrc } from "@/lib/images";
 
 export function CompanyIntroSection({ showViewMore = true, showVideo = true }: { showViewMore?: boolean; showVideo?: boolean }) {
   const { locale, dict } = useLocale();
@@ -79,7 +77,7 @@ export function CompanyIntroSection({ showViewMore = true, showVideo = true }: {
                 onPause={() => setPlaying(false)}
                 onEnded={() => setPlaying(false)}
               >
-                <source src={COMPANY_VIDEO} type="video/mp4" />
+                <source src={factoryVideoSrc} type="video/mp4" />
               </video>
 
               {!playing && (

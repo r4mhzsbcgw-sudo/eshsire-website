@@ -36,7 +36,7 @@ export function WallPanelsContent() {
   const productImages = [
     "/images/products/wall-panels/cards/spc-wall-panels.png",
     "/images/products/wall-panels/cards/wpc-wall-panels.png",
-    "/images/products/wall-panels/cards/pvc-ceiling-panels.png",
+    range[5].image,
   ];
 
   const galleryItems = wallPanelImages.gallery.map((src, i) => ({

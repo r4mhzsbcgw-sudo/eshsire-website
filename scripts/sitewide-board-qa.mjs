@@ -120,7 +120,7 @@ try {
           if(name==="products") await checkPhotos("[data-product-category] img",4);
           if(name==="factory") {
             await checkPhotos("#factory-gallery img",6);
-            assert.equal(await page.locator('video[src="/videos/company-intro.mp4"]').count(),1);
+            assert.equal(await page.locator('video[src="/videos/factory-production-excerpt.mp4"]').count(),1);
           }
           if(name==="wall") {
             assert.equal(await page.locator("[data-wall-material]").count(),5);
@@ -229,7 +229,7 @@ try {
     await inspect(size,plans,true);
   }
   const seo = await fetch(base+"/sitemap.xml").then(r=>r.text());
-  const video=await fetch(base+"/videos/company-intro.mp4",{headers:{Range:"bytes=0-63"}});
+  const video=await fetch(base+"/videos/factory-production-excerpt.mp4",{headers:{Range:"bytes=0-63"}});
   assert.equal(video.status,206,"factory video does not support range requests");
   assert.equal((await video.arrayBuffer()).byteLength,64);
   const sitemap=[...seo.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m=>new URL(m[1]).pathname);

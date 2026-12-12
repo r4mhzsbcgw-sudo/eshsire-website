@@ -10,7 +10,7 @@ import { buildPageMetadata } from "@/lib/seo";
 import { RussianEditorial, russianMetadata } from "@/components/pages/RussianEditorial";
 import { russianProcessPages } from "@/content/russian-products";
 
-const CASE_OG_IMAGE = "/images/home/factory/02-quality.jpg";
+const CASE_OG_IMAGE = "/images/home/factory/quality-process.webp";
 
 export function generateStaticParams() {
   const legacySlugs = Object.keys(LEGACY_PROJECT_SLUG_REDIRECTS);

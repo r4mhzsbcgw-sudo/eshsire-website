@@ -129,6 +129,8 @@ export const factoryPageImages = {
   },
 };
 
+export const factoryVideoSrc = "/videos/factory-production-excerpt.mp4";
+
 export const oemImages = {
   get hero() {
     return getMediaSrc("factory-oem-packaging");

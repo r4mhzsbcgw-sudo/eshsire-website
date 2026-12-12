@@ -17,8 +17,8 @@ export const ruQuote = (product?: RussianProduct, intent?: "samples" | "price") 
   "/ru/contact" + (product ? "?product=" + product + (intent ? "&intent=" + intent : "") : "") + "#quote-form";
 
 const production = { src: "/images/home/factory/01-production.jpg", alt: "Производственная линия ESHSIRE" };
-const quality = { src: "/images/home/factory/02-quality.jpg", alt: "Проверка продукции на заводе ESHSIRE" };
-const packaging = { src: "/images/home/factory/05-oem.jpg", alt: "Подготовка упаковки на заводе ESHSIRE" };
+const quality = { src: "/images/home/factory/quality-process.webp", alt: "Проверка продукции на заводе ESHSIRE" };
+const packaging = { src: "/images/home/factory/carton-staging.webp", alt: "Подготовка упаковки на заводе ESHSIRE" };
 const spc = { src: "/images/products/spc/featured.jpg", alt: "Образцы замковых SPC-покрытий ESHSIRE" };
 const panels = { src: "/images/products/wall-panels/hero.jpg", alt: "Декоративные стеновые панели ESHSIRE" };
 

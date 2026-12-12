@@ -26,7 +26,7 @@ export const productRange = [
   {key:"wpc",path:"/wall-panels#wpc-panels",image:"/images/products/wall-panels/cards/wpc-wall-panels.png"},
   {key:"bamboo",path:"/wall-panels#bamboo-fiber"},
   {key:"carbon",path:"/wall-panels#carbon-crystal"},
-  {key:"pvc",path:"/wall-panels#pvc-ceiling",image:"/images/products/wall-panels/cards/pvc-ceiling-panels.png"},
+  {key:"pvc",path:"/wall-panels#pvc-ceiling",image:"/images/products/wall-panels/cards/pvc-ceiling-finishes.webp"},
   {key:"accessories",path:"/accessories",image:"/images/home/accessories/spc-accessories-grid.png"},
 ] as const;
 

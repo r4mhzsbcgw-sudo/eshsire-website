@@ -19,12 +19,13 @@ export const locales = [
 
 export type Locale = (typeof locales)[number];
 export const defaultLocale: Locale = "en";
+export const languageMenuLocales = locales;
 
-/** Locales with complete copy — indexed in Google */
-export const indexableLocales = ["zh", "en", "es", "fr", "ar", "ru"] as const satisfies readonly Locale[];
+// Preserve the languages already indexed on the public website.
+export const indexableLocales: readonly Locale[] = ["zh", "en", "es", "fr", "ar", "ru"];
 
 export function isIndexableLocale(locale: Locale): boolean {
-  return (indexableLocales as readonly Locale[]).includes(locale);
+  return indexableLocales.includes(locale);
 }
 
 export const rtlLocales: Locale[] = ["ar", "he"];

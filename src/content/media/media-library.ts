@@ -215,16 +215,6 @@ export const MEDIA_LIBRARY: MediaAsset[] = [
     notes: "MP4 — real factory footage only",
   },
   {
-    id: "homepage-hero-01-factory",
-    category: "factory-production",
-    src: "/images/home/carousel/homepage-hero-01-factory.webp",
-    altEn: "ESHSIRE professional manufacturer and production base in Linyi, Shandong",
-    altZh: "ESHSIRE 山东临沂生产基地与专业制造能力",
-    usage: ["home-carousel"],
-    isRealFactoryImage: true,
-    notes: "Homepage carousel slide 1 — supplied WebP artwork",
-  },
-  {
     id: "homepage-hero-02-production-qc",
     category: "factory-production",
     src: "/images/home/carousel/homepage-hero-02-production-qc.webp",

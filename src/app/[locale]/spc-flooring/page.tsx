@@ -1,9 +1,13 @@
 import type { Metadata } from "next";
+import { ProductDetails } from "@/components/pages/ProductDetails";
+import { products } from "@/content/product-specifications";
+
+import { russianMetadata } from "@/components/pages/RussianEditorial";
+import { russianPages } from "@/content/russian-products";
 import { SpcFlooringContent } from "@/components/pages/SpcFlooringContent";
 import {
   BreadcrumbJsonLd,
   CollectionPageJsonLd,
-  FaqJsonLd,
   ProductJsonLd,
 } from "@/components/seo/StructuredData";
 import { getDictionary } from "@/i18n/get-dictionary";
@@ -18,6 +22,7 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { locale } = params;
   if (!isLocale(locale)) return {};
+  if (locale === "ru") return russianMetadata("/spc-flooring", russianPages["/spc-flooring"]);
   const dict = await getDictionary(locale);
   return buildPageMetadata({
     locale,
@@ -35,18 +40,18 @@ export default async function SpcFlooringPage({
   const { locale: localeParam } = params;
   if (!isLocale(localeParam)) return null;
   const locale = localeParam as Locale;
+  const product = products.find(({ slug }) => slug === "spc-flooring")!;
   const dict = await getDictionary(locale);
 
   return (
     <>
       <BreadcrumbJsonLd locale={locale} path="/spc-flooring" />
-      <FaqJsonLd locale={locale} path="/spc-flooring" />
-      {locale === "en" ? (
+      {(locale === "en" || locale === "ru") ? (
         <CollectionPageJsonLd
           locale={locale}
           path="/spc-flooring"
-          name="SPC Flooring Manufacturer in China"
-          description="Eshsire supplies SPC flooring for importers, distributors and project buyers."
+          name={locale === "ru" ? russianPages["/spc-flooring"].title : "SPC Flooring Manufacturer in China"}
+          description={locale === "ru" ? russianPages["/spc-flooring"].description : "ESHSIRE supplies SPC flooring for importers, distributors and project buyers."}
           items={[
             "4mm SPC Flooring",
             "5mm SPC Flooring",
@@ -65,7 +70,7 @@ export default async function SpcFlooringPage({
           category="SPC flooring"
         />
       )}
-      <SpcFlooringContent />
+      {locale === "en" || locale === "ru" ? <ProductDetails product={product} locale={locale} standalone /> : <SpcFlooringContent />}
     </>
   );
 }

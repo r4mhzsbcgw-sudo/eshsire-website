@@ -1,9 +1,10 @@
 import type { Locale } from "@/i18n/locales";
+import { manufacturingYears } from "./manufacturer";
 
 /** Canonical company facts — single source of truth for all public pages. */
 export const companyFacts = {
   manufacturingExperience: {
-    value: "30",
+    value: String(manufacturingYears),
     label: {
       en: "Manufacturing Experience",
       zh: "制造经验",
@@ -19,35 +20,35 @@ export const companyFacts = {
     },
   },
   factoryArea: {
-    value: "6000㎡",
+    value: "QC",
     label: {
-      en: "Production & Warehousing Facility",
-      zh: "生产与仓储基地",
-      es: "Instalación de Producción y Almacén",
-      fr: "Site de production et d’entreposage",
-      ar: "منشأة الإنتاج والتخزين",
-      ru: "Производство и склад",
+      en: "Batch Quality Checks",
+      zh: "批次质检",
+      es: "Control de calidad por lote",
+      fr: "Contrôles qualité par lot",
+      ar: "فحص الجودة حسب الدفعة",
+      ru: "Контроль качества партии",
     },
     headline: {
-      en: "6000㎡ Production & Warehousing Facility",
-      zh: "6000㎡ 生产与仓储基地",
-      es: "Instalación de producción y almacén de 6000㎡",
+      en: "Batch Quality Checks",
+      zh: "批次质检",
+      es: "Control de calidad por lote",
     },
   },
   exportMarkets: {
-    value: "30+",
+    value: "B2B",
     label: {
-      en: "Export Countries & Regions",
-      zh: "出口国家和地区",
-      es: "Países y Regiones de Exportación",
-      fr: "Pays et régions d’exportation",
-      ar: "دول ومناطق التصدير",
-      ru: "Страны и регионы экспорта",
+      en: "International Export Support",
+      zh: "全球出口支持",
+      es: "Soporte de exportación internacional",
+      fr: "Accompagnement export international",
+      ar: "دعم التصدير الدولي",
+      ru: "Сопровождение международных поставок",
     },
     headline: {
-      en: "Exported to 30+ Countries and Regions",
-      zh: "出口 30+ 个国家和地区",
-      es: "Exportación a más de 30 países y regiones",
+      en: "International Export Support",
+      zh: "全球出口支持",
+      es: "Soporte de exportación internacional",
     },
   },
   oemOdm: {
@@ -146,21 +147,18 @@ export function tFact<T extends LocalizedString>(locale: Locale, obj: T): string
   return obj.en;
 }
 
-function yearUnit(locale: Locale) {
-  if (locale === "zh") return "年";
-  if (locale === "es") return "Años";
-  if (locale === "fr") return "ans";
-  if (locale === "ar") return "عاماً";
-  if (locale === "ru") return "лет";
-  return "Years";
-}
+const yearUnit: Record<Locale, string> = {
+  en:" Years", zh:" 年", ar:" عامًا", de:" Jahre", es:" años", fr:" ans",
+  he:" שנים", id:" tahun", it:" anni", ja:"年", ko:"년", pt:" anos",
+  ru:" лет", th:" ปี", tr:" yıl", vi:" năm",
+};
 
 /** Four stat cards for homepage Factory Strength bar */
 export function getStatsBarItems(locale: Locale) {
   const f = companyFacts;
   return [
     {
-      value: `${f.manufacturingExperience.value} ${yearUnit(locale)}`,
+      value: f.manufacturingExperience.value + yearUnit[locale],
       label: tFact(locale, f.manufacturingExperience.label),
     },
     {
@@ -183,7 +181,7 @@ export function getAboutStats(locale: Locale) {
   const f = companyFacts;
   return [
     {
-      value: `${f.manufacturingExperience.value} ${yearUnit(locale)}`,
+      value: f.manufacturingExperience.value + yearUnit[locale],
       label: tFact(locale, f.manufacturingExperience.label),
     },
     {
@@ -206,49 +204,16 @@ export function getFactoryPageStats(locale: Locale) {
   const f = companyFacts;
   return [
     {
-      value: `${f.manufacturingExperience.value}${locale === "zh" ? "年" : "+"}`,
-      label:
-        locale === "zh"
-          ? "制造经验"
-          : locale === "es"
-            ? "Años de Fabricación"
-            : locale === "fr"
-              ? "Années de fabrication"
-              : locale === "ar"
-                ? "سنوات التصنيع"
-                : locale === "ru"
-                  ? "Лет производства"
-                  : "Years Manufacturing",
+      value: f.manufacturingExperience.value + yearUnit[locale],
+      label: tFact(locale, f.manufacturingExperience.label),
     },
     {
       value: f.factoryArea.value,
-      label:
-        locale === "zh"
-          ? "工厂面积"
-          : locale === "es"
-            ? "Área de Fábrica"
-            : locale === "fr"
-              ? "Surface d’usine"
-              : locale === "ar"
-                ? "مساحة المصنع"
-                : locale === "ru"
-                  ? "Площадь завода"
-                  : "Factory Area",
+      label: tFact(locale, f.factoryArea.label),
     },
     {
       value: f.exportMarkets.value,
-      label:
-        locale === "zh"
-          ? "出口国家"
-          : locale === "es"
-            ? "Países de Exportación"
-            : locale === "fr"
-              ? "Pays d’exportation"
-              : locale === "ar"
-                ? "دول التصدير"
-                : locale === "ru"
-                  ? "Страны экспорта"
-                  : "Export Countries",
+      label: tFact(locale, f.exportMarkets.label),
     },
     {
       value: locale === "zh" ? "全程" : locale === "es" ? "Integral" : "End-to-end",

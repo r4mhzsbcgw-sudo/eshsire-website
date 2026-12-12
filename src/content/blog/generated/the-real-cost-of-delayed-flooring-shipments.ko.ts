@@ -15,7 +15,7 @@ export const post: BlogPost = {
     { type: "p", text: "The Real Cost of Delayed Flooring Shipments: SPC 바닥재 컨테이너 적재 및 수출 물류 — pour importateurs, grossistes, entrepreneurs et acheteurs de matériaux en Chine. Focus SPC 바닥재 공장 : prix usine, efficacité conteneur, achats volume et visibilité supply chain. Évaluer 중국 SPC 바닥재 제조사 et 중국 바닥재 도매 공급업체 protège marges et réduit litiges." },
     { type: "h2", text: "Avantage usine Eshsire Group : pourquoi le direct" },
     imgBlock("/images/blog/editorial/01-industrial-factory-floor.jpg", "spc flooring supplier china — Industrial factory floor with automated production machinery", "Industrial manufacturing floor — use this reference when auditing real production capacity and line count"),
-    { type: "p", text: "Eshsire Group (Eshsire Group) : usine intégrée 6000㎡ SPC et panneaux à Pékin. Les distributeurs nous choisissent pour SPC 바닥재 공장 vérifiable — sans reconditionnement broker — et programmes conteneur vers 30+ pays." },
+    { type: "p", text: "ESHSIRE는 중국의 자체 공장에서 SPC 바닥재를 생산합니다. 도매 주문은 사양과 샘플을 확인한 뒤 품질 검사, 포장, 출하를 조율합니다." },
     { type: "rich-p", segments: ["확인 ", { link: "중국 공장 생산 능력과 라인", href: "/factory" }] },
     { type: "p", text: "Direct 중국 SPC 바닥재 제조사 économise 8–15 % marge FOB ; BOM verrouillé stabilise les couleurs. Photos hebdo, registres de chargement et packing m²/SKU standard pour SPC 바닥재 대량 주문." },
     { type: "rich-p", segments: ["알아보기 ", { link: "벽 패널 도매 및 혼적 컨테이너", href: "/wall-panels" }] },

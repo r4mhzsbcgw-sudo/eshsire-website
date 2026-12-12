@@ -11,6 +11,15 @@ export type CustomerType = (typeof CUSTOMER_TYPES)[number];
 
 export const PRODUCT_INTERESTS = [
   "spc-flooring",
+  "wpc-wall-panels",
+  "bamboo-charcoal-wall-panels",
+  "bamboo-fibre-wall-panels",
+  "carbon-crystal-wall-panels",
+  "spc-wall-panels",
+  "pvc-ceiling-panels",
+  "dryback-lvt",
+  "self-adhesive-lvt",
+  "lvt-flooring",
   "wall-panels",
   "uv-panels",
   "accessories",

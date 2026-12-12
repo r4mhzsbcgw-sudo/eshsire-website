@@ -6,13 +6,13 @@ const day2CoverImage = "/images/blog/spc-flooring-thickness-comparison-day2.webp
 export const spcFlooringThicknessGuideForDistributors: BlogPost = {
   slug: "spc-flooring-thickness-guide-for-distributors",
   title: "How to Choose SPC Flooring Thickness for Wholesale and Project Orders",
-  metaTitle: "How to Choose SPC Flooring Thickness for Wholesale and Project Orders | Eshsire Group",
+  metaTitle: "How to Choose SPC Flooring Thickness for Wholesale and Project Orders | ESHSIRE",
   description:
     "Learn how distributors and project buyers should choose 4mm, 5mm and 6mm SPC flooring based on market positioning, traffic level, budget, installation needs and container loading.",
   date: "2026-07-22",
   publishDate: "2026-07-22",
   language: "en",
-  author: "Jason | Eshsire Group",
+  author: "Jason | ESHSIRE",
   productCategory: "SPC Flooring",
   targetKeyword: "SPC flooring thickness guide",
   heroImage: coverImage,
@@ -34,7 +34,7 @@ export const spcFlooringThicknessGuideForDistributors: BlogPost = {
     },
     {
       type: "p",
-      text: "At Eshsire Group, we usually help buyers compare 4mm, 5mm and 6mm SPC flooring based on the target market, installation environment and sales strategy.",
+      text: "At ESHSIRE, we usually help buyers compare 4mm, 5mm and 6mm SPC flooring based on the target market, installation environment and sales strategy.",
     },
     { type: "h2", text: "Why SPC Flooring Thickness Matters" },
     {
@@ -186,7 +186,7 @@ export const spcFlooringThicknessGuideForDistributors: BlogPost = {
     { type: "h2", text: "Eshsire Support for Wholesale Buyers" },
     {
       type: "p",
-      text: "Eshsire Group supplies SPC flooring for distributors, importers and project buyers. We support OEM and ODM service, private label packaging, color selection, quality inspection and export delivery coordination.",
+      text: "ESHSIRE supplies SPC flooring for distributors, importers and project buyers. We support OEM and ODM service, private label packaging, color selection, quality inspection and export delivery coordination.",
     },
     {
       type: "p",
@@ -428,7 +428,7 @@ const day2Blocks: BlogPost["blocks"] = [
   { type: "p", text: "6mm is better for premium positioning, commercial projects and customers who care about stronger product feel." },
   {
     type: "p",
-    text: "Before quoting, Eshsire Group can help buyers compare suitable thickness, wear layer, color collection, packaging and loading plan based on destination market and estimated quantity.",
+    text: "Before quoting, ESHSIRE can help buyers compare suitable thickness, wear layer, color collection, packaging and loading plan based on destination market and estimated quantity.",
   },
   { type: "h2", text: "Need Help Choosing the Right SPC Flooring Thickness?" },
   {
@@ -449,7 +449,7 @@ const day2Blocks: BlogPost["blocks"] = [
   },
   { type: "p", text: "Jason will help you recommend a suitable specification and quotation plan." },
   { type: "h2", text: "Need help comparing 4mm, 5mm and 6mm SPC flooring?" },
-  { type: "p", text: "Contact Eshsire Group to get:" },
+  { type: "p", text: "Contact ESHSIRE to get:" },
   {
     type: "ul",
     items: [
@@ -491,7 +491,7 @@ export const sprint1ScheduledPlaceholders: BlogPost[] = scheduledTopics.map(
     date: publishDate,
     publishDate,
     language: "en",
-    author: "Jason | Eshsire Group",
+    author: "Jason | ESHSIRE",
     productCategory,
     targetKeyword,
     heroImage: slug === "4mm-vs-5mm-vs-6mm-spc-flooring" ? day2CoverImage : coverImage,

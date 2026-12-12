@@ -1,40 +1,25 @@
 import Link from "next/link";
-import { indexableLocales, localeLabels } from "@/i18n/locales";
-import { localizedPath } from "@/i18n/navigation";
-import { siteConfig } from "@/lib/config";
+import { languageMenuLocales, localeLabels } from "@/i18n/locales";
+import { Masthead, Action } from "@/components/brand/Editorial";
+import { brandPhotos } from "@/content/manufacturer-editorial";
 
 export function LanguageHub() {
-  return (
-    <div className="flex min-h-screen flex-col items-center justify-center bg-industrial-dark px-8 py-12">
-      <div className="w-full max-w-3xl text-center">
-        <p className="text-3xl font-bold tracking-wide text-white">ESHSIRE</p>
-        <p className="mt-1 text-sm uppercase tracking-[0.3em] text-industrial-light">Group</p>
-        <p className="mt-6 text-sm text-industrial-mist">{siteConfig.name}</p>
-        <p className="mt-2 text-xs text-industrial-light">
-          SPC Flooring · Wall Panels · OEM Export
-        </p>
-        <p className="mt-10 text-xs font-semibold uppercase tracking-[0.2em] text-accent">
-          Choose your language / 选择语言
-        </p>
-        <ul className="mt-8 grid max-h-[60vh] grid-cols-2 gap-3 overflow-y-auto sm:grid-cols-3 md:grid-cols-4">
-          {indexableLocales.map((loc) => (
-            <li key={loc}>
-              <Link
-                href={localizedPath(loc, "/")}
-                className="glass-card-hover block px-4 py-4 text-sm font-semibold text-white transition-colors hover:text-accent"
-              >
-                <span className="block">{localeLabels[loc].nativeName}</span>
-                <span className="mt-1 block text-[10px] font-normal uppercase tracking-wider text-industrial-mist">
-                  {localeLabels[loc].name}
-                </span>
-              </Link>
-            </li>
-          ))}
-        </ul>
-        <p className="mt-10 text-[10px] text-industrial-mist">
-          © {new Date().getFullYear()} {siteConfig.name}
-        </p>
+  return <main className="brand-surface">
+    <Masthead home label="ESHSIRE · China Factory" title="Flooring & wall panels, direct from our factory."
+      description="Explore products, manufacturing and private-label supply in your preferred language."
+      photo={{ src: brandPhotos.spc, alt: "Wood-look SPC flooring in an interior setting" }}
+      actions={<><Action href="/en">Visit the English site</Action><a href="/ru" lang="ru" className="brand-action brand-action--secondary">Сайт на русском<span aria-hidden="true">→</span></a></>}
+    />
+    <section className="brand-wrap brand-section">
+      <h2 className="brand-section-title text-3xl font-semibold">Choose your language</h2>
+      <div className="brand-product-index">
+        {languageMenuLocales.map(locale => {
+          const label = <>{localeLabels[locale].nativeName}<span aria-hidden="true">↗</span></>;
+          return locale === "ru"
+            ? <a key={locale} href="/ru" className="brand-product-index__item" lang={locale}>{label}</a>
+            : <Link key={locale} href={`/${locale}`} className="brand-product-index__item" lang={locale}>{label}</Link>;
+        })}
       </div>
-    </div>
-  );
+    </section>
+  </main>;
 }

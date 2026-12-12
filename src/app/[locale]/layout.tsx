@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { deploymentRobots } from "@/lib/robots";
 import { notFound } from "next/navigation";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
@@ -7,7 +8,6 @@ import { JsonLd } from "@/components/JsonLd";
 import { LocaleProvider } from "@/context/LocaleContext";
 import { getDictionary } from "@/i18n/get-dictionary";
 import {
-  cjkLocales,
   htmlLangMap,
   isIndexableLocale,
   isLocale,
@@ -16,7 +16,7 @@ import {
   type Locale,
 } from "@/i18n/locales";
 import { siteConfig } from "@/lib/config";
-import { russianDailySlugs } from "@/content/blog/russian-daily";
+import { RussianAnalytics } from "@/components/RussianAnalytics";
 
 export async function generateMetadata({
   params,
@@ -35,9 +35,9 @@ export async function generateMetadata({
       template: "%s | " + siteConfig.name,
     },
     description: dict.meta.siteDescription,
-    robots: indexable
+    robots: deploymentRobots(indexable
       ? { index: true, follow: true }
-      : { index: false, follow: true },
+      : { index: false, follow: true }),
   };
 }
 
@@ -58,21 +58,19 @@ export default async function LocaleLayout({
   const locale = localeParam as Locale;
   const dict = await getDictionary(locale);
   const rtl = isRtlLocale(locale);
-  const fontClass = cjkLocales.includes(locale)
-    ? "font-[family-name:var(--font-noto)]"
-    : "font-[family-name:var(--font-inter)]";
 
   return (
     <div
       lang={htmlLangMap[locale]}
       dir={rtl ? "rtl" : "ltr"}
-      className={fontClass + (rtl ? " text-right" : "")}
+      className={rtl ? "text-right" : undefined}
     >
       <JsonLd locale={locale} />
       <LocaleProvider locale={locale} dict={dict}>
         <Header />
-        <main>{children}</main>
-        <Footer russianDailySlugs={locale === "ru" ? russianDailySlugs() : undefined} />
+        <main id="main-content">{children}</main>
+        <Footer locale={locale} />
+        {locale === "ru" && <RussianAnalytics approved={process.env.RU_ANALYTICS_APPROVED === "1" && process.env.VERCEL_ENV !== "preview"} />}
         <WhatsAppFloat />
       </LocaleProvider>
     </div>

@@ -1,0 +1,8 @@
+[Unit]
+Description=Run approved RU intake quota maintenance
+[Timer]
+OnCalendar=hourly
+Persistent=true
+Unit=eshsire-ru-lead@maintenance.service
+[Install]
+WantedBy=timers.target

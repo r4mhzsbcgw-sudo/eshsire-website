@@ -1,6 +1,6 @@
 import type { BlogPost } from "@/content/blog/types";
 
-const BRAND_SUFFIX = " | Eshsire Group";
+const BRAND_SUFFIX = " | ESHSIRE";
 const MAX_TITLE_LENGTH = 60;
 const MAX_BASE_LENGTH = MAX_TITLE_LENGTH - BRAND_SUFFIX.length;
 
@@ -41,7 +41,7 @@ const englishDescriptions: Record<string, string> = {
 
 function cleanText(value: string): string {
   return value
-    .replace(/\s*\|\s*Eshsire Group\s*$/g, "")
+    .replace(/\s*\|\s*(?:Eshsire Group|ESHSIRE)\s*$/gi, "")
     .replace(/\s*\|\s*spc flooring[^|]+/gi, "")
     .replace(/\s*\|\s*SPC[^|]+/g, "")
     .replace(/\s+/g, " ")
@@ -57,7 +57,8 @@ function shortenAtWord(value: string, maxLength: number): string {
 }
 
 export function buildBlogMetaTitle(post: BlogPost): string {
-  return `${shortenAtWord(post.title, MAX_BASE_LENGTH)}${BRAND_SUFFIX}`;
+  const title = cleanText(post.metaTitle || post.title);
+  return title.length <= MAX_BASE_LENGTH ? title + BRAND_SUFFIX : title;
 }
 
 export function buildBlogMetaDescription(post: BlogPost): string {

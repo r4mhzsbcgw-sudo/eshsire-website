@@ -15,7 +15,7 @@ export const post: BlogPost = {
     { type: "p", text: "How Flooring Distributors Can Increase Profit Margins Without Raising…：ディストリビューター利益と中国SPC調達コスト最適化 — pour importateurs, grossistes, entrepreneurs et acheteurs de matériaux en Chine. Focus SPC床材工場 : prix usine, efficacité conteneur, achats volume et visibilité supply chain. Évaluer 中国SPC床材メーカー et 中国床材卸サプライヤー protège marges et réduit litiges." },
     { type: "h2", text: "Avantage usine Eshsire Group : pourquoi le direct" },
     imgBlock("/images/blog/editorial/01-industrial-factory-floor.jpg", "spc flooring supplier china — Industrial factory floor with automated production machinery", "Industrial manufacturing floor — use this reference when auditing real production capacity and line count"),
-    { type: "p", text: "Eshsire Group (Eshsire Group) : usine intégrée 6000㎡ SPC et panneaux à Pékin. Les distributeurs nous choisissent pour SPC床材工場 vérifiable — sans reconditionnement broker — et programmes conteneur vers 30+ pays." },
+    { type: "p", text: "ESHSIRE は中国の自社工場で SPC 床材を製造しています。法人取引では仕様とサンプルを確認してから、品質検査、梱包、出荷を調整します。" },
     { type: "rich-p", segments: ["確認 ", { link: "中国工場の生産能力とライン", href: "/factory" }] },
     { type: "p", text: "Direct 中国SPC床材メーカー économise 8–15 % marge FOB ; BOM verrouillé stabilise les couleurs. Photos hebdo, registres de chargement et packing m²/SKU standard pour SPC床材大口注文." },
     { type: "rich-p", segments: ["見る ", { link: "壁パネル卸と混載コンテナ", href: "/wall-panels" }] },

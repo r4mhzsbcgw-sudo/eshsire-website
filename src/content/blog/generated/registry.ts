@@ -1,4 +1,4 @@
-/** AUTO-GENERATED — Eshsire Group V2 multi-locale */
+/** AUTO-GENERATED — ESHSIRE V2 multi-locale */
 import type { BlogPost } from "../types";
 
 import { post as factory_pricing_vs_trading_company_pricing_what_importers_need_to_know_en } from "./factory-pricing-vs-trading-company-pricing-what-importers-need-to-know.en";

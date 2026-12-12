@@ -28,13 +28,13 @@ export const es: Dictionary = {
       ...en.meta.seoTitles,
       spcFlooring: "Fabricante de Suelos SPC en China | OEM Mayorista | Eshsire Group",
       wallPanels: "Proveedor de Paneles SPC China | Mármol UV | Eshsire Group",
-      factory: "Fábrica SPC Pekín 6000㎡ | Producción y QC | Eshsire Group",
+      factory: "Fábrica propia de suelos SPC en China | Producción y control | ESHSIRE",
       oemService: "OEM ODM Suelos SPC | Embalaje Personalizado | Eshsire Group",
       about: "Sobre Eshsire Group | 30 Años Fabricante SPC en China",
-      contact: "Contacto Eshsire Group | Catálogo y Cotización SPC | WhatsApp",
+      contact: "Contacto Eshsire Group | Catálogo y Cotización SPC",
       accessories: "Accesorios SPC | Zócalos y Perfiles | Eshsire Group",
       faq: "FAQ Suelos SPC | OEM MOQ y Exportación | Eshsire Group",
-      certifications: "Certificaciones ISO CE SGS | Eshsire Group",
+      certifications: "Documentación por modelo y control de calidad | ESHSIRE",
     },
     headings: {
       ...en.meta.headings,
@@ -51,23 +51,23 @@ export const es: Dictionary = {
     pageDesc: {
       ...en.meta.pageDesc,
       spcFlooring:
-        "Suelos SPC impermeables mayoristas desde fábrica en Pekín. Click-lock, certificado CE, OEM bajo MOQ. Solicite catálogo por WhatsApp — respuesta en 24h.",
+        "Suelos SPC al por mayor desde nuestra fábrica en China. Solicite especificaciones, muestras o una cotización OEM.",
       wallPanels:
         "Paneles murales SPC, mármol UV y materiales decorativos de China. Precio directo de fábrica para distribuidores mundiales.",
       factory:
-        "Visite nuestra fábrica SPC de 6000㎡ en Pekín: líneas de producción, QC, almacén y carga de contenedores. Socio exportador de confianza.",
+        "Conozca la producción, el control de calidad, el embalaje y la carga de nuestra fábrica de suelos SPC en China.",
       oemService:
         "OEM/ODM personalizado de suelos SPC con marca privada, diseño de embalaje y branding. MOQ bajo para distribuidores globales.",
       about:
-        "Eshsire Group — 30 años fabricando suelos SPC y materiales decorativos en Pekín, China. Exportación a más de 30 países.",
+        "Eshsire Group — 30 años fabricando suelos SPC y materiales decorativos en China. Soporte para pedidos internacionales.",
       contact:
-        "Contacte a Jason para catálogo, muestras y cotización OEM de suelos SPC. WhatsApp +86 15313057097 — respuesta en 24 horas.",
+        "Contacte a Jason para catálogo, muestras y cotización OEM de suelos SPC.",
       accessories:
         "Zócalos, perfiles de transición, base y accesorios de instalación para proyectos SPC. Colores OEM disponibles.",
       faq:
         "Respuestas sobre MOQ OEM, plazos, envío, certificaciones y muestras de suelos SPC desde China.",
       certifications:
-        "Suelos SPC Eshsire cumplen ISO, CE, SGS y estándares internacionales para exportación global.",
+        "Confirme los informes y declaraciones disponibles para el modelo y mercado de destino.",
     },
   },
   nav: {
@@ -118,7 +118,7 @@ export const es: Dictionary = {
     viewMore: "Ver más",
     title: "Nuestras ventajas",
     description:
-      "Eshsire Group opera una planta de 6000㎡ en Pekín con líneas profesionales de suelos SPC y paneles murales, equipos de QC dedicados y personal de exportación con experiencia para socios B2B globales.",
+      "ESHSIRE tiene fábrica propia de suelos en China y coordina el control de calidad y la exportación para clientes B2B.",
     description2:
       "Nos enfocamos en calidad estable, flexibilidad OEM/ODM y entrega puntual a Europa, Oriente Medio, Sudeste Asiático y más.",
     playVideo: "Reproducir video corporativo",
@@ -137,7 +137,7 @@ export const es: Dictionary = {
   home: {
     ...en.home,
     hero: {
-      label: "Eshsire Group · Pekín, China",
+      label: "Eshsire Group · China",
       title: "Fabricante de Suelos SPC y Paneles Murales en China",
       subtitle:
         "30 años de experiencia en fabricación | OEM/ODM | Inspección de calidad | Carga mixta y soporte de exportación global",
@@ -183,7 +183,7 @@ export const es: Dictionary = {
       label: "Fábrica",
       title: "Fortaleza manufacturera en la que puede confiar",
       description:
-        "Instalación de 6000㎡ con líneas profesionales, sistemas de QC y capacidad de exportación global.",
+        "Producción en fábrica, control de calidad y coordinación de exportación.",
       qualityTitle: "Inspección de calidad",
       qualityTests: [
         "Prueba de fábrica",
@@ -209,7 +209,7 @@ export const es: Dictionary = {
         { title: "Soporte de documentación", desc: "La documentación relevante puede proporcionarse según las especificaciones confirmadas." },
         { title: "Control de costos de fábrica", desc: "La fabricación y coordinación de suministro ayudan a mejorar estabilidad de precio y eficiencia." },
         { title: "Soporte técnico experto", desc: "Muestras y guía de instalación para sus proyectos" },
-        { title: "Entrega global fiable", desc: "Entrega puntual a más de 30 países" },
+        { title: "Entrega global fiable", desc: "Coordinación de envíos internacionales" },
       ],
     },
     global: {
@@ -238,7 +238,7 @@ export const es: Dictionary = {
     cta: {
       title: "¿Busca un proveedor fiable de suelos SPC?",
       description:
-        "Contacte a Jason y nuestro equipo para catálogo, muestras y cotización OEM. Respuesta en 24 horas.",
+        "Contacte a Jason y nuestro equipo para catálogo, muestras y cotización OEM.",
     },
   },
   spcFlooring: {
@@ -319,14 +319,14 @@ export const es: Dictionary = {
   },
   contact: {
     ...en.contact,
-    heroSubtitle: "Catálogo, muestras y cotización OEM. Respondemos en 24 horas.",
+    heroSubtitle: "Catálogo, muestras y cotización OEM.",
     getInTouch: "Póngase en contacto",
     sendInquiry: "Envíe su consulta",
     quoteForm: {
       ...en.contact.quoteForm,
       label: "Cotización",
       title: "Solicitar precio de fábrica",
-      subtitle: "Nuestro equipo de seguimiento responderá en 24 horas.",
+      subtitle: "Nuestro equipo revisará su consulta.",
       name: "Nombre *",
       email: "Correo *",
       whatsapp: "WhatsApp *",
@@ -339,14 +339,14 @@ export const es: Dictionary = {
       submit: "Enviar solicitud de cotización",
       submitting: "Enviando...",
       successTitle: "Gracias — recibimos su consulta",
-      successMessage: "Nuestro equipo le contactará en 24 horas.",
+      successMessage: "Nuestro equipo revisará su consulta.",
       fallbackSuccessTitle: "Gracias",
       fallbackSuccessMessage: "Your inquiry has been submitted. Our team will contact you soon.",
       validationErrorTitle: "Revise el formulario",
       validationErrorMessage: "Algunos campos faltan o no son válidos. Corrija e intente de nuevo.",
       deliveryFailedTitle: "No pudimos entregar su consulta",
       deliveryFailedMessage:
-        "Su consulta no pudo enviarse en este momento. Contáctenos directamente por WhatsApp o correo.",
+        "Su consulta no pudo enviarse en este momento. Contáctenos directamente por correo electrónico.",
       contactWhatsApp: "WhatsApp",
       contactEmail: "Correo",
       submitAnother: "Enviar otra consulta",
@@ -360,13 +360,13 @@ export const es: Dictionary = {
       selectProduct: "Seleccione producto",
       message: "Detalles del proyecto *",
       messagePlaceholder: "Cantidad, especificaciones, mercado destino...",
-      submit: "Enviar consulta por WhatsApp",
+      submit: "Enviar consulta",
       thanks: "¡Gracias! También contáctenos en",
     },
   },
   footer: {
     tagline:
-      "Fabricante profesional de suelos SPC y paneles murales de China. OEM y ODM para socios B2B globales desde hace más de 30 años.",
+      "ESHSIRE fabrica suelos en su propia planta en China. 30 años de experiencia en fabricación y servicios OEM y ODM para clientes B2B.",
     copyright: "Todos los derechos reservados.",
     seoLine: "Fabricante SPC | OEM paneles murales | Exportación China",
   },
@@ -376,7 +376,7 @@ export const es: Dictionary = {
     listSubtitle: "Guías prácticas para distribuidores que importan suelos SPC y paneles desde China.",
     readTimeUnit: "min de lectura",
     ctaTitle: "Contacte a ESHSIRE para muestras y cotización",
-    ctaDesc: "Web: eshsire.com · WhatsApp: +86 15313057097 · Email: jason@eshsiregroup.com",
+    ctaDesc: "Web: eshsire.com · Email: jason@eshsiregroup.com",
     whatsappInquiry: "Consulta por WhatsApp",
     emailUs: "Enviar email",
     getFreeQuote: "Cotización gratis",

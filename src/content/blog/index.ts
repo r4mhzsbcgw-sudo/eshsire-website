@@ -1,10 +1,16 @@
+import { withCurrentBrand } from "@/lib/public-brand";
 import type { Locale } from "@/i18n/locales";
 import { getAllBlogSlugs as getBlogSlugs } from "./slugs";
 import { chooseReliableSupplierPostEn } from "./choose-reliable-supplier.en";
 import { sevenMistakesPostEn } from "./seven-mistakes.en";
 import { spcSupplierManufacturerPostEn } from "./spc-supplier-manufacturer.en";
-import { generatedPostsEn } from "./generated/registry";
-import { localizeManualPost } from "./localize-manual-post";
+import { generatedPostsEn, generatedPostsEs, generatedPostsZh } from "./generated/registry";
+import { chooseReliableSupplierPostEs } from "./choose-reliable-supplier.es";
+import { chooseReliableSupplierPostZh } from "./choose-reliable-supplier.zh";
+import { sevenMistakesPostEs } from "./seven-mistakes.es";
+import { sevenMistakesPostZh } from "./seven-mistakes.zh";
+import { spcSupplierManufacturerPostEs } from "./spc-supplier-manufacturer.es";
+import { spcSupplierManufacturerPostZh } from "./spc-supplier-manufacturer.zh";
 import { sprint1ApprovedBlogPosts } from "./approved-sprint-1";
 import { getPublishableQueuePosts } from "./queue";
 import { russianSpcPosts } from "./russian-spc";
@@ -63,20 +69,29 @@ export function isBlogPostVisible(post: BlogPost, today = beijingToday()): boole
   return status === "scheduled" && post.approvedForPublish === true;
 }
 
-function resolveGeneratedForLocale(locale: Locale): BlogPost[] {
-  if (locale === "en") return [...generatedPostsEn];
-  return generatedPostsEn.map((post) => localizeManualPost(post, locale));
+const nativeTranslations: Partial<Record<Locale, BlogPost[]>> = {
+  es: [...generatedPostsEs, chooseReliableSupplierPostEs, sevenMistakesPostEs, spcSupplierManufacturerPostEs],
+  zh: [...generatedPostsZh, chooseReliableSupplierPostZh, sevenMistakesPostZh, spcSupplierManufacturerPostZh],
+};
+
+export function hasNativeBlogPost(locale: Locale, slug: string): boolean {
+  return locale === "en" || locale === "ru" ||
+    Boolean(nativeTranslations[locale]?.some((post) => post.slug === slug));
 }
 
-function resolveManualForLocale(locale: Locale): BlogPost[] {
-  if (locale === "en") return [...manualNative.en];
-  return manualNative.en.map((post) => localizeManualPost(post, locale));
+export const blogArticleLocales = ["en", "ru", "es", "zh"] as const;
+
+export function isPublishedBlogLocale(locale: Locale, slug: string): boolean {
+  // Legacy Chinese and Spanish blog listings include the English specifications guides.
+  return hasNativeBlogPost(locale, slug) ||
+    Boolean(nativeTranslations[locale] && sprint1ApprovedBlogPosts.some(post => post.slug === slug));
 }
 
 function buildPostsForLocale(locale: Locale, today: string): BlogPost[] {
   const queuePosts = locale === "en" ? getPublishableQueuePosts(today) : [];
   return sortByDateDesc(
-    [...resolveGeneratedForLocale(locale), ...resolveManualForLocale(locale), ...queuePosts]
+    [...generatedPostsEn, ...manualNative.en, ...queuePosts]
+      .map((post) => nativeTranslations[locale]?.find((translation) => translation.slug === post.slug) ?? post)
       .filter((post) => isBlogPostVisible(post, today))
   );
 }
@@ -92,7 +107,7 @@ export function getBlogPosts(locale: Locale, today = beijingToday()): BlogPost[]
   }
   const cached = postsByLocale.get(locale);
   if (cached?.date === today) return cached.posts;
-  const posts = buildPostsForLocale(locale, today);
+  const posts = buildPostsForLocale(locale, today).map(withCurrentBrand);
   postsByLocale.set(locale, { date: today, posts });
   return posts;
 }

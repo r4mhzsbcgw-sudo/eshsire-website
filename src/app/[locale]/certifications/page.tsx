@@ -1,4 +1,7 @@
+import { ManufacturerResources } from "@/components/brand/ManufacturerResources";
 import type { Metadata } from "next";
+import { russianMetadata } from "@/components/pages/RussianEditorial";
+import { russianPages } from "@/content/russian-products";
 import { CertificationsContent } from "@/components/pages/CertificationsContent";
 import { getDictionary } from "@/i18n/get-dictionary";
 import { isLocale, type Locale } from "@/i18n/locales";
@@ -12,6 +15,7 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { locale } = params;
   if (!isLocale(locale)) return {};
+  if (locale === "ru") return russianMetadata("/certifications", russianPages["/certifications"]);
   const dict = await getDictionary(locale);
   return buildPageMetadata({
     locale,
@@ -40,7 +44,7 @@ export default async function CertificationsPage({
         description={dict.meta.pageDesc.certifications}
       />
       <BreadcrumbJsonLd locale={locale} path="/certifications" />
-      <CertificationsContent />
+      {locale === "en" || locale === "ru" ? <ManufacturerResources locale={locale} path="/certifications" /> : <CertificationsContent />}
     </>
   );
 }

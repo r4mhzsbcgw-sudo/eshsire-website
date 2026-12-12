@@ -1,5 +1,6 @@
 import { indexableLocales, type Locale } from "@/i18n/locales";
 import { productDetailRoutes } from "@/content/product-specifications";
+import { REAL_PROJECTS } from "@/content/real-projects";
 
 // Register a route only after its localized body and metadata are ready.
 const publicRoutes = [
@@ -8,6 +9,7 @@ const publicRoutes = [
   "/spc-flooring/specs",
   "/wall-panels",
   "/accessories",
+  "/pvc-ceiling-panels",
   "/factory",
   "/oem-service",
   "/about",
@@ -33,6 +35,7 @@ export const indexableRoutes = [
   ...publicRoutes.map(path => ({ path, locales: indexableLocales })),
   { path: "/blog", locales: ["en", "ru", "es", "zh"] as readonly Locale[] },
   { path: "/lvt-flooring", locales: launchLocales },
+  ...REAL_PROJECTS.map(({ slug }) => ({ path: `/projects/${slug}`, locales: launchLocales })),
   ...productDetailRoutes.filter(({ image, specs }) => image && specs.length > 0)
     .map(({ path }) => ({ path, locales: launchLocales })),
 ];

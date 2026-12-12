@@ -1,68 +1,141 @@
 import Link from "next/link";
-import { Action, Masthead, Picture, ProcurementCTA, SectionTitle, type ReviewLocale } from "./Editorial";
+import { Masthead, Picture, ProcurementCTA, SectionTitle, type ReviewLocale } from "./Editorial";
 import { brandPhotos } from "@/content/manufacturer-editorial";
+import { ManufacturerFactoryProof } from "./ManufacturerFactoryProof";
+import { ManufacturerOrderFlow } from "./ManufacturerOrderFlow";
+import { ManufacturerProjectReferences } from "./ManufacturerProjectReferences";
 
 export function ManufacturerHome({ locale }: { locale: ReviewLocale }) {
   const ru = locale === "ru";
   const t = (en: string, russian: string) => ru ? russian : en;
   const to = (path: string) => `/${locale}${path}`;
+
   const categories = [
-    { title: t("SPC flooring", "Напольные покрытия SPC"), copy: t("Rigid-core click floors for distribution and projects.", "Жёсткие замковые полы для оптовых закупок и проектов."), path: "/spc-flooring", photo: brandPhotos.spcTexture },
-    { title: t("LVT flooring", "Виниловая плитка LVT"), copy: t("Compare dryback and self-adhesive installation.", "Сравните клеевой и самоклеящийся монтаж."), path: "/lvt-flooring" },
-    { title: t("Wall panels", "Стеновые панели"), copy: t("Explore WPC, bamboo fibre and carbon crystal panels.", "ДПК, бамбуковое волокно и панели Carbon Crystal."), path: "/wall-panels", photo: brandPhotos.panels },
-    { title: t("PVC ceilings", "Потолки ПВХ"), copy: t("Compare profiles and matching perimeter trims.", "Подберите потолочный профиль и окантовку."), path: "/products/pvc-ceiling-panels", photo: "/images/products/wall-panels/cards/pvc-ceiling-panels.png" },
-  ];
-  return <div className="brand-surface">
-    <Masthead home label={t("ESHSIRE · China Factory", "ESHSIRE · Завод в Китае")}
-      title={t("Flooring & wall panels, direct from our factory.", "Полы и стеновые панели с нашего завода.")}
-      description={t("SPC flooring, LVT and interior panels for importers, distributors and contractors. Specify your product, customize your packaging and plan delivery with ESHSIRE.", "SPC, LVT и интерьерные панели для импортёров, дистрибьюторов и подрядчиков. Согласуйте с ESHSIRE спецификацию, упаковку под своей маркой и поставку.")}
-      photo={{ src: brandPhotos.spc, alt: t("Warm wood-look SPC floor in an interior setting", "SPC с тёплым древесным декором в интерьере") }}
-      caption={t("SPC flooring · Interior application", "SPC · Пример применения")}
-      actions={<><Action href="#product-range">{t("Explore products", "Выбрать продукцию")}</Action><Action href={to("/contact#quote-form")} secondary>{t("Request a quote", "Запросить расчёт")}</Action></>}
-    />
-    <div className="brand-proof">
-      <div className="brand-wrap brand-proof__inner">
-        <Link href={to("/factory")}>{t("Production & quality control", "Производство и контроль качества")} <span aria-hidden="true">↗</span></Link>
-        <Link href={to("/oem-service")}>{t("OEM / ODM & private label", "OEM / ODM и частная марка")} <span aria-hidden="true">↗</span></Link>
-        <Link href={to("/mixed-container-spc-flooring-wall-panels")}>{t("Export & mixed-container planning", "Экспорт и сборные контейнеры")} <span aria-hidden="true">↗</span></Link>
-      </div>
-    </div>
-    <section id="product-range" className="brand-wrap brand-section">
-      <SectionTitle label={t("Product range", "Ассортимент")} title={t("Find the right surface.", "Подберите отделочные материалы.")}>
-        {t("Compare installation, finish and series specifications before requesting samples.", "Сравните монтаж, отделку и характеристики серий перед запросом образцов.")}
-      </SectionTitle>
-      <div className="brand-product-index">
-        {categories.map(item => <Link href={to(item.path)} key={item.path} className="brand-product-index__item">
-          <div className={`brand-product-index__photo ${item.photo ? "" : "brand-visual-tile"}`}>
-            {item.photo ? <Picture photo={{ src: item.photo, alt: "" }} sizes="(max-width: 700px) 46vw, 24vw" /> : "LVT"}
-          </div>
-          <h3>{item.title}</h3><p>{item.copy}</p><span aria-hidden="true">↗</span>
-        </Link>)}
-      </div>
-    </section>
-    <section className="brand-dark brand-feature">
-      <div className="brand-wrap brand-feature__inner">
-        <figure className="brand-feature__photo">
-          <Picture photo={{ src: brandPhotos.factory, alt: t("SPC production equipment at the ESHSIRE China factory", "Производственное оборудование SPC на заводе ESHSIRE в Китае") }} />
-        </figure>
-        <div>
-          <SectionTitle label={t("Inside our China factory", "На нашем заводе в Китае")} title={t("See how your order is made.", "Посмотрите, как готовят ваш заказ.")}>
-            {t("Follow the order from the approved sample through production, inspection, packing and container loading.", "Проследите путь заказа от утверждённого образца до производства, проверки, упаковки и погрузки.")}
-          </SectionTitle>
-          <div className="brand-actions"><Action href={to("/factory")} secondary>{t("Explore the factory", "О заводе")}</Action></div>
+    {
+      title: t("SPC flooring", "Напольные покрытия SPC"),
+      copy: t("Rigid-core click flooring for distributors, importers and commercial projects.", "Жёсткие замковые покрытия для дистрибьюторов, импортёров и коммерческих проектов."),
+      path: "/spc-flooring",
+      photo: brandPhotos.spc,
+      alt: t("ESHSIRE SPC flooring product range", "Ассортимент напольных покрытий SPC ESHSIRE"),
+    },
+    {
+      title: t("LVT flooring", "Виниловые покрытия LVT"),
+      copy: t("Dryback, self-adhesive, loose-lay and click systems. Confirm each specification by SKU.", "Клеевые, самоклеящиеся, свободно укладываемые и замковые системы. Характеристики подтверждаются по артикулу."),
+      path: "/lvt-flooring",
+      visual: "lvt",
+    },
+    {
+      title: t("Decorative wall panels", "Декоративные стеновые панели"),
+      copy: t("SPC, WPC, bamboo-fibre and carbon-crystal wall panel options with matching trims.", "Панели SPC, WPC, из бамбукового волокна и карбон-кристалла с подходящими профилями."),
+      path: "/wall-panels",
+      photo: brandPhotos.panels,
+      alt: t("ESHSIRE decorative interior wall panel range", "Ассортимент декоративных стеновых панелей ESHSIRE"),
+    },
+    {
+      title: t("PVC ceiling panels", "Потолочные панели ПВХ"),
+      copy: t("Ceiling profiles and matching finishing accessories for interior supply.", "Потолочные профили и подходящие отделочные аксессуары для интерьерных проектов."),
+      path: "/products/pvc-ceiling-panels",
+      photo: "/images/products/wall-panels/cards/pvc-ceiling-panels.png",
+      alt: t("PVC ceiling panel product range", "Ассортимент потолочных панелей ПВХ"),
+    },
+    {
+      title: t("Profiles & accessories", "Профили и аксессуары"),
+      copy: t("Skirting, transition profiles, trims and coordinated installation accessories.", "Плинтусы, переходные профили, отделочные элементы и монтажные аксессуары."),
+      path: "/accessories",
+      photo: "/images/home/accessories.jpg",
+      alt: t("Flooring and wall panel profiles and accessories", "Профили и аксессуары для напольных покрытий и стеновых панелей"),
+    },
+  ] as const;
+
+  return (
+    <div className="brand-surface">
+      <Masthead
+        home
+        label={t("ESHSIRE · China Manufacturer", "ESHSIRE · Производитель в Китае")}
+        title={t("Flooring and wall panels, built for global supply.", "Напольные покрытия и стеновые панели для мировых рынков.")}
+        description={t(
+          "Explore ESHSIRE SPC flooring, LVT, decorative wall panels and PVC ceilings. Review real factory work, project references and the order follow-up process before you request a quotation.",
+          "Познакомьтесь с продукцией ESHSIRE: SPC, LVT, декоративными стеновыми панелями и потолками ПВХ. Изучите производство, примеры проектов и сопровождение заказа до отправки."
+        )}
+        photo={{
+          src: "/images/home/carousel/homepage-hero-01-factory.webp",
+          alt: t("ESHSIRE factory exterior and entrance", "Внешний вид и вход на завод ESHSIRE"),
+        }}
+        caption={t("ESHSIRE · Factory exterior", "ESHSIRE · Внешний вид завода")}
+        actions={
+          <>
+            <a className="brand-action" href="#product-range">{t("Explore product range", "Каталог продукции")} <span aria-hidden="true">→</span></a>
+            <a className="brand-action brand-action--secondary" href={to("/contact#quote-form")}>{t("Request a quotation", "Запросить расчёт")} <span aria-hidden="true">→</span></a>
+          </>
+        }
+      />
+
+      <div className="brand-proof">
+        <div className="brand-wrap brand-proof__inner">
+          <Link href={to("/factory")}>{t("Factory & quality control", "Завод и контроль качества")} <span aria-hidden="true">↗</span></Link>
+          <Link href="#project-references">{t("Project references", "Примеры проектов")} <span aria-hidden="true">↗</span></Link>
+          <Link href="#order-follow-up">{t("Order follow-up process", "Сопровождение заказа")} <span aria-hidden="true">↗</span></Link>
         </div>
       </div>
-    </section>
-    <section className="brand-wrap brand-section">
-      <SectionTitle label={t("International supply", "Международные поставки")} title={t("How are you buying?", "Как вы закупаете?")} />
-      <div className="brand-rows">
-        {[
-          [t("Distributors", "Дистрибьюторам"), t("Build an assortment and confirm repeat-order specifications.", "Сформируйте ассортимент и закрепите параметры повторных заказов."), "/spc-flooring-for-distributors"],
-          [t("Importers", "Импортёрам"), t("Confirm packing, documentation and loading by destination.", "Уточните упаковку, документы и загрузку по пункту назначения."), "/spc-flooring-container-loading"],
-          [t("Project contractors", "Подрядчикам"), t("Confirm finishes, samples and documents for the selected SKU.", "Подтвердите отделку, образцы и документы по выбранному артикулу."), "/contact?intent=samples#quote-form"],
-        ].map(([label, copy, href]) => <Link key={href} href={to(href)}><strong>{label}</strong><span>{copy}</span><span aria-hidden="true">↗</span></Link>)}
-      </div>
-    </section>
-    <ProcurementCTA locale={locale} />
-  </div>;
+
+      <section id="product-range" className="brand-wrap brand-section">
+        <SectionTitle
+          label={t("Product range", "Ассортимент продукции")}
+          title={t("Explore the products we manufacture.", "Ознакомьтесь с нашей продукцией.")}
+        >
+          {t(
+            "Start with the product category, compare the available systems and specifications, then request the catalogue, samples or a project quotation.",
+            "Выберите категорию, сравните доступные системы и характеристики, затем запросите каталог, образцы или расчёт для проекта."
+          )}
+        </SectionTitle>
+        <div className="brand-product-index">
+          {categories.map((item) => (
+            <Link href={to(item.path)} key={item.path} className="brand-product-index__item">
+              {item.photo ? (
+                <div className="brand-product-index__photo">
+                  <Picture photo={{ src: item.photo, alt: item.alt }} sizes="(max-width: 700px) 46vw, (max-width: 1100px) 48vw, 30vw" />
+                </div>
+              ) : (
+                <div className="brand-product-index__photo brand-product-index__photo--lvt" aria-label="LVT flooring installation systems">
+                  <div className="brand-lvt-visual">
+                    <span className="brand-lvt-visual__eyebrow">LUXURY VINYL TILE</span>
+                    <strong>LVT</strong>
+                    <span className="brand-lvt-visual__rule" />
+                    <span className="brand-lvt-visual__systems">DRYBACK · SELF-ADHESIVE · LOOSE LAY · CLICK</span>
+                  </div>
+                </div>
+              )}
+              <h3>{item.title}</h3>
+              <p>{item.copy}</p>
+              <span aria-hidden="true">↗</span>
+            </Link>
+          ))}
+        </div>
+      </section>
+
+      <ManufacturerFactoryProof locale={locale} />
+      <ManufacturerProjectReferences locale={locale} />
+      <ManufacturerOrderFlow locale={locale} />
+
+      <section className="brand-wrap brand-section">
+        <SectionTitle
+          label={t("International supply", "Международные поставки")}
+          title={t("A supply model that fits your business.", "Формат поставки под вашу модель бизнеса.")}
+        />
+        <div className="brand-rows">
+          {[
+            [t("Distributors", "Дистрибьюторам"), t("Build a product range, confirm repeat-order specifications and coordinate private-label packaging.", "Сформируйте ассортимент, согласуйте параметры повторных заказов и упаковку под собственной маркой."), "/spc-flooring-for-distributors"],
+            [t("Importers & wholesalers", "Импортёрам и оптовикам"), t("Plan quantities, carton details, export documents and container loading by destination.", "Спланируйте количество, упаковку, экспортные документы и загрузку контейнера с учётом направления поставки."), "/spc-flooring-container-loading"],
+            [t("Project contractors", "Подрядчикам проектов"), t("Confirm product selection, samples, technical documents and delivery requirements for each project.", "Согласуйте выбор продукции, образцы, технические документы и условия доставки для каждого проекта."), "/contact?intent=samples#quote-form"],
+          ].map(([label, copy, href]) => (
+            <Link key={href} href={to(href)}>
+              <strong>{label}</strong><span>{copy}</span><span aria-hidden="true">↗</span>
+            </Link>
+          ))}
+        </div>
+      </section>
+
+      <ProcurementCTA locale={locale} />
+    </div>
+  );
 }

@@ -381,3 +381,15 @@ body { margin: 0; }
   .brand-product-index { grid-template-columns: 1fr; }
   .brand-orderflow__grid { grid-template-columns: 1fr; }
 }
+
+
+.brand-orderflow__item { display: block; color: inherit; text-decoration: none; }
+.brand-orderflow__item h3 { transition: color .18s ease; }
+.brand-orderflow__item:hover h3 { color: var(--brand-copper); }
+.brand-orderflow__more {
+  display: inline-block;
+  margin-top: .8rem;
+  color: var(--brand-copper);
+  font-size: .74rem;
+  font-weight: 720;
+}

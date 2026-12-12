@@ -13,10 +13,14 @@ const localeList = ["en","zh","ar","de","es","fr","he","id","it","ja","ko","pt",
 const viewports = [["desktop",1440,900],["laptop",1366,768],["tablet",768,1024],["mobile",390,844]];
 const routeNames = {home:"",products:"#product-categories",spc:"/spc-flooring",specs:"/spc-flooring/specs",
   wholesale:"/spc-flooring-for-distributors",lvt:"/lvt-flooring",wall:"/wall-panels",pvc:"/wall-panels#pvc-ceiling",
-  accessories:"/accessories",oem:"/oem-service",about:"/about",factory:"/factory",contact:"/contact#quote-form",privacy:"/privacy",blog:"/blog",certifications:"/certifications"};
-const common = ["home","spc","specs","wall","pvc","accessories","oem","about","factory","contact","blog","certifications"];
-const key = ["home","products","spc","specs","wholesale","wall","pvc","accessories","oem","about","factory","contact","blog","certifications"];
-const ruKey = [...key.filter(k=>k!=="products"),"lvt","privacy"];
+  accessories:"/accessories",oem:"/oem-service",about:"/about",factory:"/factory",factoryGallery:"/factory#factory-gallery",
+  lvtSpecs:"/lvt-flooring#lvt-specifications",spcTechnical:"/spc-flooring#spc-technical",
+  contact:"/contact#quote-form",privacy:"/privacy",blog:"/blog",certifications:"/certifications"};
+const common = ["home","spc","specs","lvt","wall","pvc","accessories","oem","about","factory","contact","blog","certifications"];
+const key = ["home","products","spc","specs","lvt","wholesale","wall","pvc","accessories","oem","about","factory","contact","blog","certifications"];
+const detail = ["factoryGallery","lvtSpecs","spcTechnical"];
+const ruKey = [...key,...detail,"privacy"];
+const mainSections=["#factory-introduction","#product-categories","#supply-scenarios","#production-tracking","#factory-gallery","#get-quote"];
 const results = [];
 const problems = [];
 const links = new Set();
@@ -93,16 +97,47 @@ try {
           assert.equal(data.language,locale,"language selector mislabels active locale");
           assert.ok(data.organizations.some(org=>org.name==="ESHSIRE" && org.description===manufacturerDescription(locale)
             && org.email==="jason@eshsiregroup.com" && !org.telephone && !org.address),"visible and structured manufacturer identity diverged");
-          if(name==="home") assert.equal(data.description,manufacturerDescription(locale),"home SEO description differs from shared copy");
+          const checkPhotos=async(selector,count)=>{
+            const imgs=page.locator(selector);
+            assert.equal(await imgs.count(),count,`wrong image count: ${selector}`);
+            for(const img of await imgs.all()) await img.evaluate(async node=>{
+              node.loading="eager";
+              await node.decode();
+              if(!node.naturalWidth) throw Error("image did not decode: "+node.currentSrc);
+            },{},{timeout:12000});
+          };
+          if(name==="home") {
+            assert.equal(data.description,manufacturerDescription(locale),"home SEO description differs from shared copy");
+            for(const section of mainSections) assert.equal(await page.locator(section).count(),1,`missing homepage module ${section}`);
+            assert.equal(await page.locator("[data-product-category]").count(),7);
+            await checkPhotos("[data-factory-hero]",1);
+            assert.match(await page.locator("[data-factory-hero]").getAttribute("src"),/01-production/);
+            if(locale==="ru"){
+              assert.equal(await page.locator("#get-quote form").count(),0);
+              assert.equal(await page.locator('#get-quote a[href="/ru/contact#quote-form"]').count(),1);
+            }
+          }
+          if(name==="products") await checkPhotos("[data-product-category] img",4);
+          if(name==="factory") {
+            await checkPhotos("#factory-gallery img",6);
+            assert.equal(await page.locator('video[src="/videos/company-intro.mp4"]').count(),1);
+          }
+          if(name==="wall") {
+            assert.equal(await page.locator("[data-wall-material]").count(),5);
+            await checkPhotos("[data-wall-material] img",3);
+          }
+          if(name==="spc") assert.equal(await page.locator("#spc-technical dl > div").count(),4);
           if(locale==="it" && name==="home") {
             assert.ok(await page.getByRole("link",{name:"Richiedi un preventivo",exact:true}).count(),"Italian quotation CTA missing");
             assert.doesNotMatch(data.text,/\bRequest Quote\b/u,"English quotation fallback on Italian home");
           }
           if(locale==="it" && name==="contact") assert.doesNotMatch(data.text,/\bGet a Quote\b/iu,"English quotation fallback in Italian form");
           if(name==="lvt") {
-            assert.ok(lvt.installations.every(({label})=>data.text.includes(label)));
+            assert.deepEqual(await page.locator("[data-installation]").evaluateAll(items=>items.map(x=>x.dataset.installation)),lvt.installations.map(x=>x.id));
+            if(locale==="ru") assert.ok(lvt.installations.every(({label})=>data.text.includes(label)));
             for(const values of [lvt.thicknesses,lvt.wearLayerExamples]) {
-              assert.ok(data.text.includes(values.map(x=>x.replace(".",",")).join(" / ")+" мм"));
+              const expected=values.map(x=>new Intl.NumberFormat(locale).format(Number(x))).join(" / ");
+              assert.ok(data.text.includes(expected+" mm"),"independent LVT data missing");
             }
           }
         }
@@ -186,7 +221,7 @@ try {
   };
   for(const size of viewports) {
     const [view]=size;
-    const plans=[["en",key,true],["ru",ruKey,true],["zh",key,true],["it",key,true]];
+    const plans=[["en",[...key,...detail],true],["ru",ruKey,true],["zh",key,true],["it",key,true]];
     for(const l of localeList.filter(x=>!["en","ru","zh","it"].includes(x))) {
       plans.push([l,["home"],true]);
       if(view==="mobile") plans.push([l,common.filter(k=>k!=="home"),false]);
@@ -194,6 +229,9 @@ try {
     await inspect(size,plans,true);
   }
   const seo = await fetch(base+"/sitemap.xml").then(r=>r.text());
+  const video=await fetch(base+"/videos/company-intro.mp4",{headers:{Range:"bytes=0-63"}});
+  assert.equal(video.status,206,"factory video does not support range requests");
+  assert.equal((await video.arrayBuffer()).byteLength,64);
   const sitemap=[...seo.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m=>new URL(m[1]).pathname);
   const discovered=[...new Set([...links,...sitemap])].sort();
   let checked=0;

@@ -6,6 +6,7 @@ import { localizedPath } from "@/i18n/navigation";
 import { LanguageLinks } from "@/components/LanguageSwitcher";
 import { navHrefs, siteConfig } from "@/lib/config";
 import { manufacturerPosition, manufacturingExperience } from "@/config/manufacturer";
+import { localizedRange } from "@/content/product-range";
 
 export function Footer() {
   const { locale, dict } = useLocale();
@@ -13,13 +14,7 @@ export function Footer() {
   const year = new Date().getFullYear();
   const quickLinks = navHrefs.filter((l) => l.href !== "/");
 
-  const productLinks = [
-    { href: "/spc-flooring" as const, label: dict.productList[0] },
-    { href: "/wall-panels" as const, label: dict.productList[1] },
-    { href: "/wall-panels" as const, label: dict.productList[2] },
-    { href: "/accessories" as const, label: dict.productList[3] },
-    ...(isRussian ? [{ href: "/lvt-flooring", label: "Плитка LVT" }] : []),
-  ];
+  const productLinks = localizedRange(locale);
 
   const resourceLinks = [
     { href: "/blog" as const, label: dict.nav.blog },
@@ -79,7 +74,7 @@ export function Footer() {
               {productLinks.map((item) => (
                 <li key={item.label}>
                   <Link
-                    href={localizedPath(locale, item.href)}
+                    href={localizedPath(locale, item.path)}
                     className="transition-colors hover:text-accent"
                   >
                     {item.label}

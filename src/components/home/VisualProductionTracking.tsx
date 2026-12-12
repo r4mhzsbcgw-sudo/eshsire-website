@@ -1,6 +1,8 @@
 "use client";
 
 import Link from "next/link";
+import Image from "next/image";
+import { homeImages } from "@/lib/images";
 import { SupplyFlowIcon } from "@/components/cases/SupplyFlowIcon";
 import { FadeIn } from "@/components/motion/FadeIn";
 import { SectionHeader } from "@/components/ui/SectionHeader";
@@ -24,6 +26,7 @@ const STEP_HREFS = [
   "/contact",
   "/contact",
 ] as const;
+const stepPhotos = [undefined, undefined, homeImages.factoryStrength[0], homeImages.factoryStrength[1], homeImages.factoryStrength[4], homeImages.factoryStrength[3]];
 
 function CardTagPills({ tags }: { tags: [string, string, string] }) {
   return (
@@ -60,6 +63,9 @@ export function VisualProductionTracking() {
                   className="pointer-events-none absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-transparent via-accent/60 to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100"
                   aria-hidden
                 />
+                {stepPhotos[i] && <div className="relative mb-4 aspect-[16/10] overflow-hidden rounded-lg">
+                  <Image src={stepPhotos[i]} alt={item.title} fill className="object-cover" sizes="(max-width: 639px) 90vw, (max-width: 1023px) 45vw, 23vw" />
+                </div>}
                 <div className="flex items-start justify-between gap-3">
                   <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-lg border border-accent/30 bg-gradient-to-br from-accent/15 to-accent/5 text-accent shadow-[0_0_20px_rgba(234,88,12,0.08)] transition-all group-hover:border-accent/50 group-hover:shadow-[0_0_24px_rgba(234,88,12,0.15)]">
                     <SupplyFlowIcon id={item.icon} className="h-7 w-7" />

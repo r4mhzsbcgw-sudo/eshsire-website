@@ -25,7 +25,7 @@ export function Header() {
   if (locale === "ru") {
     const links = [
       ["/ru/spc-flooring", "SPC"], ["/ru/lvt-flooring", "LVT"],
-      ["/ru/wall-panels", "Панели"], ["/ru/factory", "Завод"],
+      ["/ru#product-categories", dict.common.products], ["/ru/factory", "Завод"],
       ["/ru/blog", "Блог"], ["/ru/contact#quote-form", "Запросить цену"],
     ];
     return <header className="fixed inset-x-0 top-0 z-50 border-b border-white/10 bg-industrial-dark/95 backdrop-blur">
@@ -55,6 +55,7 @@ export function Header() {
         </Link>
 
         <nav className="hidden min-w-0 flex-1 items-center gap-1 overflow-x-auto [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden lg:flex">
+          <Link href={localizedPath(locale, "/#product-categories")} className="shrink-0 px-2.5 py-2 text-sm hover:text-accent">{dict.common.products}</Link>
           {navHrefs.map((link) => {
             const href = localizedPath(locale, link.href);
             const active = pathname === href || (link.href !== "/" && pathname.startsWith(href));
@@ -80,6 +81,7 @@ export function Header() {
               </svg>
             </summary>
             <nav aria-label={locale === "zh" ? "网站导航" : "Site navigation"} className="absolute inset-x-0 top-full grid max-h-[65vh] grid-cols-2 gap-2 overflow-y-auto border-b border-white/10 bg-industrial-dark p-4">
+              <Link href={localizedPath(locale, "/#product-categories")} onClick={event => event.currentTarget.closest("details")?.removeAttribute("open")} className="rounded border border-white/10 px-3 py-3 text-sm hover:text-accent">{dict.common.products}</Link>
               {navHrefs.map(({ href, key }) => {
                 const target = localizedPath(locale, href);
                 return <Link key={key} href={target} aria-current={pathname === target ? "page" : undefined}

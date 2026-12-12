@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import Image from "next/image";
 import { useRef, useState } from "react";
 import { FadeIn } from "@/components/motion/FadeIn";
 import { useLocale } from "@/context/LocaleContext";
@@ -9,7 +10,7 @@ import { aboutImages } from "@/lib/images";
 
 const COMPANY_VIDEO = "/videos/company-intro.mp4";
 
-export function CompanyIntroSection({ showViewMore = true }: { showViewMore?: boolean }) {
+export function CompanyIntroSection({ showViewMore = true, showVideo = true }: { showViewMore?: boolean; showVideo?: boolean }) {
   const { locale, dict } = useLocale();
   const c = dict.companyIntro;
   const videoRef = useRef<HTMLVideoElement>(null);
@@ -28,7 +29,7 @@ export function CompanyIntroSection({ showViewMore = true }: { showViewMore?: bo
   }
 
   return (
-    <section className="relative overflow-hidden bg-[#1a1d21]">
+    <section id="factory-introduction" className="relative overflow-hidden bg-[#1a1d21]">
       <div className="mx-auto max-w-7xl px-6 py-14 md:px-12 md:py-20 lg:px-16">
         {/* Top bar */}
         <FadeIn className="mb-10 flex flex-row items-center justify-between gap-4 border-b border-white/10 pb-6">
@@ -67,7 +68,7 @@ export function CompanyIntroSection({ showViewMore = true }: { showViewMore?: bo
           {/* Right — video */}
           <FadeIn delay={0.15} className="relative min-h-[320px]">
             <div className="relative h-full min-h-[320px] overflow-hidden rounded-sm bg-[#2a2d32]">
-              <video
+              {showVideo ? <><video
                 ref={videoRef}
                 className="h-full w-full object-cover"
                 playsInline
@@ -97,7 +98,7 @@ export function CompanyIntroSection({ showViewMore = true }: { showViewMore?: bo
                     {c.playVideo}
                   </span>
                 </button>
-              )}
+              )}</> : <Image src={aboutImages.story} alt={dict.home.factory.items[0]} fill className="object-cover" sizes="(max-width:767px) 100vw, 50vw"/>}
             </div>
           </FadeIn>
         </div>

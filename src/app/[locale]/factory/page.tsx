@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { RussianEditorial, russianMetadata } from "@/components/pages/RussianEditorial";
+import { russianMetadata } from "@/components/pages/RussianEditorial";
 import { russianPages } from "@/content/russian-products";
 import { FactoryContent } from "@/components/pages/FactoryContent";
 import { getDictionary } from "@/i18n/get-dictionary";
@@ -32,7 +32,6 @@ export default async function FactoryPage({
   const { locale: localeParam } = params;
   if (!isLocale(localeParam)) return null;
   const locale = localeParam as Locale;
-  if (locale === "ru") return <RussianEditorial path="/factory" page={russianPages["/factory"]} />;
   const dict = await getDictionary(locale);
 
   return (

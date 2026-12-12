@@ -1,6 +1,5 @@
 import Link from "next/link";
 import { Masthead, Picture, ProcurementCTA, SectionTitle, type ReviewLocale } from "./Editorial";
-import { brandPhotos } from "@/content/manufacturer-editorial";
 import { ManufacturerFactoryProof } from "./ManufacturerFactoryProof";
 import { ManufacturerOrderFlow } from "./ManufacturerOrderFlow";
 import { ManufacturerApplications } from "./ManufacturerApplications";
@@ -102,6 +101,9 @@ export function ManufacturerHome({ locale }: { locale: ReviewLocale }) {
                     <span className="brand-lvt-visual__eyebrow">LUXURY VINYL TILE</span>
                     <strong>LVT</strong>
                     <span className="brand-lvt-visual__rule" />
+                    <span className="brand-lvt-visual__samples" aria-hidden="true">
+                      <i /><i /><i />
+                    </span>
                     <span className="brand-lvt-visual__systems">DRYBACK · SELF-ADHESIVE · LOOSE LAY · CLICK</span>
                   </div>
                 </div>

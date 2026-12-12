@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Link from "next/link";
-import { Action, Masthead, Picture, ProcurementCTA, SectionTitle, type ReviewLocale } from "@/components/brand/Editorial";
+import { Action, Masthead, ProcurementCTA, SectionTitle, type ReviewLocale } from "@/components/brand/Editorial";
 import { buildPageMetadata } from "@/lib/seo";
 import { isLocale } from "@/i18n/locales";
 

@@ -5,7 +5,7 @@ export const brandPhotos = {
   spcTexture: spcFlooringImages.gallery[7],
   panels: wallPanelImages.hero,
   factory: factoryPageImages.hero,
-  production: "/images/about/gallery/01.jpg",
+  production: "/images/home/factory/01-production.jpg",
   inspection: "/images/home/quality/02.jpg",
   warehouse: "/images/about/gallery/03.jpg",
   packaging: "/images/about/gallery/05.jpg",

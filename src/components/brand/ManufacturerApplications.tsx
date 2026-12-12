@@ -15,6 +15,13 @@ const applicationImages: Record<string, string> = {
   "wall-panels": "/images/project-applications/wall-panels.webp",
 };
 
+const applicationImageAlt: Record<string, string> = {
+  "education-high-traffic": "SPC flooring plank sample for high-traffic selection",
+  "office-retail": "SPC flooring plank surface and click-lock detail",
+  "mixed-container": "Flooring cartons secured inside an export container",
+  "public-spaces": "Light-colour SPC flooring sample for easy maintenance",
+};
+
 export function ManufacturerApplications({ locale }: { locale: ReviewLocale }) {
   const ru = locale === "ru";
   const t = (en: string, russian: string) => ru ? russian : en;
@@ -44,7 +51,7 @@ export function ManufacturerApplications({ locale }: { locale: ReviewLocale }) {
               <div className="brand-case-card__photo">
                 <Image
                   src={image}
-                  alt={localized.alt}
+                  alt={applicationImageAlt[card.id] ?? localized.alt}
                   fill
                   sizes="(max-width: 700px) 50vw, (max-width: 1100px) 50vw, 25vw"
                 />

@@ -15,7 +15,7 @@ export function ManufacturerHome({ locale }: { locale: ReviewLocale }) {
       copy: t("Rigid-core click flooring for distributors, importers and commercial projects.", "Жёсткие замковые покрытия для дистрибьюторов, импортёров и коммерческих проектов."),
       path: "/spc-flooring",
       photo: "/images/content-library/spc-flooring/spc-flooring-spc-img-0001-cfa4054a.webp",
-      alt: t("ESHSIRE SPC flooring product range", "Ассортимент напольных покрытий SPC ESHSIRE"),
+      alt: t("SPC flooring planks and finished product boards", "Планки и готовые панели напольного покрытия SPC"),
     },
     {
       title: t("LVT flooring", "Виниловые покрытия LVT"),
@@ -28,7 +28,7 @@ export function ManufacturerHome({ locale }: { locale: ReviewLocale }) {
       copy: t("SPC, WPC, bamboo-fibre and carbon-crystal wall panel options with matching trims.", "Панели SPC, WPC, из бамбукового волокна и карбон-кристалла с подходящими профилями."),
       path: "/wall-panels",
       photo: "/images/home/wall-panels/wpc-wall-panel-stack.png",
-      alt: t("ESHSIRE decorative interior wall panel range", "Ассортимент декоративных стеновых панелей ESHSIRE"),
+      alt: t("Stacked WPC decorative wall panel profiles showing the hollow core", "Сложенные декоративные стеновые панели WPC с видимой внутренней структурой"),
     },
     {
       title: t("PVC ceiling panels", "Потолочные панели ПВХ"),
@@ -58,10 +58,10 @@ export function ManufacturerHome({ locale }: { locale: ReviewLocale }) {
         )}
         photo={{
           src: "/images/home/factory/01-production.jpg",
-          alt: t("ESHSIRE factory exterior and entrance", "Внешний вид и вход на завод ESHSIRE"),
+          alt: t("ESHSIRE factory production line", "Производственная линия завода ESHSIRE"),
           position: "center center",
         }}
-        caption={t("ESHSIRE · Factory exterior", "ESHSIRE · Внешний вид завода")}
+        caption={t("ESHSIRE · Production floor", "ESHSIRE · Производственный цех")}
         actions={
           <>
             <a className="brand-action" href="#product-range">{t("Explore product range", "Каталог продукции")} <span aria-hidden="true">→</span></a>

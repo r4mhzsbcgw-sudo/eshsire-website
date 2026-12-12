@@ -126,6 +126,9 @@ try {
             assert.equal(await page.locator("[data-wall-material]").count(),5);
             await checkPhotos("[data-wall-material] img",3);
           }
+          if(locale==="ru" && ["wall","pvc","accessories","oem","about","factory","spc"].includes(name)){
+            assert.match(await page.locator("main h1").innerText(),/\p{Script=Cyrillic}/u,"untranslated Russian product H1");
+          }
           if(name==="spc") assert.equal(await page.locator("#spc-technical dl > div").count(),4);
           if(locale==="it" && name==="home") {
             assert.ok(await page.getByRole("link",{name:"Richiedi un preventivo",exact:true}).count(),"Italian quotation CTA missing");

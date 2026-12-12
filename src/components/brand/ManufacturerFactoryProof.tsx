@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { brandPhotos, factoryStages } from "@/content/manufacturer-editorial";
+import { factoryStages } from "@/content/manufacturer-editorial";
 import { Picture, SectionTitle, type ReviewLocale } from "./Editorial";
 
 export function ManufacturerFactoryProof({ locale }: { locale: ReviewLocale }) {

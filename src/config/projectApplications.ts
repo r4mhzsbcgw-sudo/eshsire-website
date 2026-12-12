@@ -1,14 +1,16 @@
 import type { Locale } from "@/i18n/locales";
+import { translatedApplication } from "./application-translations.ts";
 
-export type ApplicationLocale = "en" | "zh" | "es";
-export type LocalizedText = Record<ApplicationLocale, string>;
-export type LocalizedList = Record<ApplicationLocale, string[]>;
-export type LocalizedFaq = Record<ApplicationLocale, { q: string; a: string }[]>;
+type SourceApplicationLocale = "en" | "zh" | "es";
+export type ApplicationLocale = SourceApplicationLocale | "fr" | "ar";
+export type LocalizedText = Record<SourceApplicationLocale, string>;
+export type LocalizedList = Record<SourceApplicationLocale, string[]>;
+export type LocalizedFaq = Record<SourceApplicationLocale, { q: string; a: string }[]>;
 
 export type ProjectApplication = {
   id: string;
   slug: string;
-  localeSlugs: Record<ApplicationLocale, string>;
+  localeSlugs: Record<SourceApplicationLocale, string>;
   tag: LocalizedText;
   title: LocalizedText;
   summary: LocalizedText;
@@ -324,7 +326,7 @@ export const PROJECT_APPLICATIONS: ProjectApplication[] = [
 ];
 
 export function appLocale(locale: Locale | string): ApplicationLocale {
-  return locale === "zh" ? "zh" : locale === "es" ? "es" : "en";
+  return locale === "zh" || locale === "es" || locale === "fr" || locale === "ar" ? locale : "en";
 }
 
 export function getApplicationPath(locale: Locale | string, slug: string): string {
@@ -340,20 +342,23 @@ export function getProjectApplication(slug: string): ProjectApplication | undefi
 
 export function localizeProjectApplication(application: ProjectApplication, locale: Locale | string) {
   const lang = appLocale(locale);
+  const translated = translatedApplication(lang, PROJECT_APPLICATIONS.findIndex(item=>item.slug===application.slug));
+  if (translated) return translated;
+  const source: SourceApplicationLocale = lang === "fr" || lang === "ar" ? "en" : lang;
   return {
-    tag: application.tag[lang],
-    title: application.title[lang],
-    summary: application.summary[lang],
-    metaTitle: application.metaTitle[lang],
-    metaDescription: application.metaDescription[lang],
-    alt: application.alt[lang],
-    suitableFor: application.suitableFor[lang],
-    productOptions: application.productOptions[lang],
-    eshsireSupport: application.eshsireSupport[lang],
-    qualityWorkflow: application.qualityWorkflow[lang],
-    shipmentSupport: application.shipmentSupport[lang],
-    faq: application.faq[lang],
-    cta: application.cta[lang],
-    relatedLinks: application.relatedLinks.map((link) => ({ href: link.href, label: link.label[lang] })),
+    tag: application.tag[source],
+    title: application.title[source],
+    summary: application.summary[source],
+    metaTitle: application.metaTitle[source],
+    metaDescription: application.metaDescription[source],
+    alt: application.alt[source],
+    suitableFor: application.suitableFor[source],
+    productOptions: application.productOptions[source],
+    eshsireSupport: application.eshsireSupport[source],
+    qualityWorkflow: application.qualityWorkflow[source],
+    shipmentSupport: application.shipmentSupport[source],
+    faq: application.faq[source],
+    cta: application.cta[source],
+    relatedLinks: application.relatedLinks.map((link) => ({ href: link.href, label: link.label[source] })),
   };
 }

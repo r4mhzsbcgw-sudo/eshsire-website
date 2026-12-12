@@ -24,7 +24,7 @@ export function FactoryStrength() {
             href={localizedPath(locale, "/factory")}
             className="text-sm font-semibold text-accent hover:underline"
           >
-            {dict.related.factory} →
+            {dict.nav.factory} <span className="inline-block rtl:rotate-180" aria-hidden>→</span>
           </Link>
         </div>
         <div className="mt-16 grid-desktop-3 gap-4">

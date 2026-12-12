@@ -153,10 +153,24 @@ const yearUnit: Record<Locale, string> = {
   ru:" лет", th:" ปี", tr:" yıl", vi:" năm",
 };
 
+const statLabels = {
+  de:["Fertigungserfahrung","Qualitätsprüfung je Charge","Unterstützung beim Export","Eigenmarke und individuelle Verpackung"],
+  he:["ניסיון בייצור","בקרת איכות לפי אצווה","סיוע ביצוא בינלאומי","מותג פרטי ואריזה מותאמת"],
+  id:["Pengalaman produksi","Pemeriksaan mutu per batch","Dukungan ekspor internasional","Merek sendiri dan kemasan khusus"],
+  it:["Esperienza di produzione","Controllo qualità per lotto","Assistenza per l’esportazione","Marchio privato e imballaggi personalizzati"],
+  ja:["製造経験","ロットごとの品質検査","海外出荷のサポート","プライベートブランド・専用包装"],
+  ko:["제조 경험","로트별 품질 검사","해외 수출 지원","자체 브랜드 및 맞춤 포장"],
+  pt:["Experiência de fabricação","Controle de qualidade por lote","Apoio à exportação internacional","Marca própria e embalagem personalizada"],
+  th:["ประสบการณ์การผลิต","ตรวจคุณภาพแต่ละล็อต","สนับสนุนการส่งออก","แบรนด์ลูกค้าและบรรจุภัณฑ์ตามสั่ง"],
+  tr:["Üretim deneyimi","Parti bazında kalite kontrolü","Uluslararası ihracat desteği","Özel marka ve kişiye özel ambalaj"],
+  vi:["Kinh nghiệm sản xuất","Kiểm tra chất lượng theo lô","Hỗ trợ xuất khẩu quốc tế","Nhãn riêng và bao bì tùy chỉnh"],
+} as const satisfies Record<Exclude<Locale, keyof typeof companyFacts.factoryArea.label>,readonly [string,string,string,string]>;
+
 /** Four stat cards for homepage Factory Strength bar */
 export function getStatsBarItems(locale: Locale) {
   const f = companyFacts;
-  return [
+  const localized=statLabels[locale as keyof typeof statLabels];
+  const items = [
     {
       value: f.manufacturingExperience.value + yearUnit[locale],
       label: tFact(locale, f.manufacturingExperience.label),
@@ -174,6 +188,7 @@ export function getStatsBarItems(locale: Locale) {
       label: tFact(locale, f.oemOdm.label),
     },
   ];
+  return items.map((item,index)=>({...item,label:localized?.[index] ?? item.label}));
 }
 
 /** About page stat row */

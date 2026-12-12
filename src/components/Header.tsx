@@ -6,6 +6,7 @@ import { useLocale } from "@/context/LocaleContext";
 import { localizedPath } from "@/i18n/navigation";
 import { navHrefs } from "@/lib/config";
 import { LanguageSwitcher } from "@/components/LanguageSwitcher";
+import { navigationLabels } from "@/i18n/get-dictionary";
 
 export function Header() {
   const { locale, dict } = useLocale();
@@ -75,12 +76,12 @@ export function Header() {
         <div className="flex shrink-0 items-center gap-1">
           <LanguageSwitcher />
           <details className="lg:hidden">
-            <summary aria-label={locale === "zh" ? "网站导航" : "Site navigation"} className="ml-2 flex min-h-10 min-w-10 cursor-pointer list-none items-center justify-center rounded border border-white/20 text-white [&::-webkit-details-marker]:hidden">
+            <summary aria-label={navigationLabels(locale).site} className="ms-2 flex min-h-10 min-w-10 cursor-pointer list-none items-center justify-center rounded border border-white/20 text-white [&::-webkit-details-marker]:hidden">
               <svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.5">
                 <path d="M3 5h14M3 10h14M3 15h14" />
               </svg>
             </summary>
-            <nav aria-label={locale === "zh" ? "网站导航" : "Site navigation"} className="absolute inset-x-0 top-full grid max-h-[65vh] grid-cols-2 gap-2 overflow-y-auto border-b border-white/10 bg-industrial-dark p-4">
+            <nav aria-label={navigationLabels(locale).site} className="absolute inset-x-0 top-full grid max-h-[65vh] grid-cols-2 gap-2 overflow-y-auto border-b border-white/10 bg-industrial-dark p-4">
               <Link href={localizedPath(locale, "/#product-categories")} onClick={event => event.currentTarget.closest("details")?.removeAttribute("open")} className="rounded border border-white/10 px-3 py-3 text-sm hover:text-accent">{dict.common.products}</Link>
               {navHrefs.map(({ href, key }) => {
                 const target = localizedPath(locale, href);

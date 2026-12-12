@@ -232,13 +232,13 @@ export function ApplicationBreadcrumbJsonLd({
       {
         "@type": "ListItem",
         position: 1,
-        name: locale === "zh" ? "首页" : locale === "es" ? "Inicio" : "Home",
+        name: locale === "zh" ? "首页" : locale === "es" ? "Inicio" : locale === "fr" ? "Accueil" : locale === "ar" ? "الرئيسية" : "Home",
         item: pageUrl(locale, ""),
       },
       {
         "@type": "ListItem",
         position: 2,
-        name: locale === "zh" ? "应用方案" : locale === "es" ? "Aplicaciones" : "Applications",
+        name: locale === "zh" ? "应用方案" : locale === "es" ? "Aplicaciones" : locale === "ar" ? "التطبيقات" : "Applications",
         item: `${pageUrl(locale, "")}#supply-scenarios`,
       },
       {

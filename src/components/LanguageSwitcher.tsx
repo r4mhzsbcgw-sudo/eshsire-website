@@ -6,6 +6,7 @@ import { localizedPath, switchLocalePath } from "@/i18n/navigation";
 import { indexableLocales, locales, localeLabels, type Locale } from "@/i18n/locales";
 import { useLocale } from "@/context/LocaleContext";
 import { shouldRedirectToPublishedEnglishQueuePost } from "@/content/blog/queue-redirects";
+import { navigationLabels } from "@/i18n/get-dictionary";
 
 function languageTarget(pathname: string, locale: Locale): string {
   if (/^\/ru\/privacy\/?$/.test(pathname) && locale !== "ru") {
@@ -33,7 +34,7 @@ export function LanguageSwitcher() {
 
   return (
     <label className="relative shrink-0">
-      <span className="sr-only">{locale === "ru" ? "Язык" : "Language"}</span>
+      <span className="sr-only">{navigationLabels(locale).language}</span>
       <select
         value={locale}
         onChange={(e) => {
@@ -42,8 +43,8 @@ export function LanguageSwitcher() {
           if (crossesRussianBoundary(locale, next)) window.location.assign(target);
           else router.push(target);
         }}
-        className="max-w-[9.5rem] cursor-pointer appearance-none rounded border border-white/20 bg-white/10 py-1.5 pl-2 pr-7 text-xs font-semibold text-white backdrop-blur-sm focus:border-accent focus:outline-none"
-        aria-label={locale === "ru" ? "Выбрать язык" : "Select language"}
+        className="max-w-[9.5rem] cursor-pointer appearance-none rounded border border-white/20 bg-white/10 py-1.5 ps-2 pe-7 text-xs font-semibold text-white backdrop-blur-sm focus:border-accent focus:outline-none"
+        aria-label={navigationLabels(locale).language}
       >
         {locales.map((loc) => (
           <option key={loc} value={loc} className="bg-industrial-dark text-white">
@@ -52,7 +53,7 @@ export function LanguageSwitcher() {
         ))}
       </select>
       <span
-        className="pointer-events-none absolute right-2 top-1/2 -translate-y-1/2 text-[10px] text-industrial-light"
+        className="pointer-events-none absolute end-2 top-1/2 -translate-y-1/2 text-[10px] text-industrial-light"
         aria-hidden
       >
         v

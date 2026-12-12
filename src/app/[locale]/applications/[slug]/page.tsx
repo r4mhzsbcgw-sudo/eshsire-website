@@ -12,10 +12,17 @@ import {
   localizeProjectApplication,
 } from "@/config/projectApplications";
 import { getDictionary } from "@/i18n/get-dictionary";
-import { isLocale, locales, type Locale } from "@/i18n/locales";
+import { isIndexableLocale, isLocale, locales, type Locale } from "@/i18n/locales";
 import { buildPageMetadata } from "@/lib/seo";
 import { RussianEditorial, russianMetadata } from "@/components/pages/RussianEditorial";
 import { russianPages } from "@/content/russian-products";
+import Link from "next/link";
+import { restoredCopy } from "@/content/restored-home-copy";
+
+function pendingTitle(locale: Locale, slug: string) {
+  const index = APPLICATION_SLUGS.findIndex(item => item === slug);
+  return restoredCopy(locale)?.[2][index];
+}
 
 export function generateStaticParams() {
   return locales.flatMap((locale) =>
@@ -35,13 +42,14 @@ export async function generateMetadata({
   const path = `/applications/${application.slug}`;
   if (locale === "ru" && russianPages[path]) return russianMetadata(path, russianPages[path]);
   const localized = localizeProjectApplication(application, locale);
-  return buildPageMetadata({
+  const metadata=buildPageMetadata({
     locale,
     path: `/applications/${application.slug}`,
-    title: localized.metaTitle,
-    description: localized.metaDescription,
+    title: isIndexableLocale(locale) ? localized.metaTitle : pendingTitle(locale,slug) ?? localized.metaTitle,
+    description: isIndexableLocale(locale) ? localized.metaDescription : pendingTitle(locale,slug) ?? "",
     ogImage: application.heroImage,
   });
+  return isIndexableLocale(locale) ? metadata : { ...metadata, alternates:{canonical:metadata.alternates?.canonical} };
 }
 
 export default async function ApplicationPage({
@@ -57,7 +65,12 @@ export default async function ApplicationPage({
   const path = `/applications/${application.slug}`;
   if (locale === "ru" && russianPages[path]) return <RussianEditorial path={path} page={russianPages[path]} />;
   const localized = localizeProjectApplication(application, locale);
-  await getDictionary(locale);
+  if (!isIndexableLocale(locale)) {
+    const dict=await getDictionary(locale);
+    return <article className="section-padding pt-36"><div className="mx-auto max-w-5xl"><h1 className="section-heading">{pendingTitle(locale,slug)}</h1>
+      <nav className="mt-8 flex flex-wrap gap-5"><Link className="text-accent underline" href={`/en${path}`} hrefLang="en" lang="en">English</Link>
+      <Link className="text-accent underline" href={`/${locale}/contact#quote-form`}>{dict.common.requestQuote}</Link></nav></div></article>;
+  }
 
   return (
     <>

@@ -7,6 +7,7 @@ import { LanguageLinks } from "@/components/LanguageSwitcher";
 import { navHrefs, siteConfig } from "@/lib/config";
 import { manufacturerPosition, manufacturingExperience } from "@/config/manufacturer";
 import { localizedRange } from "@/content/product-range";
+import { navigationLabels } from "@/i18n/get-dictionary";
 
 export function Footer() {
   const { locale, dict } = useLocale();
@@ -111,7 +112,7 @@ export function Footer() {
         <div className="industrial-divider mt-12" />
         <div className="mt-8 flex flex-col items-center gap-3">
           <p className="text-xs font-semibold uppercase tracking-wider text-industrial-mist">
-            {isRussian ? "Язык" : "Language"}
+            {navigationLabels(locale).language}
           </p>
           <LanguageLinks />
         </div>

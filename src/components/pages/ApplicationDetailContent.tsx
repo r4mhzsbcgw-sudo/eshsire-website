@@ -10,8 +10,16 @@ import {
   localizeProjectApplication,
   type ProjectApplication,
 } from "@/config/projectApplications";
+import { applicationTranslations } from "@/config/application-translations";
+
+function translatedUi(locale: "fr" | "ar") {
+  const [home, applications, requestQuote, catalog, salesEmail, who, options, support, quality, shipment, gallery, faq, final, disclaimer] = applicationTranslations[locale].ui;
+  return {home, applications, requestQuote, catalog, salesEmail, who, options, support, quality, shipment, gallery, faq, final, disclaimer};
+}
 
 const copy = {
+  fr: translatedUi("fr"),
+  ar: translatedUi("ar"),
   en: {
     home: "Home",
     applications: "Applications",
@@ -91,10 +99,10 @@ export function ApplicationDetailContent({ application }: { application: Project
   const quoteMessage = `${localized.cta} - ${localized.title}`;
 
   return (
-    <main className="bg-industrial-dark text-white">
+    <article data-application-language={lang} lang={lang} className="bg-industrial-dark text-white">
       <section className="section-padding pt-28">
         <div className="mx-auto max-w-7xl">
-          <nav className="text-sm text-industrial-mist" aria-label="Breadcrumb">
+          <nav className="text-sm text-industrial-mist" aria-label={t.applications}>
             <Link href={localizedPath(locale, "/")} className="hover:text-accent">
               {t.home}
             </Link>
@@ -117,7 +125,7 @@ export function ApplicationDetailContent({ application }: { application: Project
               </p>
               <div className="mt-8 flex flex-wrap gap-3">
                 <Link
-                  href={localizedPath(locale, "/contact")}
+                  href={localizedPath(locale, "/contact#quote-form")}
                   className="rounded bg-accent px-5 py-3 text-sm font-bold text-industrial-dark transition-colors hover:bg-white"
                 >
                   {t.requestQuote}
@@ -162,14 +170,14 @@ export function ApplicationDetailContent({ application }: { application: Project
           <section className="py-8 lg:col-span-2">
             <h2 className="text-2xl font-bold text-white">{t.gallery}</h2>
             <div className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-              {application.galleryImages.map((image, index) => (
+              {application.galleryImages.map((image) => (
                 <div
                   key={image}
                   className="relative aspect-[4/3] overflow-hidden rounded-lg border border-white/10 bg-white/5"
                 >
                   <Image
                     src={image}
-                    alt={`${localized.title} image ${index + 1}`}
+                    alt=""
                     fill
                     className="object-cover"
                     sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
@@ -198,7 +206,7 @@ export function ApplicationDetailContent({ application }: { application: Project
               <p className="mt-3 text-industrial-mist">{localized.summary}</p>
               <div className="mt-6 flex flex-wrap gap-3">
                 <Link
-                  href={localizedPath(locale, "/contact")}
+                  href={localizedPath(locale, "/contact#quote-form")}
                   className="rounded bg-accent px-5 py-3 text-sm font-bold text-industrial-dark transition-colors hover:bg-white"
                 >
                   {localized.cta}
@@ -227,6 +235,6 @@ export function ApplicationDetailContent({ application }: { application: Project
           </section>
         </div>
       </section>
-    </main>
+    </article>
   );
 }

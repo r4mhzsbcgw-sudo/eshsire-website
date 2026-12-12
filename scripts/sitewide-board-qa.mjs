@@ -5,12 +5,16 @@ import { fixture, synthetic } from "../services/ru-leads/test.mjs";
 import { disallowedClaims } from "./public-claims-qa.mjs";
 import { manufacturerDescription, manufacturerPosition, manufacturingExperience } from "../src/config/manufacturer.ts";
 import lvt from "../services/ru-leads/lvt-options.json" with { type: "json" };
+import { APPLICATION_SLUGS } from "../src/config/projectApplications.ts";
 
 const { chromium } = await import(process.env.PLAYWRIGHT_MODULE ?? "playwright");
 const dir = "artifacts/sitewide-board-qa";
 const base = "http://127.0.0.1:3198";
 const localeList = ["en","zh","ar","de","es","fr","he","id","it","ja","ko","pt","ru","th","tr","vi"];
 const viewports = [["desktop",1440,900],["laptop",1366,768],["tablet",768,1024],["mobile",390,844]];
+const commit = execFileSync("git",["rev-parse","HEAD"],{encoding:"utf8"}).trim();
+const indexedLocales = ["en","zh","es","fr","ar","ru"];
+const applicationRoutes = APPLICATION_SLUGS.map(slug => slug==="mixed-container-spc-wall-panels"?"/mixed-container-spc-flooring-wall-panels":"/applications/"+slug);
 const routeNames = {home:"",products:"#product-categories",spc:"/spc-flooring",specs:"/spc-flooring/specs",
   wholesale:"/spc-flooring-for-distributors",lvt:"/lvt-flooring",wall:"/wall-panels",pvc:"/wall-panels#pvc-ceiling",
   accessories:"/accessories",oem:"/oem-service",about:"/about",factory:"/factory",factoryGallery:"/factory#factory-gallery",
@@ -110,6 +114,14 @@ try {
             assert.equal(data.description,manufacturerDescription(locale),"home SEO description differs from shared copy");
             for(const section of mainSections) assert.equal(await page.locator(section).count(),1,`missing homepage module ${section}`);
             assert.equal(await page.locator("[data-product-category]").count(),7);
+            const stats=await page.locator("[data-factory-stat-label]").allTextContents();
+            assert.equal(new Set(stats).size,4);
+            if(locale!=="en") {
+              assert.doesNotMatch(stats.join(" "), /Manufacturing Experience|Batch Quality Checks|International Export Support|Private Label & Custom Packaging/);
+              const navigation=await page.locator("header a, footer a").allTextContents();
+              assert.ok(!navigation.some(x=>/^(Accessories|Factory|Request Quote)$/.test(x.trim())),`unexpected English navigation: ${locale}`);
+            }
+            assert.equal(await page.locator("html").getAttribute("dir"),["ar","he"].includes(locale)?"rtl":"ltr");
             await checkPhotos("[data-factory-hero]",1);
             assert.match(await page.locator("[data-factory-hero]").getAttribute("src"),/01-production/);
             if(locale==="ru"){
@@ -117,7 +129,17 @@ try {
               assert.equal(await page.locator('#get-quote a[href="/ru/contact#quote-form"]').count(),1);
             }
           }
-          if(name==="products") await checkPhotos("[data-product-category] img",4);
+          if(name==="products") {
+            await checkPhotos("[data-product-category] img",4);
+            assert.equal(await page.locator("[data-category-illustration] svg").count(),3);
+            for(const category of ["lvt","bamboo","carbon"]) {
+              const card=page.locator(`[data-product-category="${category}"]`);
+              assert.equal(await card.locator("img").count(),0);
+              assert.doesNotMatch(await card.innerText(),/\b0[245]\b/);
+            }
+            const sizes=await page.locator("[data-product-category]").evaluateAll(items=>items.map(i=>{const r=i.getBoundingClientRect();return [Math.round(r.width),Math.round(r.height)].join("x")}));
+            assert.equal(new Set(sizes).size,1,"product cards have inconsistent dimensions");
+          }
           if(name==="factory") {
             await checkPhotos("#factory-gallery img",6);
             assert.equal(await page.locator('video[src="/videos/factory-production-excerpt.mp4"]').count(),1);
@@ -130,6 +152,12 @@ try {
             assert.match(await page.locator("main h1").innerText(),/\p{Script=Cyrillic}/u,"untranslated Russian product H1");
           }
           if(name==="spc") assert.equal(await page.locator("#spc-technical dl > div").count(),4);
+          if(name.startsWith("application-") && ["fr","ar"].includes(locale)) {
+            const article=page.locator(`article[data-application-language="${locale}"]`);
+            assert.equal(await article.count(),1,"application body language");
+            assert.equal(await article.locator("h2").count(),8,"application sections missing");
+            assert.doesNotMatch(await article.innerText(),/Request Solution Quote|Recommended Product Options|How Eshsire Supports This Scenario/);
+          }
           if(locale==="it" && name==="home") {
             assert.ok(await page.getByRole("link",{name:"Richiedi un preventivo",exact:true}).count(),"Italian quotation CTA missing");
             assert.doesNotMatch(data.text,/\bRequest Quote\b/u,"English quotation fallback on Italian home");
@@ -158,7 +186,7 @@ try {
         }
         const screenshot=save?`${viewport}-${locale}-${name}.jpg`:null;
         if(screenshot) await page.screenshot({path:`${dir}/${screenshot}`,type:"jpeg",quality:78,animations:"disabled",timeout:15000});
-        results.push({locale,viewport,name,path:path??new URL(page.url()).pathname,status:"pass",screenshot,canonical:data.canonical});
+        results.push({locale,viewport,width,height,commit,url:page.url(),source:"local-build",name,path:path??new URL(page.url()).pathname,status:"pass",screenshot,canonical:data.canonical});
       }catch(error){
         const detail=error.code==="ERR_ASSERTION" ? error.message.split("\n")[0] : error.message;
         problems.push({viewport,locale,name,path,detail});
@@ -180,6 +208,9 @@ try {
         if(article) await record(locale,"blog-article",article,base,save);
         else problems.push({viewport,locale,detail:"No accessible article from the blog index"});
       }
+    }
+    if(viewport==="mobile") for(const locale of indexedLocales) {
+      for(const [i,path] of applicationRoutes.entries()) await record(locale,`application-${i+1}`,`/${locale}${path}`);
     }
     if(doForm) {
       // Intercept the standard form; never send a notification or call a real receiver.
@@ -226,7 +257,7 @@ try {
     const [view]=size;
     const plans=[["en",[...key,...detail],true],["ru",ruKey,true],["zh",key,true],["it",key,true]];
     for(const l of localeList.filter(x=>!["en","ru","zh","it"].includes(x))) {
-      plans.push([l,["home"],true]);
+      plans.push([l,["home","products"],true]);
       if(view==="mobile") plans.push([l,common.filter(k=>k!=="home"),false]);
     }
     await inspect(size,plans,true);
@@ -236,6 +267,29 @@ try {
   assert.equal(video.status,206,"factory video does not support range requests");
   assert.equal((await video.arrayBuffer()).byteLength,64);
   const sitemap=[...seo.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m=>new URL(m[1]).pathname);
+  const applicationChecks=[];
+  for(const route of applicationRoutes) await Promise.all(localeList.map(async locale=>{
+    const path=`/${locale}${route}`;
+    try {
+      const r=await fetch(base+path,{redirect:"manual"});
+      assert.equal(r.status,200);
+      const head=(await r.text()).split("</head>",1)[0].replace(/<script\b[\s\S]*?<\/script>/gi,"");
+      const indexed=indexedLocales.includes(locale);
+      assert.ok(head.includes(`rel="canonical" href="https://www.eshsire.com${path}"`));
+      assert.equal(sitemap.includes(path),indexed);
+      assert.equal(/<meta name="robots" content="noindex/.test(head),!indexed);
+      const alternates=[...head.matchAll(/hrefLang="([^"]+)"/gi)].map(m=>m[1]).sort();
+      assert.deepEqual(alternates,indexed?[...indexedLocales,"x-default"].sort():[]);
+      if(indexed) for(const lang of indexedLocales) assert.ok(head.toLowerCase().includes(`hreflang="${lang}" href="https://www.eshsire.com/${lang}${route}"`));
+      if(route.includes("/mixed-container-")) {
+        const old=await fetch(base+`/${locale}/applications/mixed-container-spc-wall-panels`,{redirect:"manual"});
+        assert.equal(old.status,indexed?301:200);
+        if(indexed) assert.equal(new URL(old.headers.get("location"),base).pathname,path);
+        else assert.match((await old.text()).split("</head>",1)[0],/<meta name="robots" content="noindex/);
+      }
+      applicationChecks.push({path,indexed,status:200});
+    } catch(error){problems.push({path,detail:error.message});}
+  }));
   const discovered=[...new Set([...links,...sitemap])].sort();
   let checked=0;
   for(let i=0;i<discovered.length;i+=10) await Promise.all(discovered.slice(i,i+10).map(async path=>{
@@ -259,11 +313,11 @@ try {
     try{execFileSync(process.execPath,[qa,base],{stdio:"inherit",env:qaEnv});}
     catch(error){problems.push({qa,status:error.status});}
   }
-  const summary={pagesOpened:results.length,screenshots:results.filter(x=>x.screenshot).length,sitemapUrls:sitemap.length,httpLinksPassed:checked,problems};
-  await writeFile(dir+"/results.json",JSON.stringify({summary,results},null,2));
-  await writeFile(dir+"/INDEX.md",["# ESHSIRE screenshot index", "", "Screenshots are from a local candidate build; the intake fixture uses synthetic data.", "",
-    "| Viewport | Language | Page | File |","| --- | --- | --- | --- |",
-    ...results.filter(r=>r.screenshot).map(r=>`| ${r.viewport} | ${r.locale} | \`${r.path}\` | [${r.name}](${r.screenshot}) |`),"","See results.json for URLs checked without screenshots, and any failures.",""].join("\n"));
+  const summary={commit,pagesOpened:results.length,screenshots:results.filter(x=>x.screenshot).length,sitemapUrls:sitemap.length,httpLinksPassed:checked,applicationRoutesPassed:applicationChecks.length,problems};
+  await writeFile(dir+"/results.json",JSON.stringify({summary,results,applicationChecks},null,2));
+  await writeFile(dir+"/INDEX.md",["# ESHSIRE screenshot index", "", `Local build, commit ${commit}. The intake fixture uses synthetic data; these are not Vercel Preview screenshots.`, "",
+    "| Resolution | Language | Actual URL | File |","| --- | --- | --- | --- |",
+    ...results.filter(r=>r.screenshot).map(r=>`| ${r.width}×${r.height} | ${r.locale} | \`${r.url}\` | [${r.name}](${r.screenshot}) |`),"","See results.json for URLs checked without screenshots, and any failures.",""].join("\n"));
   console.log(JSON.stringify(summary));
   assert.deepEqual(problems,[]);
 } finally {

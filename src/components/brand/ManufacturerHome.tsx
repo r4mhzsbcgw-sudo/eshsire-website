@@ -3,7 +3,7 @@ import { Masthead, Picture, ProcurementCTA, SectionTitle, type ReviewLocale } fr
 import { brandPhotos } from "@/content/manufacturer-editorial";
 import { ManufacturerFactoryProof } from "./ManufacturerFactoryProof";
 import { ManufacturerOrderFlow } from "./ManufacturerOrderFlow";
-import { ManufacturerProjectReferences } from "./ManufacturerProjectReferences";
+import { ManufacturerApplications } from "./ManufacturerApplications";
 
 export function ManufacturerHome({ locale }: { locale: ReviewLocale }) {
   const ru = locale === "ru";
@@ -74,7 +74,7 @@ export function ManufacturerHome({ locale }: { locale: ReviewLocale }) {
       <div className="brand-proof">
         <div className="brand-wrap brand-proof__inner">
           <Link href={to("/factory")}>{t("Factory & quality control", "Завод и контроль качества")} <span aria-hidden="true">↗</span></Link>
-          <Link href="#project-references">{t("Project references", "Примеры проектов")} <span aria-hidden="true">↗</span></Link>
+          <Link href="#project-applications">{t("Project applications", "Применение продукции")} <span aria-hidden="true">↗</span></Link>
           <Link href="#order-follow-up">{t("Order follow-up process", "Сопровождение заказа")} <span aria-hidden="true">↗</span></Link>
         </div>
       </div>
@@ -115,7 +115,7 @@ export function ManufacturerHome({ locale }: { locale: ReviewLocale }) {
       </section>
 
       <ManufacturerFactoryProof locale={locale} />
-      <ManufacturerProjectReferences locale={locale} />
+      <ManufacturerApplications locale={locale} />
       <ManufacturerOrderFlow locale={locale} />
 
       <section className="brand-wrap brand-section">

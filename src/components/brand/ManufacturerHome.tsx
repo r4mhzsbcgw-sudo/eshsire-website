@@ -60,6 +60,7 @@ export function ManufacturerHome({ locale }: { locale: ReviewLocale }) {
         photo={{
           src: "/images/home/carousel/homepage-hero-01-factory.webp",
           alt: t("ESHSIRE factory exterior and entrance", "Внешний вид и вход на завод ESHSIRE"),
+          position: "right center",
         }}
         caption={t("ESHSIRE · Factory exterior", "ESHSIRE · Внешний вид завода")}
         actions={

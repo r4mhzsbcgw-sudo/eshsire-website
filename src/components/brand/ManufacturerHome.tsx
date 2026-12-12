@@ -10,7 +10,7 @@ export function ManufacturerHome({ locale }: { locale: ReviewLocale }) {
   const t = (en: string, russian: string) => ru ? russian : en;
   const to = (path: string) => `/${locale}${path}`;
 
-  const categories = [
+  const categories: Array<{ title: string; copy: string; path: string; photo?: string; alt?: string }> = [
     {
       title: t("SPC flooring", "Напольные покрытия SPC"),
       copy: t("Rigid-core click flooring for distributors, importers and commercial projects.", "Жёсткие замковые покрытия для дистрибьюторов, импортёров и коммерческих проектов."),
@@ -93,7 +93,7 @@ export function ManufacturerHome({ locale }: { locale: ReviewLocale }) {
             <Link href={to(item.path)} key={item.path} className="brand-product-index__item">
               {item.photo ? (
                 <div className="brand-product-index__photo">
-                  <Picture photo={{ src: item.photo, alt: item.alt }} sizes="(max-width: 700px) 46vw, (max-width: 1100px) 48vw, 30vw" />
+                  <Picture photo={{ src: item.photo, alt: item.alt ?? item.title }} sizes="(max-width: 700px) 46vw, (max-width: 1100px) 48vw, 30vw" />
                 </div>
               ) : (
                 <div className="brand-product-index__photo brand-product-index__photo--lvt" aria-label="LVT flooring installation systems">

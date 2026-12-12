@@ -15,7 +15,7 @@ export function ManufacturerHome({ locale }: { locale: ReviewLocale }) {
       title: t("SPC flooring", "Напольные покрытия SPC"),
       copy: t("Rigid-core click flooring for distributors, importers and commercial projects.", "Жёсткие замковые покрытия для дистрибьюторов, импортёров и коммерческих проектов."),
       path: "/spc-flooring",
-      photo: brandPhotos.spc,
+      photo: "/images/content-library/spc-flooring/spc-flooring-spc-img-0001-cfa4054a.webp",
       alt: t("ESHSIRE SPC flooring product range", "Ассортимент напольных покрытий SPC ESHSIRE"),
     },
     {
@@ -28,7 +28,7 @@ export function ManufacturerHome({ locale }: { locale: ReviewLocale }) {
       title: t("Decorative wall panels", "Декоративные стеновые панели"),
       copy: t("SPC, WPC, bamboo-fibre and carbon-crystal wall panel options with matching trims.", "Панели SPC, WPC, из бамбукового волокна и карбон-кристалла с подходящими профилями."),
       path: "/wall-panels",
-      photo: brandPhotos.panels,
+      photo: "/images/home/wall-panels/wpc-wall-panel-stack.png",
       alt: t("ESHSIRE decorative interior wall panel range", "Ассортимент декоративных стеновых панелей ESHSIRE"),
     },
     {
@@ -58,9 +58,9 @@ export function ManufacturerHome({ locale }: { locale: ReviewLocale }) {
           "Познакомьтесь с продукцией ESHSIRE: SPC, LVT, декоративными стеновыми панелями и потолками ПВХ. Изучите производство, варианты применения продукции и сопровождение заказа до отправки."
         )}
         photo={{
-          src: "/images/home/carousel/homepage-hero-01-factory.webp",
+          src: "/images/home/factory/01-production.jpg",
           alt: t("ESHSIRE factory exterior and entrance", "Внешний вид и вход на завод ESHSIRE"),
-          position: "right center",
+          position: "center center",
         }}
         caption={t("ESHSIRE · Factory exterior", "ESHSIRE · Внешний вид завода")}
         actions={
@@ -93,7 +93,7 @@ export function ManufacturerHome({ locale }: { locale: ReviewLocale }) {
           {categories.map((item) => (
             <Link href={to(item.path)} key={item.path} className="brand-product-index__item">
               {item.photo ? (
-                <div className="brand-product-index__photo">
+                <div className="brand-product-index__photo brand-product-index__photo--product">
                   <Picture photo={{ src: item.photo, alt: item.alt ?? item.title }} sizes="(max-width: 700px) 46vw, (max-width: 1100px) 48vw, 30vw" />
                 </div>
               ) : (

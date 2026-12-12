@@ -185,7 +185,11 @@ try {
           }
         }
         const screenshot=save?`${viewport}-${locale}-${name}.jpg`:null;
-        if(screenshot) await page.screenshot({path:`${dir}/${screenshot}`,type:"jpeg",quality:78,animations:"disabled",timeout:15000});
+        if(screenshot) {
+          const capture={path:`${dir}/${screenshot}`,type:"jpeg",quality:78,animations:"disabled",timeout:15000};
+          if(name==="products") await page.locator("#product-categories").screenshot(capture);
+          else await page.screenshot(capture);
+        }
         results.push({locale,viewport,width,height,commit,url:page.url(),source:"local-build",name,path:path??new URL(page.url()).pathname,status:"pass",screenshot,canonical:data.canonical});
       }catch(error){
         const detail=error.code==="ERR_ASSERTION" ? error.message.split("\n")[0] : error.message;
@@ -315,7 +319,7 @@ try {
   }
   const summary={commit,pagesOpened:results.length,screenshots:results.filter(x=>x.screenshot).length,sitemapUrls:sitemap.length,httpLinksPassed:checked,applicationRoutesPassed:applicationChecks.length,problems};
   await writeFile(dir+"/results.json",JSON.stringify({summary,results,applicationChecks},null,2));
-  await writeFile(dir+"/INDEX.md",["# ESHSIRE screenshot index", "", `Local build, commit ${commit}. The intake fixture uses synthetic data; these are not Vercel Preview screenshots.`, "",
+  await writeFile(dir+"/INDEX.md",["# ESHSIRE screenshot index", "", `Local build, commit ${commit}. The intake fixture uses synthetic data; these are not Vercel Preview screenshots. Product range captures include the whole section at the listed viewport width.`, "",
     "| Resolution | Language | Actual URL | File |","| --- | --- | --- | --- |",
     ...results.filter(r=>r.screenshot).map(r=>`| ${r.width}×${r.height} | ${r.locale} | \`${r.url}\` | [${r.name}](${r.screenshot}) |`),"","See results.json for URLs checked without screenshots, and any failures.",""].join("\n"));
   console.log(JSON.stringify(summary));

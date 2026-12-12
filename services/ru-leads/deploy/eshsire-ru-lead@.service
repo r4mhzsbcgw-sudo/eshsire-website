@@ -1,0 +1,17 @@
+[Unit]
+Description=ESHSIRE RU intake background task (%i)
+After=network-online.target
+
+[Service]
+Type=oneshot
+User=eshsire-ru
+Group=eshsire-ru
+WorkingDirectory=/opt/eshsire-ru
+EnvironmentFile=/etc/eshsire-ru/approved-runtime.env
+ExecStart=/usr/bin/node /opt/eshsire-ru/services/ru-leads/run.mjs %i
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectSystem=strict
+ProtectHome=yes
+TimeoutStartSec=10min
+# Install only on approved Russian hosts; journal/alerts must remain in Russia.

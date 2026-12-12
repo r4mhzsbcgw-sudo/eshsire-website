@@ -4,6 +4,10 @@ import { processInquirySubmission } from "@/lib/inquiries/process";
 import { isHoneypotTriggered, validateInquiryPayload } from "@/lib/inquiries/validate";
 
 export async function POST(request: Request) {
+  // Preview must never write inquiries or send notifications, regardless of its environment variables.
+  if (process.env.VERCEL_ENV === "preview") {
+    return NextResponse.json({ ok: false, userMessage: "delivery_failed" }, { status: 503 });
+  }
   let body: unknown;
   try {
     body = await request.json();
@@ -19,7 +23,7 @@ export async function POST(request: Request) {
 
   const ip = getClientIp(request);
   if (isRateLimited(ip)) {
-    console.warn(`[inquiries] rate limited: ip=${ip.slice(0, 20)}`);
+    console.warn("[inquiries] rate limited");
     return NextResponse.json({ ok: false, userMessage: "delivery_failed" }, { status: 429 });
   }
 
@@ -27,6 +31,10 @@ export async function POST(request: Request) {
   if (!validation.ok) {
     console.error(`[api/inquiries] validation failed: ${validation.reason}`);
     return NextResponse.json({ ok: false, userMessage: "validation_error" }, { status: 400 });
+  }
+
+  if (validation.payload.locale.toLowerCase().split("-")[0] === "ru") {
+    return NextResponse.json({ ok: false, userMessage: "delivery_failed" }, { status: 409 });
   }
 
   const result = await processInquirySubmission(validation.payload);

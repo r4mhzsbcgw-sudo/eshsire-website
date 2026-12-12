@@ -15,12 +15,6 @@ type QuoteRequestFormProps = {
 
 type FormOutcome = "idle" | "submitting" | "success" | "validation_error" | "delivery_failed";
 
-function getWhatsAppHref(): string {
-  const fromEnv = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER?.replace(/\D/g, "");
-  const num = fromEnv || siteConfig.whatsapp;
-  return `https://wa.me/${num}`;
-}
-
 export function QuoteRequestForm({
   sourcePage = "website",
   id = "quote-form",
@@ -146,14 +140,6 @@ export function QuoteRequestForm({
           {f.deliveryFailedMessage}
         </p>
         <div className="mt-6 flex flex-col items-stretch justify-center gap-3 sm:flex-row sm:items-center">
-          <a
-            href={getWhatsAppHref()}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center justify-center rounded-lg bg-[#25D366] px-6 py-3 text-sm font-bold text-white hover:opacity-90"
-          >
-            {f.contactWhatsApp}
-          </a>
           <a
             href={`mailto:${siteConfig.email}`}
             className="inline-flex items-center justify-center rounded-lg border border-white/20 px-6 py-3 text-sm font-bold text-white hover:border-accent"

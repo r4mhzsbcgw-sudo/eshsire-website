@@ -232,13 +232,13 @@ export function ApplicationBreadcrumbJsonLd({
       {
         "@type": "ListItem",
         position: 1,
-        name: locale === "zh" ? "首页" : locale === "es" ? "Inicio" : "Home",
+        name: locale === "zh" ? "首页" : locale === "es" ? "Inicio" : locale === "fr" ? "Accueil" : locale === "ar" ? "الرئيسية" : "Home",
         item: pageUrl(locale, ""),
       },
       {
         "@type": "ListItem",
         position: 2,
-        name: locale === "zh" ? "应用方案" : locale === "es" ? "Aplicaciones" : "Applications",
+        name: locale === "zh" ? "应用方案" : locale === "es" ? "Aplicaciones" : locale === "ar" ? "التطبيقات" : "Applications",
         item: `${pageUrl(locale, "")}#supply-scenarios`,
       },
       {
@@ -370,6 +370,9 @@ export function ArticleJsonLd({ locale, post }: { locale: Locale; post: BlogPost
 export async function ProductionTrackingJsonLd({ locale }: { locale: Locale }) {
   const dict = await getDictionary(locale);
   const items = dict.home.projects.items;
+  const { restoredCopy } = await import("@/content/restored-home-copy");
+  const { russianProcessPages } = await import("@/content/russian-products");
+  const localized = restoredCopy(locale);
   const stepPaths = [
     "/oem-service",
     "/oem-service",
@@ -384,8 +387,8 @@ export async function ProductionTrackingJsonLd({ locale }: { locale: Locale }) {
   const schema = {
     "@context": "https://schema.org",
     "@type": "ItemList",
-    name: dict.home.projects.title,
-    description: dict.home.projects.description,
+    name: localized?.[1] ?? dict.home.projects.title,
+    description: locale === "en" ? "Agree which samples, production steps, quality checks and loading records to share before the order is confirmed." : localized ? undefined : dict.home.projects.description,
     inLanguage: htmlLangMap[locale],
     numberOfItems: items.length,
     itemListElement: items.map((project, i) => ({
@@ -394,8 +397,8 @@ export async function ProductionTrackingJsonLd({ locale }: { locale: Locale }) {
       item: {
         "@type": "HowToStep",
         "@id": pageUrl(locale, stepPaths[i] ?? "/contact"),
-        name: project.title,
-        text: project.desc,
+        name: (locale === "ru" ? russianProcessPages[project.slug]?.title : undefined) ?? localized?.[3][i] ?? project.title,
+        text: locale === "ru" ? russianProcessPages[project.slug]?.sections[0][1] : localized ? undefined : project.desc,
         url: pageUrl(locale, stepPaths[i] ?? "/contact"),
         position: i + 1,
       },

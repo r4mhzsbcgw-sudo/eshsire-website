@@ -7,6 +7,7 @@ import { PageHero } from "@/components/ui/PageHero";
 import { useLocale } from "@/context/LocaleContext";
 import { localizedPath } from "@/i18n/navigation";
 import type { LandingPageContent } from "@/content/landing-pages";
+import { ruQuote } from "@/content/russian-products";
 
 export function SeoLandingContent({ page }: { page: LandingPageContent }) {
   const { locale } = useLocale();
@@ -42,15 +43,17 @@ export function SeoLandingContent({ page }: { page: LandingPageContent }) {
               {page.ctaDescription ?? "Share your target specification, quantity, destination and OEM needs. Jason will help confirm the next step."}
             </p>
             <Link
-              href={localizedPath(locale, isRussianDistributor ? "/contact#quote-form" : "/contact")}
+              href={isRussianDistributor ? ruQuote("spc-flooring") : localizedPath(locale, "/contact")}
               className="mt-6 inline-flex w-full justify-center rounded-lg bg-accent px-5 py-3 text-sm font-bold text-industrial-dark hover:bg-white"
             >
               {page.cta}
             </Link>
             {isRussianDistributor && (
-              <Link href="/ru/blog" className="mt-4 inline-block text-sm font-semibold text-accent hover:underline">
-                Статьи для оптовых покупателей SPC
-              </Link>
+              <div className="mt-4 flex flex-col gap-3 text-sm font-semibold text-accent">
+                <Link href={ruQuote("spc-flooring", "samples")}>Получить образцы</Link>
+                <Link href="/ru/spc-flooring">Декоры и характеристики SPC</Link>
+                <Link href="/ru/blog">Статьи для оптовых покупателей SPC</Link>
+              </div>
             )}
           </aside>
         </div>
@@ -69,7 +72,7 @@ export function SeoLandingContent({ page }: { page: LandingPageContent }) {
           </div>
         </div>
       </section>
-      <ContactCTA />
+      {!isRussianDistributor && <ContactCTA />}
     </>
   );
 }

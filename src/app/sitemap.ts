@@ -37,6 +37,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const today = beijingToday();
   return indexableLocales.flatMap((locale) => {
     const urls: MetadataRoute.Sitemap = routes.map((path) => ({ url: pageUrl(locale, path) }));
+    if (locale === "ru") urls.push({ url: pageUrl("ru", "/lvt-flooring") });
     if (!blogLocales.has(locale)) return urls;
     urls.push({ url: pageUrl(locale, "/blog") });
     for (const post of getBlogPosts(locale, today)) {

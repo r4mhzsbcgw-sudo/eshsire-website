@@ -29,6 +29,10 @@ export function trackEvent(
     language: params.language,
     cta_location: params.cta_location,
   };
+  if (params.language === "ru") {
+    payload.page_location = window.location.origin + params.page_path;
+    payload.page_referrer = window.location.origin;
+  }
   if (params.product_interest) {
     payload.product_interest = params.product_interest;
   }

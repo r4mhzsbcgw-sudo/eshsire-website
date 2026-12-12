@@ -23,13 +23,13 @@ export const zh: Dictionary = {
     seoTitles: {
       spcFlooring: "中国 SPC 地板制造商 | OEM 批发出口 | Eshsire Group",
       wallPanels: "中国 SPC 墙板供应商 | UV 大理石板 | Eshsire Group",
-      factory: "北京 SPC 地板工厂 6000㎡ | 生产线与质检 | Eshsire Group",
+      factory: "中国 SPC 地板工厂｜生产与质检｜ESHSIRE",
       oemService: "SPC 地板 OEM/ODM 定制 | 专属包装贴牌 | Eshsire Group",
       about: "关于 Eshsire Group | 30 年 SPC 地板制造经验",
-      contact: "联系 Eshsire Group | SPC 地板目录与报价 | WhatsApp",
+      contact: "联系 Eshsire Group | SPC 地板目录与报价",
       accessories: "SPC 地板配件 | 踢脚线收边条 | Eshsire Group",
       faq: "SPC 地板常见问题 | OEM 起订量与出口 | Eshsire Group",
-      certifications: "ISO CE SGS 认证 | SPC 地板制造商 | Eshsire Group",
+      certifications: "型号检测资料与工厂质检｜ESHSIRE",
       blog: "SPC 地板博客 | 进口指南与供应商选择 | Eshsire Group",
       spcSpecs: "SPC 地板规格参数 | 厚度与尺寸 | Eshsire Group",
     },
@@ -48,25 +48,25 @@ export const zh: Dictionary = {
     },
     pageDesc: {
       spcFlooring:
-        "北京源头工厂防水 SPC 地板批发，锁扣安装，CE 认证，低 MOQ OEM。WhatsApp 索取目录，24 小时内回复。",
+        "中国自有工厂供应 SPC 地板。欢迎索取项目规格、样品与 OEM 报价。",
       wallPanels:
         "SPC 墙板、UV 大理石板及室内装饰材，中国工厂直供，面向全球经销商与工程项目。",
       factory:
-        "参观北京 6000㎡ SPC 地板工厂：生产线、质检实验室、仓储与装柜出口，30 年出口经验。",
+        "了解中国自有 SPC 地板工厂的生产、质检、包装与装柜流程。",
       oemService:
         "SPC 地板 OEM/ODM 定制，专属包装、品牌设计与贴牌生产，低起订量，灵活订单。",
       about:
-        "Eshsire Group — 北京 30 年 SPC 地板与室内装饰材制造商，产品出口 30+ 国家。",
+        "ESHSIRE 是拥有中国自有地板制造工厂的制造商，服务经销商、进口商和工程客户。",
       contact:
-        "联系 Jason 获取 SPC 地板目录、样品与 OEM 报价。WhatsApp +86 15313057097，24 小时内回复。",
+        "联系 Jason 获取 SPC 地板目录、样品与 OEM 报价。。",
       accessories:
         "踢脚线、收边条、地垫与安装配件，颜色可与 SPC 地板配套定制，服务全球工程项目。",
       faq:
         "关于 SPC 地板 OEM 起订量、交期、运输条款、认证与样品的常见问题解答。",
       certifications:
-        "Eshsire Group SPC 地板符合 ISO、CE、SGS 等国际标准，提供全球进口与投标所需文件。",
+        "按具体型号和目的市场核对可提供的检测报告和声明，不作全系列承诺。",
       blog: "面向地板经销商的中国 SPC 进口实用指南：选厂、质控与常见误区。",
-      spcSpecs: "SPC 地板厚度 3.5–10mm，耐磨层 0.2–0.7mm，多种尺寸，锁扣防水，CE/ISO/SGS，MOQ 约一柜 3600㎡。",
+      spcSpecs: "了解 SPC 地板构造、厚度、耐磨层和安装要求，具体参数及订货量按所选型号确认。",
     },
   },
   nav: {
@@ -97,7 +97,7 @@ export const zh: Dictionary = {
     getSamples: "索取样品",
     getFreeSamples: "免费索取样品",
     eshsireGroup: "Eshsire Group",
-    beijingChina: "中国·北京",
+    countryChina: "中国",
     contactPerson: "联系人",
     email: "邮箱",
     phone: "电话",
@@ -131,7 +131,7 @@ export const zh: Dictionary = {
     viewMore: "了解更多",
     title: "我们的优势",
     description:
-      "Eshsire Group 位于北京，拥有 6000㎡ 生产基地、专业 SPC 地板与墙板生产线、严格质检团队及丰富出口经验，服务全球 B2B 客户。",
+      "ESHSIRE 在中国拥有自有地板制造工厂，为经销商、进口商和工程客户提供质检与出口协同。",
     description2:
       "我们专注于稳定品质、OEM/ODM 灵活定制，以及面向欧洲、中东、东南亚等市场的准时交付。",
     playVideo: "播放公司介绍视频",
@@ -149,7 +149,7 @@ export const zh: Dictionary = {
   },
   home: {
     hero: {
-      label: "Eshsire Group · 中国北京",
+      label: "Eshsire Group · 中国",
       title: "中国 SPC 地板与墙板制造商",
       subtitle:
         "30年制造经验｜OEM/ODM｜质量检验｜混装与全球出口支持",
@@ -192,7 +192,7 @@ export const zh: Dictionary = {
     factory: {
       label: "工厂",
       title: "值得信赖的制造实力",
-      description: "6000㎡ 生产基地，专业生产线、质检体系与全球出口能力。",
+      description: "工厂生产、按批次质检与出口协同。",
       qualityTitle: "质量检验",
       qualityTests: ["工厂检测", "耐磨抗刮测试", "耐油污测试", "阻燃测试"],
       items: ["生产线", "质量检验", "仓储", "装柜发货", "OEM 包装", "出口经验"],
@@ -223,13 +223,13 @@ export const zh: Dictionary = {
     },
     cta: {
       title: "正在寻找可靠的 SPC 地板供应商？",
-      description: "联系 Jason 及团队获取目录、样品与 OEM 报价，24 小时内回复。",
+      description: "联系 Jason 及团队获取目录、样品与 OEM 报价。",
     },
     quoteSection: {
       label: "获取报价",
       title: "提交询价 · 可视化跟单服务",
       description:
-        "告诉我们产品、数量和目标市场。跟单团队 24 小时内回复，并说明如何用图片和视频同步订单进度。",
+        "告诉我们产品、数量和目标市场。跟单团队会说明如何用图片和视频同步订单进度。",
     },
   },
   spcFlooring: {
@@ -245,7 +245,7 @@ export const zh: Dictionary = {
       "防火等级可选",
       "UV 耐磨层",
       "OEM 花色与压纹",
-      "厚度定制 4mm–8mm",
+      "厚度按型号确认",
       "防滑表面处理",
     ],
     applicationsLabel: "应用",
@@ -316,7 +316,7 @@ export const zh: Dictionary = {
         },
         {
           q: "如何索取样品和报价？",
-          a: "通过询盘表单或 WhatsApp 告知墙板类型、数量、目的市场及 OEM 需求，团队 24 小时内回复。",
+          a: "通过询盘表单或邮件 告知墙板类型、数量、目的市场及 OEM 需求。",
         },
       ],
     },
@@ -337,7 +337,7 @@ export const zh: Dictionary = {
       { title: "规格定制", desc: "厚度、耐磨层、压纹、颜色与尺寸按市场定制。" },
       { title: "ODM 产品开发", desc: "新品开发，打样与模具支持。" },
       { title: "包装设计", desc: "零售盒、外箱与托盘出口配置。" },
-      { title: "质量文件", desc: "检测报告、CE/SGS 证书与合规支持。" },
+      { title: "产品文件", desc: "按型号和目的市场核对可提供的检测报告。" },
       { title: "物流支持", desc: "FOB/CIF 条款，装柜与运输协调。" },
     ],
     processLabel: "流程",
@@ -358,9 +358,9 @@ export const zh: Dictionary = {
     storyLabel: "我们的故事",
     storyTitle: "30 年制造积淀",
     storyDesc:
-      "Eshsire Group 从本地地板工坊成长为国际 OEM 制造商，SPC 地板、墙板及装饰材料出口 30+ 国家。",
+      "Eshsire Group 从本地地板工坊成长为国际 OEM 制造商，SPC 地板、墙板及装饰材料面向国际市场。",
     storyP2:
-      "工厂位于北京大兴区，占地 6000㎡，拥有专业生产线、质检团队与出口经验。合作伙伴遍布欧洲、中东、东南亚与南美。",
+      "我们在中国拥有自有地板制造工厂，为经销商、承包商和品牌方协调生产、质检、包装及出货。",
     storyContact: "合作洽谈、参观工厂及长期供货协议，请联系 {name}：{email}。",
     missionLabel: "使命",
     missionTitle: "我们的坚持",
@@ -374,10 +374,10 @@ export const zh: Dictionary = {
     galleryDesc: "走进 Eshsire Group — 生产、质检、仓储与出口实景。",
   },
   contact: {
-    heroSubtitle: "获取目录、样品与 OEM 报价，24 小时内回复。",
+    heroSubtitle: "获取目录、样品与 OEM 报价。",
     getInTouch: "取得联系",
     sendInquiry: "提交询价",
-    formDesc: "填写表单或通过 WhatsApp 直接联系 {name}，回复更快。",
+    formDesc: "填写表单或通过邮件直接联系 {name}。",
     quoteForm: {
       label: "获取报价",
       title: "提交工厂报价需求",
@@ -417,13 +417,13 @@ export const zh: Dictionary = {
       successLabel: "已提交",
       successTitle: "感谢提交，我们已收到您的询价",
       successMessage:
-        "跟单团队将在 24 小时内联系您，并说明我们如何同步样品、生产、包装和装柜等关键节点的图片与视频。",
+        "跟单团队会审阅您的询盘，并说明我们如何同步样品、生产、包装和装柜等关键节点的图片与视频。",
       fallbackSuccessTitle: "感谢提交",
       fallbackSuccessMessage: "Your inquiry has been submitted. Our team will contact you soon.",
       validationErrorTitle: "请检查表单",
       validationErrorMessage: "部分字段缺失或格式不正确，请修改后重试。",
       deliveryFailedTitle: "提交暂时未能完成",
-      deliveryFailedMessage: "提交暂时未能完成，请通过 WhatsApp 或邮箱直接联系我们。",
+      deliveryFailedMessage: "提交暂时未能完成，请通过邮箱直接联系我们。",
       contactWhatsApp: "WhatsApp 联系",
       contactEmail: "发送邮件",
       submitAnother: "再次提交询价",
@@ -443,7 +443,7 @@ export const zh: Dictionary = {
       },
       message: "项目详情 *",
       messagePlaceholder: "数量、规格、目标市场、交期...",
-      submit: "通过 WhatsApp 提交询价",
+      submit: "提交询价",
       thanks: "感谢提交！也可发送邮件至",
     },
   },
@@ -489,9 +489,9 @@ export const zh: Dictionary = {
     items: [
       { q: "SPC 地板 OEM 起订量是多少？", a: "因花色而异，定制颜色通常为一柜（约 2000–3000 ㎡）。新合作伙伴可申请混色试单。" },
       { q: "生产交期多长？", a: "样品确认后标准生产约 15–25 天，旺季会提前告知排期。" },
-      { q: "能否提供 CE、ISO 或 SGS 证书？", a: "可以，我们支持 CE、ISO、SGS 等检测报告，便于清关与投标。" },
-      { q: "大货前能否寄样？", a: "可以，全球寄样。请通过 WhatsApp 联系 Jason 选样并确认运费。" },
-      { q: "支持哪些贸易条款？", a: "支持 FOB、CIF 等，从北京/天津港出运，出口团队负责装柜与单证。" },
+      { q: "可以索取哪些产品文件？", a: "请提供所选型号和目的市场，我们会核对可提供的文件及其适用范围。" },
+      { q: "大货前能否寄样？", a: "可以，全球寄样。请邮件联系 Jason 选样并确认运费。" },
+      { q: "支持哪些贸易条款？", a: "贸易条款和装货港以报价确认为准，团队协助安排装柜与出口单证。" },
       { q: "是否支持定制包装与贴牌？", a: "支持 OEM 包装、条码、说明书及自有品牌，详见 OEM 服务页。" },
     ],
   },
@@ -509,10 +509,10 @@ export const zh: Dictionary = {
     issuerLabel: "发证 / 检测机构",
     validityLabel: "日期 / 有效期",
     items: [
-      { title: "ISO 质量管理", desc: "标准化生产与全流程质检体系。" },
-      { title: "CE 合规", desc: "SPC 地板符合欧洲市场要求，可提供合规文件。" },
-      { title: "SGS 检测", desc: "耐磨层、防火、甲醛等第三方检测报告。" },
-      { title: "Floorscore / 室内环保", desc: "低 VOC 选项，适用于商用与住宅项目。" },
+      { title: "工厂质检", desc: "排产前确认批次检查要求。" },
+      { title: "目的市场要求", desc: "询盘时提供目的市场和资料要求。" },
+      { title: "第三方检测", desc: "按具体型号和用途核对可提供的报告。" },
+      { title: "室内空气质量", desc: "按项目核对测试方法和对应型号。" },
     ],
   },
   blog: {
@@ -520,7 +520,7 @@ export const zh: Dictionary = {
     listSubtitle: "面向从中国采购 SPC 地板与墙板的经销商实用指南。",
     readTimeUnit: "分钟阅读",
     ctaTitle: "联系 ESHSIRE 获取样品与报价",
-    ctaDesc: "网站：eshsire.com · WhatsApp：+86 15313057097 · 邮箱：jason@eshsiregroup.com",
+    ctaDesc: "网站：eshsire.com · 邮箱：jason@eshsiregroup.com",
     whatsappInquiry: "WhatsApp 咨询",
     emailUs: "邮件联系",
     getFreeQuote: "免费获取报价",
@@ -534,18 +534,18 @@ export const zh: Dictionary = {
     title: "SPC 地板技术参数",
     description: "以下为 Eshsire Group SPC 地板参考规格，厚度、耐磨层、尺寸与包装均可 OEM 定制。",
     rows: [
-      { label: "厚度", value: "3.5mm / 4mm / 5mm / 6mm / 8mm / 10mm" },
-      { label: "耐磨层", value: "0.2mm / 0.3mm / 0.5mm / 0.7mm" },
+      { label: "厚度", value: "按型号确认成品总厚度与芯层厚度" },
+      { label: "耐磨层", value: "核对相应型号的耐磨层厚度" },
       {
         label: "尺寸",
-        value: "1220×180mm、1220×183mm、1220×184mm、1530×228mm、310×930mm、640×128mm、1525×230mm",
+        value: "按所选型号核对板材尺寸、公差和每箱覆盖面积",
       },
       { label: "锁扣", value: "Click-lock 锁扣（其他系统可定制）" },
-      { label: "防水", value: "100% 防水石塑基材" },
-      { label: "防火", value: "B1（其他等级可定制）" },
-      { label: "认证", value: "CE / ISO / SGS / Floorscore（视市场要求）" },
-      { label: "MOQ", value: "一柜约 3,600㎡（试单可议）" },
-      { label: "交期", value: "样品：3 天 · 大货：15 天（样品确认后）" },
+      { label: "防潮性能", value: "按型号查看检测资料和适用的安装条件" },
+      { label: "防火性能", value: "按型号核对对应检测结果和适用范围" },
+      { label: "产品文件", value: "按型号和目的市场确认" },
+      { label: "起订量", value: "按型号、包装和订单核对" },
+      { label: "交期", value: "样品和排产时间以报价及订单确认为准" },
     ],
   },
 };

@@ -1,0 +1,30 @@
+name: RU Leads PostgreSQL QA
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'services/ru-leads/**'
+      - '.github/workflows/ru-leads-postgres-qa.yml'
+      - 'package-lock.json'
+
+permissions:
+  contents: read
+
+jobs:
+  postgres-16:
+    if: github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: npm ci
+      - name: PGlite tests (synthetic)
+        run: node --test services/ru-leads/test.mjs
+      - name: PostgreSQL 16 Docker integration (synthetic)
+        run: node services/ru-leads/pg16.qa.mjs --docker

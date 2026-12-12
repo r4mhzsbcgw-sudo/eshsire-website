@@ -15,7 +15,7 @@ export const post: BlogPost = {
     { type: "p", text: "What Makes a Reliable SPC Flooring Manufacturer: harga level pabrik dan pasokan langsung SPC dari China — pour importateurs, grossistes, entrepreneurs et acheteurs de matériaux en Chine. Focus pabrik lantai SPC : prix usine, efficacité conteneur, achats volume et visibilité supply chain. Évaluer produsen SPC China et pemasok grosir lantai China protège marges et réduit litiges." },
     { type: "h2", text: "Avantage usine Eshsire Group : pourquoi le direct" },
     imgBlock("/images/blog/editorial/01-industrial-factory-floor.jpg", "spc flooring supplier china — Industrial factory floor with automated production machinery", "Industrial manufacturing floor — use this reference when auditing real production capacity and line count"),
-    { type: "p", text: "Eshsire Group (Eshsire Group) : usine intégrée 6000㎡ SPC et panneaux à Pékin. Les distributeurs nous choisissent pour pabrik lantai SPC vérifiable — sans reconditionnement broker — et programmes conteneur vers 30+ pays." },
+    { type: "p", text: "ESHSIRE memproduksi lantai SPC di pabrik miliknya di Tiongkok. Untuk pesanan grosir, kami menyepakati spesifikasi dan sampel sebelum mengatur pemeriksaan mutu, pengemasan, dan pengiriman." },
     { type: "rich-p", segments: ["Lihat ", { link: "kapasitas pabrik dan lini produksi China", href: "/factory" }] },
     { type: "p", text: "Direct produsen SPC China économise 8–15 % marge FOB ; BOM verrouillé stabilise les couleurs. Photos hebdo, registres de chargement et packing m²/SKU standard pour pesanan bulk SPC." },
     { type: "rich-p", segments: ["Jelajahi ", { link: "panel dinding grosir", href: "/wall-panels" }] },

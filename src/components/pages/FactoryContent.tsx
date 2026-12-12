@@ -10,6 +10,7 @@ import { useLocale } from "@/context/LocaleContext";
 import { getFactoryPageStats } from "@/config/companyFacts";
 import { factoryPageImages } from "@/lib/images";
 import { RelatedLinks } from "@/components/ui/RelatedLinks";
+import { VisualProductionTracking } from "@/components/home/VisualProductionTracking";
 
 export function FactoryContent() {
   const { locale, dict } = useLocale();
@@ -38,6 +39,7 @@ export function FactoryContent() {
       </section>
       <FactoryStrength />
       <FactoryVideo />
+      <VisualProductionTracking />
       <RelatedLinks excludePath="/factory" />
       <ContactCTA />
     </>

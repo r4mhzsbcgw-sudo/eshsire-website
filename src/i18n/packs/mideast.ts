@@ -14,16 +14,16 @@ const pagesAr = {
 export const arPack = createLocalePack({
   siteTitle: "Eshsire Group | مصنع أرضيات SPC وألواح جدارية في الصين",
   siteDescription:
-    "Eshsire Group — 30 عاماً من تصنيع OEM لأرضيات SPC والألواح الجدارية في بكين. مقاوم للماء والحريق. تصدير إلى أكثر من 30 دولة.",
+    "Eshsire Group — 30 عاماً من تصنيع OEM لأرضيات SPC والألواح الجدارية في الصين. مقاوم للماء والحريق. دعم التصدير الدولي.",
   pages: pagesAr,
   pageDesc: {
     ...pagesAr,
     spcFlooring: "أرضيات SPC مقاومة للماء من Eshsire Group. نظام click-lock، تصدير عالمي.",
     wallPanels: "ألواح SPC ورخام UV ومواد ديكور داخلية — Eshsire Group الصين.",
-    factory: "مصنع SPC 6000㎡ في بكين. خطوط إنتاج، مراقبة جودة، مستودع وتحميل حاويات.",
+    factory: "مصنع SPC في الصين. خطوط إنتاج، مراقبة جودة، مستودع وتحميل حاويات.",
     oemService: "تصنيع OEM وODM لأرضيات SPC والألواح. تغليف وعلامة تجارية خاصة.",
-    about: "عن Eshsire Group — 30 عاماً من التصنيع في بكين.",
-    contact: "تواصل مع Eshsire Group للكتالوج والعرض. Jason — واتساب +86 15313057097.",
+    about: "عن Eshsire Group — 30 عاماً من التصنيع في الصين.",
+    contact: "تواصل مع Eshsire Group للكتالوج والعرض.",
   },
   nav: navFrom({
     home: "الرئيسية",
@@ -57,7 +57,7 @@ export const arPack = createLocalePack({
     viewMore: "عرض المزيد",
     title: "مزايانا",
     description:
-      "تدير Eshsire Group منشأة 6000㎡ في بكين مع خطوط أرضيات SPC وألواح جدارية وفرق مراقبة جودة وطاقم تصدير لشركاء B2B العالميين.",
+      "تدير Eshsire Group منشأة في الصين مع خطوط أرضيات SPC وألواح جدارية وفرق مراقبة جودة وطاقم تصدير لشركاء B2B العالميين.",
     description2: "نركز على جودة مستقرة ومرونة OEM/ODM وتسليم في الوقت إلى أوروبا والشرق الأوسط وجنوب شرق آسيا.",
     playVideo: "تشغيل فيديو الشركة",
   },
@@ -100,7 +100,7 @@ export const arPack = createLocalePack({
   factory: {
     label: "المصنع",
     title: "قوة تصنيع يمكن الوثوق بها",
-    description: "منشأة 6000㎡ مع خطوط احترافية ومراقبة جودة وتصدير عالمي.",
+    description: "منشأة مع خطوط احترافية ومراقبة جودة وتصدير عالمي.",
     items: ["خط الإنتاج", "فحص الجودة", "المستودع", "تحميل الحاويات", "تغليف OEM", "خبرة التصدير"],
   },
   why: {
@@ -109,10 +109,10 @@ export const arPack = createLocalePack({
     items: [
       { title: "جودة تجارية", desc: "جودة ثابتة للمشاريع الكبيرة" },
       { title: "حد أدنى منخفض وطلبات مرنة", desc: "طلبات تجريبية ومختلطة" },
-      { title: "شهادات كاملة", desc: "CE/Floorscore — أسواق عالمية" },
+      { title: "وثائق حسب الطراز", desc: "تحقق من الوثائق ونطاق انطباقها" },
       { title: "سعر مباشر من المصنع", desc: "هوامش أفضل" },
       { title: "دعم فني", desc: "عينات وإرشاد تركيب" },
-      { title: "تسليم عالمي موثوق", desc: "في الوقت إلى 30+ دولة" },
+      { title: "تسليم عالمي موثوق", desc: "تنسيق الشحن الدولي" },
     ],
   },
   global: {
@@ -134,7 +134,7 @@ export const arPack = createLocalePack({
   },
   productList: ["أرضيات SPC", "ألواح جدارية SPC", "ألواح رخام UV", "مواد ديكور داخلية"],
   contact: {
-    heroSubtitle: "كتالوج وعينات وعرض OEM. رد خلال 24 ساعة.",
+    heroSubtitle: "كتالوج وعينات وعرض OEM.",
     getInTouch: "تواصل معنا",
     sendInquiry: "أرسل استفسارك",
     form: formFrom({
@@ -164,16 +164,16 @@ const pagesTr = {
 export const trPack = createLocalePack({
   siteTitle: "Eshsire Group | Çin SPC Zemin ve Duvar Paneli Üreticisi",
   siteDescription:
-    "Eshsire Group — Pekin'de 30 yıl SPC zemin ve duvar paneli OEM. Su geçirmez, yangına dayanıklı. 30+ ülkeye ihracat.",
+    "ESHSIRE, Çin’deki kendi fabrikasında SPC zemin kaplamaları üreten bir imalatçıdır. 30 yıllık üretim deneyimiyle uluslararası B2B alıcılarına hizmet verir.",
   pages: pagesTr,
   pageDesc: {
     ...pagesTr,
     spcFlooring: "Eshsire Group ticari su geçirmez SPC zemin OEM. Click-lock, dünya ihracatı.",
     wallPanels: "SPC paneller, UV mermer ve dekoratif malzemeler — Eshsire Group Çin.",
-    factory: "Pekin 6000㎡ SPC fabrikası. Üretim hatları, KK, depo ve konteyner yükleme.",
+    factory: "Çin SPC fabrikası. Üretim hatları, KK, depo ve konteyner yükleme.",
     oemService: "SPC zemin ve panel OEM/ODM üretimi. Özel ambalaj ve private label.",
-    about: "Eshsire Group hakkında — Pekin'de 30 yıl üretim.",
-    contact: "Katalog ve teklif için Eshsire Group. Jason — WhatsApp +86 15313057097.",
+    about: "ESHSIRE hakkında: Çin’deki kendi fabrikamızda 30 yıllık zemin kaplaması üretim deneyimi.",
+    contact: "Katalog ve teklif için Eshsire Group.",
   },
   nav: navFrom({
     home: "Ana Sayfa",
@@ -203,11 +203,11 @@ export const trPack = createLocalePack({
   }),
   gallery: { expandHint: "Büyütmek için tıklayın", close: "Kapat", photoAlt: "Foto" },
   companyIntro: {
-    tagline: "ESHSIRE GROUP | 30+ YIL ÜRETİM MÜKEMMELLİĞİ",
+    tagline: "ESHSIRE | 30 yıllık üretim deneyimi",
     viewMore: "Daha fazla",
     title: "Avantajlarımız",
     description:
-      "Eshsire Group, küresel B2B ortakları için Pekin'de 6000㎡ tesis, SPC zemin ve duvar paneli hatları, KK ekipleri ve ihracat personeli işletir.",
+      "Eshsire Group, küresel B2B ortakları için Çin’de tesis, SPC zemin ve duvar paneli hatları, KK ekipleri ve ihracat personeli işletir.",
     description2: "Kararlı kalite, OEM/ODM esnekliği ve Avrupa, Orta Doğu, Güneydoğu Asya'ya zamanında teslimat.",
     playVideo: "Şirket videosunu oynat",
   },
@@ -233,7 +233,7 @@ export const trPack = createLocalePack({
   factory: {
     label: "Fabrika",
     title: "Güvenilir üretim gücü",
-    description: "6000㎡ tesis, profesyonel hatlar, KK ve küresel ihracat.",
+    description: "tesis, profesyonel hatlar, KK ve küresel ihracat.",
     items: ["Üretim hattı", "Kalite kontrol", "Depo", "Konteyner yükleme", "OEM ambalaj", "İhracat deneyimi"],
   },
   why: {
@@ -242,10 +242,10 @@ export const trPack = createLocalePack({
     items: [
       { title: "Ticari kalite", desc: "Büyük projelerde tutarlı kalite" },
       { title: "Düşük MOQ ve esnek sipariş", desc: "Deneme ve karma siparişler" },
-      { title: "Tam sertifikalar", desc: "CE/Floorscore — küresel pazarlar" },
+      { title: "Modele özel belgeler", desc: "Belgeleri ve geçerlilik kapsamını doğrulayın" },
       { title: "Fabrikadan fiyat", desc: "Daha iyi marjlar" },
       { title: "Teknik destek", desc: "Numune ve montaj rehberi" },
-      { title: "Güvenilir küresel teslimat", desc: "30+ ülkeye zamanında" },
+      { title: "Güvenilir küresel teslimat", desc: "Uluslararası sevkiyat koordinasyonu" },
     ],
   },
   global: {
@@ -258,7 +258,7 @@ export const trPack = createLocalePack({
   video: { label: "Fabrika turu", title: "Üretimimizi görün", description: "Sıkı KK ile SPC ve panel hatları." },
   cta: {
     title: "Güvenilir bir SPC zemin tedarikçisi mi arıyorsunuz?",
-    description: "Jason ile katalog, numune ve OEM teklifi için iletişime geçin. 24 saat içinde yanıt.",
+    description: "Jason ile katalog, numune ve OEM teklifi için iletişime geçin.",
   },
   footer: {
     tagline: "Çin'den profesyonel SPC zemin ve panel üreticisi. Küresel B2B için OEM ve ODM.",
@@ -267,7 +267,7 @@ export const trPack = createLocalePack({
   },
   productList: ["SPC Zemin", "SPC duvar panelleri", "UV mermer paneller", "İç dekorasyon malzemeleri"],
   contact: {
-    heroSubtitle: "Katalog, numune ve OEM teklifi. 24 saat içinde yanıt.",
+    heroSubtitle: "Katalog, numune ve OEM teklifi.",
     getInTouch: "İletişime geçin",
     sendInquiry: "Sorgunuzu gönderin",
     form: formFrom({
@@ -278,7 +278,7 @@ export const trPack = createLocalePack({
       selectProduct: "Ürün seçin",
       message: "Proje detayları *",
       placeholder: "Miktar, özellikler, hedef pazar...",
-      submit: "WhatsApp ile gönder",
+      submit: "Talep gönder",
       thanks: "Teşekkürler! Bize şuradan da ulaşın:",
     }),
   },
@@ -297,16 +297,16 @@ const pagesHe = {
 export const hePack = createLocalePack({
   siteTitle: "Eshsire Group | יצרנית ריצוף SPC ופאנלים בסין",
   siteDescription:
-    "Eshsire Group — 30 שנות ייצור OEM של ריצוף SPC ופאנלים בבייג'ינג. עמיד במים ולאש. ייצוא ל-30+ מדינות.",
+    "Eshsire Group — 30 שנות ייצור OEM של ריצוף SPC ופאנלים בסין. עמיד במים ולאש. תמיכה בייצוא בינלאומי.",
   pages: pagesHe,
   pageDesc: {
     ...pagesHe,
     spcFlooring: "ריצוף SPC מסחרי עמיד במים מ-Eshsire Group. Click-lock, ייצוא עולמי.",
     wallPanels: "פאנלי SPC, שיש UV וחומרי קישוט פנים — Eshsire Group סין.",
-    factory: "מפעל SPC 6000㎡ בבייג'ינג. קווי ייצור, בקרת איכות, מחסן וטעינת מכולות.",
+    factory: "מפעל SPC בסין. קווי ייצור, בקרת איכות, מחסן וטעינת מכולות.",
     oemService: "ייצור OEM/ODM ריצוף SPC ופאנלים. אריזה ומותג פרטי.",
-    about: "אודות Eshsire Group — 30 שנות ייצור בבייג'ינג.",
-    contact: "צרו קשר עם Eshsire Group לקטלוג והצעת מחיר. Jason — WhatsApp +86 15313057097.",
+    about: "אודות Eshsire Group — 30 שנות ייצור בסין.",
+    contact: "צרו קשר עם Eshsire Group לקטלוג והצעת מחיר.",
   },
   nav: navFrom({
     home: "בית",
@@ -336,11 +336,11 @@ export const hePack = createLocalePack({
   }),
   gallery: { expandHint: "לחץ להגדלה", close: "סגור", photoAlt: "תמונה" },
   companyIntro: {
-    tagline: "ESHSIRE GROUP | 30+ שנות מצוינות ייצורית",
+    tagline: "ESHSIRE | 30 שנות ניסיון בייצור",
     viewMore: "עוד",
     title: "היתרונות שלנו",
     description:
-      "Eshsire Group מפעילה מתקן 6000㎡ בבייג'ינג עם קווי ריצוף SPC ופאנלים, צוותי QC וצוות ייצוא לשותפי B2B גלובליים.",
+      "Eshsire Group מפעילה מתקן בסין עם קווי ריצוף SPC ופאנלים, צוותי QC וצוות ייצוא לשותפי B2B גלובליים.",
     description2: "איכות יציבה, גמישות OEM/ODM ואספקה בזמן לאירופה, המזרח התיכון ודרום מזרח אסיה.",
     playVideo: "הפעל סרטון החברה",
   },
@@ -365,7 +365,7 @@ export const hePack = createLocalePack({
   factory: {
     label: "מפעל",
     title: "כוח ייצור אמין",
-    description: "מתקן 6000㎡ עם קווים מקצועיים, QC וייצוא גלובלי.",
+    description: "מתקן עם קווים מקצועיים, QC וייצוא גלובלי.",
     items: ["קו ייצור", "בקרת איכות", "מחסן", "טעינת מכולות", "אריזת OEM", "ניסיון ייצוא"],
   },
   why: {
@@ -374,10 +374,10 @@ export const hePack = createLocalePack({
     items: [
       { title: "איכות מסחרית", desc: "איכות עקבית לפרויקטים גדולים" },
       { title: "MOQ נמוך והזמנות גמישות", desc: "הזמנות ניסיון ומעורבות" },
-      { title: "אישורים מלאים", desc: "CE/Floorscore — שווקים גלובליים" },
+      { title: "מסמכים לפי דגם", desc: "בדקו את המסמכים ואת תחום התחולה" },
       { title: "מחיר ישיר מהמפעל", desc: "שיפור שוליים" },
       { title: "תמיכה טכנית", desc: "דוגמיות והנחיית התקנה" },
-      { title: "אספקה גלובלית אמינה", desc: "בזמן ל-30+ מדינות" },
+      { title: "אספקה גלובלית אמינה", desc: "תיאום משלוחים בינלאומיים" },
     ],
   },
   global: {
@@ -390,7 +390,7 @@ export const hePack = createLocalePack({
   video: { label: "סיור במפעל", title: "ראו את הייצור שלנו", description: "קווי SPC ופאנלים עם בקרת איכות קפדנית." },
   cta: {
     title: "מחפשים ספק ריצוף SPC אמין?",
-    description: "צרו קשר עם Jason לקטלוג, דוגמיות והצעת OEM. מענה תוך 24 שעות.",
+    description: "צרו קשר עם Jason לקטלוג, דוגמיות והצעת OEM.",
   },
   footer: {
     tagline: "יצרנית מקצועית לריצוף SPC ופאנלים מסין. OEM ו-ODM לשותפי B2B גלובליים.",
@@ -399,7 +399,7 @@ export const hePack = createLocalePack({
   },
   productList: ["ריצוף SPC", "פאנלי קיר SPC", "פאנלי שיש UV", "חומרי קישוט פנים"],
   contact: {
-    heroSubtitle: "קטלוג, דוגמיות והצעת OEM. מענה תוך 24 שעות.",
+    heroSubtitle: "קטלוג, דוגמיות והצעת OEM.",
     getInTouch: "צור קשר",
     sendInquiry: "שלח פנייה",
     form: formFrom({
@@ -410,7 +410,7 @@ export const hePack = createLocalePack({
       selectProduct: "בחר מוצר",
       message: "פרטי פרויקט *",
       placeholder: "כמות, מפרט, שוק יעד...",
-      submit: "שלח ב-WhatsApp",
+      submit: "שליחת פנייה",
       thanks: "תודה! ניתן ליצור קשר גם ב:",
     }),
   },

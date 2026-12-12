@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { russianMetadata } from "@/components/pages/RussianEditorial";
+import { russianPages } from "@/content/russian-products";
 import { SpcFlooringContent } from "@/components/pages/SpcFlooringContent";
 import {
   BreadcrumbJsonLd,
@@ -18,6 +20,7 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { locale } = params;
   if (!isLocale(locale)) return {};
+  if (locale === "ru") return russianMetadata("/spc-flooring", russianPages["/spc-flooring"]);
   const dict = await getDictionary(locale);
   return buildPageMetadata({
     locale,

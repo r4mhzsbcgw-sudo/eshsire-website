@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
-import { WhatsAppFloat } from "@/components/WhatsAppFloat";
 import { JsonLd } from "@/components/JsonLd";
 import { LocaleProvider } from "@/context/LocaleContext";
 import { getDictionary } from "@/i18n/get-dictionary";
@@ -16,7 +15,7 @@ import {
   type Locale,
 } from "@/i18n/locales";
 import { siteConfig } from "@/lib/config";
-import { russianDailySlugs } from "@/content/blog/russian-daily";
+import { RussianAnalytics } from "@/components/RussianAnalytics";
 
 export async function generateMetadata({
   params,
@@ -72,8 +71,8 @@ export default async function LocaleLayout({
       <LocaleProvider locale={locale} dict={dict}>
         <Header />
         <main>{children}</main>
-        <Footer russianDailySlugs={locale === "ru" ? russianDailySlugs() : undefined} />
-        <WhatsAppFloat />
+        <Footer />
+        {locale === "ru" && <RussianAnalytics approved={process.env.RU_ANALYTICS_APPROVED === "1" && process.env.VERCEL_ENV === "production"} />}
       </LocaleProvider>
     </div>
   );

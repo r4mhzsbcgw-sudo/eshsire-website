@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { russianMetadata } from "@/components/pages/RussianEditorial";
+import { russianPages } from "@/content/russian-products";
 import { AccessoriesContent } from "@/components/pages/AccessoriesContent";
 import { BreadcrumbJsonLd, FaqJsonLd, ProductJsonLd } from "@/components/seo/StructuredData";
 import { getDictionary } from "@/i18n/get-dictionary";
@@ -13,6 +15,7 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { locale } = params;
   if (!isLocale(locale)) return {};
+  if (locale === "ru") return russianMetadata("/accessories", russianPages["/accessories"]);
   const dict = await getDictionary(locale);
   return buildPageMetadata({
     locale,

@@ -14,6 +14,13 @@ import { useLocale } from "@/context/LocaleContext";
 import { localizedPath } from "@/i18n/navigation";
 import { spcFlooringImages } from "@/lib/images";
 import { EnglishSpcConversionSection } from "./EnglishConversionBlocks";
+import { russianPages } from "@/content/russian-products";
+
+const construction = {
+  en:[["Core and wear layer","Confirm SPC core thickness separately from overall thickness and wear layer. Verify plank size and the locking profile on the selected model."],["Surface and IXPE","Standard embossing adds texture; EIR aligns texture with the printed wood or stone pattern. Check the finish and whether IXPE backing is included on the physical sample."],["Installation and QC","Dry-fit the locking joint on a level sample area. Approve the reference sample and carton artwork before production; check dimensions, joints and batch labels before shipment."]],
+  zh:[["芯层与耐磨层","分别确认 SPC 芯层厚度、成品总厚度与耐磨层，按型号核对板材尺寸和锁扣截面。"],["表面与 IXPE 底垫","普通压纹提供表面纹理，同步对花压纹（EIR）让纹理与印刷花纹对齐。用实物样品确认木纹或石纹，以及是否带 IXPE 底垫。"],["安装与质检","在平整区域试拼锁扣，排产前确认签样与 OEM 包装，出货前核对尺寸、接缝和批次标签。"]],
+  ru:russianPages["/spc-flooring"].sections,
+};
 
 export function SpcFlooringContent() {
   const { locale, dict } = useLocale();
@@ -21,7 +28,7 @@ export function SpcFlooringContent() {
   const isEnglish = locale === "en";
   const applicationImages = spcFlooringImages.applications;
   const productDescription = isEnglish
-    ? "Eshsire is an SPC flooring manufacturer in China serving importers, distributors and project buyers. As a wholesale SPC flooring supplier, we provide waterproof SPC flooring in 4mm, 5mm and 6mm options with OEM packaging, factory quality inspection and export support."
+    ? "ESHSIRE manufactures SPC flooring at its own factory in China. For distributors and project buyers, we help confirm the model, sample, OEM packaging and pre-shipment checks before order approval."
     : d.productDesc;
 
   const galleryItems = spcFlooringImages.gallery.map((src, i) => ({
@@ -79,6 +86,21 @@ export function SpcFlooringContent() {
               <Image src={spcFlooringImages.featured} alt={d.productTitle} title={d.productTitle} fill className="object-cover" sizes="50vw" />
             </div>
           </FadeIn>
+        </div>
+      </section>
+
+      <section id="spc-technical" className="section-padding scroll-mt-24 bg-white/5">
+        <div className="mx-auto grid max-w-7xl gap-10 lg:grid-cols-2">
+          <div>
+            <SectionHeader label={dict.spcSpecs.label} title={dict.spcSpecs.title}/>
+            <dl className="mt-6 divide-y divide-white/10 border-y border-white/10">
+              {dict.spcSpecs.rows.slice(0,4).map(row => <div key={row.label} className="grid gap-2 py-4 sm:grid-cols-2"><dt className="font-semibold text-accent">{row.label}</dt><dd className="text-industrial-light">{row.value}</dd></div>)}
+            </dl>
+            <Link href={localizedPath(locale,"/spc-flooring/specs")} className="mt-5 inline-flex font-semibold text-accent hover:underline">{dict.meta.pages.spcSpecs} →</Link>
+          </div>
+          <div className="space-y-5">
+            {(construction[locale as keyof typeof construction] ?? [[d.productTitle,d.productDesc],[d.applicationsTitle,d.galleryDesc],[dict.nav.oemService,dict.home.projects.description]]).map(([heading,body]) => <div key={heading} className="border-s border-accent/60 ps-5"><h3 className="text-xl font-bold">{heading}</h3><p className="mt-2 leading-relaxed text-industrial-light">{body}</p></div>)}
+          </div>
         </div>
       </section>
 

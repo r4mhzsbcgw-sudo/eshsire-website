@@ -31,17 +31,17 @@ export const PAGE_OG_IMAGES: Record<string, string> = {
   "/wall-panels": "/images/products/wall-panels/hero.jpg",
   "/accessories": "/images/home/accessories.jpg",
   "/factory": "/images/home/factory/01-production.jpg",
-  "/oem-service": "/images/home/factory/05-oem.jpg",
-  "/about": "/images/home/factory/06-export.jpg",
+  "/oem-service": "/images/home/factory/carton-staging.webp",
+  "/about": "/images/home/factory/01-production.jpg",
   "/contact": "/images/home/spc-flooring.jpg",
-  "/faq": "/images/home/factory/02-quality.jpg",
-  "/certifications": "/images/home/factory/02-quality.jpg",
+  "/faq": "/images/home/factory/quality-process.webp",
+  "/certifications": "/images/home/factory/quality-process.webp",
   "/blog": "/images/blog/choose-supplier/01.jpg",
   "/spc-flooring/specs": "/images/products/spc/featured.jpg",
 };
 
 const TITLE_OVERRIDES: Record<string, string> = {
-  "": "Eshsire Group | SPC Flooring Manufacturer in China",
+  "": "ESHSIRE | SPC Flooring Manufacturer in China",
   "/spc-flooring": "SPC Flooring Manufacturer in China | Wholesale SPC Flooring Supplier",
   "/wall-panels": "WPC & Bamboo-Wood Fiber Wall Panels Manufacturer in China | Eshsire Group",
   "/accessories": "SPC Flooring Accessories | Eshsire Group",
@@ -49,16 +49,14 @@ const TITLE_OVERRIDES: Record<string, string> = {
 };
 
 const DESCRIPTION_OVERRIDES: Record<string, string> = {
-  "":
-    "Eshsire Group manufactures SPC flooring and wall panels in China for distributors, importers, contractors, and OEM private label projects.",
   "/spc-flooring":
-    "SPC flooring manufacturer in China for importers, distributors and project buyers. Compare 4mm, 5mm and 6mm waterproof SPC flooring with OEM packaging, quality inspection and export support.",
+    "SPC flooring from the ESHSIRE factory in China for distributors and project buyers. Confirm model specifications, packaging and sample requirements before ordering.",
   "/wall-panels":
     "Eshsire supplies WPC and bamboo-wood fiber integrated wall panels from China for distributors, contractors and interior projects, with PVC, fluted and ceiling panels plus matching accessories.",
   "/accessories":
     "Order SPC flooring accessories including skirting boards, profiles, underlayment, and matching trims for commercial and residential projects.",
   "/spc-flooring/specs":
-    "Review SPC flooring specifications including thickness, wear layer, 1220 x 184mm plank size and optional IXPE padding for wholesale and project buyers.",
+    "Review SPC flooring thickness, wear layer, plank dimensions and backing, and confirm the specification for the selected model before ordering.",
 };
 
 function absoluteImageUrl(imagePath: string): string {

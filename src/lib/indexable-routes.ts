@@ -9,7 +9,6 @@ const publicRoutes = [
   "/spc-flooring/specs",
   "/wall-panels",
   "/accessories",
-  "/pvc-ceiling-panels",
   "/factory",
   "/oem-service",
   "/about",

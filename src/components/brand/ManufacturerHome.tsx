@@ -54,8 +54,8 @@ export function ManufacturerHome({ locale }: { locale: ReviewLocale }) {
         label={t("ESHSIRE · China Manufacturer", "ESHSIRE · Производитель в Китае")}
         title={t("Flooring and wall panels, built for global supply.", "Напольные покрытия и стеновые панели для мировых рынков.")}
         description={t(
-          "Explore ESHSIRE SPC flooring, LVT, decorative wall panels and PVC ceilings. Review real factory work, project references and the order follow-up process before you request a quotation.",
-          "Познакомьтесь с продукцией ESHSIRE: SPC, LVT, декоративными стеновыми панелями и потолками ПВХ. Изучите производство, примеры проектов и сопровождение заказа до отправки."
+          "Explore ESHSIRE SPC flooring, LVT, decorative wall panels and PVC ceilings. Review real factory work, product applications and the order follow-up process before you request a quotation.",
+          "Познакомьтесь с продукцией ESHSIRE: SPC, LVT, декоративными стеновыми панелями и потолками ПВХ. Изучите производство, варианты применения продукции и сопровождение заказа до отправки."
         )}
         photo={{
           src: "/images/home/carousel/homepage-hero-01-factory.webp",

@@ -34,7 +34,7 @@ export function ManufacturerHome({ locale }: { locale: ReviewLocale }) {
     {
       title: t("PVC ceiling panels", "Потолочные панели ПВХ"),
       copy: t("Ceiling profiles and matching finishing accessories for interior supply.", "Потолочные профили и подходящие отделочные аксессуары для интерьерных проектов."),
-      path: "/pvc-ceiling-panels",
+      path: "/products/pvc-ceiling-panels",
       photo: "/images/products/wall-panels/cards/pvc-ceiling-panels.png",
       alt: t("PVC ceiling panel product range", "Ассортимент потолочных панелей ПВХ"),
     },

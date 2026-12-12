@@ -10,7 +10,7 @@ export function ManufacturerHome({ locale }: { locale: ReviewLocale }) {
   const t = (en: string, russian: string) => ru ? russian : en;
   const to = (path: string) => `/${locale}${path}`;
 
-  const categories: Array<{ title: string; copy: string; path: string; photo?: string; alt?: string }> = [
+  const categories: Array<{ title: string; copy: string; path: string; photo?: string; alt?: string; visual?: string }> = [
     {
       title: t("SPC flooring", "Напольные покрытия SPC"),
       copy: t("Rigid-core click flooring for distributors, importers and commercial projects.", "Жёсткие замковые покрытия для дистрибьюторов, импортёров и коммерческих проектов."),

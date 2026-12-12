@@ -45,7 +45,7 @@ export function ManufacturerHome({ locale }: { locale: ReviewLocale }) {
       photo: "/images/home/accessories.jpg",
       alt: t("Flooring and wall panel profiles and accessories", "Профили и аксессуары для напольных покрытий и стеновых панелей"),
     },
-  ] as const;
+  ];
 
   return (
     <div className="brand-surface">

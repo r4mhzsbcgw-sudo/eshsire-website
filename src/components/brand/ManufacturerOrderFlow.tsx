@@ -1,7 +1,9 @@
+import Link from "next/link";
 import { SectionTitle, type ReviewLocale } from "./Editorial";
 
 const stages = [
   {
+    slug: "sample-video-confirmation",
     number: "01",
     title: ["Sample & colour approval", "Согласование образца и цвета"],
     copy: [
@@ -10,6 +12,7 @@ const stages = [
     ],
   },
   {
+    slug: "specification-order-checklist",
     number: "02",
     title: ["Specification & order checklist", "Подтверждение спецификации и заказа"],
     copy: [
@@ -18,6 +21,7 @@ const stages = [
     ],
   },
   {
+    slug: "production-schedule-updates",
     number: "03",
     title: ["Production schedule", "График производства"],
     copy: [
@@ -26,6 +30,7 @@ const stages = [
     ],
   },
   {
+    slug: "production-process-video-updates",
     number: "04",
     title: ["Production progress", "Ход производства"],
     copy: [
@@ -34,6 +39,7 @@ const stages = [
     ],
   },
   {
+    slug: "packaging-label-checking",
     number: "05",
     title: ["Packaging & label check", "Проверка упаковки и маркировки"],
     copy: [
@@ -42,6 +48,7 @@ const stages = [
     ],
   },
   {
+    slug: "pre-shipment-quality-confirmation",
     number: "06",
     title: ["Pre-shipment quality inspection", "Контроль качества перед отгрузкой"],
     copy: [
@@ -50,6 +57,7 @@ const stages = [
     ],
   },
   {
+    slug: "loading-photos-video-records",
     number: "07",
     title: ["Container loading records", "Фото- и видеозапись загрузки контейнера"],
     copy: [
@@ -58,6 +66,7 @@ const stages = [
     ],
   },
   {
+    slug: "after-sales-reorder-follow-up",
     number: "08",
     title: ["After-sales & repeat orders", "Послепродажное сопровождение и повторные заказы"],
     copy: [
@@ -86,11 +95,12 @@ export function ManufacturerOrderFlow({ locale }: { locale: ReviewLocale }) {
 
         <div className="brand-orderflow__grid">
           {stages.map((stage) => (
-            <article className="brand-orderflow__item" key={stage.number}>
+            <Link href={`/${locale}/cases/${stage.slug}`} className="brand-orderflow__item" key={stage.number}>
               <span className="brand-orderflow__number">{stage.number}</span>
               <h3>{stage.title[ru ? 1 : 0]}</h3>
               <p>{stage.copy[ru ? 1 : 0]}</p>
-            </article>
+              <span className="brand-orderflow__more">{t("View step details", "Подробнее об этапе")} ↗</span>
+            </Link>
           ))}
         </div>
         <p className="brand-orderflow__note">

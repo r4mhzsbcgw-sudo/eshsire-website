@@ -81,7 +81,16 @@ export const lvtBuyingGuide = {
     specs:"Ficha técnica de LVT",
     installation:["Aplique el adhesivo indicado para el soporte y el modelo.","Retire la película protectora solo cuando la base esté lista; compruebe la carga prevista.","Consulte si el perímetro necesita fijación o adhesivo removible.","El perfil clic une las piezas; respete la planitud y la junta perimetral exigidas."],
     sections:[["Construcción del LVT","La película decorativa queda bajo una capa de uso transparente. El cuerpo vinílico suele ser más flexible que el núcleo rígido de SPC; el respaldo depende del modelo."],["Acabados madera y piedra","Verifique brillo, relieve y repetición del dibujo en una muestra física. Confirme los formatos por modelo."],["Viviendas, hoteles y oficinas","Compruebe desniveles y puertas en viviendas; en hoteles y oficinas, revise la frecuencia de limpieza, el tránsito y las cargas rodantes."],["Muestra y control de calidad","Apruebe una muestra de referencia; inspeccione medidas, aspecto y etiquetas de lote antes del embarque."],["Compra mayorista y embalaje OEM","Indique dimensiones, destino, cantidad por diseño y requisitos de etiqueta. Confirme el mínimo, cobertura por caja, peso y plazos de muestra y producción en la oferta."]],
-    faq:[["¿Qué diferencia hay entre LVT y SPC?","SPC tiene un núcleo rígido; LVT suele ser más flexible. Consulte el procedimiento de instalación de cada modelo."],["¿Puede instalarse LVT autoadhesivo en un comercio?","Compruebe soporte, tráfico y limpieza en la ficha del modelo, sin presuponer su idoneidad."],["¿Hay un pedido mínimo único?","No. Depende del modelo, del diseño y del embalaje."]],
+        faq:[
+      ["¿Qué diferencia hay entre LVT y SPC?","SPC tiene un núcleo rígido; LVT suele tener una base vinílica más flexible. Compruebe los requisitos de soporte e instalación de cada modelo."],
+      ["¿Qué es el LVT Dryback?","Es una lama o loseta vinílica que se instala con adhesivo aplicado por separado. El adhesivo y la preparación del soporte dependen de la ficha del modelo."],
+      ["¿Qué diferencia hay entre una capa de uso de 0,2 mm y 0,3 mm?","La diferencia nominal es de 0,1 mm. Por sí sola no determina una clase de tráfico, un resultado de ensayo ni una garantía."],
+      ["¿El LVT autoadhesivo sirve para uso comercial?","No automáticamente. Compruebe el soporte, el tránsito, las cargas rodantes, la limpieza y la documentación del modelo antes de especificarlo."],
+      ["¿Qué espesores están disponibles?","Las opciones de referencia son 1,5, 2, 2,5, 3, 4, 5 y 6 mm. Las combinaciones y tolerancias se confirman por modelo."],
+      ["¿Se pueden personalizar colores y dimensiones?","Envíe una muestra de acabado y el formato deseado. La viabilidad depende del modelo, las herramientas y la cantidad; apruebe una muestra antes de producir."],
+      ["¿Cuál es la cantidad mínima de pedido?","No hay un mínimo universal. La oferta depende del modelo, la cantidad por diseño y los requisitos de embalaje."],
+      ["¿Se puede suministrar con embalaje OEM?","Envíe el diseño de la caja, los idiomas de la etiqueta y los requisitos de código de barras. La disponibilidad y la cantidad se confirman en la oferta."],
+    ],
   },
   fr:{
     title:"Revêtements vinyles LVT / LVP en gros | ESHSIRE",
@@ -89,7 +98,16 @@ export const lvtBuyingGuide = {
     specs:"Données techniques du LVT",
     installation:["Pour le LVT à coller, choisissez l’adhésif et préparez le support selon la fiche du modèle.","Le revêtement autoadhésif possède un film protecteur à retirer à la pose. Vérifiez la propreté et la porosité du support.","Pour le Loose Lay, vérifiez si les bords ou zones de passage nécessitent un maintien.","Les profilés clipsés s’emboîtent. Respectez la planéité et le jeu périphérique prescrits."],
     sections:[["Construction du LVT","Un film décoratif se trouve sous la couche d’usure transparente. Le corps vinyle est généralement plus souple que le noyau rigide du SPC. Le dossier dépend de la pose."],["Aspects bois et pierre","Comparez teinte, brillance, relief et répétition sur un échantillon, sous l’éclairage du projet."],["Logements, hôtels et bureaux","Vérifiez les seuils et la hauteur sous porte en logement ; pour les locaux professionnels, évaluez le passage, les charges roulantes et l’entretien."],["Échantillon et qualité","Validez l’échantillon et la notice de pose avant production ; avant envoi, comparez mesures, finition et étiquettes de lot."],["Vente en gros et emballage OEM","Précisez format, destination, quantité par décor et marquage. Confirmez le minimum, le poids, la surface par carton et les délais de l’échantillon et du lot dans le devis."]],
-    faq:[["Quelle différence entre LVT et SPC ?","Le SPC comporte un noyau rigide. Le LVT est généralement plus souple ; les exigences de pose se vérifient par modèle."],["Un LVT autoadhésif convient-il au commerce ?","Vérifiez les conditions de support, de passage et de nettoyage prévues par la documentation."],["Existe-t-il une quantité minimale unique ?","Non. Elle dépend du modèle, du décor et de l’emballage."]],
+        faq:[
+      ["Quelle différence entre le LVT et le SPC ?","Le SPC possède un noyau rigide ; le LVT a généralement un corps vinyle plus souple. Vérifiez les exigences de support et de pose pour chaque modèle."],
+      ["Qu’est-ce que le LVT Dryback ?","Il s’agit de lames ou de dalles vinyles fixées avec une colle appliquée séparément. Le choix de la colle et la préparation du support suivent la notice du modèle."],
+      ["Quelle différence entre une couche d’usure de 0,2 mm et de 0,3 mm ?","L’écart nominal est de 0,1 mm. À lui seul, il ne définit ni une classe de trafic, ni un résultat d’essai, ni une garantie."],
+      ["Le LVT autoadhésif convient-il à un usage commercial ?","Pas automatiquement. Vérifiez le support, le passage, les charges roulantes, le nettoyage et les documents du modèle avant de le prescrire."],
+      ["Quelles épaisseurs sont disponibles ?","Les options de référence sont 1,5, 2, 2,5, 3, 4, 5 et 6 mm. Les combinaisons et tolérances sont confirmées par modèle."],
+      ["Les couleurs et dimensions peuvent-elles être personnalisées ?","Envoyez un échantillon de finition et le format souhaité. La faisabilité dépend du modèle, de l’outillage et de la quantité ; validez un échantillon avant la production."],
+      ["Quelle est la quantité minimale de commande ?","Il n’existe pas de minimum universel. Le devis dépend du modèle, de la quantité par décor et de l’emballage demandé."],
+      ["Un emballage OEM est-il possible ?","Transmettez le visuel du carton, les langues de l’étiquette et les codes-barres requis. La faisabilité et la quantité sont confirmées dans le devis."],
+    ],
   },
   ar:{
     title:"أرضيات الفينيل LVT / LVP بالجملة | ESHSIRE",
@@ -97,7 +115,16 @@ export const lvtBuyingGuide = {
     specs:"المواصفات الفنية لأرضيات LVT",
     installation:["في التركيب بالغراء، اختر اللاصق وجهّز السطح وفق تعليمات الطراز.","تُزال طبقة الحماية عن المادة اللاصقة أثناء التركيب. تحقق من نظافة السطح وامتصاصه والحمل المتوقع.","تحقق مما إذا كان التركيب الحر يتطلب تثبيت الحواف أو استخدام مادة تثبيت قابلة للإزالة.","في نظام التعشيق تتصل القطع ميكانيكيًا. التزم باستواء السطح والفراغ المحيطي المحدد."],
     sections:[["تركيب طبقات LVT","تغطي طبقة التآكل الشفافة الفيلم الزخرفي. عادةً تكون قاعدة الفينيل أكثر مرونة من قلب SPC الصلب، وتختلف الطبقة الخلفية وفق طريقة التركيب."],["مظهر الخشب والحجر","قارن اللون والملمس واللمعان وتكرار النقشة بعينة تحت إضاءة الموقع."],["المساكن والفنادق والمكاتب","افحص العتبات وخلوص الأبواب في المساكن، وحركة العربات وتكرار التنظيف في الفنادق والمكاتب."],["اعتماد العينة وفحص الشحنة","اعتمد عينة مرجعية وتعليمات التركيب قبل الإنتاج، وقارن المقاسات والتشطيب وملصقات الدفعة قبل الشحن."],["التوريد بالجملة وتغليف العلامة الخاصة","أرسل المقاس والوجهة والكمية لكل نقش ومتطلبات الملصق. راجع الحد الأدنى ووزن الصندوق ومساحة التغطية وموعد العينة والإنتاج في عرض السعر."]],
-    faq:[["ما الفرق بين LVT وSPC؟","يحتوي SPC على قلب صلب، فيما تكون قاعدة LVT عادةً أكثر مرونة. راجع تعليمات كل طراز."],["هل يناسب النوع ذاتي الالتصاق الاستخدام التجاري؟","تحقق من السطح والحمل وطريقة التنظيف في مستندات الطراز؛ لا تفترض الملاءمة لجميع المشاريع."],["هل توجد كمية طلب دنيا موحدة؟","لا، فهي تعتمد على الطراز والنقشة والتغليف."]],
+        faq:[
+      ["ما الفرق بين LVT وSPC؟","يحتوي SPC على قلب صلب، بينما تكون قاعدة LVT عادةً أكثر مرونة. تحقق من متطلبات السطح والتركيب لكل طراز."],
+      ["ما هو LVT بنظام Dryback؟","هو لوح أو بلاطة فينيل تُثبت باستخدام لاصق يُطبق بشكل منفصل. يعتمد اختيار اللاصق وتجهيز السطح على تعليمات الطراز."],
+      ["ما الفرق بين طبقة تآكل 0.2 مم و0.3 مم؟","الفرق الاسمي 0.1 مم فقط. ولا يحدد هذا الفرق وحده فئة الاستخدام أو نتيجة الاختبار أو الضمان."],
+      ["هل يناسب LVT ذاتي الالتصاق الاستخدام التجاري؟","ليس بالضرورة. تحقق من السطح وحركة المرور والأحمال المتحركة والتنظيف ومستندات الطراز قبل اعتماده."],
+      ["ما السماكات المتاحة؟","الخيارات المرجعية هي 1.5 و2 و2.5 و3 و4 و5 و6 مم. تؤكد التركيبات والتفاوتات حسب الطراز."],
+      ["هل يمكن تخصيص الألوان والأبعاد؟","أرسل عينة التشطيب والمقاس المطلوب. تعتمد الإمكانية على الطراز والأدوات والكمية؛ ويجب اعتماد عينة قبل الإنتاج."],
+      ["ما الحد الأدنى للطلب؟","لا يوجد حد أدنى موحد. يعتمد العرض على الطراز والكمية لكل تصميم ومتطلبات التغليف."],
+      ["هل يتوفر تغليف OEM؟","أرسل تصميم الصندوق ولغات الملصق ومتطلبات الباركود. تؤكد الإمكانية والكمية ضمن عرض السعر."],
+    ],
   },
 } as const satisfies Record<string,Guide>;
 

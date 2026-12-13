@@ -131,6 +131,18 @@ export const factoryPageImages = {
 
 export const factoryVideoSrc = "/videos/factory-production-excerpt.mp4";
 
+type LvtImage = {
+  src: `/images/products/lvt/${string}.webp`;
+  alt: { en: string; zh: string; ru: string };
+  kind: "product" | "application" | "diagram";
+};
+
+// Only include images reviewed against the supplier archive. No SPC fallback.
+export const lvtFlooringImages: {
+  hero: LvtImage | null;
+  gallery: readonly LvtImage[];
+} = {hero:null,gallery:[]};
+
 export const oemImages = {
   get hero() {
     return getMediaSrc("factory-oem-packaging");

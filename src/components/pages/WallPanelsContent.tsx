@@ -15,7 +15,6 @@ import { wallPanelImages } from "@/lib/images";
 import { wallPanelCards } from "@/i18n/wall-panel-cards";
 import { EnglishWallPanelConversionSection } from "./EnglishConversionBlocks";
 import { localizedRange } from "@/content/product-range";
-import { lvtLocales } from "@/content/lvt-locales";
 import Link from "next/link";
 
 const materialSections = ["spc-wall-panels", "wpc-panels", "pvc-ceiling", "bamboo-fiber", "carbon-crystal"];
@@ -24,6 +23,9 @@ const buyerNotes = {
   zh:["先拼接样板检查接缝，再确认饰面、板材尺寸和转角型材。","索取板材剖面及配套收边样品，核对格栅间距、接缝及固定方式。","提供吊顶排版和跨度，确认板材有效覆盖宽度、支撑间距与收边型材。","查看实物样品剖面及饰面，按选定型号确认厚度、规格、拼接方式和配套型材。","索取所选板材的剖面及饰面样品，排工前核对基层、拼接节点及固定方法。"],
   ru:["Соберите пробный стык. До заказа согласуйте фактуру, размеры панели и угловые профили.", "Запросите образцы поперечного сечения и профиля. Проверьте шаг реек, геометрию стыка и способ крепления.", "Пришлите план потолка и длину пролёта. Уточните полезную ширину панели, шаг опор и профили примыкания.", "Проверьте срез и фактуру образца. Согласуйте толщину, формат, стык и совместимые профили именно для выбранной модели.", "Запросите образцы среза и отделки выбранной панели. Проверьте основание, устройство стыка и способ крепления до монтажа."],
   it:["Verificare il giunto su un campione assemblato; confermare finitura, dimensioni e profili angolari.", "Richiedere un campione della sezione e dei profili abbinati; verificare passo delle doghe, giunto e fissaggio.", "Inviare schema e luce del soffitto per verificare larghezza utile, interasse dei supporti e profili di finitura.", "Controllare sezione e superficie del campione; confermare spessore, formato, giunto e profili compatibili.", "Richiedere campioni della sezione e della finitura; verificare supporto, giunto e fissaggio prima della posa."],
+  es:["Monte una junta de prueba; compruebe medidas y perfiles de esquina.","Para paredes de acento, compare el paso de las lamas, el perfil de remate y la fijación.","Para techos, mida la luz, el ancho útil y la separación entre apoyos según el modelo.","Compare el corte de la muestra, el grosor, el ancho útil y su unión con perfiles.","Revise el soporte, la fijación y la posibilidad de sustituir una pieza en una muestra montada."],
+  fr:["Montez un joint témoin et vérifiez format, surface et profilés d’angle.","Pour un mur décoratif, comparez l’espacement des lames, la fixation et les finitions.","Pour un plafond, vérifiez portée, largeur utile et entraxe des supports selon le modèle.","Comparez sur échantillon la coupe, l’épaisseur, la largeur utile et les profilés compatibles.","Vérifiez le support, la fixation et la possibilité de remplacer un panneau sur un montage témoin."],
+  ar:["جرّب وصلة نموذجية وتحقّق من المقاس والتشطيب وقطع الزوايا.","للجدار الزخرفي قارن تباعد الشرائح وطريقة تثبيتها وقطع التشطيب.","للسقف تحقق من طول البحر وعرض التغطية وتباعد الدعامات حسب الطراز.","افحص مقطع العينة وسماكتها وعرض تغطيتها وتوافقها مع قطع التشطيب.","افحص السطح وطريقة التثبيت وإمكانية استبدال اللوح على نموذج مركّب."],
 };
 
 export function WallPanelsContent() {
@@ -67,7 +69,7 @@ export function WallPanelsContent() {
                   <div className="p-6">
                     <h3 className="text-lg font-bold">{p.name}</h3>
                     {p.desc && <p className="mt-2 text-sm text-industrial-light">{p.desc}</p>}
-                    <p className="mt-3 text-sm leading-relaxed text-industrial-light">{notes?.[i] ?? lvtLocales[locale][6]}</p>
+                    {notes?.[i] && <p className="mt-3 text-sm leading-relaxed text-industrial-light">{notes[i]}</p>}
                     <div className="mt-4 flex flex-wrap gap-3 text-sm font-semibold text-accent">
                       <Link href={localizedPath(locale, "/accessories")} className="hover:underline">{dict.nav.accessories}</Link>
                       <Link href={localizedPath(locale, "/oem-service")} className="hover:underline">OEM/ODM</Link>

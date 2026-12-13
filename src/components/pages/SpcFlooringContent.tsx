@@ -15,6 +15,7 @@ import { localizedPath } from "@/i18n/navigation";
 import { spcFlooringImages } from "@/lib/images";
 import { EnglishSpcConversionSection } from "./EnglishConversionBlocks";
 import { russianPages } from "@/content/russian-products";
+import { localizedRange } from "@/content/product-range";
 
 const construction = {
   en:[["Core and wear layer","Confirm SPC core thickness separately from overall thickness and wear layer. Verify plank size and the locking profile on the selected model."],["Surface and IXPE","Standard embossing adds texture; EIR aligns texture with the printed wood or stone pattern. Check the finish and whether IXPE backing is included on the physical sample."],["Installation and QC","Dry-fit the locking joint on a level sample area. Approve the reference sample and carton artwork before production; check dimensions, joints and batch labels before shipment."]],
@@ -97,6 +98,7 @@ export function SpcFlooringContent() {
               {dict.spcSpecs.rows.slice(0,4).map(row => <div key={row.label} className="grid gap-2 py-4 sm:grid-cols-2"><dt className="font-semibold text-accent">{row.label}</dt><dd className="text-industrial-light">{row.value}</dd></div>)}
             </dl>
             <Link href={localizedPath(locale,"/spc-flooring/specs")} className="mt-5 inline-flex font-semibold text-accent hover:underline">{dict.meta.pages.spcSpecs} →</Link>
+            <Link href={localizedPath(locale,"/lvt-flooring")} className="mt-5 block font-semibold text-accent hover:underline">{localizedRange(locale)[1].label} →</Link>
           </div>
           <div className="space-y-5">
             {(construction[locale as keyof typeof construction] ?? [[d.productTitle,d.productDesc],[d.applicationsTitle,d.galleryDesc],[dict.nav.oemService,dict.home.projects.description]]).map(([heading,body]) => <div key={heading} className="border-s border-accent/60 ps-5"><h3 className="text-xl font-bold">{heading}</h3><p className="mt-2 leading-relaxed text-industrial-light">{body}</p></div>)}

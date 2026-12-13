@@ -170,6 +170,18 @@ try {
               const expected=values.map(x=>new Intl.NumberFormat(locale).format(Number(x))).join(" / ");
               assert.ok(data.text.includes(expected+" mm"),"independent LVT data missing");
             }
+            if(indexedLocales.includes(locale)) {
+              assert.equal(await page.locator("[data-lvt-buying-guide] h2").count(),4);
+              assert.ok(await page.locator("[data-product-detail=lvt] details").count()>=3);
+              assert.match(data.text,/"@type":"FAQPage"/);
+            }
+            assert.equal(await page.locator("[data-product-detail=lvt] figure svg").count(),0,"obsolete LVT illustration");
+            const images=page.locator("[data-product-detail=lvt] img");
+            for(const img of await images.all()){
+              assert.match(await img.getAttribute("src"),/products%2Flvt%2F|\/products\/lvt\//);
+              assert.ok((await img.getAttribute("alt"))?.trim());
+              await img.evaluate(async node=>{node.loading="eager";await node.decode()});
+            }
           }
         }
         assert.deepEqual(errors,[],"JavaScript page errors");

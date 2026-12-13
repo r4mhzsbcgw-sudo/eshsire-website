@@ -1,6 +1,5 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { useLocale } from "@/context/LocaleContext";
@@ -8,50 +7,74 @@ import { manufacturerPosition, manufacturingExperience } from "@/config/manufact
 import { localizedPath } from "@/i18n/navigation";
 import { homeImages } from "@/lib/images";
 
-const photoIndexes = [0, 1, 2, 3];
+const factoryExteriorAlt: Record<string, string> = {
+  en: "ESHSIRE factory exterior visual showing the main entrance",
+  zh: "ESHSIRE 工厂外观及主入口",
+  ru: "Внешний вид завода ESHSIRE и главный въезд",
+  es: "Vista exterior y entrada principal de la fábrica ESHSIRE",
+  it: "Vista esterna e ingresso principale dello stabilimento ESHSIRE",
+  de: "Außenansicht und Haupteingang des ESHSIRE-Werks",
+  fr: "Vue extérieure et entrée principale de l’usine ESHSIRE",
+  pt: "Vista externa e entrada principal da fábrica ESHSIRE",
+  ar: "الواجهة الخارجية والمدخل الرئيسي لمصنع ESHSIRE",
+  he: "המראה החיצוני והשער הראשי של מפעל ESHSIRE",
+  tr: "ESHSIRE fabrikasının dış görünümü ve ana girişi",
+  id: "Tampilan luar dan pintu masuk utama pabrik ESHSIRE",
+  ja: "ESHSIRE工場の外観と正面入口",
+  ko: "ESHSIRE 공장 외관 및 정문",
+  th: "ภาพภายนอกและทางเข้าหลักของโรงงาน ESHSIRE",
+  vi: "Hình ảnh bên ngoài và cổng chính nhà máy ESHSIRE",
+};
 
 export function Hero() {
   const { locale, dict } = useLocale();
-  const [index, setIndex] = useState(0);
-  const [paused, setPaused] = useState(false);
-  const touch = useRef<number | null>(null);
-  const images = homeImages.factoryStrength;
-  const show = (step: number) => setIndex(i => (i + step + photoIndexes.length) % photoIndexes.length);
-  useEffect(() => {
-    if (paused || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const timer = window.setInterval(() => setIndex(i => (i + 1) % photoIndexes.length), 6000);
-    return () => window.clearInterval(timer);
-  }, [paused]);
-  const photoIndex = photoIndexes[index];
-  const label = dict.home.factory.items[photoIndex];
+
   return (
     <section data-visual-module="hero" className="bg-industrial-dark pt-24 sm:pt-24">
-      <div className="mx-auto grid max-w-7xl overflow-hidden border-y border-white/10 bg-[#141e2d] md:grid-cols-[0.85fr_1.15fr] xl:rounded-xl xl:border">
+      <div className="mx-auto grid max-w-7xl items-center gap-8 overflow-hidden border-y border-white/10 bg-[#141e2d] md:grid-cols-[0.85fr_1.15fr] xl:rounded-xl xl:border">
         <div className="order-2 flex flex-col justify-center px-6 py-9 sm:px-10 md:order-1 lg:px-14 lg:py-16">
           <p className="section-label">ESHSIRE · B2B</p>
-          <h1 className="mt-3 text-3xl font-bold leading-tight sm:text-4xl xl:text-5xl">{manufacturerPosition[locale]}</h1>
+          <h1 className="mt-3 max-w-[15ch] text-3xl font-bold leading-[1.08] sm:text-4xl xl:text-5xl">
+            {manufacturerPosition[locale]}
+          </h1>
           <p className="mt-5 text-industrial-light">{manufacturingExperience[locale]}</p>
           <div className="mt-7 flex flex-wrap gap-3">
-            <Link href={localizedPath(locale,"/factory")} className="rounded bg-accent px-4 py-3 text-sm font-bold text-industrial-dark hover:bg-white">{dict.nav.factory}</Link>
-            <Link href={localizedPath(locale,"/contact")+"#quote-form"} className="rounded border border-white/25 px-4 py-3 text-sm font-bold hover:border-accent">{dict.common.requestQuote}</Link>
+            <Link
+              href={localizedPath(locale, "/factory")}
+              className="rounded bg-accent px-4 py-3 text-sm font-bold text-industrial-dark transition-colors hover:bg-white"
+            >
+              {dict.nav.factory}
+            </Link>
+            <Link
+              href={localizedPath(locale, "/contact") + "#quote-form"}
+              className="rounded border border-white/25 px-4 py-3 text-sm font-bold transition-colors hover:border-accent hover:text-accent"
+            >
+              {dict.common.requestQuote}
+            </Link>
           </div>
         </div>
-        <figure className="relative order-1 min-h-[15rem] overflow-hidden bg-industrial-slate md:order-2 md:min-h-[29rem] lg:min-h-[34rem]"
-          onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)}
-          onFocus={() => setPaused(true)} onBlur={() => setPaused(false)}
-          onTouchStart={event => {touch.current=event.touches[0]?.clientX??null;setPaused(true)}}
-          onTouchEnd={event => {const diff=(event.changedTouches[0]?.clientX??0)-(touch.current??0);if(touch.current!==null && Math.abs(diff)>40)show(diff<0?1:-1);touch.current=null;setPaused(false)}}
-          onTouchCancel={() => {touch.current=null;setPaused(false)}}>
-          <Image data-factory-hero src={images[photoIndex]} alt={label} fill priority={index===0}
-            sizes="(max-width: 767px) 100vw, 720px" className="object-cover"/>
-          <figcaption className="absolute inset-x-0 bottom-0 flex items-center justify-between gap-2 bg-slate-950/80 px-3 py-2 text-sm text-white sm:px-5">
-            <span>{label}</span>
-            <div className="flex shrink-0 items-center gap-1">
-              <button type="button" onClick={()=>show(-1)} aria-label={dict.home.factory.items[photoIndexes[(index+3)%4]]} className="min-h-10 min-w-10 rounded border border-white/30 hover:bg-white/20">‹</button>
-              <span aria-hidden>{index+1} / {photoIndexes.length}</span>
-              <button type="button" onClick={()=>show(1)} aria-label={dict.home.factory.items[photoIndexes[(index+1)%4]]} className="min-h-10 min-w-10 rounded border border-white/30 hover:bg-white/20">›</button>
-            </div>
-          </figcaption>
+
+        <figure
+          className="relative order-1 aspect-[1.55/1] min-w-0 overflow-hidden bg-industrial-slate md:order-2"
+          aria-label={factoryExteriorAlt[locale]}
+        >
+          <Image
+            data-factory-hero
+            src={homeImages.factoryExterior}
+            alt={factoryExteriorAlt[locale]}
+            fill
+            priority
+            sizes="(max-width: 767px) 180vw, 1296px"
+            style={{
+              width: "180%",
+              height: "auto",
+              left: "auto",
+              right: 0,
+              top: "-4%",
+              objectFit: "cover",
+              objectPosition: "right top",
+            }}
+          />
         </figure>
       </div>
     </section>

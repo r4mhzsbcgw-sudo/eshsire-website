@@ -57,6 +57,9 @@ export const homeImages = {
   get heroBanner() {
     return getMediaSrc("home-hero-banner");
   },
+  get factoryExterior() {
+    return getMediaSrc("homepage-hero-01-factory");
+  },
   get spcFlooring() {
     return getMediaSrc("home-spc-category");
   },

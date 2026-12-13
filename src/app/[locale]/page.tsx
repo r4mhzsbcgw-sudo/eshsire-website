@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { Hero } from "@/components/home/Hero";
-import { CompanyIntroSection } from "@/components/CompanyIntroSection";
 import { FactoryStatsBar } from "@/components/home/FactoryStatsBar";
 import { ProductCategories } from "@/components/home/ProductCategories";
 import { ProjectApplications } from "@/components/home/ProjectApplications";
@@ -8,7 +7,6 @@ import { VisualProductionTracking } from "@/components/home/VisualProductionTrac
 import { FactoryStrength } from "@/components/home/FactoryStrength";
 import { WhyChooseUs } from "@/components/home/WhyChooseUs";
 import { GlobalExport } from "@/components/home/GlobalExport";
-import { FactoryVideo } from "@/components/home/FactoryVideo";
 import { QuoteRequestSection } from "@/components/home/QuoteRequestSection";
 import { ContactCTA } from "@/components/home/ContactCTA";
 import { ProductionTrackingJsonLd } from "@/components/seo/StructuredData";
@@ -44,14 +42,12 @@ export default async function HomePage({ params }: { params: { locale: string } 
       <Hero />
       <EnglishHomeConversionBar />
       <FactoryStatsBar />
-      <CompanyIntroSection showVideo={false} />
       <ProductCategories />
       <ProjectApplications />
-      <VisualProductionTracking />
       <FactoryStrength />
+      <VisualProductionTracking />
       <WhyChooseUs />
       <GlobalExport />
-      <FactoryVideo />
       <QuoteRequestSection />
       <ContactCTA />
     </>

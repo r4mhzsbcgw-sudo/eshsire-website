@@ -12,19 +12,15 @@ import { restoredCopy } from "@/content/restored-home-copy";
 export function ProjectApplications() {
   const { locale, dict } = useLocale();
   const a = dict.home.applications;
-  const localized = locale === "es" ? undefined : restoredCopy(locale);
+  const localized = restoredCopy(locale);
 
   return (
-    <section
-      id="supply-scenarios"
-      className="section-padding scroll-mt-24 bg-industrial-dark"
-      aria-labelledby="applications-heading"
-    >
+    <section id="supply-scenarios" className="section-padding scroll-mt-24 bg-industrial-dark" aria-labelledby="applications-heading">
       <div className="mx-auto max-w-7xl">
         <SectionHeader
-          label={localized ? dict.common.products : a.label}
+          label={a.label}
           title={localized?.[0] ?? a.title}
-          description={localized ? undefined : a.description}
+          description={a.description}
           centered
           titleId="applications-heading"
         />
@@ -41,25 +37,27 @@ export function ProjectApplications() {
                   <div className="relative aspect-[16/10] overflow-hidden">
                     <Image
                       src={card.cardImage}
-                      alt={localized?.[2][i] ?? loc.alt}
+                      alt={loc.alt}
                       fill
                       className="object-cover transition-transform duration-500 group-hover:scale-105"
                       sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw"
                       loading="lazy"
                     />
-                    {!localized && <span className="absolute left-2 top-2 rounded border border-accent/30 bg-industrial-dark/80 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-accent">
-                      {loc.tag}
-                    </span>}
+                    {loc.tag && (
+                      <span className="absolute left-2 top-2 rounded border border-accent/30 bg-industrial-dark/80 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-accent">
+                        {loc.tag}
+                      </span>
+                    )}
                   </div>
                   <div className="flex flex-1 flex-col p-3 sm:p-4">
                     <h3 className="text-xs font-bold leading-snug text-white transition-colors group-hover:text-accent sm:text-sm md:text-base">
                       {localized?.[2][i] ?? loc.title}
                     </h3>
-                    {!localized && <p className="mt-2 line-clamp-2 flex-1 text-[11px] leading-relaxed text-industrial-mist sm:text-xs">
+                    <p className="mt-2 line-clamp-2 flex-1 text-[11px] leading-relaxed text-industrial-mist sm:text-xs">
                       {loc.description}
-                    </p>}
+                    </p>
                     <span className="mt-3 text-[11px] font-semibold text-accent sm:text-xs">
-                      {localized ? dict.common.learnMore : a.exploreSolution} →
+                      {a.exploreSolution} →
                     </span>
                   </div>
                 </Link>
@@ -68,9 +66,9 @@ export function ProjectApplications() {
           })}
         </div>
 
-        {!localized && <p className="mx-auto mt-8 max-w-3xl text-center text-[11px] leading-relaxed text-industrial-mist sm:text-xs">
+        <p className="mx-auto mt-8 max-w-3xl text-center text-[11px] leading-relaxed text-industrial-mist sm:text-xs">
           {a.disclaimer}
-        </p>}
+        </p>
       </div>
     </section>
   );

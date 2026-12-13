@@ -24,7 +24,7 @@ const common = ["home","spc","specs","lvt","wall","pvc","accessories","oem","abo
 const key = ["home","products","spc","specs","lvt","wholesale","wall","pvc","accessories","oem","about","factory","contact","blog","certifications"];
 const detail = ["factoryGallery","lvtSpecs","spcTechnical"];
 const ruKey = [...key,...detail,"privacy"];
-const mainSections=["#factory-introduction","#product-categories","#supply-scenarios","#production-tracking","#factory-gallery","#get-quote"];
+const mainSections=["#product-categories","#supply-scenarios","#factory-gallery","#production-tracking","#get-quote"];
 const results = [];
 const problems = [];
 const links = new Set();
@@ -123,7 +123,8 @@ try {
             }
             assert.equal(await page.locator("html").getAttribute("dir"),["ar","he"].includes(locale)?"rtl":"ltr");
             await checkPhotos("[data-factory-hero]",1);
-            assert.match(await page.locator("[data-factory-hero]").getAttribute("src"),/01-production/);
+            assert.match(await page.locator("[data-factory-hero]").getAttribute("src"),/homepage-hero-01-factory/);
+            assert.equal(await page.locator("main video").count(),0,"homepage must not include an unrequested video");
             if(locale==="ru"){
               assert.equal(await page.locator("#get-quote form").count(),0);
               assert.equal(await page.locator('#get-quote a[href="/ru/contact#quote-form"]').count(),1);
@@ -141,8 +142,8 @@ try {
             assert.equal(new Set(sizes).size,1,"product cards have inconsistent dimensions");
           }
           if(name==="factory") {
-            await checkPhotos("#factory-gallery img",6);
-            assert.equal(await page.locator('video[src="/videos/factory-production-excerpt.mp4"]').count(),1);
+            await checkPhotos("#factory-gallery img",3);
+            assert.equal(await page.locator('video[src="/videos/factory-production-excerpt.mp4"]').count(),0);
           }
           if(name==="wall") {
             assert.equal(await page.locator("[data-wall-material]").count(),5);

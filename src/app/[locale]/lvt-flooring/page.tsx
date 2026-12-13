@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import Image from "next/image";
-import { russianMetadata } from "@/components/pages/RussianEditorial";
 import { Button } from "@/components/ui/Button";
 import { WebPageJsonLd } from "@/components/seo/StructuredData";
 import { ContactCTA } from "@/components/home/ContactCTA";
@@ -12,7 +11,7 @@ import { localizedRange } from "@/content/product-range";
 import { getDictionary } from "@/i18n/get-dictionary";
 import { isLocale } from "@/i18n/locales";
 import { localizedPath } from "@/i18n/navigation";
-import { pageUrl } from "@/lib/seo";
+import { buildPageMetadata } from "@/lib/seo";
 import { getLvtBuyingGuide } from "@/content/lvt-buying-guide";
 import { lvtFlooringImages } from "@/lib/images";
 import options from "../../../../services/ru-leads/lvt-options.json";
@@ -23,9 +22,9 @@ const page = russianPages[path];
 export function generateMetadata({ params: { locale } }: { params: { locale: string } }): Metadata {
   if (!isLocale(locale)) return {};
   const guide = getLvtBuyingGuide(locale);
-  if (locale === "ru") return russianMetadata(path, {...page,title:guide?.title ?? page.title,description:guide?.description ?? page.description}, true);
-  // Existing indexed LVT route and its hreflang set remain unchanged.
-  return {title: guide?.title ?? localizedRange(locale)[1].label, description:guide?.description ?? lvtLocales[locale][6], alternates:{canonical:pageUrl(locale,path)}, robots:{index:false,follow:true}};
+  const title = guide?.title ?? (locale === "ru" ? page.title : localizedRange(locale)[1].label);
+  const description = guide?.description ?? (locale === "ru" ? page.description : lvtLocales[locale][6]);
+  return buildPageMetadata({ locale, path, title, description });
 }
 
 export default async function LvtPage({ params: { locale } }: { params: { locale: string } }) {

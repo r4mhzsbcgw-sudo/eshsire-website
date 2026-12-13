@@ -2,7 +2,6 @@
 
 import { PageHero } from "@/components/ui/PageHero";
 import { FactoryStrength } from "@/components/home/FactoryStrength";
-import { FactoryVideo } from "@/components/home/FactoryVideo";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 import { FadeIn } from "@/components/motion/FadeIn";
 import { ContactCTA } from "@/components/home/ContactCTA";
@@ -38,7 +37,6 @@ export function FactoryContent() {
         </div>
       </section>
       <FactoryStrength />
-      <FactoryVideo />
       <VisualProductionTracking />
       <RelatedLinks excludePath="/factory" />
       <ContactCTA />

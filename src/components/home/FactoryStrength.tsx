@@ -9,6 +9,8 @@ import { useLocale } from "@/context/LocaleContext";
 import { localizedPath } from "@/i18n/navigation";
 import { homeImages } from "@/lib/images";
 
+const FACTORY_GALLERY_INDEXES = [0, 2, 3] as const;
+
 export function FactoryStrength() {
   const { locale, dict } = useLocale();
   const f = dict.home.factory;
@@ -20,26 +22,27 @@ export function FactoryStrength() {
       <div className="mx-auto max-w-7xl">
         <SectionHeader label={f.label} title={f.title} description={f.description} centered />
         <div className="mt-6 text-center">
-          <Link
-            href={localizedPath(locale, "/factory")}
-            className="text-sm font-semibold text-accent hover:underline"
-          >
+          <Link href={localizedPath(locale, "/factory")} className="text-sm font-semibold text-accent hover:underline">
             {dict.nav.factory} <span className="inline-block rtl:rotate-180" aria-hidden>→</span>
           </Link>
         </div>
-        <div className="mt-16 grid-desktop-3 gap-4">
-          {f.items.map((title, i) => (
-            <FadeIn key={title} delay={i * 0.08}>
+        <div className="mt-12 grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
+          {FACTORY_GALLERY_INDEXES.map((imageIndex, cardIndex) => {
+            const title = f.items[imageIndex];
+            const src = images[imageIndex];
+            return (
+              <FadeIn key={title} delay={cardIndex * 0.08}>
                 <ClickableImageCard
-                  src={images[i]}
+                  src={src}
                   alt={title}
                   title={title}
                   expandHint={dict.gallery.expandHint}
-                  imageClassName={(i === 1 || i === 4 ? "object-contain " : "object-cover ") + "transition-transform duration-700 group-hover:scale-[1.02]"}
-                  onOpen={() => setPreview({ src: images[i], alt: title })}
+                  imageClassName="object-cover transition-transform duration-700 group-hover:scale-[1.02]"
+                  onOpen={() => setPreview({ src, alt: title })}
                 />
-            </FadeIn>
-          ))}
+              </FadeIn>
+            );
+          })}
         </div>
       </div>
 

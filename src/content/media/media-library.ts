@@ -215,6 +215,16 @@ export const MEDIA_LIBRARY: MediaAsset[] = [
     notes: "MP4 — real factory footage only",
   },
   {
+    id: "homepage-hero-01-factory",
+    category: "factory-production",
+    src: "/images/home/carousel/homepage-hero-01-factory.webp",
+    altEn: "ESHSIRE factory exterior visual showing the main entrance",
+    altZh: "ESHSIRE 工厂外观及主入口",
+    usage: ["home-carousel"],
+    isRealFactoryImage: false,
+    notes: "Approved factory-exterior banner artwork restored from the original site. The homepage crops to the building and entrance only; embedded location copy is not used as page text.",
+  },
+  {
     id: "homepage-hero-02-production-qc",
     category: "factory-production",
     src: "/images/home/carousel/homepage-hero-02-production-qc.webp",

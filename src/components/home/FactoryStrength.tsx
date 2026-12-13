@@ -9,7 +9,7 @@ import { useLocale } from "@/context/LocaleContext";
 import { localizedPath } from "@/i18n/navigation";
 import { homeImages } from "@/lib/images";
 
-const FACTORY_GALLERY_INDEXES = [0, 2, 3] as const;
+const FACTORY_GALLERY_INDEXES = [0, 1, 2, 3] as const;
 
 export function FactoryStrength() {
   const { locale, dict } = useLocale();
@@ -26,7 +26,7 @@ export function FactoryStrength() {
             {dict.nav.factory} <span className="inline-block rtl:rotate-180" aria-hidden>→</span>
           </Link>
         </div>
-        <div className="mt-12 grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
+        <div className="mt-12 grid gap-5 sm:grid-cols-2 xl:grid-cols-4">
           {FACTORY_GALLERY_INDEXES.map((imageIndex, cardIndex) => {
             const title = f.items[imageIndex];
             const src = images[imageIndex];

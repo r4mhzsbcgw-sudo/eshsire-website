@@ -142,7 +142,7 @@ try {
             assert.equal(new Set(sizes).size,1,"product cards have inconsistent dimensions");
           }
           if(name==="factory") {
-            await checkPhotos("#factory-gallery img",3);
+            await checkPhotos("#factory-gallery img",4);
             assert.equal(await page.locator('video[src="/videos/factory-production-excerpt.mp4"]').count(),0);
           }
           if(name==="wall") {

@@ -27,6 +27,7 @@ export function QuoteRequestForm({
 
   async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
+    if (status === "submitting") return;
     setStatus("submitting");
 
     const form = e.currentTarget;
@@ -62,6 +63,7 @@ export function QuoteRequestForm({
     try {
       const res = await fetch("/api/inquiries", {
         method: "POST",
+        signal: AbortSignal.timeout(25000),
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(payload),
       });
@@ -114,52 +116,9 @@ export function QuoteRequestForm({
     );
   }
 
-  if (status === "validation_error") {
-    return (
-      <div id={id} className="glass-card border border-amber-500/30 bg-amber-500/5 p-8 text-center">
-        <h3 className="text-xl font-bold text-white md:text-2xl">{f.validationErrorTitle}</h3>
-        <p className="mt-3 text-sm leading-relaxed text-industrial-light md:text-base">
-          {f.validationErrorMessage}
-        </p>
-        <button
-          type="button"
-          onClick={() => setStatus("idle")}
-          className="mt-6 text-sm font-semibold text-accent hover:underline"
-        >
-          {f.submitAnother}
-        </button>
-      </div>
-    );
-  }
-
-  if (status === "delivery_failed") {
-    return (
-      <div id={id} className="glass-card border border-red-500/30 bg-red-500/5 p-8 text-center">
-        <h3 className="text-xl font-bold text-white md:text-2xl">{f.deliveryFailedTitle}</h3>
-        <p className="mt-3 text-sm leading-relaxed text-industrial-light md:text-base">
-          {f.deliveryFailedMessage}
-        </p>
-        <div className="mt-6 flex flex-col items-stretch justify-center gap-3 sm:flex-row sm:items-center">
-          <a
-            href={`mailto:${siteConfig.email}`}
-            className="inline-flex items-center justify-center rounded-lg border border-white/20 px-6 py-3 text-sm font-bold text-white hover:border-accent"
-          >
-            {f.contactEmail}
-          </a>
-        </div>
-        <button
-          type="button"
-          onClick={() => setStatus("idle")}
-          className="mt-6 text-sm font-semibold text-accent hover:underline"
-        >
-          {f.submitAnother}
-        </button>
-      </div>
-    );
-  }
-
   return (
-    <form id={id} onSubmit={handleSubmit} className={`relative scroll-mt-28 glass-card ${compact ? "p-5 md:p-6" : "p-6 md:p-8"}`}>
+    <form data-inquiry-form method="post" action="/api/inquiries" id={id} onSubmit={handleSubmit} className={`relative scroll-mt-28 glass-card ${compact ? "p-5 md:p-6" : "p-6 md:p-8"}`}>
+      <noscript><a className="underline" href={`mailto:${siteConfig.email}`}>{f.contactEmail} · {siteConfig.email}</a></noscript>
       {!compact && (
         <>
           <p className="text-xs font-semibold uppercase tracking-wider text-accent">{f.label}</p>
@@ -190,7 +149,7 @@ export function QuoteRequestForm({
           </option>
           {PRODUCT_INTERESTS.map((key) => (
             <option key={key} value={key} className="bg-industrial-dark">
-              {f.products[key]}
+              {key === "lvt-flooring" ? "LVT / LVP" : f.products[key]}
             </option>
           ))}
         </select>
@@ -228,6 +187,13 @@ export function QuoteRequestForm({
         aria-hidden="true"
         className="pointer-events-none absolute left-[-9999px] h-0 w-0 opacity-0"
       />
+      {(status === "validation_error" || status === "delivery_failed") && (
+        <div role="alert" className="mb-4 text-sm text-amber-200">
+          <strong>{status === "validation_error" ? f.validationErrorTitle : f.deliveryFailedTitle}</strong>
+          <p>{status === "validation_error" ? f.validationErrorMessage : f.deliveryFailedMessage}</p>
+          <a href={`mailto:${siteConfig.email}`} className="underline">{siteConfig.email}</a>
+        </div>
+      )}
       <button
         type="submit"
         disabled={status === "submitting"}

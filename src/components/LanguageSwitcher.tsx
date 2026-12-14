@@ -5,7 +5,7 @@ import { usePathname, useRouter } from "next/navigation";
 import { localizedPath, switchLocalePath } from "@/i18n/navigation";
 import { indexableLocales, locales, localeLabels, type Locale } from "@/i18n/locales";
 import { useLocale } from "@/context/LocaleContext";
-import { shouldRedirectToPublishedEnglishQueuePost } from "@/content/blog/queue-redirects";
+import { blogSlugs } from "@/content/blog/slugs";
 import { navigationLabels } from "@/i18n/get-dictionary";
 
 function languageTarget(pathname: string, locale: Locale): string {
@@ -17,7 +17,10 @@ function languageTarget(pathname: string, locale: Locale): string {
 
   const [, currentLocale, slug] = match;
   if ((currentLocale === "ru") !== (locale === "ru")) return localizedPath(locale, "/blog");
-  if (currentLocale === "en" && shouldRedirectToPublishedEnglishQueuePost(slug)) return pathname;
+  if (currentLocale !== locale && currentLocale !== "ru" &&
+      (!blogSlugs.some(key => key === slug) || !["en", "zh", "es"].includes(locale))) {
+    return localizedPath(locale, "/blog");
+  }
 
   return switchLocalePath(pathname, locale);
 }

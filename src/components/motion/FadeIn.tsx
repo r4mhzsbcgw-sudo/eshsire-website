@@ -20,6 +20,7 @@ export function FadeIn({
 
   return (
     <motion.div
+      data-fade-in=""
       initial={{ opacity: 0, y }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: "-80px" }}

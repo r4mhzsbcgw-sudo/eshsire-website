@@ -11,6 +11,22 @@ import { buildPageMetadata } from "@/lib/seo";
 const ruContactTitle = "Оптовая заявка на SPC и LVT: каталог и образцы | ESHSIRE";
 const ruContactDescription = "Запросите каталог, образцы или оптовый расчёт SPC и LVT. Укажите необходимый объём и город или порт поставки.";
 
+// Probe only the public entry page. Never forward visitor details to the service.
+async function russianEntry(product?: string) {
+  if (process.env.VERCEL_ENV !== "production" || process.env.RU_LEAD_ENTRY_APPROVED !== "1") return null;
+  const url = "https://lead-api.eshsire.com/?product=" + (product === "lvt-flooring" ? "lvt" : "spc");
+  try {
+    const options = { cache: "no-store", redirect: "error", signal: AbortSignal.timeout(2500) } as const;
+    const [ready, response] = await Promise.all([fetch(new URL("/ready", url), options), fetch(url, options)]);
+    if (!ready.ok || (await ready.json()).ready !== true) return null;
+    if (!response.ok || !response.headers.get("content-type")?.includes("text/html")) return null;
+    const body = await response.text();
+    return body.includes('<form method="post">') && body.includes('name="product"') && body.includes('/form.js') ? url : null;
+  } catch {
+    return null;
+  }
+}
+
 export async function generateMetadata({
   params,
 }: {
@@ -38,8 +54,9 @@ export default async function ContactPage({
   const locale = localeParam as Locale;
   if (locale === "ru") {
     noStore();
-    const formUrl=process.env.VERCEL_ENV === "production" && process.env.RU_LEAD_ENTRY_APPROVED === "1"
-      ? "https://lead-api.eshsire.com/?product=" + (searchParams?.product === "lvt-flooring" ? "lvt" : "spc") : null;
+    const formUrl = await russianEntry(searchParams?.product);
+    const product = searchParams?.product === "lvt-flooring" ? "LVT" : "SPC";
+    const subject = encodeURIComponent("Запрос каталога и оптовых цен ESHSIRE — " + product);
     return (
     <article className="section-padding pt-32 sm:pt-36">
       <WebPageJsonLd locale="ru" path="/contact" name={ruContactTitle} description={ruContactDescription} />
@@ -52,7 +69,8 @@ export default async function ContactPage({
           <section id="quote-form" className="glass-card scroll-mt-32 p-6">
             <h2 className="text-xl font-bold">Получить коммерческое предложение</h2>
             {formUrl ? <a className="mt-4 inline-block rounded bg-accent px-5 py-3 font-bold text-industrial-dark" rel="noreferrer" href={formUrl}>Открыть защищённую форму</a>
-              : <p className="mt-4 text-industrial-light">Онлайн-приём заявок пока закрыт. Не отправляйте персональные данные до согласования канала связи.</p>}
+              : <><p className="mt-4 text-industrial-light">Для расчёта укажите в письме только тип покрытия или панелей, объём и город поставки. Не включайте персональные данные в текст письма.</p>
+              <a className="mt-4 inline-block rounded bg-accent px-5 py-3 font-bold text-industrial-dark" href={`mailto:${siteConfig.email}?subject=${subject}`}>Запросить расчёт по почте</a></>}
           </section>
           <aside className="glass-card h-fit p-5">
             <h2 className="text-xl font-bold">Отдел продаж ESHSIRE</h2>

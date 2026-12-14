@@ -16,13 +16,17 @@ export async function generateMetadata({
   const { locale } = params;
   if (!isLocale(locale)) return {};
   const dict = await getDictionary(locale);
-  return buildPageMetadata({
+  const meta = buildPageMetadata({
     locale,
     path: "/blog",
     title: dict.meta.seoTitles.blog,
     description: dict.meta.pageDesc.blog,
     ogImage: "/images/blog/choose-supplier/01.jpg",
   });
+  if (locale === "fr" || locale === "ar") {
+    return { ...meta, alternates: { canonical: "https://www.eshsire.com/en/blog" } };
+  }
+  return meta;
 }
 
 export default async function BlogListPage({

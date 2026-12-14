@@ -1,0 +1,218 @@
+{
+  "spc-flooring-thickness-guide-for-distributors": {
+    "zh": [
+      "经销商如何确定 SPC 备货厚度",
+      "把门店过去十份报价按完工高度分组。客户写的 5 mm 可能指板身，也可能包含 1 mm 静音垫。两种样板放在一起量，记录垫层、锁扣和耐磨层。",
+      "把每组的整箱数除以每托箱数。若某个厚度只能凑半托，先做样品展示，等有明确订单再备货。"
+    ],
+    "es": [
+      "Cómo elegir el espesor de SPC para distribución",
+      "Agrupe las últimas diez solicitudes por altura acabada. Un pedido de 5 mm puede incluir una base de 1 mm o exigir 5 mm de tabla más la base. Mida ambas muestras y anote el tipo de unión y la capa de uso.",
+      "Divida las cajas solicitadas por las cajas que admite un palé. Si una variante apenas cubre medio palé, pruebe primero con un muestrario y compre con pedidos confirmados."
+    ]
+  },
+  "4mm-vs-5mm-vs-6mm-spc-flooring": {
+    "zh": [
+      "4、5、6 mm SPC 地板如何同口径比较",
+      "先让三份报价采用相同耐磨层、尺寸和底垫。若 4 mm 板另贴 1 mm 垫，成品与无垫 5 mm 板同高，但锁扣截面和铺装条件可能不同。",
+      "在样板间量门底净空及与瓷砖的高差。把 6 mm 版本加入比较时，重新核算收口件和每柜净面积，不能单凭总厚度判断耐磨性。"
+    ],
+    "es": [
+      "SPC de 4, 5 o 6 mm con y sin base",
+      "Compare tres ofertas con la misma capa de uso y el mismo formato. Una tabla de 4 mm con base de 1 mm alcanza la altura de una tabla de 5 mm sin base, aunque su unión puede ser distinta.",
+      "Mida la holgura bajo la puerta y el desnivel con la baldosa. Para la opción de 6 mm recalcule perfiles y metros por contenedor. El espesor total por sí solo no determina la resistencia al desgaste."
+    ]
+  },
+  "factory-pricing-vs-trading-company-pricing-what-importers-need-to-know": {
+    "zh": [
+      "工厂与贸易商的 SPC 报价如何对齐",
+      "把两份报价换算到同一装运港和同一币种。逐项核对托盘、定制箱、验货、内陆运输和文件费用。工厂单价低但另计包装时，差额可能缩小。",
+      "请两家分别说明谁保留封样、谁能调出批号记录、发现偏差由谁安排复检。把服务范围写到报价附件，避免凭供应商身份推算加价。"
+    ],
+    "es": [
+      "Cómo comparar una oferta de fábrica con la de un intermediario",
+      "Compare en la misma moneda y el mismo puerto. Desglose palés, cajas impresas, inspección, transporte interior y documentos. Una tarifa menor puede excluir el embalaje acordado.",
+      "Pida a cada parte que identifique quién conserva la muestra, recupera el lote y organiza una segunda inspección. Anexe esos servicios a la oferta antes de calcular el ahorro."
+    ]
+  },
+  "how-flooring-distributors-can-increase-profit-margins-without-raising-prices": {
+    "zh": [
+      "不涨价怎样改善地板经销利润",
+      "按每款实际售出的平方米分摊仓储和破损。假设采购 1000 平方米，共花 6000 美元，只有 960 平方米可卖，单位成本就从 6 美元升至 6.25 美元。",
+      "把退换货原因拆成破角、错色、缺配件。若损失集中在运输破角，先用两托做护角对照试验，再决定是否给全部包装加价。"
+    ],
+    "es": [
+      "Cómo mejorar el margen sin subir el precio del suelo",
+      "Si compra 1.000 m² por 6.000 dólares y solo puede vender 960 m², cada metro vendible cuesta 6,25 dólares. Calcule el margen sobre esa superficie real.",
+      "Separe las devoluciones por esquinas rotas, color equivocado y accesorios ausentes. Si predominan los golpes, compare dos palés con distinta protección antes de modificar todo el embalaje."
+    ]
+  },
+  "how-successful-flooring-importers-reduce-sourcing-risks": {
+    "zh": [
+      "进口地板的风险如何分阶段控制",
+      "把风险分到签样、开机、装柜三个时间点。封样保留颜色和截面，首件核对锁扣和背垫，装柜核对箱唛和实际托数。",
+      "每一步指定一个能暂停放行的人。若首件照片看不清倒角，应先补拍斜光近照，再让工厂继续该批包装。"
+    ],
+    "es": [
+      "Cómo controlar el riesgo en tres etapas de la importación",
+      "Conserve el color y la sección de la muestra. En la primera pieza compruebe la unión y la base. En la carga coteje etiquetas y palés con la lista de empaque.",
+      "Asigne a una persona la decisión en cada etapa. Si la foto inicial no permite apreciar el bisel, solicite una vista con luz lateral antes de autorizar el embalaje."
+    ]
+  },
+  "how-to-evaluate-an-spc-flooring-supplier-before-your-first-order": {
+    "zh": [
+      "首次下单前怎样评估 SPC 供应商",
+      "发一份有明确尺寸和包装要求的询价单，随后只改动耐磨层。观察更新版有没有同步说明单价、交期和样品变化。",
+      "让对方用同一型号演示如何从外箱追到生产批次，再确认补货时若花膜停产会提前多久通知。留存带日期的两份报价。"
+    ],
+    "es": [
+      "Cómo evaluar a un proveedor de SPC antes del primer pedido",
+      "Envíe una consulta con medidas y embalaje definidos. En la segunda versión cambie solo la capa de uso. Compruebe si la revisión identifica el impacto en precio, plazo y muestras.",
+      "Pida una demostración del recorrido desde la etiqueta hasta el lote y pregunte cómo se comunica la retirada de un diseño. Archive ambas versiones con fecha."
+    ]
+  },
+  "load-40hq-container-spc-flooring-export": {
+    "zh": [
+      "40HQ 装 SPC 前先核对什么",
+      "先拿到托盘毛重和可用载重。假设一托重 1.2 吨，可用载重为 25 吨，按重量只能安排 20 托，剩下的空间不代表还能放一托。",
+      "向货代确认具体箱体和全程运输限制，再用托盘长宽复核排布。混装轻货也要重新核算总重、固定方式和卸货次序。"
+    ],
+    "es": [
+      "Qué limita la carga de SPC en un contenedor 40HQ",
+      "Con palés de 1,2 toneladas y una carga útil hipotética de 25 toneladas caben como máximo 20 palés por peso. El espacio libre no garantiza que se pueda añadir otro.",
+      "Confirme los límites del equipo y del trayecto con el transitario. Compruebe después la planta de los palés, la sujeción y el orden de descarga de cualquier mercancía ligera."
+    ]
+  },
+  "spc-flooring-container-loading-strategies-that-reduce-import-costs": {
+    "zh": [
+      "地板与墙板混装怎样分摊运费",
+      "用同一航次的两份报价做对照，一份只装地板，一份加长墙板。记录增加的运费、护角和装卸费用，以及为墙板让出的地板托数。",
+      "将增量成本除以可销售墙板面积，同时把少装地板的补运费算进去。墙板需要独立支撑时，先确认装柜图再承诺数量。"
+    ],
+    "es": [
+      "Reparto del flete entre suelo y paneles",
+      "Solicite dos planes para la misma salida, uno con suelo y otro con paneles largos. Anote la variación de flete, protección, manipulación y palés de suelo desplazados.",
+      "Divida el coste adicional entre los metros vendibles de panel e incluya el envío posterior del suelo desplazado. Confirme el apoyo de las piezas largas en el plano de carga."
+    ]
+  },
+  "spc-flooring-factory-audit-checklist-for-importers": {
+    "zh": [
+      "SPC 工厂审核怎样追溯实物",
+      "随机选取一箱成品，从批号追到排产、首件和抽检记录，核对时间、规格及签字能否对应。仅参观设备很难发现记录缺口。",
+      "再反向抽取一张抽检单，让仓库指出对应托盘。若其中有返工，要求查看隔离标识和复验结论后再决定放行。"
+    ],
+    "es": [
+      "Auditoría de una fábrica de SPC mediante trazabilidad",
+      "Elija una caja terminada y siga su código hasta la orden, la primera pieza y el control del lote. Compare fechas, medidas y firmas.",
+      "Repita la prueba al revés desde un informe hasta el palé. Si hubo reproceso, revise la identificación del material separado y el resultado de la nueva inspección."
+    ]
+  },
+  "spc-flooring-factory-price-bulk-container-orders": {
+    "zh": [
+      "SPC 整柜采购如何核算工厂报价",
+      "请工厂按每箱片数、单片净面积、每托箱数和总托数展开。一箱十片 1220×184 mm 地板，净覆盖面积为 2.2448 平方米。",
+      "将产品、包装和另计费用相加，再除以实际装载面积。若最后一托不满，要用真实箱数修正总价和平均运费。"
+    ],
+    "es": [
+      "Precio de fábrica por contenedor completo de SPC",
+      "Diez tablas de 1.220 por 184 mm cubren 2,2448 m² por caja. Solicite las cajas por palé y los palés completos para comprobar el metraje facturado.",
+      "Sume producto, embalaje y extras. Divida por la superficie realmente cargada y corrija la última fila si el último palé está incompleto."
+    ]
+  },
+  "spc-flooring-quality-control-before-shipment": {
+    "zh": [
+      "SPC 出货检验要留下哪些证据",
+      "从不同托盘抽取带标签的箱子，同框拍摄箱号和抽出板材。用侧光看表面，再拼接长短边，记录缝隙位置。",
+      "报告应写明抽取箱数、发现问题数量和复检结果。发现连续缺陷时先标记相关批次，再决定扩大抽检还是返工。"
+    ],
+    "es": [
+      "Control de SPC antes del embarque",
+      "Extraiga cajas identificadas de distintos palés. Fotografíe juntas la etiqueta y la tabla. Observe el acabado con luz lateral y monte las uniones largas y cortas.",
+      "Anote cajas examinadas, incidencias y resultado de la revisión. Si el defecto se repite, delimite el lote afectado antes de ampliar la muestra o pedir una corrección."
+    ]
+  },
+  "spc-flooring-supply-hotel-project-africa": {
+    "zh": [
+      "非洲酒店项目怎样分批采购 SPC",
+      "先用一间客房试铺，分别记录房内、走廊和门口的用量。确认当地安装队能使用所选锁扣和过渡件，再按楼层编制箱唛。",
+      "把到港、清关和内陆运输拆开排期。偏远项目应随货分配同批维修板，并把备件交接人写入楼层清单。"
+    ],
+    "es": [
+      "Suministro de SPC para hoteles en África",
+      "Pruebe una habitación y mida por separado dormitorio, pasillo y accesos. Verifique con la cuadrilla local el montaje de uniones y perfiles antes de etiquetar por planta.",
+      "Planifique puerto, despacho y traslado interior por separado. Para hoteles alejados reserve tablas del mismo lote y registre quién recibe los repuestos en cada planta."
+    ]
+  },
+  "the-real-cost-of-delayed-flooring-shipments": {
+    "zh": [
+      "地板延迟到货如何估算损失",
+      "假设施工队每天待工成本 300 美元，延误 4 天，其中两天可调到其他工区，直接待工损失约 600 美元。再单列仓租和二次派送。",
+      "比较空运关键配件和重新安排施工的费用。先找出真正卡住进场的物料，避免整批货都支付加急费。"
+    ],
+    "es": [
+      "Cuánto cuesta el retraso de una entrega de suelo",
+      "Una cuadrilla de 300 dólares diarios espera cuatro días, pero trabaja dos en otra zona. El coste directo de espera es de 600 dólares. Añada por separado almacenamiento y segunda entrega.",
+      "Compare adelantar únicamente los accesorios críticos con reorganizar la obra. Identifique qué pieza impide empezar antes de acelerar todo el envío."
+    ]
+  },
+  "what-is-spc-flooring-commercial-projects": {
+    "zh": [
+      "商用空间选择 SPC 要看哪些条件",
+      "SPC 是刚性芯材地板。入口砂粒、推车转弯和固定家具会带来不同作用，需让项目方分别描述客流、轮载和清洁方式。",
+      "用对应型号的报告核对使用范围。先在转弯处和门口做样段，把基层、伸缩空间和收边做法交给项目安装方确认。"
+    ],
+    "es": [
+      "Qué es el SPC y cómo evaluarlo en locales comerciales",
+      "El SPC es un suelo de núcleo rígido. Arena en la entrada, giros de carros y mobiliario fijo afectan al pavimento de formas distintas. Describa tránsito, ruedas y limpieza.",
+      "Revise los informes del modelo elegido. Prepare una zona piloto junto a un giro y una puerta para validar soporte, holguras y remates con el instalador."
+    ]
+  },
+  "what-makes-a-reliable-spc-flooring-manufacturer": {
+    "zh": [
+      "怎样判断 SPC 工厂能否稳定补货",
+      "用上一批样板和箱唛做一次模拟补单。询问花膜编号、压纹辊、锁扣版本和箱规能否复现，哪些项目需要重新打样。",
+      "为停产花色约定替代审批流程。即使颜色接近，锁扣版本改变时也要用旧板试拼，不能直接混入维修库存。"
+    ],
+    "es": [
+      "Cómo comprobar la continuidad del suministro de SPC",
+      "Simule una reposición con la muestra y la etiqueta anteriores. Compruebe película, rodillo de textura, versión de la unión y formato de caja.",
+      "Acuerde cómo aprobar sustituciones. Aunque el tono coincida, ensaye con una tabla antigua si cambia el perfil de unión antes de añadir la nueva partida al inventario de reparación."
+    ]
+  },
+  "spc-flooring-supplier-manufacturer-china": {
+    "zh": [
+      "从中国采购 SPC 如何核实生产与供货责任",
+      "把生产、出口、收款和售后联系人分别列出。报价与检测报告的名称不同时，请供应商说明型号如何对应，并给出可核对的产品标识。",
+      "样品、合同附件和箱唛使用同一内部货号。发生错发时，可直接按货号和批次定位，不必靠不同语言的花色名称猜测。"
+    ],
+    "es": [
+      "Cómo verificar al fabricante y al proveedor de SPC en China",
+      "Identifique fabricación, exportación, cobro y posventa. Si el informe y la oferta muestran nombres distintos, solicite una referencia que vincule el ensayo con el modelo ofrecido.",
+      "Utilice el mismo código en la muestra, el anexo y la caja. Ante un error de envío podrá identificar la partida aunque el nombre comercial cambie de idioma."
+    ]
+  },
+  "choose-reliable-spc-flooring-supplier-china-2026": {
+    "zh": [
+      "2026 年 SPC 供应商筛选清单",
+      "让两家候选工厂按一份规格表寄样。先遮住报价，对比锁扣、表面、实测厚度与箱规，再揭开价格计算每平方米到仓成本。",
+      "最后各提一个真实异常场景，例如花膜延期一周。比较对方能否给出替代计划、责任人和最晚决定时间。"
+    ],
+    "es": [
+      "Selección de proveedores de SPC en 2026",
+      "Pida muestras a dos fábricas con la misma ficha. Oculte los precios y compare uniones, acabado, espesor medido y embalaje. Después calcule el coste por metro en almacén.",
+      "Plantee un retraso de una semana en la película decorativa. Compare alternativas, responsables y fecha límite de decisión."
+    ]
+  },
+  "7-mistakes-importing-spc-flooring-from-china": {
+    "zh": [
+      "进口 SPC 容易忽略的七处细节",
+      "下单前先排查四项：总厚与板身混写、漏填耐磨层、仅凭屏幕选色、锁扣版本缺失。要求实物和规格表一一对应。",
+      "发货前再查三项：把片数当箱数、遗漏收边条、备品未区分批次。按装箱单逐项打勾并保存外箱照片。"
+    ],
+    "es": [
+      "Siete errores al importar SPC",
+      "Antes de comprar, revise cuatro fallos frecuentes. Confundir núcleo y espesor total, omitir la capa de uso, elegir por pantalla y dejar la unión sin identificar. Coteje la ficha con la muestra física.",
+      "Antes de embarcar compruebe otros tres puntos. No confunda tablas con cajas, incluya los remates y separe repuestos por lote. Guarde fotos de las etiquetas junto al listado."
+    ]
+  }
+}

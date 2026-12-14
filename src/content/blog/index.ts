@@ -4,7 +4,7 @@ import { chooseReliableSupplierPostEn } from "./choose-reliable-supplier.en";
 import { sevenMistakesPostEn } from "./seven-mistakes.en";
 import { spcSupplierManufacturerPostEn } from "./spc-supplier-manufacturer.en";
 import { generatedPostsEn } from "./generated/registry";
-import { localizeManualPost } from "./localize-manual-post";
+import editions from "./buyer-editions.json";
 import { sprint1ApprovedBlogPosts } from "./approved-sprint-1";
 import { getPublishableQueuePosts } from "./queue";
 import { russianSpcPosts } from "./russian-spc";
@@ -63,22 +63,31 @@ export function isBlogPostVisible(post: BlogPost, today = beijingToday()): boole
   return status === "scheduled" && post.approvedForPublish === true;
 }
 
-function resolveGeneratedForLocale(locale: Locale): BlogPost[] {
-  if (locale === "en") return [...generatedPostsEn];
-  return generatedPostsEn.map((post) => localizeManualPost(post, locale));
-}
-
-function resolveManualForLocale(locale: Locale): BlogPost[] {
-  if (locale === "en") return [...manualNative.en];
-  return manualNative.en.map((post) => localizeManualPost(post, locale));
+function edition(post: BlogPost, locale: Locale): BlogPost {
+  const english = { ...post, language: "en" };
+  if (locale !== "zh" && locale !== "es") return english;
+  const copy = editions[post.slug as keyof typeof editions]?.[locale];
+  if (!copy) return english;
+  const [title, intro, action] = copy;
+  return {
+    ...post, title, metaTitle: title + " | ESHSIRE", description: intro,
+    language: locale, author: "ESHSIRE", readMinutes: 1, productCategory: "SPC",
+    imageAlt: title,
+    blocks: [
+      { type: "p", text: intro },
+      { type: "h2", text: locale === "zh" ? "采购时如何核实" : "Cómo comprobarlo en la compra" },
+      { type: "p", text: action },
+    ],
+  };
 }
 
 function buildPostsForLocale(locale: Locale, today: string): BlogPost[] {
   const queuePosts = locale === "en" ? getPublishableQueuePosts(today) : [];
-  return sortByDateDesc(
-    [...resolveGeneratedForLocale(locale), ...resolveManualForLocale(locale), ...queuePosts]
-      .filter((post) => isBlogPostVisible(post, today))
-  );
+  // Apply the publication rules to the source before selecting a concise native edition.
+  const originals = [...generatedPostsEn, ...manualNative.en]
+    .filter(post => isBlogPostVisible(post, today))
+    .map(post => edition(post, locale));
+  return sortByDateDesc([...originals, ...queuePosts.filter(post => isBlogPostVisible(post, today))]);
 }
 
 const postsByLocale = new Map<Locale, { date: string; posts: BlogPost[] }>();

@@ -33,6 +33,13 @@ export function service(pool,cfg,verifyAdmin=async()=>null) {
     }
     try {
       const u=new URL(req.url,cfg.origin);
+      if(req.method==="GET" && u.pathname==="/ready") {
+        if(!cfg.intake || cfg.test || !cfg.noticeApproved || !cfg.noticeText) return json(503,{ready:false});
+        try {
+          await pool.query("SELECT 1 FROM leads, notification_outbox LIMIT 0");
+          return json(200,{ready:true});
+        } catch { return json(503,{ready:false}); }
+      }
       if(req.method==="GET" && u.pathname==="/") return html(formPage(cfg,u.searchParams.get("product")));
       if(req.method==="GET" && u.pathname==="/privacy") {
         const publish = !cfg.test && cfg.noticeApproved && cfg.noticeText;

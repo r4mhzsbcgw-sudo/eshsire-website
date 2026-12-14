@@ -3,11 +3,11 @@ import { notFound, permanentRedirect } from "next/navigation";
 import { BlogPostContent } from "@/components/pages/BlogPostContent";
 import { ArticleJsonLd, BreadcrumbJsonLd } from "@/components/seo/StructuredData";
 import { cache } from "react";
-import { getBlogPost } from "@/content/blog";
+import { getBlogPost, getBlogPosts } from "@/content/blog";
 import { getDictionary } from "@/i18n/get-dictionary";
 import { isLocale } from "@/i18n/locales";
 import { buildBlogMetaDescription, buildBlogMetaTitle } from "@/lib/blog-seo";
-import { buildPageMetadata } from "@/lib/seo";
+import { buildPageMetadata, pageUrl, translatedArticles } from "@/lib/seo";
 
 export const dynamic = "force-dynamic";
 
@@ -40,13 +40,14 @@ export async function generateMetadata({
     };
   }
 
-  if (metadata.alternates?.languages && !getPostForRequest(slug, "ru")) {
-    const languages = { ...metadata.alternates.languages };
-    delete languages.ru;
-    return { ...metadata, alternates: { ...metadata.alternates, languages } };
-  }
-
-  return metadata;
+  const path = `/blog/${slug}`;
+  // Scheduled English posts redirect in other languages. Only pair native editions.
+  const editions = translatedArticles.filter((code) => getPostForRequest(slug, code)?.language === code);
+  const canonical = pageUrl(editions.some(code => code === locale) ? locale : "en", path);
+  const languages = editions.length > 1 && canonical === pageUrl(locale, path)
+    ? Object.fromEntries([...editions.map(code => [code, pageUrl(code, path)]), ["x-default", pageUrl("en", path)]])
+    : undefined;
+  return { ...metadata, alternates: { canonical, languages } };
 }
 
 export default async function BlogPostPage({
@@ -65,12 +66,21 @@ export default async function BlogPostPage({
     notFound();
   }
   await getDictionary(locale);
+  // Resolve links against the visible inventory on the server, never future posts.
+  const related = locale === "en" ? getBlogPosts(locale)
+    .filter(other => other.slug !== slug && other.publishSlot === post.publishSlot)
+    .map(other => ({
+      title: other.title, slug: other.slug,
+      score: other.slug.split("-").filter(word => word.length > 3 && slug.split("-").includes(word)).length,
+    }))
+    .sort((a, b) => b.score - a.score)
+    .slice(0, 2) : [];
 
   return (
     <>
       <BreadcrumbJsonLd locale={locale} path={`/blog/${slug}`} />
       <ArticleJsonLd locale={locale} post={post} />
-      <BlogPostContent post={post} />
+      <BlogPostContent post={post} suggestions={related} />
     </>
   );
 }

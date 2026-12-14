@@ -230,13 +230,25 @@ const relatedBlogLinks = [
   },
 ];
 
-function BlogInternalLinks({ post, locale }: { post: BlogPost; locale: Locale }) {
+type Suggestion = Pick<BlogPost, "slug" | "title">;
+function BlogInternalLinks({ post, locale, suggestions }: { post: BlogPost; locale: Locale; suggestions: Suggestion[] }) {
+  if (locale === "zh" || locale === "es") {
+    const zh = locale === "zh";
+    return <aside className="mt-12 flex flex-wrap gap-5 border-t border-white/10 pt-8 text-accent">
+      <Link href={localizedPath(locale, "/blog")}>{zh ? "全部采购指南" : "Guías de compra"}</Link>
+      <Link href={localizedPath(locale, "/spc-flooring/specs")}>{zh ? "查看 SPC 规格" : "Ficha de SPC"}</Link>
+      <Link href={localizedPath(locale, "/contact#quote-form")}>{zh ? "申请样品与报价" : "Solicitar muestras y precios"}</Link>
+    </aside>;
+  }
   if (locale === "ru") {
     return (
       <aside className="mt-12 border-t border-white/10 pt-8">
         <h2 className="text-xl font-bold text-white">Полезные страницы</h2>
         <div className="mt-4 flex flex-wrap gap-4 text-sm font-semibold text-accent">
-          <Link href="/ru/blog">Все статьи о закупке SPC</Link>
+          <Link href="/ru/blog">Все статьи о закупках</Link>
+          <Link href="/ru/contact#quote-form">Запросить образцы и расчёт</Link>
+          <Link href="/ru/wall-panels">Стеновые панели</Link>
+          <Link href="/ru/lvt-flooring">Плитка LVT</Link>
           <Link href="/ru/spc-flooring/specs">Характеристики SPC</Link>
           <Link href="/ru/spc-flooring">Замковые покрытия SPC</Link>
           <Link href="/ru/spc-flooring-for-distributors">Каталог и условия оптовых поставок</Link>
@@ -245,9 +257,18 @@ function BlogInternalLinks({ post, locale }: { post: BlogPost; locale: Locale })
     );
   }
 
-  const related = relatedBlogLinks.filter((item) => item.slug !== post.slug).slice(0, 2);
+  const labels: Record<string, string> = {
+    "/spc-flooring": "SPC flooring", "/spc-flooring/specs": "SPC specifications",
+    "/spc-flooring-for-distributors": "Wholesale SPC supply",
+    "/wall-panels": "Wall panel collections", "/wall-panel-supplier-china": "Wall panel sourcing",
+    "/lvt-flooring": "LVT product options", "/accessories": "Trims and accessories",
+    "/oem-service": "Private label packaging", "/contact": "Request pricing and samples",
+    "/factory": "Factory and quality checks", "/spc-flooring-container-loading": "Container loading",
+    "/mixed-container-spc-flooring-wall-panels": "Combined shipments",
+  };
+  const related = suggestions.length ? suggestions.map(item => ({ slug: item.slug, label: item.title })) : relatedBlogLinks.filter((item) => item.slug !== post.slug).slice(0, 2);
   const productLinks = post.internalLinks?.length
-    ? post.internalLinks.map((href) => ({ href: href.replace(/^\/(en|zh|es)/, ""), label: href }))
+    ? post.internalLinks.map((href) => ({ href: href.replace(/^\/(en|zh|es)/, ""), label: labels[href.replace(/^\/(en|zh|es)/, "")] ?? href }))
     : [
         { href: "/spc-flooring", label: "SPC flooring specifications and OEM options" },
         { href: "/about", label: "About Eshsire Group factory capability" },
@@ -285,9 +306,9 @@ function BlogInternalLinks({ post, locale }: { post: BlogPost; locale: Locale })
   );
 }
 
-export function BlogPostContent({ post }: { post: BlogPost }) {
+export function BlogPostContent({ post, suggestions = [] }: { post: BlogPost; suggestions?: Suggestion[] }) {
   const { locale, dict } = useLocale();
-  const contentsLabel = locale === "ru" ? "Содержание" : "Table of contents";
+  const contentsLabel = locale === "ru" ? "Содержание" : locale === "zh" ? "目录" : locale === "es" ? "Contenido" : "Table of contents";
   const toc = post.blocks.filter((block): block is Extract<BlogBlock, { type: "h2" }> => block.type === "h2");
 
   return (
@@ -328,7 +349,7 @@ export function BlogPostContent({ post }: { post: BlogPost }) {
             <ol className="mt-3 space-y-2">
               {toc.map((item) => (
                 <li key={item.text} className="text-sm text-industrial-light">
-                  {item.text}
+                  <a href={`#section-${post.blocks.indexOf(item)}`}>{item.text}</a>
                 </li>
               ))}
             </ol>
@@ -337,12 +358,13 @@ export function BlogPostContent({ post }: { post: BlogPost }) {
 
         <div className="prose-invert mt-8">
           {post.blocks.map((block, i) => {
+            if (block.type === "h2") return <h2 key={i} id={`section-${i}`} className="mt-10 scroll-mt-32 text-2xl font-bold text-white md:text-3xl">{block.text}</h2>;
             if (block.type === "cta") {
               return <ArticleCta key={i} block={block} locale={locale} dict={dict} />;
             }
             return <BlogBlockView key={i} block={block} locale={locale} />;
           })}
-          <BlogInternalLinks post={post} locale={locale} />
+          <BlogInternalLinks post={post} locale={locale} suggestions={suggestions} />
         </div>
       </div>
     </article>

@@ -28,6 +28,13 @@ export async function fixture() {
 if(process.argv[1]?.endsWith("/test.mjs")||process.argv[1]?.endsWith("\\test.mjs")) test("PGlite unit and isolated HTTP checks",async()=>{
   const {db,pool,cfg,close}=await fixture();
   try {
+    const probe=()=>fetch(cfg.origin+"/ready");
+    assert.equal((await probe()).status,503);
+    Object.assign(cfg,{test:false,noticeApproved:true,noticeText:"isolated test"});
+    assert.deepEqual(await (await probe()).json(),{ready:true});
+    cfg.intake=false;
+    assert.equal((await probe()).status,503);
+    Object.assign(cfg,{test:true,intake:true,noticeApproved:false,noticeText:""});
     const key=randomUUID();
     const post=(body=synthetic,id=key,origin=cfg.origin)=>fetch(cfg.origin+"/api/leads",{method:"POST",headers:{Origin:origin,"Content-Type":"application/json","Idempotency-Key":id},body:JSON.stringify(body)});
     const n=async(t)=>Number((await db.query("SELECT count(*) AS n FROM "+t)).rows[0].n);

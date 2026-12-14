@@ -1,3 +1,4 @@
+import { localizedSearchCopy } from "./search-copy";
 import type { Metadata } from "next";
 import type { Locale } from "@/i18n/locales";
 import { indexableLocales, ogLocaleMap, isIndexableLocale } from "@/i18n/locales";
@@ -14,12 +15,15 @@ export function pageUrl(locale: Locale, path: string): string {
   return `${siteConfig.url}/${locale}${suffix}`;
 }
 
+export const blogLocales = ["en", "ru", "es", "zh"] as const;
+export const translatedArticles = ["en", "zh", "es"] as const;
+
 export function buildAlternates(locale: Locale, path: string): Metadata["alternates"] {
   const suffix = normalizePath(path);
   return {
     canonical: `${siteConfig.url}/${locale}${suffix}`,
     languages: Object.fromEntries([
-      ...indexableLocales.map((loc) => [loc, `${siteConfig.url}/${loc}${suffix}`]),
+      ...(suffix === "/blog" ? blogLocales : indexableLocales).map((loc) => [loc, `${siteConfig.url}/${loc}${suffix}`]),
       ["x-default", `${siteConfig.url}/en${suffix}`],
     ]),
   };
@@ -79,14 +83,15 @@ export function buildPageMetadata({
   const suffix = normalizePath(path);
   const url = pageUrl(locale, suffix);
   const image = absoluteImageUrl(ogImage ?? PAGE_OG_IMAGES[suffix] ?? PAGE_OG_IMAGES[""]);
-  const pageTitle =
+  const localized = localizedSearchCopy(locale, suffix);
+  const pageTitle = localized?.[0] ?? (
     locale === "en"
       ? TITLE_OVERRIDES[suffix] ?? title.replace(/Eshsire Group/g, siteConfig.name)
-      : title.replace(/Eshsire Group/g, siteConfig.name);
-  const pageDescription =
+      : title.replace(/Eshsire Group/g, siteConfig.name));
+  const pageDescription = localized?.[1] ?? (
     locale === "en"
       ? DESCRIPTION_OVERRIDES[suffix] ?? description.replace(/Eshsire Group/g, siteConfig.name)
-      : description.replace(/Eshsire Group/g, siteConfig.name);
+      : description.replace(/Eshsire Group/g, siteConfig.name));
 
   return {
     title: { absolute: pageTitle },

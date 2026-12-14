@@ -9,6 +9,8 @@ declare global {
 export type CtaEventName =
   | "generate_lead"
   | "contact_click"
+  | "email_click"
+  | "lead_form_open"
   | "catalog_request"
   | "whatsapp_click"
   | "sample_request";

@@ -24,7 +24,10 @@ function isDevLocalStore(): boolean {
 }
 
 export async function processInquirySubmission(payload: InquiryLeadPayload): Promise<ProcessResult> {
-  const reservation = reserveInquirySubmission(payload.email, payload.whatsapp, payload.message);
+  // A buyer can request different products or quantities with the same message.
+  const details = JSON.stringify([payload.message, payload.productInterest, payload.quantity,
+    payload.targetPort, payload.oemNeeded, payload.targetPrice, payload.company, payload.country, payload.name]);
+  const reservation = reserveInquirySubmission(payload.email, payload.whatsapp, details);
   if (reservation.status === "duplicate") {
     console.warn("[inquiries] duplicate submission suppressed");
     const lead = createLead(payload);

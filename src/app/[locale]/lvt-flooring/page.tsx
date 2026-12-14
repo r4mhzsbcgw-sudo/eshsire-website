@@ -25,6 +25,25 @@ const lvtDiagramCaptions = {
   ru: "Иллюстрация только для самоклеящегося LVT. Фактическую конструкцию, размеры и упаковку необходимо подтвердить для выбранной модели.",
 } as const;
 
+const lvtApplicationTitles = {
+  en: "LVT Installation Examples",
+  zh: "LVT 铺装示例",
+  ru: "Примеры укладки LVT",
+  it: "Esempi di posa LVT",
+  es: "Ejemplos de instalación de LVT",
+  de: "LVT-Verlegebeispiele",
+  fr: "Exemples de pose du LVT",
+  pt: "Exemplos de instalação de LVT",
+  ar: "أمثلة على تركيب أرضيات LVT",
+  tr: "LVT döşeme örnekleri",
+  th: "ตัวอย่างการติดตั้งพื้น LVT",
+  vi: "Ví dụ thi công sàn LVT",
+  ja: "LVTの施工例",
+  ko: "LVT 시공 사례",
+  id: "Contoh pemasangan LVT",
+  he: "דוגמאות להתקנת LVT",
+} as const;
+
 export function generateMetadata({ params: { locale } }: { params: { locale: string } }): Metadata {
   if (!isLocale(locale)) return {};
   const guide = getLvtBuyingGuide(locale);
@@ -102,7 +121,7 @@ export default async function LvtPage({ params: { locale } }: { params: { locale
       {(["product","diagram","application"] as const).map(kind=>{
         const images=lvtFlooringImages.gallery.filter(item=>item.kind===kind);
         if(!images.length) return null;
-        const heading=kind==="application"?dict.spcFlooring.applicationsTitle:kind==="diagram"?installation:finishes;
+        const heading=kind==="application"?lvtApplicationTitles[locale]:kind==="diagram"?installation:finishes;
         return <section key={kind} className="section-padding border-t border-white/10">
           <div className="mx-auto max-w-7xl">
             <h2 className="section-heading">{heading}</h2>

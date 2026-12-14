@@ -9,6 +9,8 @@ declare global {
 export type CtaEventName =
   | "generate_lead"
   | "contact_click"
+  | "email_click"
+  | "lead_form_open"
   | "catalog_request"
   | "whatsapp_click"
   | "sample_request";
@@ -29,9 +31,17 @@ export function trackEvent(
     language: params.language,
     cta_location: params.cta_location,
   };
+  if (params.language === "ru") {
+    payload.page_location = window.location.origin + params.page_path;
+    payload.page_referrer = window.location.origin;
+  }
   if (params.product_interest) {
     payload.product_interest = params.product_interest;
   }
 
-  window.gtag("event", eventName, payload);
+  try {
+    window.gtag("event", eventName, payload);
+  } catch {
+    // A blocked analytics provider must not turn an accepted inquiry into a failure.
+  }
 }

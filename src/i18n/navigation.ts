@@ -18,7 +18,7 @@ export type RoutePath = (typeof routePaths)[number];
 
 export function localizedPath(locale: Locale, path: string): string {
   const clean = path.startsWith("/") ? path : `/${path}`;
-  if (clean === "/") return `/${locale}`;
+  if (clean === "/" || clean.startsWith("/#")) return `/${locale}${clean.slice(1)}`;
   return `/${locale}${clean}`;
 }
 

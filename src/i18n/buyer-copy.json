@@ -1,0 +1,588 @@
+{
+  "zh": {
+    "info": [
+      "询价前常见问题",
+      "按产品、每色数量和交付地核对采购条件。",
+      "索取样品与报价",
+      "请附规格、数量、目的地和预计到货时间。"
+    ],
+    "sections": {
+      "spc": [
+        "地板结构",
+        "分别标注板厚、耐磨层和 IXPE 厚度。",
+        "用截面图确认总高度和锁扣。",
+        "如何比较 4、5、6 mm 的报价？",
+        "保持花色、耐磨层和底垫一致，再比较每托面积和运输费用。"
+      ],
+      "finish": [
+        "表面与样品",
+        "普通压纹和同步压纹分开询价。",
+        "在侧光下检查纹理与木结是否对应。",
+        "小样能确认整批花色吗？",
+        "小样用于初选。整板拼铺后再确认重复纹、色差与光泽。"
+      ],
+      "brand": [
+        "贴牌生产",
+        "提供标识文件、销售市场和包装语言。",
+        "彩箱印刷前核对尺寸及条码。",
+        "不同颜色可以共用一个条码吗？",
+        "先与仓库约定每个销售单元的独立编码，防止不同花色或规格混发。"
+      ],
+      "dealer": [
+        "经销备货",
+        "分开列出首单数量和预计补货量。",
+        "区分快销库存和项目专用花色。",
+        "最低订量按整柜还是按花色计算？",
+        "请提供每色预计面积，逐款核对生产起订量和混装可行性。"
+      ],
+      "load": [
+        "装柜估算",
+        "先核对承运人可用载荷，再看托盘占地。",
+        "每托毛重含包装，另预留加固材料。",
+        "40HQ 一定比 20GP 装更多地板吗？",
+        "高密度地板可能先达到重量限制，需对照两份装柜图按实际面积比较。"
+      ],
+      "wall": [
+        "墙面排版",
+        "从立面图标注门窗、转角及墙高。",
+        "按安装后的有效宽度计算条数。",
+        "4.2 米宽的整面墙需要几块板？",
+        "不计收边和损耗，有效宽 400 mm 需要 11 块，600 mm 需要 7 块。"
+      ],
+      "edge": [
+        "配套收边",
+        "区分阴角、阳角、起始件和末端件。",
+        "按每根供货长度核对切割损耗。",
+        "如何核实收边件是否匹配？",
+        "用本次订单的实际板材和一段型材试装，检查插槽、露边和颜色。"
+      ],
+      "pack": [
+        "包装与追溯",
+        "确认每箱片数、每托箱数和批号位置。",
+        "要求拍摄未拆包装与清晰箱唛。",
+        "补货时要保留什么？",
+        "保存签字样板、批号和截面图。补单时重新核对颜色和接缝。"
+      ],
+      "route": [
+        "到货成本",
+        "统一港口、运输条款和报价币种。",
+        "将海运和当地杂费分项比较。",
+        "如何核对不同装柜方案？",
+        "用同一条路线的预计总成本除以可售面积，并单列额外搬运费。"
+      ],
+      "check": [
+        "出货复核",
+        "核对订单版本、抽检记录与装箱单。",
+        "换货后再次核对箱号。",
+        "出货前可以要求哪些记录？",
+        "按订单提前约定抽样范围、产品照片、测量记录和装柜照片。"
+      ]
+    }
+  },
+  "es": {
+    "info": [
+      "Preguntas de compra",
+      "Compruebe el producto, la cantidad por diseño y el destino.",
+      "Pedir muestras y precios",
+      "Indique la especificación, el volumen, el destino y la fecha prevista."
+    ],
+    "sections": {
+      "spc": [
+        "Estructura de la lama",
+        "Separe espesor de lama, capa de uso y base IXPE.",
+        "Confirme altura total y clic con una sección.",
+        "¿Cómo comparar 4, 5 y 6 mm?",
+        "Mantenga diseño, capa de uso y base iguales. Compare los metros por palé y el coste de transporte."
+      ],
+      "finish": [
+        "Acabado y muestras",
+        "Pida precios separados para relieve estándar y sincronizado.",
+        "Compruebe los nudos a contraluz.",
+        "¿Basta con una muestra pequeña?",
+        "Sirve para preseleccionar. Compare varias lamas enteras para comprobar repetición, tono y brillo."
+      ],
+      "brand": [
+        "Marca propia",
+        "Envíe el logotipo, el mercado y el idioma del embalaje.",
+        "Revise las dimensiones y el código antes de imprimir.",
+        "¿Se puede usar el mismo código para varios colores?",
+        "Asigne con el almacén una referencia distinta a cada unidad de venta para evitar mezclas."
+      ],
+      "dealer": [
+        "Surtido del distribuidor",
+        "Separe el pedido inicial de las reposiciones.",
+        "Distinga colores de rotación y acabados de obra.",
+        "¿El mínimo se aplica por color?",
+        "Facilite el metraje de cada diseño para comprobar los mínimos por referencia y la posibilidad de mezclar la carga."
+      ],
+      "load": [
+        "Plan de carga",
+        "Compruebe primero la carga útil y luego la planta del contenedor.",
+        "Incluya palés y materiales de sujeción.",
+        "¿Cabe siempre más SPC en un 40 HQ?",
+        "El peso puede limitar antes que el volumen. Compare metros reales con ambos planos de carga."
+      ],
+      "wall": [
+        "Despiece de paredes",
+        "Marque huecos, esquinas y altura en el alzado.",
+        "Cuente las piezas según el ancho útil instalado.",
+        "¿Cuántos paneles cubren una pared de 4,2 m?",
+        "Sin perfiles ni recortes, se necesitan 11 piezas de 400 mm útiles o 7 de 600 mm."
+      ],
+      "edge": [
+        "Perfiles y remates",
+        "Separe esquinas internas, externas e inicios de pared.",
+        "Calcule los cortes por barra comercial.",
+        "¿Cómo validar el perfil?",
+        "Encaje una sección con el panel pedido y compruebe la ranura, el borde visible y el color."
+      ],
+      "pack": [
+        "Embalaje y lotes",
+        "Confirme piezas por caja y cajas por palé.",
+        "Pida una foto de la etiqueta y del embalaje intacto.",
+        "¿Qué guardar para reponer?",
+        "Conserve la muestra firmada, el lote y el dibujo del canto para comprobar el tono y el encaje al repetir."
+      ],
+      "route": [
+        "Coste en destino",
+        "Iguale puerto, divisa y condiciones de entrega.",
+        "Separe flete y gastos locales.",
+        "¿Cómo comparar dos cargas?",
+        "Divida el coste total de la misma ruta por los metros vendibles e indique la manipulación adicional."
+      ],
+      "check": [
+        "Antes del envío",
+        "Cruce la revisión del pedido con la inspección y el embalaje.",
+        "Compruebe las cajas sustituidas.",
+        "¿Qué documentos puedo solicitar?",
+        "Acuerde el muestreo, las fotos del producto, las mediciones y las imágenes de carga antes de producir."
+      ]
+    },
+    "tracking": {
+      "label": "Seguimiento del pedido",
+      "description": "Acuerde qué muestras, controles, embalajes y etapas de carga se documentarán con fotos.",
+      "viewFlowDetails": "Ver detalles",
+      "productLinksLabel": "Productos y servicios",
+      "tags": [
+        [
+          "Muestra",
+          "Tono",
+          "Relieve"
+        ],
+        [
+          "Espesor",
+          "Clic",
+          "Base"
+        ],
+        [
+          "Plan",
+          "Cantidad",
+          "Plazo"
+        ],
+        [
+          "Medidas",
+          "Lote",
+          "Control"
+        ],
+        [
+          "Caja",
+          "Etiqueta",
+          "Código"
+        ],
+        [
+          "Inspección",
+          "Fotos",
+          "Palés"
+        ],
+        [
+          "Carga",
+          "Documentos",
+          "Envío"
+        ],
+        [
+          "Referencia",
+          "Tono",
+          "Reposición"
+        ]
+      ]
+    },
+    "notes": [
+      "Identifique la muestra y compruebe el acabado con la luz de la obra.",
+      "Apruebe la sección, las medidas y la cantidad por diseño en una sola ficha.",
+      "Distinga fabricación, embalaje y fecha de disponibilidad.",
+      "Vincule las mediciones y las fotografías con el número de lote.",
+      "Revise el código y la cantidad indicada en la primera caja.",
+      "Solicite fotos de la carga con los números de palé visibles.",
+      "Compare la lista de empaque con las cantidades entregadas al transportista.",
+      "Conserve una muestra y su código para comparar el siguiente lote."
+    ],
+    "questions": [
+      {
+        "q": "¿Cuánto tardan las muestras y la producción?",
+        "a": "Como referencia, las muestras requieren de 7 a 15 días y la producción de 20 a 30 días, sin transporte. Confirme el plazo para el diseño y el volumen elegidos."
+      },
+      {
+        "q": "¿Cómo verificar los documentos?",
+        "a": "Indique país, obra y referencia. Compruebe que el informe cubre la estructura y el espesor elegidos."
+      },
+      {
+        "q": "¿Cómo solicitar una oferta de transporte?",
+        "a": "Indique puerto o lugar de entrega, cantidades y condiciones deseadas. Revise con su agente qué gastos están incluidos."
+      }
+    ]
+  },
+  "fr": {
+    "info": [
+      "Questions des acheteurs",
+      "Vérifiez le modèle, les quantités par décor et le lieu de livraison.",
+      "Demander des échantillons et un devis",
+      "Précisez le format, la quantité, la destination et la date souhaitée."
+    ],
+    "sections": {
+      "spc": [
+        "Structure de la lame",
+        "Distinguez la lame, la couche d’usure et la sous-couche IXPE.",
+        "Vérifiez la hauteur totale et le profil du clic sur une coupe.",
+        "Comment comparer les lames de 4, 5 et 6 mm ?",
+        "Gardez le même décor, la même couche d’usure et la même sous-couche. Comparez la surface par palette et le fret."
+      ],
+      "finish": [
+        "Finition et échantillons",
+        "Chiffrez séparément le relief standard et le relief synchronisé.",
+        "Vérifiez les nœuds sous lumière rasante.",
+        "Un petit échantillon suffit-il ?",
+        "Il permet une première sélection. Alignez plusieurs lames pour examiner les répétitions, les nuances et la brillance."
+      ],
+      "brand": [
+        "Marque de distributeur",
+        "Indiquez le logo, le marché et la langue des cartons.",
+        "Vérifiez le format et le code-barres avant impression.",
+        "Peut-on partager un code entre plusieurs teintes ?",
+        "Définissez une référence par unité de vente avec votre dépôt pour éviter les erreurs de préparation."
+      ],
+      "dealer": [
+        "Stock du distributeur",
+        "Séparez première commande et réassort.",
+        "Distinguez les décors courants des séries réservées aux chantiers.",
+        "Le minimum dépend-il du décor ?",
+        "Précisez les mètres carrés par teinte pour vérifier le seuil de fabrication et les possibilités de groupage."
+      ],
+      "load": [
+        "Plan de chargement",
+        "Vérifiez la charge utile puis les emplacements au sol.",
+        "Comptez les palettes et le calage dans le poids.",
+        "Un 40 HQ contient-il toujours plus de SPC ?",
+        "La limite de poids peut être atteinte avant celle du volume. Comparez les surfaces chargées sur les deux plans."
+      ],
+      "wall": [
+        "Calepinage mural",
+        "Repérez baies, angles et hauteur sur le plan.",
+        "Utilisez la largeur utile après emboîtement.",
+        "Combien de panneaux pour un mur de 4,2 m ?",
+        "Hors profilés et pertes, comptez 11 panneaux de largeur utile 400 mm ou 7 panneaux de 600 mm."
+      ],
+      "edge": [
+        "Profilés de finition",
+        "Distinguez angles rentrants, angles sortants et départs.",
+        "Prévoyez les chutes par longueur de barre.",
+        "Comment vérifier le profilé ?",
+        "Emboîtez un tronçon sur le panneau choisi et vérifiez la rainure, le chant apparent et la teinte."
+      ],
+      "pack": [
+        "Emballage et traçabilité",
+        "Confirmez les pièces par carton et les cartons par palette.",
+        "Demandez une photo de l’étiquette et du colis intact.",
+        "Que conserver pour le réassort ?",
+        "Gardez un échantillon signé, le lot et la coupe du chant pour vérifier la teinte et le joint de la prochaine série."
+      ],
+      "route": [
+        "Coût rendu",
+        "Comparez à port, devise et conditions de livraison identiques.",
+        "Détaillez le fret et les frais locaux.",
+        "Comment comparer deux chargements ?",
+        "Divisez le coût total du même trajet par la surface vendable et identifiez les manutentions supplémentaires."
+      ],
+      "check": [
+        "Avant expédition",
+        "Rapprochez commande, contrôle et liste de colisage.",
+        "Vérifiez les numéros des cartons remplacés.",
+        "Quels justificatifs demander ?",
+        "Convenez du prélèvement, des photos, des relevés de mesure et des vues du chargement avant la fabrication."
+      ]
+    },
+    "tracking": {
+      "label": "Suivi de commande",
+      "description": "Convenez des étapes à documenter, de la validation des échantillons au chargement.",
+      "viewFlowDetails": "En savoir plus",
+      "productLinksLabel": "Produits et services",
+      "tags": [
+        [
+          "Échantillon",
+          "Teinte",
+          "Relief"
+        ],
+        [
+          "Épaisseur",
+          "Clic",
+          "Sous-couche"
+        ],
+        [
+          "Planning",
+          "Quantité",
+          "Délai"
+        ],
+        [
+          "Mesure",
+          "Lot",
+          "Contrôle"
+        ],
+        [
+          "Carton",
+          "Étiquette",
+          "Code"
+        ],
+        [
+          "Inspection",
+          "Photos",
+          "Palettes"
+        ],
+        [
+          "Chargement",
+          "Documents",
+          "Envoi"
+        ],
+        [
+          "Référence",
+          "Nuance",
+          "Réassort"
+        ]
+      ]
+    },
+    "notes": [
+      "Identifiez l’échantillon par sa référence et vérifiez la finition à la lumière du chantier.",
+      "Validez la coupe, les dimensions et la quantité par décor sur une seule fiche.",
+      "Distinguez les dates de production, d’emballage et de mise à disposition.",
+      "Rapprochez les mesures et les photos du numéro de lot concerné.",
+      "Vérifiez le code-barres et les unités indiquées sur le premier carton.",
+      "Demandez des vues du chargement avec les repères des palettes.",
+      "Comparez la liste de colisage et les quantités remises au transporteur.",
+      "Gardez un échantillon et sa référence pour contrôler la prochaine série."
+    ],
+    "questions": [
+      {
+        "q": "Quel délai prévoir pour les échantillons et la série ?",
+        "a": "Prévoyez en général 7 à 15 jours pour les échantillons et 20 à 30 jours pour la production en série, hors transport. Confirmez les dates selon le décor et le volume."
+      },
+      {
+        "q": "Comment vérifier les documents ?",
+        "a": "Indiquez le pays, le chantier et la référence. Comparez la construction et l’épaisseur au périmètre du rapport avant de valider."
+      },
+      {
+        "q": "Comment demander une offre de transport ?",
+        "a": "Précisez le port ou le lieu de livraison, les quantités et les conditions souhaitées. Vérifiez les frais inclus avec votre transitaire."
+      }
+    ]
+  },
+  "ar": {
+    "info": [
+      "أسئلة المشترين",
+      "تحقق من الصنف والكمية لكل لون ووجهة التسليم.",
+      "اطلب عينات وعرض سعر",
+      "أرسل المقاس والكمية والوجهة وموعد التسليم المطلوب."
+    ],
+    "sections": {
+      "spc": [
+        "تركيب اللوح",
+        "افصل سماكة اللوح عن طبقة التآكل والطبقة السفلية IXPE.",
+        "راجع الارتفاع الكلي وشكل القفل في رسم المقطع.",
+        "كيف أقارن سماكات 4 و5 و6 مم؟",
+        "ثبّت اللون وطبقة التآكل والطبقة السفلية ثم قارن المساحة لكل منصة وتكلفة النقل."
+      ],
+      "finish": [
+        "السطح والعينات",
+        "اطلب سعراً منفصلاً للنقش العادي والمتزامن.",
+        "افحص تطابق النقش مع عقد الخشب بضوء جانبي.",
+        "هل تكفي عينة صغيرة؟",
+        "تفيد للاختيار الأولي. افحص عدة ألواح كاملة لمقارنة التكرار واللون واللمعان."
+      ],
+      "brand": [
+        "علامة تجارية خاصة",
+        "حدّد الشعار والسوق ولغة العبوة.",
+        "راجع الأبعاد والرمز الشريطي قبل الطباعة.",
+        "هل يناسب رمز واحد عدة ألوان؟",
+        "خصّص مع المستودع رمزاً لكل وحدة بيع حتى لا تختلط الألوان والمقاسات."
+      ],
+      "dealer": [
+        "مخزون الموزع",
+        "افصل كمية الطلب الأول عن كميات إعادة الطلب.",
+        "ميّز الألوان السريعة البيع عن ألوان المشاريع.",
+        "هل الحد الأدنى لكل لون؟",
+        "أرسل المساحة المطلوبة لكل لون للتحقق من الحد الأدنى للإنتاج وإمكانية الشحن المشترك."
+      ],
+      "load": [
+        "خطة التحميل",
+        "تحقق من الوزن المسموح ثم من مساحة الحاوية.",
+        "أدخل وزن المنصات ومواد التثبيت في الحساب.",
+        "هل تحمل حاوية 40 HQ دائماً كمية أكبر؟",
+        "قد تصل إلى حد الوزن قبل امتلاء الحاوية. قارن المساحة الفعلية في مخططي التحميل."
+      ],
+      "wall": [
+        "توزيع ألواح الجدران",
+        "حدّد الفتحات والزوايا والارتفاع في المخطط.",
+        "احسب العدد حسب العرض الفعلي بعد التعشيق.",
+        "كم لوحاً يحتاج جدار بعرض 4.2 متر؟",
+        "دون الهدر والحواف تحتاج إلى 11 لوحاً بعرض فعلي 400 مم أو 7 ألواح بعرض 600 مم."
+      ],
+      "edge": [
+        "قطاعات التشطيب",
+        "افصل الزوايا الداخلية عن الخارجية وقطع البداية.",
+        "احسب الفاقد لكل طول متاح.",
+        "كيف أتحقق من توافق الحواف؟",
+        "جرّب قطعة من القطاع على اللوح المطلوب وافحص المجرى والحافة الظاهرة واللون."
+      ],
+      "pack": [
+        "التعبئة وتتبع الدفعات",
+        "حدّد عدد القطع بالصندوق والصناديق بالمنصة.",
+        "اطلب صورة الملصق والعبوة قبل فتحها.",
+        "ما الذي أحتفظ به لإعادة الطلب؟",
+        "احتفظ بعينة معتمدة ورقم الدفعة ورسم الحافة لمقارنة اللون والوصلة في الدفعة التالية."
+      ],
+      "route": [
+        "تكلفة الوصول",
+        "وحّد الميناء والعملة وشروط التسليم.",
+        "افصل أجرة الشحن عن الرسوم المحلية.",
+        "كيف أقارن خطتي شحن؟",
+        "اقسم التكلفة الكاملة للمسار نفسه على المساحة القابلة للبيع وحدّد تكاليف المناولة الإضافية."
+      ],
+      "check": [
+        "قبل الشحن",
+        "طابق الطلب مع الفحص وقائمة التعبئة.",
+        "تحقق من أرقام الصناديق المستبدلة.",
+        "ما السجلات التي يمكن طلبها؟",
+        "اتفق قبل الإنتاج على حجم العينة وصور المنتج والقياسات وصور التحميل."
+      ]
+    },
+    "tracking": {
+      "label": "متابعة الطلب",
+      "description": "حدّد المراحل التي تحتاج إلى توثيقها بالصور من اعتماد العينة حتى تحميل الشحنة.",
+      "viewFlowDetails": "عرض التفاصيل",
+      "productLinksLabel": "المنتجات والخدمات",
+      "tags": [
+        [
+          "عينة",
+          "لون",
+          "ملمس"
+        ],
+        [
+          "سماكة",
+          "قفل",
+          "بطانة"
+        ],
+        [
+          "جدول",
+          "كمية",
+          "موعد"
+        ],
+        [
+          "قياس",
+          "دفعة",
+          "فحص"
+        ],
+        [
+          "صندوق",
+          "ملصق",
+          "رمز"
+        ],
+        [
+          "فحص",
+          "صور",
+          "منصات"
+        ],
+        [
+          "تحميل",
+          "وثائق",
+          "شحن"
+        ],
+        [
+          "صنف",
+          "درجة اللون",
+          "إعادة الطلب"
+        ]
+      ]
+    },
+    "notes": [
+      "سجّل رمز العينة وافحص التشطيب تحت إضاءة الموقع.",
+      "اعتمد المقطع والأبعاد والكمية لكل لون في ورقة واحدة.",
+      "ميّز بين مواعيد الإنتاج والتعبئة والجاهزية للشحن.",
+      "اربط القياسات والصور برقم الدفعة.",
+      "راجع الرمز الشريطي وعدد القطع على الصندوق الأول.",
+      "اطلب صور التحميل مع أرقام المنصات.",
+      "قارن قائمة التعبئة بالكميات المسلّمة للناقل.",
+      "احتفظ بعينة ورمزها لمقارنة الدفعة التالية."
+    ],
+    "questions": [
+      {
+        "q": "كم تستغرق العينات والإنتاج؟",
+        "a": "تستغرق العينات عادة من 7 إلى 15 يوماً والإنتاج من 20 إلى 30 يوماً دون النقل. تأكد من الموعد وفق اللون والكمية."
+      },
+      {
+        "q": "كيف أتحقق من المستندات؟",
+        "a": "أرسل الدولة والمشروع ورمز الصنف وتحقق من أن التقرير يشمل التركيب والسماكة المطلوبين."
+      },
+      {
+        "q": "كيف أطلب عرض شحن؟",
+        "a": "حدّد الميناء أو مكان التسليم والكميات وشروط التسليم المطلوبة وراجع الرسوم المشمولة مع وكيل الشحن."
+      }
+    ]
+  },
+  "ru": {
+    "tracking": {
+      "label": "Контроль заказа",
+      "description": "Согласуйте с менеджером этапы, на которых вам нужны фотографии образцов, производства, упаковки и погрузки.",
+      "viewFlowDetails": "Подробнее",
+      "productLinksLabel": "Продукция и услуги",
+      "tags": [
+        [
+          "Образец",
+          "Цвет",
+          "Фактура"
+        ],
+        [
+          "Толщина",
+          "Замок",
+          "Подложка"
+        ],
+        [
+          "График",
+          "Объём",
+          "Сроки"
+        ],
+        [
+          "Размеры",
+          "Партия",
+          "Проверка"
+        ],
+        [
+          "Коробка",
+          "Этикетка",
+          "Код"
+        ],
+        [
+          "Осмотр",
+          "Фото",
+          "Палеты"
+        ],
+        [
+          "Погрузка",
+          "Документы",
+          "Отгрузка"
+        ],
+        [
+          "Артикул",
+          "Оттенок",
+          "Повтор"
+        ]
+      ]
+    }
+  }
+}

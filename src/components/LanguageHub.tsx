@@ -17,19 +17,16 @@ export function LanguageHub() {
           Choose your language / 选择语言
         </p>
         <ul className="mt-8 grid max-h-[60vh] grid-cols-2 gap-3 overflow-y-auto sm:grid-cols-3 md:grid-cols-4">
-          {indexableLocales.map((loc) => (
-            <li key={loc}>
-              <Link
-                href={localizedPath(loc, "/")}
-                className="glass-card-hover block px-4 py-4 text-sm font-semibold text-white transition-colors hover:text-accent"
-              >
-                <span className="block">{localeLabels[loc].nativeName}</span>
-                <span className="mt-1 block text-[10px] font-normal uppercase tracking-wider text-industrial-mist">
-                  {localeLabels[loc].name}
-                </span>
-              </Link>
-            </li>
-          ))}
+          {indexableLocales.map((loc) => {
+            const href = localizedPath(loc, "/");
+            const className = "glass-card-hover block px-4 py-4 text-sm font-semibold text-white transition-colors hover:text-accent";
+            const label = <>
+              <span className="block">{localeLabels[loc].nativeName}</span>
+              <span className="mt-1 block text-[10px] font-normal uppercase tracking-wider text-industrial-mist">{localeLabels[loc].name}</span>
+            </>;
+            // Russian analytics are initialized only in their own document.
+            return <li key={loc}>{loc === "ru" ? <a href={href} className={className}>{label}</a> : <Link href={href} className={className}>{label}</Link>}</li>;
+          })}
         </ul>
         <p className="mt-10 text-[10px] text-industrial-mist">
           © {new Date().getFullYear()} {siteConfig.name}

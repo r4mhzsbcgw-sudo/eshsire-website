@@ -10,6 +10,8 @@ export function createLocalePack(input: {
   siteDescription: string;
   pages?: Partial<Pages>;
   pageDesc?: Partial<PageDesc>;
+  seoTitles?: Partial<typeof en.meta.seoTitles>;
+  headings?: Partial<typeof en.meta.headings>;
   nav: Partial<typeof en.nav> & Pick<typeof en.nav, "home" | "spcFlooring" | "wallPanels" | "factory" | "oemService" | "about" | "contact" | "getCatalog">;
   common: Partial<typeof en.common>;
   gallery: typeof en.gallery;
@@ -47,6 +49,8 @@ export function createLocalePack(input: {
     heroSubtitle: string;
     getInTouch: string;
     sendInquiry: string;
+    formDesc?: string;
+    quoteForm?: Partial<typeof en.contact.quoteForm>;
     form: Partial<typeof en.contact.form>;
   };
   spcHero?: string;
@@ -62,6 +66,8 @@ export function createLocalePack(input: {
       siteDescription: input.siteDescription,
       pages: { ...en.meta.pages, ...input.pages },
       pageDesc: { ...en.meta.pageDesc, ...input.pageDesc },
+      seoTitles: { ...en.meta.seoTitles, ...input.seoTitles },
+      headings: { ...en.meta.headings, ...input.headings },
     },
     nav: { ...en.nav, ...input.nav },
     common: { ...en.common, ...input.common },
@@ -106,6 +112,8 @@ export function createLocalePack(input: {
       heroSubtitle: input.contact.heroSubtitle,
       getInTouch: input.contact.getInTouch,
       sendInquiry: input.contact.sendInquiry,
+      formDesc: input.contact.formDesc ?? en.contact.formDesc,
+      quoteForm: { ...en.contact.quoteForm, ...input.contact.quoteForm },
       form: { ...en.contact.form, ...input.contact.form },
     },
     footer: input.footer,

@@ -6,6 +6,8 @@ import { FadeIn } from "@/components/motion/FadeIn";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 import { useLocale } from "@/context/LocaleContext";
 import { localizedPath } from "@/i18n/navigation";
+import { restoredCopy } from "@/content/restored-home-copy";
+import { russianProcessPages } from "@/content/russian-products";
 
 const PRODUCT_LINKS = [
   { href: "/spc-flooring" as const, key: "spcFlooring" as const },
@@ -13,7 +15,6 @@ const PRODUCT_LINKS = [
   { href: "/oem-service" as const, key: "oemService" as const },
 ] as const;
 
-/** Each production-tracking step links to OEM, Factory or Contact — not case-study pages. */
 const STEP_HREFS = [
   "/oem-service",
   "/oem-service",
@@ -43,18 +44,26 @@ function CardTagPills({ tags }: { tags: [string, string, string] }) {
 export function VisualProductionTracking() {
   const { locale, dict } = useLocale();
   const p = dict.home.projects;
+  const localized = restoredCopy(locale);
 
   return (
     <section id="production-tracking" className="section-padding bg-industrial-slate/20" aria-labelledby="tracking-heading">
       <div className="mx-auto max-w-7xl">
-        <SectionHeader label={p.label} title={p.title} description={p.description} centered titleId="tracking-heading" />
+        <SectionHeader
+          label={p.label}
+          title={localized?.[1] ?? p.title}
+          description={p.description}
+          centered
+          titleId="tracking-heading"
+        />
 
         <div className="mt-14 grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-6 lg:grid-cols-4 lg:gap-8">
           {p.items.map((item, i) => (
             <FadeIn key={item.slug} delay={i * 0.06}>
               <Link
                 href={localizedPath(locale, STEP_HREFS[i] ?? "/contact")}
-                className="group relative flex h-full flex-col overflow-hidden rounded-xl border border-white/10 bg-white/5 p-5 shadow-glass transition-all duration-300 hover:border-accent/40 hover:bg-white/10 hover:shadow-industrial md:p-6"
+                data-process-step={item.slug}
+                className="group relative flex h-full min-h-[17rem] flex-col overflow-hidden rounded-xl border border-white/10 bg-white/5 p-5 shadow-glass transition-all duration-300 hover:border-accent/40 hover:bg-white/10 hover:shadow-industrial md:p-6"
               >
                 <div
                   className="pointer-events-none absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-transparent via-accent/60 to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100"
@@ -69,11 +78,15 @@ export function VisualProductionTracking() {
                   </span>
                 </div>
                 <h3 className="mt-4 text-sm font-bold leading-snug text-white transition-colors group-hover:text-accent md:text-base lg:text-lg">
-                  {item.title}
+                  {locale === "ru"
+                    ? russianProcessPages[item.slug]?.title ?? localized?.[3][i] ?? item.title
+                    : localized?.[3][i] ?? item.title}
                 </h3>
                 <CardTagPills tags={item.cardTags} />
-                <p className="mt-3 line-clamp-3 flex-1 text-xs leading-relaxed text-industrial-mist sm:text-sm">
-                  {item.desc}
+                <p className="mt-3 flex-1 text-xs leading-relaxed text-industrial-mist sm:text-sm">
+                  {locale === "ru"
+                    ? russianProcessPages[item.slug]?.sections[0][1] ?? item.desc
+                    : item.desc}
                 </p>
                 <span className="mt-4 inline-flex items-center text-xs font-semibold text-accent sm:text-sm">
                   {p.viewFlowDetails} →

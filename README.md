@@ -61,4 +61,3 @@ npm run start
 ## Contact (configured)
 
 - **Jason** — jason@eshsiregroup.com
-- **WhatsApp** — +86 15313057097

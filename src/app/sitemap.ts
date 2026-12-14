@@ -2,14 +2,15 @@ import type { MetadataRoute } from "next";
 import { getBlogPosts } from "@/content/blog";
 import { beijingToday } from "@/content/blog/publishing";
 import { indexableLocales, type Locale } from "@/i18n/locales";
-import { pageUrl } from "@/lib/seo";
+import { blogLocales, pageUrl } from "@/lib/seo";
 
 export const dynamic = "force-dynamic";
 
-const blogLocales = new Set<Locale>(["zh", "en", "es", "ru"]);
+const publishedBlogs = new Set<Locale>(blogLocales);
 const routes = [
   "",
   "/spc-flooring",
+  "/lvt-flooring",
   "/spc-flooring/specs",
   "/wall-panels",
   "/accessories",
@@ -37,7 +38,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const today = beijingToday();
   return indexableLocales.flatMap((locale) => {
     const urls: MetadataRoute.Sitemap = routes.map((path) => ({ url: pageUrl(locale, path) }));
-    if (!blogLocales.has(locale)) return urls;
+    if (!publishedBlogs.has(locale)) return urls;
     urls.push({ url: pageUrl(locale, "/blog") });
     for (const post of getBlogPosts(locale, today)) {
       urls.push({

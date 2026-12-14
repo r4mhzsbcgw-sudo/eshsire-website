@@ -46,7 +46,7 @@ export const projectCasesEn: SupplyFlowSection = {
   label: "Visual Order Follow-up System",
   title: "Visual Production Follow-up, So Customers Can See Every Step",
   description:
-    "Most factories take your payment and go quiet. We assign a follow-up team that shares photos and videos at every key stage — samples, production, packaging, QC, and loading — so overseas buyers see real progress instead of waiting for vague messages.",
+    "Agree which sample approvals, production milestones, quality checks and loading records should be documented with photos or video for your order.",
   emphasisLine: "Not waiting blindly after payment — customers continuously see their order progress.",
   highlightTags: [
     "Key-stage video updates",
@@ -64,7 +64,7 @@ export const projectCasesEn: SupplyFlowSection = {
   ],
   visibilityStages: ["Sample", "Production", "Packaging", "QC", "Loading"],
   quoteCtaLabel: "Get a Quote",
-  quoteCtaHint: "Tell us your product and quantity — our team responds within 24 hours with follow-up support.",
+  quoteCtaHint: "Tell us your product and quantity — our team can advise on the next steps.",
   viewFlowDetails: "View Follow-up Details",
   detailPageLabel: "Visual Follow-up Details",
   problemSolvedLabel: "What This Step Solves",
@@ -258,7 +258,7 @@ export const projectCasesZh: SupplyFlowSection = {
   ],
   visibilityStages: ["样品", "生产", "包装", "质检", "装柜"],
   quoteCtaLabel: "获取报价",
-  quoteCtaHint: "告诉我们产品和数量，跟单团队 24 小时内回复并说明后续进度同步方式。",
+  quoteCtaHint: "告诉我们产品和数量，跟单团队会说明后续进度同步方式。",
   viewFlowDetails: "查看跟单细节",
   detailPageLabel: "可视化跟单说明",
   problemSolvedLabel: "这个环节解决什么问题",

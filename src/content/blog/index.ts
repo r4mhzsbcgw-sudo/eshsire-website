@@ -4,7 +4,7 @@ import { chooseReliableSupplierPostEn } from "./choose-reliable-supplier.en";
 import { sevenMistakesPostEn } from "./seven-mistakes.en";
 import { spcSupplierManufacturerPostEn } from "./spc-supplier-manufacturer.en";
 import { generatedPostsEn } from "./generated/registry";
-import { localizeManualPost } from "./localize-manual-post";
+import editions from "./buyer-editions.json";
 import { sprint1ApprovedBlogPosts } from "./approved-sprint-1";
 import { getPublishableQueuePosts } from "./queue";
 import { russianSpcPosts } from "./russian-spc";
@@ -63,22 +63,40 @@ export function isBlogPostVisible(post: BlogPost, today = beijingToday()): boole
   return status === "scheduled" && post.approvedForPublish === true;
 }
 
-function resolveGeneratedForLocale(locale: Locale): BlogPost[] {
-  if (locale === "en") return [...generatedPostsEn];
-  return generatedPostsEn.map((post) => localizeManualPost(post, locale));
-}
-
-function resolveManualForLocale(locale: Locale): BlogPost[] {
-  if (locale === "en") return [...manualNative.en];
-  return manualNative.en.map((post) => localizeManualPost(post, locale));
+function edition(post: BlogPost, locale: Locale): BlogPost {
+  const english = { ...post, language: "en" };
+  const versions: Partial<Record<Locale, string[]>> = editions[post.slug as keyof typeof editions];
+  const copy = versions?.[locale];
+  if (!copy) return english;
+  if (locale === "en") {
+    const blocks = [...post.blocks];
+    blocks.splice(1, 0, { type: "p", text: copy[0] });
+    return { ...english, blocks };
+  }
+  const [title, intro, action, example, heading, conclusion] = copy;
+  const extended = locale === "fr" || locale === "ar";
+  return {
+    ...post, title, metaTitle: title + " | ESHSIRE", description: intro,
+    language: locale, author: "ESHSIRE", readMinutes: 1, productCategory: "SPC",
+    imageAlt: title,
+    blocks: [
+      { type: "p", text: intro },
+      { type: "h2", text: extended ? action : locale === "zh" ? "采购核对与示例" : "Comprobación y ejemplo de compra" },
+      { type: "p", text: extended ? example : action },
+      ...(extended ? [{ type: "h2" as const, text: heading }] : []),
+      { type: "p", text: extended ? conclusion : example },
+    ],
+  };
 }
 
 function buildPostsForLocale(locale: Locale, today: string): BlogPost[] {
   const queuePosts = locale === "en" ? getPublishableQueuePosts(today) : [];
-  return sortByDateDesc(
-    [...resolveGeneratedForLocale(locale), ...resolveManualForLocale(locale), ...queuePosts]
-      .filter((post) => isBlogPostVisible(post, today))
-  );
+  // Apply the publication rules to the source before selecting a concise native edition.
+  const originals = [...generatedPostsEn, ...manualNative.en]
+    .filter(post => isBlogPostVisible(post, today))
+    .map(post => edition(post, locale))
+    .filter(post => (locale !== "fr" && locale !== "ar") || post.language === locale);
+  return sortByDateDesc([...originals, ...queuePosts.filter(post => isBlogPostVisible(post, today))]);
 }
 
 const postsByLocale = new Map<Locale, { date: string; posts: BlogPost[] }>();

@@ -15,7 +15,7 @@ export const post: BlogPost = {
     { type: "p", text: "SPC Flooring Quality Control Before Shipment: การบรรจุตู้คอนเทนเนอร์และโลจิสติกส์ส่งออกพื้น SPC — pour importateurs, grossistes, entrepreneurs et acheteurs de matériaux en Chine. Focus โรงงานพื้น SPC : prix usine, efficacité conteneur, achats volume et visibilité supply chain. Évaluer ผู้ผลิต SPC จีน et ซัพพลายเออร์พื้นขายส่งจีน protège marges et réduit litiges." },
     { type: "h2", text: "Avantage usine Eshsire Group : pourquoi le direct" },
     imgBlock("/images/blog/editorial/01-industrial-factory-floor.jpg", "spc flooring supplier china — Industrial factory floor with automated production machinery", "Industrial manufacturing floor — use this reference when auditing real production capacity and line count"),
-    { type: "p", text: "Eshsire Group (Eshsire Group) : usine intégrée 6000㎡ SPC et panneaux à Pékin. Les distributeurs nous choisissent pour โรงงานพื้น SPC vérifiable — sans reconditionnement broker — et programmes conteneur vers 30+ pays." },
+    { type: "p", text: "ESHSIRE ผลิตพื้น SPC ในโรงงานของตนเองในจีน สำหรับคำสั่งซื้อขายส่ง เราตกลงสเปกและตัวอย่างก่อนประสานการตรวจคุณภาพ บรรจุ และจัดส่ง" },
     { type: "rich-p", segments: ["ดู ", { link: "ความสามารถโรงงานและสายการผลิตจีน", href: "/factory" }] },
     { type: "p", text: "Direct ผู้ผลิต SPC จีน économise 8–15 % marge FOB ; BOM verrouillé stabilise les couleurs. Photos hebdo, registres de chargement et packing m²/SKU standard pour ออเดอร์ SPC จำนวนมาก." },
     { type: "rich-p", segments: ["สำรวจ ", { link: "แผ่นผนังขายส่ง", href: "/wall-panels" }] },

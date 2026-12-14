@@ -76,6 +76,9 @@ if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1]
   const entries = JSON.parse(readFileSync(resolve("content/blog/blogQueue.en.json"), "utf8")).entries;
   const today = new Date(Date.now() + 8 * 3600_000).toISOString().slice(0, 10);
   const inventory = publishingInventory(entries, today);
+  const overlaps = overlappingArticles(entries.filter(p => p.approvedForPublish && !p.isPlaceholder));
+  console.log("English editorial review: pairs with at least 80% body overlap", overlaps.length);
+  for (const pair of overlaps.slice(0, 20)) console.warn("Review similar articles", pair);
   console.log("BLOG CONTENT INVENTORY", JSON.stringify(inventory));
   console.log("FUTURE EDITORIAL COVERAGE", JSON.stringify(editorialCoverage(entries.filter((entry) =>
     entry.publishDate > today && entry.status === "scheduled" && entry.approvedForPublish === true))));
@@ -84,4 +87,29 @@ if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1]
     console.warn(`CONTENT INVENTORY ${inventory.level}\nLess than ${threshold} publishing days remaining.`);
     console.warn(`Remaining complete publishing days: ${inventory.remainingDays}. Prepare the next reviewed content pack before ${inventory.nextMissingPairDate}.`);
   }
+}
+
+// Compare eight-word phrases in the source bodies. Editorial signal only, never unpublish URLs.
+export function overlappingArticles(entries) {
+  const previous = [];
+  const pairs = [];
+  for (const {slug, body} of entries) {
+    const words = body.toLowerCase().match(/[\p{L}\p{N}_]+/gu) ?? [];
+    if (words.length < 8) continue;
+    const phrases = new Set();
+    for (let i = 7; i < words.length; i++) phrases.add(words.slice(i-7, i+1).join(" "));
+    for (const other of previous) {
+      const total = phrases.size + other.phrases.size;
+      const minimum = Math.ceil(4 * total / 9);
+      if (Math.min(phrases.size, other.phrases.size) < minimum) continue;
+      let shared = 0, left = phrases.size;
+      for (const key of phrases) {
+        if (other.phrases.has(key)) shared++;
+        if (--left + shared < minimum) break;
+      }
+      if (shared >= minimum) pairs.push([other.slug, slug]);
+    }
+    previous.push({slug, phrases});
+  }
+  return pairs;
 }

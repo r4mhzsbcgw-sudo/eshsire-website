@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { Button } from "@/components/ui/Button";
 import { useLocale } from "@/context/LocaleContext";
-import { getWhatsAppUrl } from "@/lib/config";
+import { getSalesEmailUrl } from "@/lib/config";
 
 const card = "rounded-xl border border-white/10 bg-white/5 p-5";
 
@@ -28,7 +28,7 @@ export function EnglishHomeConversionBar() {
           <Button href="/en/contact" variant="primary">Request Quote</Button>
           <Button href="/en/contact" variant="outline">Get Samples</Button>
           <Button href="/en/contact" variant="outline">Download Catalog</Button>
-          <Button href={getWhatsAppUrl("en")} variant="whatsapp" external>WhatsApp Jason</Button>
+          <Button href={getSalesEmailUrl()} variant="outline" external>Email Jason</Button>
         </div>
       </div>
     </section>
@@ -36,7 +36,7 @@ export function EnglishHomeConversionBar() {
 }
 
 const spcCards = [
-  ["Quick Specs", "4mm / 5mm / 6mm · 0.2mm / 0.3mm / 0.5mm wear layer · 1220 × 184mm · IXPE and multiple surfaces optional"],
+  ["Specification Checklist", "Compare total and core thickness, wear layer, plank format, surface and backing. Confirm actual values against the chosen model."],
   ["MOQ & Samples", "Ask for sample availability, trial-order quantity and the loading plan for your destination."],
   ["OEM / Private Label", "Private-label cartons, specification labels and distributor-focused collections are available for qualified orders."],
   ["Packing & Container Loading", "Confirm carton strength, pallet protection, loading quantity and mixed-container compatibility before production."],
@@ -57,7 +57,7 @@ export function EnglishSpcConversionSection() {
         </div>
         <div className="mt-8 flex flex-col gap-3 sm:flex-row">
           <Button href="/en/contact" variant="primary">Request Quote</Button>
-          <Button href={getWhatsAppUrl("en", "Hello Jason, I need an SPC flooring quotation and sample options.")} variant="whatsapp" external>WhatsApp Jason</Button>
+          <Button href={getSalesEmailUrl("SPC flooring quotation and sample options")} variant="outline" external>Email Jason</Button>
         </div>
       </div>
     </section>
@@ -89,7 +89,7 @@ export function EnglishWallPanelConversionSection() {
             </table>
           </div>
           <div className="mt-8 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-            <div className={card}><h3 className="font-bold text-white">Size & thickness</h3><p className="mt-2 text-sm text-industrial-light">400mm / 600mm widths; 2.8m / 2.9m lengths; confirm 7mm, 7.5mm, 8mm, 9mm or 25mm options by panel type.</p></div>
+            <div className={card}><h3 className="font-bold text-white">Size & thickness</h3><p className="mt-2 text-sm text-industrial-light">Share the usable width, cut length and mounting layout you need. Confirm dimensions and tolerances against the panel sample and specification.</p></div>
             <div className={card}><h3 className="font-bold text-white">Applications</h3><p className="mt-2 text-sm text-industrial-light">Hotels, apartments, retail, offices, residential renovation and commercial interiors.</p></div>
             <div className={card}><h3 className="font-bold text-white">Accessories & installation</h3><p className="mt-2 text-sm text-industrial-light">Corners, trims, skirting, clips, adhesive and compatible light-steel or PVC keel systems.</p></div>
             <div className={card}><h3 className="font-bold text-white">Samples / MOQ / OEM</h3><p className="mt-2 text-sm text-industrial-light">Request finish samples, trial-order options, OEM labels and packing requirements.</p></div>
@@ -99,7 +99,7 @@ export function EnglishWallPanelConversionSection() {
           <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
             <Button href="/en/contact" variant="primary">Request Wall Panel Catalog</Button>
             <Button href="/en/contact" variant="outline">Get Samples</Button>
-            <Button href={getWhatsAppUrl("en", "Hello Jason, I need wall panel samples and a mixed container plan.")} variant="whatsapp" external>WhatsApp Jason</Button>
+            <Button href={getSalesEmailUrl("Wall panel samples and mixed-container plan")} variant="outline" external>Email Jason</Button>
             <Link href="/en/mixed-container-spc-flooring-wall-panels" className="inline-flex items-center justify-center border border-white/20 px-6 py-3 text-sm font-semibold text-white hover:border-accent">Ask for Mixed Container Plan</Link>
           </div>
         </div>

@@ -31,7 +31,7 @@ export function BlogListContent({ posts }: { posts: BlogCard[] }) {
         ) : null}
         <div className="mx-auto grid max-w-7xl gap-8 md:grid-cols-2">
           {posts.map((post, i) => (
-            <FadeIn key={post.slug} delay={i * 0.08}>
+            <FadeIn key={post.slug} delay={Math.min(i, 4) * 0.08}>
               <Link href={localizedPath(locale, `/blog/${post.slug}`)} className="group block overflow-hidden rounded-xl border border-white/10 bg-white/5">
                 <div className="relative aspect-[16/10]">
                   <Image src={post.heroImage} alt={post.title} fill className="object-cover transition-transform duration-500 group-hover:scale-105" sizes="(max-width: 768px) 100vw, 600px" />

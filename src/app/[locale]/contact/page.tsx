@@ -5,6 +5,9 @@ import { isLocale, type Locale } from "@/i18n/locales";
 import { BreadcrumbJsonLd, WebPageJsonLd } from "@/components/seo/StructuredData";
 import { buildPageMetadata } from "@/lib/seo";
 
+const ruContactTitle = "Оптовая заявка на SPC и LVT: каталог и образцы | ESHSIRE";
+const ruContactDescription = "Запросите каталог, образцы или оптовый расчёт SPC и LVT. Укажите необходимый объём и город или порт поставки.";
+
 export async function generateMetadata({
   params,
 }: {
@@ -16,15 +19,16 @@ export async function generateMetadata({
   return buildPageMetadata({
     locale,
     path: "/contact",
-    title: dict.meta.seoTitles.contact,
-    description: dict.meta.pageDesc.contact,
+    title: locale === "ru" ? ruContactTitle : dict.meta.seoTitles.contact,
+    description: locale === "ru" ? ruContactDescription : dict.meta.pageDesc.contact,
   });
 }
 
 export default async function ContactPage({
-  params,
+  params, searchParams,
 }: {
   params: { locale: string };
+  searchParams?: { product?: string };
 }) {
   const { locale: localeParam } = params;
   if (!isLocale(localeParam)) return null;
@@ -36,11 +40,11 @@ export default async function ContactPage({
       <WebPageJsonLd
         locale={locale}
         path="/contact"
-        name={dict.meta.seoTitles.contact}
-        description={dict.meta.pageDesc.contact}
+        name={locale === "ru" ? ruContactTitle : dict.meta.seoTitles.contact}
+        description={locale === "ru" ? ruContactDescription : dict.meta.pageDesc.contact}
       />
       <BreadcrumbJsonLd locale={locale} path="/contact" />
-      <ContactContent />
+      <ContactContent product={["spc-flooring", "lvt-flooring", "wall-panels"].find(item => item === searchParams?.product)} />
     </>
   );
 }

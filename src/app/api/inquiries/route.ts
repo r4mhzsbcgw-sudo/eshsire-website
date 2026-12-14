@@ -4,6 +4,10 @@ import { processInquirySubmission } from "@/lib/inquiries/process";
 import { isHoneypotTriggered, validateInquiryPayload } from "@/lib/inquiries/validate";
 
 export async function POST(request: Request) {
+  // Preview must never write inquiries or send notifications, regardless of its environment variables.
+  if (process.env.VERCEL_ENV === "preview") {
+    return NextResponse.json({ ok: false, userMessage: "delivery_failed" }, { status: 503 });
+  }
   let body: unknown;
   try {
     body = await request.json();
@@ -19,7 +23,7 @@ export async function POST(request: Request) {
 
   const ip = getClientIp(request);
   if (isRateLimited(ip)) {
-    console.warn(`[inquiries] rate limited: ip=${ip.slice(0, 20)}`);
+    console.warn("[inquiries] rate limited");
     return NextResponse.json({ ok: false, userMessage: "delivery_failed" }, { status: 429 });
   }
 

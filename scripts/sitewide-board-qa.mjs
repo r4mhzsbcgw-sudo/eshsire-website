@@ -113,7 +113,8 @@ try {
           if(name==="home") {
             assert.equal(data.description,manufacturerDescription(locale),"home SEO description differs from shared copy");
             for(const section of mainSections) assert.equal(await page.locator(section).count(),1,`missing homepage module ${section}`);
-            assert.equal(await page.locator("[data-product-category]").count(),7);
+            assert.deepEqual(await page.locator("[data-product-category]").evaluateAll(cards=>cards.map(c=>c.dataset.productCategory)),
+              ["spc","lvt","wpc","wall-panel-series","pvc","accessories"]);
             const stats=await page.locator("[data-factory-stat-label]").allTextContents();
             assert.equal(new Set(stats).size,4);
             if(locale!=="en") {
@@ -131,12 +132,12 @@ try {
             }
           }
           if(name==="products") {
-            await checkPhotos("[data-product-category] img",4);
-            assert.equal(await page.locator("[data-category-illustration] svg").count(),3);
-            for(const category of ["lvt","bamboo","carbon"]) {
+            await checkPhotos("[data-product-category] img",6);
+            assert.equal(await page.locator("[data-category-illustration] svg").count(),0);
+            for (const [category,asset] of [["lvt","01-lvt-plank-flex-sample.webp"],["wall-panel-series","02-wall-panel-warm-wood-interior.webp"]]) {
               const card=page.locator(`[data-product-category="${category}"]`);
-              assert.equal(await card.locator("img").count(),0);
-              assert.doesNotMatch(await card.innerText(),/\b0[245]\b/);
+              assert.ok((await card.locator("img").getAttribute("src")).includes(asset));
+              assert.ok((await card.locator("img").getAttribute("alt"))?.trim());
             }
             const sizes=await page.locator("[data-product-category]").evaluateAll(items=>items.map(i=>{const r=i.getBoundingClientRect();return [Math.round(r.width),Math.round(r.height)].join("x")}));
             assert.equal(new Set(sizes).size,1,"product cards have inconsistent dimensions");
@@ -148,6 +149,12 @@ try {
           if(name==="wall") {
             assert.equal(await page.locator("[data-wall-material]").count(),5);
             await checkPhotos("[data-wall-material] img",3);
+            const series='main img[src*="wall-panel-series"]';
+            await checkPhotos(series,6); // One hero plus the approved five-photo gallery.
+            const files=await page.locator(series).evaluateAll(items=>items.map(img=>decodeURIComponent(img.getAttribute("src")).split("/").pop().split("&")[0]));
+            assert.equal(new Set(files).size,5);
+            assert.equal(files[0],"02-wall-panel-warm-wood-interior.webp");
+            assert.equal(await page.locator("#bamboo-fiber, #carbon-crystal").count(),2);
           }
           if(locale==="ru" && ["wall","pvc","accessories","oem","about","factory","spc"].includes(name)){
             assert.match(await page.locator("main h1").innerText(),/\p{Script=Cyrillic}/u,"untranslated Russian product H1");
@@ -178,6 +185,8 @@ try {
             }
             assert.equal(await page.locator("[data-product-detail=lvt] figure svg").count(),0,"obsolete LVT illustration");
             const images=page.locator("[data-product-detail=lvt] img");
+            assert.equal(await images.count(),7);
+            assert.equal(new Set(await images.evaluateAll(items=>items.map(img=>img.getAttribute("src").split("&")[0]))).size,7);
             for(const img of await images.all()){
               assert.match(await img.getAttribute("src"),/products%2Flvt%2F|\/products\/lvt\//);
               assert.ok((await img.getAttribute("alt"))?.trim());
@@ -237,11 +246,13 @@ try {
       await publicForm.locator('[name="email"]').fill("qa@example.invalid");
       await publicForm.locator('[name="country"]').fill("QA");
       await publicForm.locator('[name="customerType"]').selectOption("distributor");
-      await publicForm.locator('[name="productInterest"]').selectOption("spc-flooring");
+      await publicForm.locator('[name="productInterest"]').selectOption("lvt-flooring");
       await publicForm.locator('[name="message"]').fill("Synthetic failure screenshot only");
       await page.route("**/api/inquiries",r=>r.fulfill({status:503,json:{ok:false,userMessage:"delivery_failed"}}),{times:1});
       await publicForm.locator('button[type="submit"]').click();
       await publicForm.getByText("Could not deliver your inquiry").waitFor();
+      assert.equal(await publicForm.locator('[name="message"]').inputValue(),"Synthetic failure screenshot only");
+      assert.equal(await publicForm.locator('[name="productInterest"]').inputValue(),"lvt-flooring");
       assert.equal(await publicForm.locator("a").count(),1);
       assert.equal(await publicForm.locator("a").getAttribute("href"),"mailto:jason@eshsiregroup.com");
       await publicForm.scrollIntoViewIfNeeded();

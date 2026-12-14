@@ -127,6 +127,10 @@ try {
             await checkPhotos("[data-factory-hero]",1);
             assert.match(await page.locator("[data-factory-hero]").getAttribute("src"),/homepage-hero-01-factory/);
             assert.equal(await page.locator("main video").count(),0,"homepage must not include an unrequested video");
+            assert.equal(await page.locator('main a[data-contact-location="final_cta_whatsapp"]').count(),1);
+            if(locale!=="ru"){
+              assert.equal(await page.locator('#get-quote form [name="productInterest"]').count(),1);
+            }
             if(locale==="ru"){
               assert.equal(await page.locator("#get-quote form").count(),0);
               assert.equal(await page.locator('#get-quote a[href="/ru/contact#quote-form"]').count(),1);

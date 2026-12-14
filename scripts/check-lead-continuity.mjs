@@ -4,13 +4,14 @@
 import parser from "next/dist/compiled/node-html-parser/index.js";
 const [candidate, live = "https://www.eshsire.com"] = process.argv.slice(2).map(x => new URL(x).origin);
 if (!candidate || candidate === live) throw Error("Two distinct origins required");
-const paths = ["/en", "/ru", "/ru/blog", "/ru/spc-flooring-for-distributors",
-  ...["en", "ru", "zh", "fr", "ar", "es"].map(lang => "/" + lang + "/contact")];
+const locales = ["en","zh","ar","de","es","fr","he","id","it","ja","ko","pt","ru","th","tr","vi"];
+const paths = [...locales.flatMap(lang => ["/" + lang, "/" + lang + "/contact"]),
+  "/ru/blog", "/ru/spc-flooring-for-distributors"];
 async function channels(origin, path) {
   const res = await fetch(origin + path, { redirect: "error", signal: AbortSignal.timeout(12000) });
   if (res.status !== 200) throw Error("HTTP " + res.status);
   const root = parser.parse(await res.text());
-  if (!root.querySelector("h1")) throw Error("Unexpected page");
+  if (origin === candidate && !root.querySelector("h1")) throw Error("Unexpected page");
   const links = root.querySelectorAll("a[href]").map(a => a.getAttribute("href"));
   const result = new Set();
   for (const href of links) {
@@ -29,6 +30,9 @@ for (const path of paths) {
   try {
     const [before, after] = await Promise.all([channels(live, path), channels(candidate, path)]);
     if (!before.size || !after.size) throw Error("No direct channel found");
+    if (!after.has("mailto:jason@eshsiregroup.com") || !after.has("WhatsApp 8615313057097")) {
+      throw Error("Missing approved sales contact");
+    }
     const missing = [...before].filter(key => !after.has(key));
     if (missing.length) throw Error("Lost " + missing.join(", "));
     console.log(path, "OK");

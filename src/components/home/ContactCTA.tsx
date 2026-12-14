@@ -4,7 +4,7 @@ import Link from "next/link";
 import { FadeIn } from "@/components/motion/FadeIn";
 import { useLocale } from "@/context/LocaleContext";
 import { localizedPath } from "@/i18n/navigation";
-import { getSalesEmailUrl } from "@/lib/config";
+import { getSalesEmailUrl, siteConfig } from "@/lib/config";
 
 export function ContactCTA() {
   const { locale, dict } = useLocale();
@@ -28,6 +28,11 @@ export function ContactCTA() {
               className={`${btnBase} border border-accent bg-accent text-industrial-dark hover:bg-white`}
             >
               {dict.common.email}
+            </a>
+            <a href={siteConfig.whatsappUrl} target="_blank" rel="noopener noreferrer"
+              data-contact-location="final_cta_whatsapp"
+              className={`${btnBase} border border-white/20 bg-white/10 text-white backdrop-blur-sm hover:bg-white/20`}>
+              WhatsApp
             </a>
             <Link
               href={localizedPath(locale, "/contact")}

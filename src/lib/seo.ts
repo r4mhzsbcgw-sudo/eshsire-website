@@ -32,6 +32,7 @@ export function buildAlternates(locale: Locale, path: string): Metadata["alterna
 export const PAGE_OG_IMAGES: Record<string, string> = {
   "": "/images/home/hero-banner.jpg",
   "/spc-flooring": "/images/products/spc/featured.jpg",
+  "/lvt-flooring": "/images/products/lvt/01-lvt-plank-flex-sample.webp",
   "/wall-panels": "/images/products/wall-panels/hero.jpg",
   "/accessories": "/images/home/accessories.jpg",
   "/factory": "/images/home/factory/01-production.jpg",
@@ -83,6 +84,8 @@ export function buildPageMetadata({
   const suffix = normalizePath(path);
   const url = pageUrl(locale, suffix);
   const image = absoluteImageUrl(ogImage ?? PAGE_OG_IMAGES[suffix] ?? PAGE_OG_IMAGES[""]);
+  const dimensions = image.endsWith(PAGE_OG_IMAGES["/lvt-flooring"])
+    ? { width: 1024, height: 1024 } : { width: 1200, height: 630 };
   const localized = localizedSearchCopy(locale, suffix);
   const pageTitle = localized?.[0] ?? (
     locale === "en"
@@ -107,7 +110,7 @@ export function buildPageMetadata({
       siteName: siteConfig.name,
       title: pageTitle,
       description: pageDescription,
-      images: [{ url: image, width: 1200, height: 630, alt: pageTitle }],
+      images: [{ url: image, ...dimensions, alt: pageTitle }],
     },
     twitter: {
       card: "summary_large_image",

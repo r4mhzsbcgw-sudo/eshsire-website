@@ -100,8 +100,19 @@ await batch([...canonicalPaths].sort(), async path => {
   check(result.status === 200 && h1Count === 1 && lang === "ru" && Boolean(value.title?.trim() && value.description?.trim()) &&
     value.canonical === canonicalOrigin + path && !value.noindex && value.sitemap, path + ": invalid indexable page metadata or sitemap membership");
   if (!productionBaseline && path === "/ru/lvt-flooring") {
-    check(alternates(h).length === 1 && alternates(h)[0]?.hreflang === "ru", "LVT incorrectly advertises foreign language equivalents");
-    check(!/<meta\b[^>]*(?:og:image|twitter:image)/.test(h), "LVT has unverified social preview imagery");
+    const editions = ["en", "zh", "ru", "es", "fr", "ar", "x-default"];
+    const variants = alternates(h);
+    check(variants.length === editions.length && editions.every(language => {
+      const url = canonicalOrigin + "/" + (language === "x-default" ? "en" : language) + "/lvt-flooring";
+      return variants.some(link => link.hreflang === language && link.href === url)
+        && sitemapUrls.some(item => item.href === url);
+    }), "LVT alternates do not match the six published editions");
+    const image = canonicalOrigin + "/images/products/lvt/01-lvt-plank-flex-sample.webp";
+    for (const key of ["og:image", "twitter:image"]) {
+      const values = meta(h).filter(tag => (tag.property ?? tag.name) === key);
+      check(values.length === 1 && values[0].content === image, "Unexpected LVT asset for " + key);
+    }
+    check((await get(new URL(image).pathname)).status === 200, "LVT social image is unavailable");
   }
   if (/^\/ru\/blog\//.test(path)) check(alternates(h).length === 0, path + ": native RU article advertises foreign translation");
   for (const item of alternates(h)) alternateTests.push([path, item.hreflang, item.href]);

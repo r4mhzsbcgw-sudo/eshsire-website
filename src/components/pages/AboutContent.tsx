@@ -15,7 +15,11 @@ export function AboutContent() {
   const d = dict.about;
   const stats = getAboutStats(locale);
 
-  const aboutDetails =
+  const aboutDetails = locale === "fr" || locale === "ar" ? {
+    eyebrow: d.storyLabel, title: d.storyTitle, body: d.storyDesc, body2: d.storyP2,
+    strengthsTitle: dict.oem.servicesTitle, strengths: dict.oem.services.filter((_, i) => [0,1,3,4].includes(i)),
+    processTitle: dict.oem.processTitle, process: dict.oem.process
+  } :
     locale === "zh"
       ? {
           eyebrow: "关于 ESHSIRE GROUP",

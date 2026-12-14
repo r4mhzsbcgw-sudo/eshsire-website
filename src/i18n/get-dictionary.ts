@@ -1,3 +1,4 @@
+import { localizeProducts } from "./localize-products";
 import buyerCopy from "./buyer-copy.json";
 import leadCopy from "./lead-copy.json";
 import type { Locale } from "./locales";
@@ -112,6 +113,8 @@ for (const code of Object.keys(leadCopy) as (keyof typeof leadCopy)[]) {
     seoTitles: { ...dict.meta.seoTitles, blog: name }, pageDesc: { ...dict.meta.pageDesc, blog: summary } };
   dict.blog = { ...dict.blog, label: name, listSubtitle: summary, readTimeUnit: fr ? "min de lecture" : "دقيقة للقراءة" };
 }
+
+for (const code of ["es", "fr", "ar"] as const) localizeProducts(dictionaries[code], code);
 
 export function getDictionarySync(locale: Locale): Dictionary {
   return dictionaries[locale];

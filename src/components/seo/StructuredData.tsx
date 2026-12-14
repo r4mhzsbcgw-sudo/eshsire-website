@@ -288,52 +288,6 @@ export function ApplicationFaqJsonLd({
   );
 }
 
-export function ProductJsonLd({
-  locale,
-  name,
-  description,
-  image,
-  path,
-  category,
-}: {
-  locale: Locale;
-  name: string;
-  description: string;
-  image: string;
-  path: string;
-  category: string;
-}) {
-  const page = pageUrl(locale, path);
-  const imageUrl = absoluteUrl(image);
-
-  const schema = {
-    "@context": "https://schema.org",
-    "@type": "Product",
-    name,
-    description,
-    image: imageUrl,
-    category,
-    inLanguage: htmlLangMap[locale],
-    brand: {
-      "@type": "Brand",
-      name: siteConfig.name,
-    },
-    manufacturer: {
-      "@type": "Organization",
-      name: siteConfig.name,
-      url: siteConfig.url,
-    },
-    url: page,
-  };
-
-  return (
-    <script
-      type="application/ld+json"
-      dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
-    />
-  );
-}
-
 export function ArticleJsonLd({ locale, post }: { locale: Locale; post: BlogPost }) {
   const imageUrl = absoluteUrl(post.heroImage);
 

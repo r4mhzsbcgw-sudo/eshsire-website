@@ -6,11 +6,10 @@ import {
   BreadcrumbJsonLd,
   CollectionPageJsonLd,
   FaqJsonLd,
-  ProductJsonLd,
+  WebPageJsonLd,
 } from "@/components/seo/StructuredData";
 import { getDictionary } from "@/i18n/get-dictionary";
 import { isLocale, type Locale } from "@/i18n/locales";
-import { spcFlooringImages } from "@/lib/images";
 import { buildPageMetadata } from "@/lib/seo";
 
 export async function generateMetadata({
@@ -59,13 +58,11 @@ export default async function SpcFlooringPage({
           ]}
         />
       ) : (
-        <ProductJsonLd
+        <WebPageJsonLd
           locale={locale}
           name={dict.spcFlooring.productTitle}
           description={dict.spcFlooring.productDesc}
-          image={spcFlooringImages.featured}
           path="/spc-flooring"
-          category="SPC flooring"
         />
       )}
       <SpcFlooringContent />

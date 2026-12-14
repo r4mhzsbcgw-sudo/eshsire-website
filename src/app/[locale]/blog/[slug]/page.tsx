@@ -30,6 +30,7 @@ export async function generateMetadata({
     ogImage: post.ogImage,
   });
 
+  if (metadata.openGraph) metadata.openGraph = { ...metadata.openGraph, type: "article", publishedTime: post.publishedAt ?? post.date };
   if (locale === "ru") {
     return {
       ...metadata,
@@ -60,25 +61,26 @@ export default async function BlogPostPage({
   const locale = localeParam;
   const post = getPostForRequest(slug, locale);
   if (!post) {
-    if (locale === "ru" && getPostForRequest(slug, "en")) {
+    if (["ru", "fr", "ar"].includes(locale) && getPostForRequest(slug, "en")) {
       permanentRedirect(`/en/blog/${slug}`);
     }
     notFound();
   }
   await getDictionary(locale);
   // Resolve links against the visible inventory on the server, never future posts.
-  const related = locale === "en" ? getBlogPosts(locale)
-    .filter(other => other.slug !== slug && other.publishSlot === post.publishSlot)
+  const wall = (p: typeof post) => p?.publishSlot === "wall-panel" || p?.productCategory === "Wall Panels" || p?.slug.startsWith("wall-panel");
+  const related = getBlogPosts(locale)
+    .filter(other => other.slug !== slug && wall(other) === wall(post))
     .map(other => ({
       title: other.title, slug: other.slug,
       score: other.slug.split("-").filter(word => word.length > 3 && slug.split("-").includes(word)).length,
     }))
     .sort((a, b) => b.score - a.score)
-    .slice(0, 2) : [];
+    .slice(0, 2);
 
   return (
     <>
-      <BreadcrumbJsonLd locale={locale} path={`/blog/${slug}`} />
+      <BreadcrumbJsonLd locale={locale} path={`/blog/${slug}`} pageName={post.title} />
       <ArticleJsonLd locale={locale} post={post} />
       <BlogPostContent post={post} suggestions={related} />
     </>

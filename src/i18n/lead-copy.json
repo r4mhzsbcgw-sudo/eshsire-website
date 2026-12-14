@@ -1,0 +1,161 @@
+{
+  "fr": {
+    "formDesc": "Demandez une offre à {name} en indiquant le produit, la quantité et le lieu de livraison.",
+    "quoteForm": {
+      "label": "Votre demande",
+      "title": "Obtenir un devis du fabricant",
+      "subtitle": "Décrivez votre projet pour recevoir une proposition adaptée.",
+      "name": "Nom *",
+      "company": "Entreprise",
+      "email": "E-mail",
+      "country": "Pays *",
+      "selectProduct": "Produit recherché *",
+      "quantity": "Quantité prévue",
+      "targetPort": "Port ou pays de destination",
+      "oemNeeded": "Marque privée souhaitée ?",
+      "targetPrice": "Prix cible (facultatif)",
+      "selectCustomerType": "Type de client *",
+      "contactHint": "Indiquez un e-mail ou un numéro WhatsApp.",
+      "messagePlaceholder": "Dimensions, finition, quantité et délai souhaité…",
+      "submit": "Envoyer la demande",
+      "submitting": "Envoi en cours…",
+      "successLabel": "Envoyé",
+      "successTitle": "Votre demande a bien été reçue",
+      "successMessage": "Notre équipe examinera les spécifications et vous contactera.",
+      "validationErrorTitle": "Vérifiez le formulaire",
+      "validationErrorMessage": "Complétez les champs obligatoires et vérifiez vos coordonnées.",
+      "deliveryFailedTitle": "Envoi non confirmé",
+      "deliveryFailedMessage": "Vos informations restent dans le formulaire. Réessayez ou contactez-nous directement.",
+      "contactEmail": "Écrivez-nous",
+      "submitAnother": "Nouvelle demande",
+      "privacyNote": "Vos informations servent à répondre à votre demande et à suivre votre commande.",
+      "products": {
+        "spc-flooring": "Sol SPC",
+        "wall-panels": "Panneaux muraux",
+        "uv-panels": "Panneaux imitation marbre UV",
+        "accessories": "Accessoires",
+        "mixed-container": "Conteneur mixte",
+        "oem": "Marque privée"
+      },
+      "oemOptions": {
+        "yes": "Oui",
+        "no": "Non",
+        "unsure": "À préciser"
+      },
+      "customerTypes": {
+        "distributor": "Distributeur",
+        "wholesaler": "Grossiste",
+        "contractor": "Entreprise de travaux",
+        "oem-brand": "Marque propre",
+        "retailer": "Détaillant",
+        "other": "Autre"
+      }
+    }
+  },
+  "ar": {
+    "formDesc": "راسل {name} مع تحديد المنتج والكمية ووجهة التسليم.",
+    "quoteForm": {
+      "label": "طلب عرض سعر",
+      "title": "اطلب سعر المصنع",
+      "subtitle": "اذكر متطلبات مشروعك لنتمكن من إعداد العرض المناسب.",
+      "name": "الاسم *",
+      "company": "الشركة",
+      "email": "البريد الإلكتروني",
+      "country": "الدولة *",
+      "selectProduct": "المنتج المطلوب *",
+      "quantity": "الكمية المتوقعة",
+      "targetPort": "ميناء الوصول أو دولة التسليم",
+      "oemNeeded": "هل تحتاج إلى علامة خاصة؟",
+      "targetPrice": "السعر المستهدف (اختياري)",
+      "selectCustomerType": "نوع العميل *",
+      "contactHint": "أدخل البريد الإلكتروني أو رقم واتساب على الأقل.",
+      "messagePlaceholder": "الأبعاد والتشطيب والكمية والموعد المطلوب…",
+      "submit": "إرسال الطلب",
+      "submitting": "جارٍ الإرسال…",
+      "successLabel": "تم الإرسال",
+      "successTitle": "استلمنا طلبك",
+      "successMessage": "سيراجع فريقنا المواصفات ويتواصل معك.",
+      "validationErrorTitle": "راجع البيانات",
+      "validationErrorMessage": "أكمل الحقول المطلوبة وتحقق من بيانات الاتصال.",
+      "deliveryFailedTitle": "لم يتم تأكيد الإرسال",
+      "deliveryFailedMessage": "ما زالت البيانات في النموذج. حاول مجدداً أو تواصل معنا مباشرة.",
+      "contactEmail": "راسلنا بالبريد",
+      "submitAnother": "إرسال طلب آخر",
+      "privacyNote": "تُستخدم بياناتك للرد على استفسارك ومتابعة طلبك.",
+      "products": {
+        "spc-flooring": "أرضيات SPC",
+        "wall-panels": "ألواح الجدران",
+        "uv-panels": "ألواح رخام بتشطيب UV",
+        "accessories": "إكسسوارات",
+        "mixed-container": "حاوية مختلطة",
+        "oem": "علامة خاصة"
+      },
+      "oemOptions": {
+        "yes": "نعم",
+        "no": "لا",
+        "unsure": "لم يحدد بعد"
+      },
+      "customerTypes": {
+        "distributor": "موزع",
+        "wholesaler": "تاجر جملة",
+        "contractor": "مقاول",
+        "oem-brand": "صاحب علامة تجارية",
+        "retailer": "تاجر تجزئة",
+        "other": "أخرى"
+      }
+    }
+  },
+  "es": {
+    "formDesc": "Indique a {name} el producto, la cantidad y el destino de entrega.",
+    "quoteForm": {
+      "label": "Consulta comercial",
+      "title": "Solicitar precio de fábrica",
+      "subtitle": "Describa el proyecto para recibir una oferta adaptada.",
+      "name": "Nombre *",
+      "company": "Empresa",
+      "email": "Correo electrónico",
+      "country": "País *",
+      "selectProduct": "Producto *",
+      "quantity": "Cantidad estimada",
+      "targetPort": "Puerto o país de destino",
+      "oemNeeded": "¿Necesita marca propia?",
+      "targetPrice": "Precio objetivo (opcional)",
+      "selectCustomerType": "Tipo de cliente *",
+      "contactHint": "Indique su correo electrónico o número de WhatsApp.",
+      "messagePlaceholder": "Medidas, acabado, cantidad y plazo…",
+      "submit": "Enviar solicitud",
+      "submitting": "Enviando…",
+      "successLabel": "Enviada",
+      "successTitle": "Hemos recibido su solicitud",
+      "successMessage": "Nuestro equipo revisará los requisitos y se pondrá en contacto con usted.",
+      "validationErrorTitle": "Revise el formulario",
+      "validationErrorMessage": "Complete los campos obligatorios y compruebe sus datos de contacto.",
+      "deliveryFailedTitle": "Envío sin confirmar",
+      "deliveryFailedMessage": "Los datos siguen en el formulario. Vuelva a intentarlo o contacte directamente con nosotros.",
+      "contactEmail": "Escríbanos",
+      "submitAnother": "Enviar otra consulta",
+      "privacyNote": "Usamos sus datos para responder a su consulta y hacer el seguimiento de su pedido.",
+      "products": {
+        "spc-flooring": "Suelo SPC",
+        "wall-panels": "Paneles de pared",
+        "uv-panels": "Paneles efecto mármol UV",
+        "accessories": "Accesorios",
+        "mixed-container": "Contenedor mixto",
+        "oem": "Marca propia"
+      },
+      "oemOptions": {
+        "yes": "Sí",
+        "no": "No",
+        "unsure": "Por definir"
+      },
+      "customerTypes": {
+        "distributor": "Distribuidor",
+        "wholesaler": "Mayorista",
+        "contractor": "Contratista",
+        "oem-brand": "Marca propia",
+        "retailer": "Minorista",
+        "other": "Otro"
+      }
+    }
+  }
+}

@@ -124,17 +124,19 @@ function BlogBlockView({
 }
 
 function ArticleCta({
+  product,
   block,
   locale,
   dict,
 }: {
+  product: string;
   block: Extract<BlogBlock, { type: "cta" }>;
   locale: Locale;
   dict: ReturnType<typeof useLocale>["dict"];
 }) {
   const title = block.title ?? dict.blog.ctaTitle;
   const text = block.text ?? dict.blog.ctaDesc;
-  const quoteHref = localizedPath(locale, locale === "ru" ? "/contact#quote-form" : "/contact");
+  const quoteHref = localizedPath(locale, `/contact?product=${product}#quote-form`);
 
   if (block.variant === "b2b-procurement") {
     const labels = getBlogProcurementLabels(locale);
@@ -144,7 +146,7 @@ function ArticleCta({
         <p className="mx-auto mt-3 max-w-xl text-sm text-industrial-light md:text-base">{text}</p>
         <div className="mt-6 flex flex-col items-stretch justify-center gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:justify-center sm:gap-4">
           <Link
-            href={localizedPath(locale, "/contact")}
+            href={quoteHref}
             className="inline-block border border-accent bg-accent px-6 py-3 text-sm font-semibold text-industrial-dark hover:bg-white"
           >
             {labels.requestPriceList}
@@ -156,7 +158,7 @@ function ArticleCta({
             {labels.containerQuotation}
           </a>
           <Link
-            href={localizedPath(locale, "/contact")}
+            href={quoteHref}
             className="inline-block border border-white/20 px-6 py-3 text-sm font-semibold text-white hover:border-accent hover:text-accent"
           >
             {labels.bulkOrderPricing}
@@ -179,7 +181,7 @@ function ArticleCta({
             {dict.blog.emailUs}
           </a>
           <Link
-            href={localizedPath(locale, "/contact")}
+            href={quoteHref}
             className="inline-block border border-white/20 px-6 py-3 text-sm font-semibold text-white hover:border-accent hover:text-accent"
           >
             {dict.blog.getFreeQuote}
@@ -232,12 +234,19 @@ const relatedBlogLinks = [
 
 type Suggestion = Pick<BlogPost, "slug" | "title">;
 function BlogInternalLinks({ post, locale, suggestions }: { post: BlogPost; locale: Locale; suggestions: Suggestion[] }) {
-  if (locale === "zh" || locale === "es") {
-    const zh = locale === "zh";
+  const reading = suggestions.map(item => <Link key={item.slug} href={localizedPath(locale, "/blog/" + item.slug)}>{item.title}</Link>);
+  if (locale === "zh" || locale === "es" || locale === "ar" || locale === "fr") {
+    const [library, specs, request] = {
+      zh: ["全部采购指南", "查看 SPC 规格", "申请样品与报价"],
+      es: ["Guías de compra", "Ficha de SPC", "Solicitar muestras y precios"],
+      fr: ["Guides d’achat", "Caractéristiques du SPC", "Demander des échantillons et un devis"],
+      ar: ["أدلة الشراء", "مواصفات أرضيات SPC", "طلب عينات وعرض سعر"],
+    }[locale];
     return <aside className="mt-12 flex flex-wrap gap-5 border-t border-white/10 pt-8 text-accent">
-      <Link href={localizedPath(locale, "/blog")}>{zh ? "全部采购指南" : "Guías de compra"}</Link>
-      <Link href={localizedPath(locale, "/spc-flooring/specs")}>{zh ? "查看 SPC 规格" : "Ficha de SPC"}</Link>
-      <Link href={localizedPath(locale, "/contact#quote-form")}>{zh ? "申请样品与报价" : "Solicitar muestras y precios"}</Link>
+      <Link href={localizedPath(locale, "/blog")}>{library}</Link>
+      <Link href={localizedPath(locale, "/spc-flooring/specs")}>{specs}</Link>
+      <Link href={localizedPath(locale, "/contact?product=spc-flooring#quote-form")}>{request}</Link>
+      {reading}
     </aside>;
   }
   if (locale === "ru") {
@@ -245,8 +254,9 @@ function BlogInternalLinks({ post, locale, suggestions }: { post: BlogPost; loca
       <aside className="mt-12 border-t border-white/10 pt-8">
         <h2 className="text-xl font-bold text-white">Полезные страницы</h2>
         <div className="mt-4 flex flex-wrap gap-4 text-sm font-semibold text-accent">
+          {reading}
           <Link href="/ru/blog">Все статьи о закупках</Link>
-          <Link href="/ru/contact#quote-form">Запросить образцы и расчёт</Link>
+          <Link href={post.slug.startsWith("wall-panel") ? "/ru/contact?product=wall-panels#quote-form" : "/ru/contact?product=spc-flooring#quote-form"}>Запросить образцы и расчёт</Link>
           <Link href="/ru/wall-panels">Стеновые панели</Link>
           <Link href="/ru/lvt-flooring">Плитка LVT</Link>
           <Link href="/ru/spc-flooring/specs">Характеристики SPC</Link>
@@ -271,8 +281,8 @@ function BlogInternalLinks({ post, locale, suggestions }: { post: BlogPost; loca
     ? post.internalLinks.map((href) => ({ href: href.replace(/^\/(en|zh|es)/, ""), label: labels[href.replace(/^\/(en|zh|es)/, "")] ?? href }))
     : [
         { href: "/spc-flooring", label: "SPC flooring specifications and OEM options" },
-        { href: "/about", label: "About Eshsire Group factory capability" },
-        { href: "/contact", label: "Contact Eshsire Group for samples and quotation" },
+        { href: "/about", label: "About the ESHSIRE factory" },
+        { href: "/contact", label: "Contact ESHSIRE for samples and pricing" },
       ];
 
   return (
@@ -308,7 +318,7 @@ function BlogInternalLinks({ post, locale, suggestions }: { post: BlogPost; loca
 
 export function BlogPostContent({ post, suggestions = [] }: { post: BlogPost; suggestions?: Suggestion[] }) {
   const { locale, dict } = useLocale();
-  const contentsLabel = locale === "ru" ? "Содержание" : locale === "zh" ? "目录" : locale === "es" ? "Contenido" : "Table of contents";
+  const contentsLabel = locale === "ru" ? "Содержание" : locale === "zh" ? "目录" : locale === "es" ? "Contenido" : locale === "fr" ? "Sommaire" : locale === "ar" ? "المحتويات" : "Table of contents";
   const toc = post.blocks.filter((block): block is Extract<BlogBlock, { type: "h2" }> => block.type === "h2");
 
   return (
@@ -360,10 +370,14 @@ export function BlogPostContent({ post, suggestions = [] }: { post: BlogPost; su
           {post.blocks.map((block, i) => {
             if (block.type === "h2") return <h2 key={i} id={`section-${i}`} className="mt-10 scroll-mt-32 text-2xl font-bold text-white md:text-3xl">{block.text}</h2>;
             if (block.type === "cta") {
-              return <ArticleCta key={i} block={block} locale={locale} dict={dict} />;
+              return <ArticleCta product={post.publishSlot === "wall-panel" || post.productCategory === "Wall Panels" || post.slug.startsWith("wall-panel") ? "wall-panels" : "spc-flooring"} key={i} block={block} locale={locale} dict={dict} />;
             }
             return <BlogBlockView key={i} block={block} locale={locale} />;
           })}
+          <div className="mt-8 flex flex-wrap gap-5 text-accent">
+            <a href={siteConfig.whatsappUrl} data-contact-location="blog" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+            <a href={getSalesEmailUrl()} data-contact-location="blog">{siteConfig.email}</a>
+          </div>
           <BlogInternalLinks post={post} locale={locale} suggestions={suggestions} />
         </div>
       </div>

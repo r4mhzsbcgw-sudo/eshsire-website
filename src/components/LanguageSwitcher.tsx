@@ -18,7 +18,11 @@ function languageTarget(pathname: string, locale: Locale): string {
   const [, currentLocale, slug] = match;
   if ((currentLocale === "ru") !== (locale === "ru")) return localizedPath(locale, "/blog");
   if (currentLocale !== locale && currentLocale !== "ru" &&
-      (!blogSlugs.some(key => key === slug) || !["en", "zh", "es"].includes(locale))) {
+      (!blogSlugs.some(key => key === slug) || !(["en", "zh", "es"].includes(locale) ||
+        (["fr", "ar"].includes(locale) && [
+          "4mm-vs-5mm-vs-6mm-spc-flooring", "load-40hq-container-spc-flooring-export",
+          "spc-flooring-quality-control-before-shipment", "7-mistakes-importing-spc-flooring-from-china",
+        ].includes(slug))))) {
     return localizedPath(locale, "/blog");
   }
 

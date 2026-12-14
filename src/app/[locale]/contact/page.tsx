@@ -54,9 +54,9 @@ export default async function ContactPage({
   const locale = localeParam as Locale;
   if (locale === "ru") {
     noStore();
-    const formUrl = await russianEntry(searchParams?.product);
-    const product = searchParams?.product === "lvt-flooring" ? "LVT" : "SPC";
-    const subject = encodeURIComponent("Запрос каталога и оптовых цен ESHSIRE — " + product);
+    const formUrl = searchParams?.product === "wall-panels" ? null : await russianEntry(searchParams?.product);
+    const product = searchParams?.product === "lvt-flooring" ? "LVT" : searchParams?.product === "wall-panels" ? "Стеновые панели" : searchParams?.product === "spc-flooring" ? "SPC" : "ESHSIRE";
+    const subject = encodeURIComponent("Запрос каталога и оптовых цен — " + product);
     return (
     <article className="section-padding pt-32 sm:pt-36">
       <WebPageJsonLd locale="ru" path="/contact" name={ruContactTitle} description={ruContactDescription} />
@@ -96,7 +96,7 @@ export default async function ContactPage({
         description={dict.meta.pageDesc.contact}
       />
       <BreadcrumbJsonLd locale={locale} path="/contact" />
-      <ContactContent />
+      <ContactContent product={["spc-flooring", "lvt-flooring", "wall-panels"].find(item => item === searchParams?.product)} />
     </>
   );
 }

@@ -15,8 +15,8 @@ export function pageUrl(locale: Locale, path: string): string {
   return `${siteConfig.url}/${locale}${suffix}`;
 }
 
-export const blogLocales = ["en", "ru", "es", "zh"] as const;
-export const translatedArticles = ["en", "zh", "es"] as const;
+export const blogLocales = ["en", "ru", "es", "zh", "fr", "ar"] as const;
+export const translatedArticles = ["en", "zh", "es", "fr", "ar"] as const;
 
 export function buildAlternates(locale: Locale, path: string): Metadata["alternates"] {
   const suffix = normalizePath(path);

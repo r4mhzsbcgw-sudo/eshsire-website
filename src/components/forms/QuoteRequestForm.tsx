@@ -11,6 +11,7 @@ type QuoteRequestFormProps = {
   sourcePage?: string;
   id?: string;
   compact?: boolean;
+  product?: string;
 };
 
 type FormOutcome = "idle" | "submitting" | "success" | "validation_error" | "delivery_failed";
@@ -19,6 +20,7 @@ export function QuoteRequestForm({
   sourcePage = "website",
   id = "quote-form",
   compact = false,
+  product,
 }: QuoteRequestFormProps) {
   const { locale, dict } = useLocale();
   const pathname = usePathname();
@@ -153,7 +155,7 @@ export function QuoteRequestForm({
             </option>
           ))}
         </select>
-        <select name="productInterest" required className={selectClass} defaultValue="">
+        <select name="productInterest" required className={selectClass} defaultValue={PRODUCT_INTERESTS.find(item => item === product) ?? ""}>
           <option value="" disabled className="bg-industrial-dark">
             {f.selectProduct}
           </option>

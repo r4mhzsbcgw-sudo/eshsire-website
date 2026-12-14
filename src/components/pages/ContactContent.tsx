@@ -7,7 +7,7 @@ import { useLocale } from "@/context/LocaleContext";
 import { siteConfig } from "@/lib/config";
 import { contactImages } from "@/lib/images";
 
-export function ContactContent() {
+export function ContactContent({ product }: { product?: string }) {
   const { locale, dict } = useLocale();
   const d = dict.contact;
   const formDesc = d.formDesc.replace("{name}", siteConfig.contactPerson);
@@ -34,7 +34,7 @@ export function ContactContent() {
             </div>
           </FadeIn>
           <FadeIn delay={0.15} className={locale === "ru" ? "order-first lg:order-none" : undefined}>
-            <QuoteRequestForm sourcePage="contact-page" id="quote-form" />
+            <QuoteRequestForm key={product} product={product} sourcePage="contact-page" id="quote-form" />
           </FadeIn>
         </div>
       </section>

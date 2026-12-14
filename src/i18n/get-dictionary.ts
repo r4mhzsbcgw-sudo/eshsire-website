@@ -1,3 +1,4 @@
+import leadCopy from "./lead-copy.json";
 import type { Locale } from "./locales";
 import { en } from "./dictionaries/en";
 import { zh } from "./dictionaries/zh";
@@ -68,6 +69,19 @@ const dictionaries: Record<Locale, Dictionary> = {
   tr: getBuilt("tr"),
   vi: getBuilt("vi"),
 };
+
+for (const code of ["fr", "ar", "es"] as const) {
+  const dict = dictionaries[code];
+  const copy = leadCopy[code];
+  dict.contact = { ...dict.contact, formDesc: copy.formDesc, quoteForm: { ...dict.contact.quoteForm, ...copy.quoteForm } };
+  if (code === "es") continue;
+  const fr = code === "fr";
+  const name = fr ? "Guides d’achat de sols SPC" : "أدلة شراء أرضيات SPC";
+  const summary = fr ? "Comparez les épaisseurs, préparez le chargement et vérifiez les lots avant leur départ." : "قارن السماكات وخطط لتحميل الحاوية وافحص الدفعات قبل الشحن.";
+  dict.meta = { ...dict.meta, pages: { ...dict.meta.pages, blog: name }, headings: { ...dict.meta.headings, blog: name },
+    seoTitles: { ...dict.meta.seoTitles, blog: name }, pageDesc: { ...dict.meta.pageDesc, blog: summary } };
+  dict.blog = { ...dict.blog, label: name, listSubtitle: summary, readTimeUnit: fr ? "min de lecture" : "دقيقة للقراءة" };
+}
 
 export function getDictionarySync(locale: Locale): Dictionary {
   return dictionaries[locale];

@@ -16,6 +16,7 @@ const copy: Record<string, Record<string, Entry>> = {
     "/blog": ["Guías de compra de suelo SPC para importadores", "Artículos en español sobre proveedores, control de lotes, costes de transporte y planificación de pedidos de suelo SPC."],
   },
   fr: {
+    "/blog": ["Guides d’achat de sols SPC pour importateurs", "Préparez votre commande de sol SPC en comparant épaisseurs, poids des palettes, contrôles avant expédition et documents d’importation."],
     "/spc-flooring-oem-manufacturer": ["Fabrication de sols SPC sous marque privée", "Définissez la structure, les décors et les emballages de votre gamme avant la validation des échantillons."],
     "/spc-flooring-container-loading": ["Chargement de sols SPC en conteneur", "Estimez la quantité selon le poids brut des palettes, la surface par boîte et la place nécessaire aux accessoires."],
     "/spc-flooring-for-distributors": ["Sols SPC en gros pour distributeurs", "Comparez les épaisseurs, les décors et les quantités par référence pour préparer vos commandes et vos réassorts."],
@@ -32,6 +33,7 @@ const copy: Record<string, Record<string, Entry>> = {
     "/accessories": ["Plinthes et profilés de transition pour sols SPC", "Sélectionnez plinthes, seuils et profils selon la hauteur finie et le décor de votre sol."],
   },
   ar: {
+    "/blog": ["أدلة شراء واستيراد أرضيات SPC", "قارن سماكة الألواح واحسب حمولة الحاوية وتعرف على خطوات فحص الأرضيات ووثائق الشحنة قبل الاستيراد."],
     "/spc-flooring-oem-manufacturer": ["تصنيع أرضيات SPC بعلامة تجارية خاصة", "حدّد تركيب اللوح واللون والتغليف والباركود واعتمد العينات قبل بدء الإنتاج."],
     "/spc-flooring-container-loading": ["تخطيط تحميل حاويات أرضيات SPC", "احسب مساحة الأرضيات في الحاوية وفق وزن المنصة وعدد الصناديق والمساحة المطلوبة للألواح والملحقات."],
     "/spc-flooring-for-distributors": ["أرضيات SPC بالجملة للموزعين", "قارن السماكات والألوان والكميات لكل تصميم واطلب عينات وأسعار التوريد للموزعين."],

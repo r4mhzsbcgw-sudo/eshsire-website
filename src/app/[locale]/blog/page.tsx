@@ -23,9 +23,6 @@ export async function generateMetadata({
     description: dict.meta.pageDesc.blog,
     ogImage: "/images/blog/choose-supplier/01.jpg",
   });
-  if (locale === "fr" || locale === "ar") {
-    return { ...meta, alternates: { canonical: "https://www.eshsire.com/en/blog" } };
-  }
   return meta;
 }
 

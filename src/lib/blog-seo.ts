@@ -1,6 +1,6 @@
 import type { BlogPost } from "@/content/blog/types";
 
-const BRAND_SUFFIX = " | Eshsire Group";
+const BRAND_SUFFIX = " | ESHSIRE";
 const MAX_TITLE_LENGTH = 60;
 const MAX_BASE_LENGTH = MAX_TITLE_LENGTH - BRAND_SUFFIX.length;
 

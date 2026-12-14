@@ -122,7 +122,7 @@ export function CollectionPageJsonLd({
   );
 }
 
-export async function BreadcrumbJsonLd({ locale, path }: { locale: Locale; path: string }) {
+export async function BreadcrumbJsonLd({ locale, path, pageName }: { locale: Locale; path: string; pageName?: string }) {
   if (path === "/") return null;
 
   const dict = await getDictionary(locale);
@@ -160,7 +160,7 @@ export async function BreadcrumbJsonLd({ locale, path }: { locale: Locale; path:
       {
         "@type": "ListItem",
         position: 3,
-        name: labelFromSlug(slug),
+        name: pageName ?? labelFromSlug(slug),
         item: pageUrl(locale, path),
       }
     );
@@ -345,7 +345,7 @@ export function ArticleJsonLd({ locale, post }: { locale: Locale; post: BlogPost
     image: imageUrl,
     datePublished: post.publishedAt ?? post.date,
     dateModified: post.publishedAt ?? post.date,
-    inLanguage: htmlLangMap[locale],
+    inLanguage: post.language ?? htmlLangMap[locale],
     author: {
       "@type": "Organization",
       name: post.author ?? siteConfig.name,

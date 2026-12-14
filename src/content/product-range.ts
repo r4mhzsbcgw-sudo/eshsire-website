@@ -20,9 +20,28 @@ const names = {
   he:["ריצוף SPC","ריצוף LVT / LVP","לוחות קיר WPC","לוחות מסיבי במבוק ועץ","לוחות קיר Carbon Crystal","לוחות תקרה PVC","אביזרים לרצפה ולקיר"],
 } as const satisfies Record<Locale, readonly string[]>;
 
+const homepageWallPanelSeriesNames = {
+  en:"Bamboo & Carbon Crystal Wall Panel Series",
+  zh:"竹木纤维 / 碳晶墙板系列",
+  ru:"Серия стеновых панелей из бамбукового волокна и Carbon Crystal",
+  es:"Serie de paneles de fibra de bambú y cristal de carbono",
+  it:"Serie di pannelli in fibra di bambù e Carbon Crystal",
+  de:"Wandpaneel-Serie aus Bambus-Holzfaser und Carbon Crystal",
+  fr:"Série de panneaux en fibres de bambou et Carbon Crystal",
+  pt:"Série de painéis de fibra de bambu e Carbon Crystal",
+  ar:"سلسلة ألواح جدارية من ألياف الخيزران وCarbon Crystal",
+  tr:"Bambu-ahşap lifli ve karbon kristal duvar paneli serisi",
+  th:"ชุดแผ่นผนังเส้นใยไผ่และคาร์บอนคริสตัล",
+  vi:"Dòng tấm ốp tường sợi tre và Carbon Crystal",
+  ja:"竹木繊維・カーボンクリスタル壁パネルシリーズ",
+  ko:"대나무·목재 섬유 및 카본 크리스털 벽 패널 시리즈",
+  id:"Seri panel dinding serat bambu dan Carbon Crystal",
+  he:"סדרת לוחות קיר מסיבי במבוק ועץ ו-Carbon Crystal",
+} as const satisfies Record<Locale, string>;
+
 export const productRange = [
   {key:"spc",path:"/spc-flooring", image:"/images/products/spc/featured.jpg"},
-  {key:"lvt",path:"/lvt-flooring"},
+  {key:"lvt",path:"/lvt-flooring",image:"/images/products/lvt/01-lvt-plank-flex-sample.webp"},
   {key:"wpc",path:"/wall-panels#wpc-panels",image:"/images/products/wall-panels/cards/wpc-wall-panels.png"},
   {key:"bamboo",path:"/wall-panels#bamboo-fiber"},
   {key:"carbon",path:"/wall-panels#carbon-crystal"},
@@ -32,4 +51,19 @@ export const productRange = [
 
 export function localizedRange(locale:Locale) {
   return productRange.map((item,index)=>({...item, label:names[locale][index], image:"image" in item ? item.image : undefined}));
+}
+
+/** Homepage-only view: keep bamboo-wood-fiber and carbon-crystal panels together as one series card. */
+export function localizedHomepageRange(locale:Locale) {
+  const items = localizedRange(locale);
+  return [
+    ...items.slice(0, 3),
+    {
+      key: "wall-panel-series",
+      path: "/wall-panels",
+      label: homepageWallPanelSeriesNames[locale],
+      image: "/images/products/wall-panel-series/02-wall-panel-warm-wood-interior.webp",
+    },
+    ...items.slice(5),
+  ];
 }

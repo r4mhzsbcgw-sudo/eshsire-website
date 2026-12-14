@@ -19,6 +19,12 @@ import options from "../../../../services/ru-leads/lvt-options.json";
 const path = "/lvt-flooring";
 const page = russianPages[path];
 
+const lvtDiagramCaptions = {
+  en: "Illustrative reference for self-adhesive LVT only. Actual construction, dimensions and packing must be confirmed for the selected model.",
+  zh: "仅作为自粘式 LVT 结构示意参考。实际结构、尺寸及包装须以所选型号确认为准。",
+  ru: "Иллюстрация только для самоклеящегося LVT. Фактическую конструкцию, размеры и упаковку необходимо подтвердить для выбранной модели.",
+} as const;
+
 export function generateMetadata({ params: { locale } }: { params: { locale: string } }): Metadata {
   if (!isLocale(locale)) return {};
   const guide = getLvtBuyingGuide(locale);
@@ -103,7 +109,7 @@ export default async function LvtPage({ params: { locale } }: { params: { locale
             <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
               {images.map(item=><figure key={item.src} className="overflow-hidden rounded-xl border border-white/15">
                 <div className="relative aspect-[4/3]"><Image src={item.src} alt={item.alt[mediaLocale]} fill className="object-contain" sizes="(max-width:639px) 100vw, (max-width:1023px) 50vw, 33vw" /></div>
-                {kind==="diagram"&&<figcaption className="p-3 text-sm text-industrial-light">{lvtLocales[locale][7]}</figcaption>}
+                {kind==="diagram"&&<figcaption className="p-3 text-sm leading-relaxed text-industrial-light">{lvtDiagramCaptions[mediaLocale]}</figcaption>}
               </figure>)}
             </div>
           </div>

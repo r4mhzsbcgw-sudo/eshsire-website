@@ -41,9 +41,9 @@ export function WallPanelsContent() {
     range[5].image,
   ];
 
-  const galleryItems = wallPanelImages.gallery.map((src, i) => ({
+  const galleryItems = wallPanelImages.gallery.map(({ src, alt }) => ({
     src,
-    alt: `${d.galleryTitle} ${i + 1}`,
+    alt: alt[locale === "zh" || locale === "ru" ? locale : "en"],
   }));
 
   return (

@@ -6,7 +6,7 @@ import { localizedPath, switchLocalePath } from "@/i18n/navigation";
 import { indexableLocales, locales, localeLabels, type Locale } from "@/i18n/locales";
 import { useLocale } from "@/context/LocaleContext";
 import { blogSlugs } from "@/content/blog/slugs";
-import { navigationLabels } from "@/i18n/get-dictionary";
+import { navigationLabels } from "@/i18n/navigation-labels";
 
 function languageTarget(pathname: string, locale: Locale): string {
   if (/^\/ru\/privacy\/?$/.test(pathname) && locale !== "ru") {

@@ -6,7 +6,7 @@ import { useLocale } from "@/context/LocaleContext";
 import { localizedPath } from "@/i18n/navigation";
 import { navHrefs } from "@/lib/config";
 import { LanguageSwitcher } from "@/components/LanguageSwitcher";
-import { navigationLabels } from "@/i18n/get-dictionary";
+import { navigationLabels } from "@/i18n/navigation-labels";
 
 export function Header() {
   const { locale, dict } = useLocale();

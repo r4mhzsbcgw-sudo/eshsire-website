@@ -2,10 +2,9 @@ import type { Metadata } from "next";
 import { russianMetadata } from "@/components/pages/RussianEditorial";
 import { russianPages } from "@/content/russian-products";
 import { AccessoriesContent } from "@/components/pages/AccessoriesContent";
-import { BreadcrumbJsonLd, FaqJsonLd, ProductJsonLd } from "@/components/seo/StructuredData";
+import { BreadcrumbJsonLd, FaqJsonLd, CollectionPageJsonLd } from "@/components/seo/StructuredData";
 import { getDictionary } from "@/i18n/get-dictionary";
 import { isLocale, type Locale } from "@/i18n/locales";
-import { accessoriesImages } from "@/lib/images";
 import { buildPageMetadata } from "@/lib/seo";
 
 export async function generateMetadata({
@@ -39,13 +38,12 @@ export default async function AccessoriesPage({
     <>
       <BreadcrumbJsonLd locale={locale} path="/accessories" />
       <FaqJsonLd locale={locale} path="/accessories" />
-      <ProductJsonLd
+      <CollectionPageJsonLd
         locale={locale}
         name={dict.accessories.title}
         description={dict.accessories.description}
-        image={accessoriesImages.hero}
         path="/accessories"
-        category="SPC flooring accessories"
+        items={dict.accessories.items.map(({ title }) => title)}
       />
       <AccessoriesContent />
     </>

@@ -12,8 +12,8 @@ const inter = Inter({
 });
 
 const notoSansSC = Noto_Sans_SC({
-  subsets: ["latin"],
-  weight: ["300", "400", "500", "600", "700"],
+  weight: "variable",
+  preload: false,
   variable: "--font-noto",
   display: "swap",
 });

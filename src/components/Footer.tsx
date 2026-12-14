@@ -7,7 +7,7 @@ import { LanguageLinks } from "@/components/LanguageSwitcher";
 import { navHrefs, siteConfig } from "@/lib/config";
 import { manufacturerPosition, manufacturingExperience } from "@/config/manufacturer";
 import { localizedRange } from "@/content/product-range";
-import { navigationLabels } from "@/i18n/get-dictionary";
+import { navigationLabels } from "@/i18n/navigation-labels";
 
 export function Footer() {
   const { locale, dict } = useLocale();

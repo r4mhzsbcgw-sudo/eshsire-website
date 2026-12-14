@@ -1,12 +1,13 @@
 "use client";
 
 import Script from "next/script";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useSyncExternalStore } from "react";
 import { usePathname } from "next/navigation";
 import { rememberRussianAttribution, clearRussianAttribution } from "@/lib/ru-attribution";
 import { GoogleAnalytics } from "./GoogleAnalytics";
 
 const preferenceKey = "eshsire_ru_analytics_consent_v2";
+const preferenceChanged = "eshsire-ru-consent-changed";
 const idText = process.env.NEXT_PUBLIC_YANDEX_METRICA_ID ?? "";
 const counter = /^\d{5,12}$/.test(idText) ? Number(idText) : 0;
 type Goal = "lead_submit_success" | "whatsapp_click" | "email_click" | "phone_click" | "catalog_download" | "product_page_view";
@@ -24,18 +25,32 @@ function hasConsent() {
   catch { return false; }
 }
 
+function subscribeToPreference(listener: () => void) {
+  function onStorage(event: StorageEvent) {
+    if (event.key === preferenceKey || event.key === null) listener();
+  }
+  window.addEventListener("storage", onStorage);
+  window.addEventListener(preferenceChanged, listener);
+  return () => {
+    window.removeEventListener("storage", onStorage);
+    window.removeEventListener(preferenceChanged, listener);
+  };
+}
+
+const consentOnServer = () => false;
+
 export function russianGoal(goal: Goal) {
   if (counter && hasConsent() && location.pathname.match(/^\/ru(?:\/|$)/)) window.ym?.(counter, "reachGoal", goal);
 }
 
 export function RussianAnalytics({ approved }: { approved: boolean }) {
   const pathname = usePathname();
-  const [allowed, setAllowed] = useState(false);
+  const consent = useSyncExternalStore(subscribeToPreference, hasConsent, consentOnServer);
+  const allowed = approved && consent;
   const initialized = useRef(false);
   const prior = useRef("");
 
   useEffect(() => {
-    setAllowed(approved && hasConsent());
     function onStorage(event: StorageEvent) {
       if ((event.key === preferenceKey || event.key === null) && !hasConsent()) {
         clearRussianAttribution();
@@ -92,7 +107,7 @@ export function RussianAnalytics({ approved }: { approved: boolean }) {
           localStorage.setItem(preferenceKey, allowed ? "no" : "yes");
           // Tear down the already-loaded third-party script in this document.
           if (allowed) { clearRussianAttribution(); location.reload(); }
-          else setAllowed(true);
+          else window.dispatchEvent(new Event(preferenceChanged));
         } catch { /* storage disabled: keep analytics off */ }
       }}>{allowed ? "Отозвать согласие на аналитику" : "Разрешить аналитику"}</button>
     </div>

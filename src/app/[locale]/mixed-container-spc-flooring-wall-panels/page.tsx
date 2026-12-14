@@ -16,7 +16,8 @@ const page = landingPages["mixed-container-spc-flooring-wall-panels"];
 const application = getProjectApplication("mixed-container-spc-wall-panels")!;
 const localApplication = (locale: string) => ["ar","fr","zh","es"].includes(locale);
 
-export async function generateMetadata({ params }: { params: { locale: string } }): Promise<Metadata> {
+export async function generateMetadata(props: { params: Promise<{ locale: string }> }): Promise<Metadata> {
+  const params = await props.params;
   if (!isLocale(params.locale)) return {};
   if (params.locale === "ru") return russianMetadata("/mixed-container-spc-flooring-wall-panels", russianPages["/mixed-container-spc-flooring-wall-panels"]);
   if (localApplication(params.locale)) {
@@ -29,7 +30,8 @@ export async function generateMetadata({ params }: { params: { locale: string } 
   return {...metadata,alternates:{canonical:metadata.alternates?.canonical}};
 }
 
-export default function LandingPage({ params }: { params: { locale: string } }) {
+export default async function LandingPage(props: { params: Promise<{ locale: string }> }) {
+  const params = await props.params;
   if (params.locale === "ru") return <RussianEditorial path="/mixed-container-spc-flooring-wall-panels" page={russianPages["/mixed-container-spc-flooring-wall-panels"]} />;
   if (isLocale(params.locale) && localApplication(params.locale)) {
     const content=localizeProjectApplication(application,params.locale);

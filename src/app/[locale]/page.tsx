@@ -18,11 +18,12 @@ import { manufacturerDescription } from "@/config/manufacturer";
 
 const ruTitle = "Производитель SPC и поставки LVT из Китая | ESHSIRE";
 
-export async function generateMetadata({
-  params,
-}: {
-  params: { locale: string };
-}): Promise<Metadata> {
+export async function generateMetadata(
+  props: {
+    params: Promise<{ locale: string }>;
+  }
+): Promise<Metadata> {
+  const params = await props.params;
   const { locale } = params;
   if (!isLocale(locale)) return {};
   const dict = await getDictionary(locale);
@@ -34,7 +35,8 @@ export async function generateMetadata({
   });
 }
 
-export default async function HomePage({ params }: { params: { locale: string } }) {
+export default async function HomePage(props: { params: Promise<{ locale: string }> }) {
+  const params = await props.params;
   const locale = isLocale(params.locale) ? (params.locale as Locale) : "en";
   return (
     <>

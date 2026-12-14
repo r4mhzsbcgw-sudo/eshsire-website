@@ -5,7 +5,7 @@ import { isLocale } from "@/i18n/locales";
 import { localizedPath } from "@/i18n/navigation";
 
 export default async function LocaleNotFound() {
-  const localeHeader = headers().get("x-locale") ?? "en";
+  const localeHeader = (await headers()).get("x-locale") ?? "en";
   const locale = isLocale(localeHeader) ? localeHeader : "en";
   const dict = await getDictionary(locale);
 

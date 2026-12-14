@@ -9,11 +9,13 @@ const page: RussianPage = {
   sections: [],
 };
 
-export function generateMetadata({ params }: { params: { locale: string } }) {
+export async function generateMetadata(props: { params: Promise<{ locale: string }> }) {
+  const params = await props.params;
   return params.locale === "ru" ? { ...russianMetadata(path, page, true), robots: { index: false, follow: true } } : {};
 }
 
-export default function PrivacyPage({ params }: { params: { locale: string } }) {
+export default async function PrivacyPage(props: { params: Promise<{ locale: string }> }) {
+  const params = await props.params;
   if (params.locale !== "ru") notFound();
   return <article className="section-padding pt-32 sm:pt-36">
     <h1 className="text-3xl font-bold">{page.title}</h1>

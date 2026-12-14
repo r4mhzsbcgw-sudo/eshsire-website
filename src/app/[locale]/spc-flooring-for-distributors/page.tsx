@@ -7,13 +7,15 @@ import { BreadcrumbJsonLd, WebPageJsonLd } from "@/components/seo/StructuredData
 
 const defaultPage = landingPages["spc-flooring-for-distributors"];
 
-export async function generateMetadata({ params }: { params: { locale: string } }): Promise<Metadata> {
+export async function generateMetadata(props: { params: Promise<{ locale: string }> }): Promise<Metadata> {
+  const params = await props.params;
   if (!isLocale(params.locale)) return {};
   const page = params.locale === "ru" ? russianSpcDistributorPage : defaultPage;
   return buildPageMetadata({ locale: params.locale, path: `/${page.slug}`, title: page.title, description: page.description, ogImage: page.image });
 }
 
-export default function LandingPage({ params }: { params: { locale: string } }) {
+export default async function LandingPage(props: { params: Promise<{ locale: string }> }) {
+  const params = await props.params;
   if (params.locale !== "ru") return <SeoLandingContent page={defaultPage} />;
   const path = "/spc-flooring-for-distributors";
   return <>

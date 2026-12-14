@@ -34,18 +34,19 @@ const routes = [
   "/applications/interior-wall-panel-solutions",
 ];
 
-export default function sitemap(): MetadataRoute.Sitemap {
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const today = beijingToday();
-  return indexableLocales.flatMap((locale) => {
+  const entries = await Promise.all(indexableLocales.map(async (locale) => {
     const urls: MetadataRoute.Sitemap = routes.map((path) => ({ url: pageUrl(locale, path) }));
     if (!publishedBlogs.has(locale)) return urls;
     urls.push({ url: pageUrl(locale, "/blog") });
-    for (const post of getBlogPosts(locale, today)) {
+    for (const post of await getBlogPosts(locale, today)) {
       urls.push({
         url: pageUrl(locale, `/blog/${post.slug}`),
         lastModified: post.publishedAt ?? post.publishDate ?? post.date,
       });
     }
     return urls;
-  });
+  }));
+  return entries.flat();
 }

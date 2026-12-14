@@ -13,14 +13,15 @@ export const dynamic = "force-dynamic";
 
 const getPostForRequest = cache(getBlogPost);
 
-export async function generateMetadata({
-  params,
-}: {
-  params: { locale: string; slug: string };
-}): Promise<Metadata> {
+export async function generateMetadata(
+  props: {
+    params: Promise<{ locale: string; slug: string }>;
+  }
+): Promise<Metadata> {
+  const params = await props.params;
   const { locale, slug } = params;
   if (!isLocale(locale)) return {};
-  const post = getPostForRequest(slug, locale);
+  const post = await getPostForRequest(slug, locale);
   if (!post) return {};
   const metadata = buildPageMetadata({
     locale,
@@ -43,7 +44,8 @@ export async function generateMetadata({
 
   const path = `/blog/${slug}`;
   // Scheduled English posts redirect in other languages. Only pair native editions.
-  const editions = translatedArticles.filter((code) => getPostForRequest(slug, code)?.language === code);
+  const editionChecks = await Promise.all(translatedArticles.map(async code => ({ code, native: (await getPostForRequest(slug, code))?.language === code })));
+  const editions = editionChecks.filter(edition => edition.native).map(edition => edition.code);
   const canonical = pageUrl(editions.some(code => code === locale) ? locale : "en", path);
   const languages = editions.length > 1 && canonical === pageUrl(locale, path)
     ? Object.fromEntries([...editions.map(code => [code, pageUrl(code, path)]), ["x-default", pageUrl("en", path)]])
@@ -51,17 +53,18 @@ export async function generateMetadata({
   return { ...metadata, alternates: { canonical, languages } };
 }
 
-export default async function BlogPostPage({
-  params,
-}: {
-  params: { locale: string; slug: string };
-}) {
+export default async function BlogPostPage(
+  props: {
+    params: Promise<{ locale: string; slug: string }>;
+  }
+) {
+  const params = await props.params;
   const { locale: localeParam, slug } = params;
   if (!isLocale(localeParam)) notFound();
   const locale = localeParam;
-  const post = getPostForRequest(slug, locale);
+  const post = await getPostForRequest(slug, locale);
   if (!post) {
-    if (["ru", "fr", "ar"].includes(locale) && getPostForRequest(slug, "en")) {
+    if (["ru", "fr", "ar"].includes(locale) && await getPostForRequest(slug, "en")) {
       permanentRedirect(`/en/blog/${slug}`);
     }
     notFound();
@@ -69,7 +72,7 @@ export default async function BlogPostPage({
   await getDictionary(locale);
   // Resolve links against the visible inventory on the server, never future posts.
   const wall = (p: typeof post) => p?.publishSlot === "wall-panel" || p?.productCategory === "Wall Panels" || p?.slug.startsWith("wall-panel");
-  const related = getBlogPosts(locale)
+  const related = (await getBlogPosts(locale))
     .filter(other => other.slug !== slug && wall(other) === wall(post))
     .map(other => ({
       title: other.title, slug: other.slug,

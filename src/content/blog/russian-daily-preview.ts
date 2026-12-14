@@ -7,11 +7,11 @@ import {
   russianReleaseAt,
 } from "./russian-daily-schedule.mjs";
 
-export function russianDailyClock(slotCount: number) {
+export async function russianDailyClock(slotCount: number) {
   if (process.env.VERCEL_ENV !== "preview") {
     return { preview: false, now: Date.now() };
   }
-  const explicitTime = parseRussianReviewTime(headers().get(RUSSIAN_REVIEW_HEADER));
+  const explicitTime = parseRussianReviewTime((await headers()).get(RUSSIAN_REVIEW_HEADER));
   return {
     preview: true,
     now: explicitTime ?? Date.parse(russianReleaseAt(RUSSIAN_REVIEW_LAUNCH_DATE, slotCount)),

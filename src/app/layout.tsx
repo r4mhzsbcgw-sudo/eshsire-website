@@ -31,10 +31,12 @@ export const viewport: Viewport = {
   userScalable: true,
 };
 
-export default function RootLayout({
-  children,
-}: Readonly<{ children: React.ReactNode }>) {
-  const localeHeader = headers().get("x-locale") ?? "en";
+export default async function RootLayout(
+  {
+    children,
+  }: Readonly<{ children: React.ReactNode }>
+) {
+  const localeHeader = (await headers()).get("x-locale") ?? "en";
   const lang = isLocale(localeHeader) ? htmlLangMap[localeHeader] : "en";
   const dir = isLocale(localeHeader) && isRtlLocale(localeHeader) ? "rtl" : "ltr";
 

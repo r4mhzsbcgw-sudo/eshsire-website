@@ -8,11 +8,12 @@ import { buildPageMetadata } from "@/lib/seo";
 const ruContactTitle = "Оптовая заявка на SPC и LVT: каталог и образцы | ESHSIRE";
 const ruContactDescription = "Запросите каталог, образцы или оптовый расчёт SPC и LVT. Укажите необходимый объём и город или порт поставки.";
 
-export async function generateMetadata({
-  params,
-}: {
-  params: { locale: string };
-}): Promise<Metadata> {
+export async function generateMetadata(
+  props: {
+    params: Promise<{ locale: string }>;
+  }
+): Promise<Metadata> {
+  const params = await props.params;
   const { locale } = params;
   if (!isLocale(locale)) return {};
   const dict = await getDictionary(locale);
@@ -24,12 +25,14 @@ export async function generateMetadata({
   });
 }
 
-export default async function ContactPage({
-  params, searchParams,
-}: {
-  params: { locale: string };
-  searchParams?: { product?: string };
-}) {
+export default async function ContactPage(
+  props: {
+    params: Promise<{ locale: string }>;
+    searchParams?: Promise<{ product?: string }>;
+  }
+) {
+  const searchParams = await props.searchParams;
+  const params = await props.params;
   const { locale: localeParam } = params;
   if (!isLocale(localeParam)) return null;
   const locale = localeParam as Locale;

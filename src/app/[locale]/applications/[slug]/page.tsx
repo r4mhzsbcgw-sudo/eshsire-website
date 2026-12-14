@@ -30,11 +30,12 @@ export function generateStaticParams() {
   );
 }
 
-export async function generateMetadata({
-  params,
-}: {
-  params: { locale: string; slug: string };
-}): Promise<Metadata> {
+export async function generateMetadata(
+  props: {
+    params: Promise<{ locale: string; slug: string }>;
+  }
+): Promise<Metadata> {
+  const params = await props.params;
   const { locale, slug } = params;
   if (!isLocale(locale)) return {};
   const application = getProjectApplication(slug);
@@ -52,11 +53,12 @@ export async function generateMetadata({
   return isIndexableLocale(locale) ? metadata : { ...metadata, alternates:{canonical:metadata.alternates?.canonical} };
 }
 
-export default async function ApplicationPage({
-  params,
-}: {
-  params: { locale: string; slug: string };
-}) {
+export default async function ApplicationPage(
+  props: {
+    params: Promise<{ locale: string; slug: string }>;
+  }
+) {
+  const params = await props.params;
   const { locale: localeParam, slug } = params;
   if (!isLocale(localeParam)) notFound();
   const locale = localeParam as Locale;

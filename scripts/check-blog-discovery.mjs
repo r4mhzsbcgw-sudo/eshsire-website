@@ -15,6 +15,7 @@ assert.equal(new Set(urls).size,urls.length);
 const pages = new Map();
 const queue = [...urls];
 const locales = ["en","zh","es","fr","ar","ru"];
+const articleHeadings = new Set();
 const totals = Object.fromEntries(locales.map(l => [l,0]));
 await Promise.all(Array.from({length:4},async()=>{
   while (queue.length) {
@@ -36,6 +37,9 @@ await Promise.all(Array.from({length:4},async()=>{
     if(!match)continue;
     const lang=match[1];
     totals[lang]++;
+    const heading = lang + "/" + doc.querySelector("h1").text.trim().toLowerCase().replace(/\s+/g," ");
+    assert.ok(!articleHeadings.has(heading), "Duplicate article heading on " + pathname);
+    articleHeadings.add(heading);
     const ld=doc.querySelectorAll('script[type="application/ld+json"]').map(s=>JSON.parse(s.textContent));
     const article=ld.find(o=>o["@type"]==="Article");
     assert.equal(article?.mainEntityOfPage,url,pathname);

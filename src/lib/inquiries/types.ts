@@ -11,6 +11,7 @@ export type CustomerType = (typeof CUSTOMER_TYPES)[number];
 
 export const PRODUCT_INTERESTS = [
   "spc-flooring",
+  "lvt-flooring",
   "wall-panels",
   "uv-panels",
   "accessories",

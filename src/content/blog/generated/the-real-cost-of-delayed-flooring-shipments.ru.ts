@@ -15,7 +15,7 @@ export const post: BlogPost = {
     { type: "p", text: "The Real Cost of Delayed Flooring Shipments: загрузка контейнеров и экспортная логистика SPC — для дистрибьюторов, оптовиков, подрядчиков и импортёров из Китая. Фокус фабрика SPC напольных покрытий: цены фабрики, контейнер, опт и прозрачность цепочки. Оценка производитель SPC Китай и оптовый поставщик напольных покрытий Китай защищает маржу." },
     { type: "h2", text: "Преимущество Eshsire Group: прямые поставки" },
     imgBlock("/images/blog/editorial/01-industrial-factory-floor.jpg", "spc flooring supplier china — Industrial factory floor with automated production machinery", "Industrial manufacturing floor — use this reference when auditing real production capacity and line count"),
-    { type: "p", text: "Eshsire Group — интегрированная фабрика 6000㎡ в Пекине. Выбирают нас за проверяемую фабрика SPC напольных покрытий и контейнерные программы в 30+ стран." },
+    { type: "p", text: "ESHSIRE производит покрытия SPC на собственном заводе в Китае. Перед оптовым заказом согласовываем спецификацию и образец, затем координируем контроль партии, упаковку и отгрузку." },
     { type: "rich-p", segments: ["Смотрите ", { link: "мощности фабрики и линии в Китае", href: "/factory" }] },
     { type: "p", text: "Прямой производитель SPC Китай экономит 8–15% FOB; BOM фиксирует цвет. Еженедельные фото и packing lists для оптовый заказ SPC." },
     { type: "rich-p", segments: ["Изучите ", { link: "оптовые стеновые панели для mix-контейнеров", href: "/wall-panels" }] },

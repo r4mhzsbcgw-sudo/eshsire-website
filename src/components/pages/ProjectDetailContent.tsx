@@ -8,7 +8,7 @@ import { FadeIn } from "@/components/motion/FadeIn";
 import { useLocale } from "@/context/LocaleContext";
 import type { ProjectSlug } from "@/content/projects";
 import { localizedPath } from "@/i18n/navigation";
-import { getWhatsAppUrl } from "@/lib/config";
+import { getSalesEmailUrl } from "@/lib/config";
 
 interface ProjectDetailContentProps {
   slug: ProjectSlug;
@@ -70,8 +70,8 @@ export function ProjectDetailContent({ slug }: ProjectDetailContentProps) {
               <Button href={localizedPath(locale, "/contact")} variant="primary">
                 {dict.common.requestQuote}
               </Button>
-              <Button href={getWhatsAppUrl(locale)} variant="whatsapp" external>
-                {dict.common.whatsappUs}
+              <Button href={getSalesEmailUrl()} variant="outline" external>
+                {dict.common.email}
               </Button>
             </div>
           </FadeIn>
@@ -87,8 +87,8 @@ export function ProjectDetailContent({ slug }: ProjectDetailContentProps) {
               <Button href={localizedPath(locale, "/contact")} variant="primary" className="w-full sm:w-auto">
                 {dict.common.requestQuote}
               </Button>
-              <Button href={getWhatsAppUrl(locale)} variant="whatsapp" external className="w-full sm:w-auto">
-                {dict.common.whatsappUs}
+              <Button href={getSalesEmailUrl()} variant="outline" external className="w-full sm:w-auto">
+                {dict.common.email}
               </Button>
             </div>
           </FadeIn>

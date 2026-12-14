@@ -15,7 +15,7 @@ export const post: BlogPost = {
     { type: "p", text: "How We Load 40HQ Containers of SPC Flooring for Export Orders: تحميل الحاويات ولوجستيات تصدير أرضيات SPC — للموزعين والمستوردين والمقاولين الذين يشترون من الصين. التركيز على مصنع أرضيات SPC: تسعير المصنع، كفاءة الحاويات، الشراء بالجملة وشفافية سلسلة التوريد. تقييم مصنع SPC الصين ومورد أرضيات بالجملة الصين يحمي الهامش ويقلل المطالبات." },
     { type: "h2", text: "ميزة مصنع Eshsire Group: لماذا التوريد المباشر" },
     imgBlock("/images/blog/editorial/04-warehouse-pallet-racks.jpg", "SPC Flooring for Export Orders: تحميل الحاويات ولوجستيات تصدير أرضيات SPC. دليل B2B للموزعين: مصنع أرضيات SPC، تسعير المصنع، تحسين الحاويات والتحكم في سلسلة التوريد من الصين. — Warehouse pallet racks with stacked cartons ready for dispatch", "مستودع برفوف — كراتين جاهزة قبل تحميل حاوية 40HQ"),
-    { type: "p", text: "Eshsire Group شريك Eshsire Group — مصنع متكامل 6000㎡ في بكين. يختارنا الموزعون لـمصنع أرضيات SPC قابل للتحقق وبرامج حاويات لأكثر من 30 دولة." },
+    { type: "p", text: "تصنّع ESHSIRE أرضيات SPC في مصنعها الخاص في الصين. لطلبات الجملة نراجع المواصفات والعينة قبل تنسيق فحص الجودة والتعبئة والشحن." },
     { type: "rich-p", segments: ["راجع ", { link: "قدرة المصنع وخطوط الإنتاج في الصين", href: "/factory" }] },
     { type: "p", text: "التوريد المباشر مصنع SPC الصين يوفر 8–15% من هامش FOB؛ BOM ثابت ي stabilizes اللون. صور أسبوعية وسجلات تحميل معيارية لـطلب SPC بالجملة." },
     { type: "rich-p", segments: ["استكشف ", { link: "توريد ألواح جدارية بالجملة", href: "/wall-panels" }] },

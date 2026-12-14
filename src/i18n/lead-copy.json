@@ -157,5 +157,482 @@
         "other": "Otro"
       }
     }
+  },
+  "de": {
+    "formDesc": "Nennen Sie {name} das Produkt, die Menge und den Lieferort.",
+    "quoteForm": {
+      "label": "Anfrage",
+      "title": "Katalog, Muster und Angebot anfordern",
+      "subtitle": "Beschreiben Sie Ihr Vorhaben.",
+      "name": "Name *",
+      "company": "Unternehmen",
+      "email": "E-Mail",
+      "country": "Land *",
+      "selectProduct": "Produkt *",
+      "quantity": "Geplante Menge",
+      "targetPort": "Zielhafen oder Lieferland",
+      "oemNeeded": "Eigenmarke gewünscht?",
+      "targetPrice": "Zielpreis (optional)",
+      "selectCustomerType": "Kundentyp *",
+      "contactHint": "Bitte E-Mail oder WhatsApp angeben.",
+      "messagePlaceholder": "Maße, Oberfläche und Zeitplan…",
+      "submit": "Anfrage senden",
+      "submitting": "Wird gesendet…",
+      "successLabel": "Gesendet",
+      "successTitle": "Anfrage erhalten",
+      "successMessage": "Wir prüfen Ihre Angaben und melden uns.",
+      "validationErrorTitle": "Angaben prüfen",
+      "validationErrorMessage": "Bitte Pflichtfelder und Kontaktdaten prüfen.",
+      "deliveryFailedTitle": "Versand nicht bestätigt",
+      "deliveryFailedMessage": "Eingaben bleiben erhalten. Versuchen Sie es erneut oder kontaktieren Sie uns direkt.",
+      "contactEmail": "E-Mail senden",
+      "submitAnother": "Weitere Anfrage",
+      "privacyNote": "Ihre Angaben dienen der Bearbeitung Ihrer Anfrage und Bestellung.",
+      "products": {
+        "spc-flooring": "SPC-Boden",
+        "wall-panels": "Wandpaneele",
+        "uv-panels": "UV-Marmorplatten",
+        "accessories": "Zubehör",
+        "mixed-container": "Mischcontainer",
+        "oem": "Eigenmarke"
+      },
+      "oemOptions": {
+        "yes": "Ja",
+        "no": "Nein",
+        "unsure": "Noch offen"
+      },
+      "customerTypes": {
+        "distributor": "Vertriebspartner",
+        "wholesaler": "Großhandel",
+        "contractor": "Fachbetrieb",
+        "oem-brand": "Eigenmarke",
+        "retailer": "Einzelhandel",
+        "other": "Sonstige"
+      }
+    }
+  },
+  "he": {
+    "formDesc": "נא לציין בפני {name} את המוצר, הכמות ויעד המשלוח.",
+    "quoteForm": {
+      "label": "פנייה",
+      "title": "בקשת קטלוג, דוגמאות והצעת מחיר",
+      "subtitle": "פרטו את צורכי הפרויקט.",
+      "name": "שם *",
+      "company": "חברה",
+      "email": "דוא״ל",
+      "country": "מדינה *",
+      "selectProduct": "מוצר *",
+      "quantity": "כמות משוערת",
+      "targetPort": "נמל יעד או מדינה",
+      "oemNeeded": "האם נדרש מותג פרטי?",
+      "targetPrice": "מחיר יעד (רשות)",
+      "selectCustomerType": "סוג לקוח *",
+      "contactHint": "יש להזין דוא״ל או מספר WhatsApp.",
+      "messagePlaceholder": "מידות, גימור ולוח זמנים…",
+      "submit": "שליחת בקשה",
+      "submitting": "שולח…",
+      "successLabel": "נשלח",
+      "successTitle": "הבקשה התקבלה",
+      "successMessage": "נבדוק את הפרטים ונחזור אליכם.",
+      "validationErrorTitle": "בדקו את הפרטים",
+      "validationErrorMessage": "נא לבדוק את שדות החובה ופרטי הקשר.",
+      "deliveryFailedTitle": "השליחה לא אושרה",
+      "deliveryFailedMessage": "הפרטים נשמרו בטופס. נסו שוב או פנו אלינו ישירות.",
+      "contactEmail": "שליחת דוא״ל",
+      "submitAnother": "פנייה נוספת",
+      "privacyNote": "המידע משמש למענה לפנייה ולמעקב אחר ההזמנה.",
+      "products": {
+        "spc-flooring": "ריצוף SPC",
+        "wall-panels": "לוחות קיר",
+        "uv-panels": "לוחות דמויי שיש UV",
+        "accessories": "אביזרים",
+        "mixed-container": "מכולה מעורבת",
+        "oem": "מותג פרטי"
+      },
+      "oemOptions": {
+        "yes": "כן",
+        "no": "לא",
+        "unsure": "טרם נקבע"
+      },
+      "customerTypes": {
+        "distributor": "מפיץ",
+        "wholesaler": "סיטונאי",
+        "contractor": "קבלן",
+        "oem-brand": "מותג פרטי",
+        "retailer": "קמעונאי",
+        "other": "אחר"
+      }
+    }
+  },
+  "id": {
+    "formDesc": "Sampaikan produk, jumlah dan tujuan pengiriman kepada {name}.",
+    "quoteForm": {
+      "label": "Permintaan",
+      "title": "Minta katalog, sampel dan penawaran",
+      "subtitle": "Jelaskan kebutuhan proyek Anda.",
+      "name": "Nama *",
+      "company": "Perusahaan",
+      "email": "Email",
+      "country": "Negara *",
+      "selectProduct": "Produk *",
+      "quantity": "Perkiraan jumlah",
+      "targetPort": "Pelabuhan atau negara tujuan",
+      "oemNeeded": "Perlu merek sendiri?",
+      "targetPrice": "Target harga (opsional)",
+      "selectCustomerType": "Jenis pembeli *",
+      "contactHint": "Isi email atau nomor WhatsApp.",
+      "messagePlaceholder": "Ukuran, permukaan dan jadwal…",
+      "submit": "Kirim permintaan",
+      "submitting": "Mengirim…",
+      "successLabel": "Terkirim",
+      "successTitle": "Permintaan diterima",
+      "successMessage": "Kami akan meninjau kebutuhan dan menghubungi Anda.",
+      "validationErrorTitle": "Periksa isian",
+      "validationErrorMessage": "Periksa kolom wajib dan kontak.",
+      "deliveryFailedTitle": "Pengiriman belum terkonfirmasi",
+      "deliveryFailedMessage": "Isian tetap di formulir. Coba lagi atau hubungi kami langsung.",
+      "contactEmail": "Kirim email",
+      "submitAnother": "Permintaan baru",
+      "privacyNote": "Data digunakan untuk menjawab pertanyaan dan menindaklanjuti pesanan Anda.",
+      "products": {
+        "spc-flooring": "Lantai SPC",
+        "wall-panels": "Panel dinding",
+        "uv-panels": "Panel marmer UV",
+        "accessories": "Aksesori",
+        "mixed-container": "Kontainer campuran",
+        "oem": "Merek sendiri"
+      },
+      "oemOptions": {
+        "yes": "Ya",
+        "no": "Tidak",
+        "unsure": "Belum pasti"
+      },
+      "customerTypes": {
+        "distributor": "Distributor",
+        "wholesaler": "Grosir",
+        "contractor": "Kontraktor",
+        "oem-brand": "Pemilik merek",
+        "retailer": "Pengecer",
+        "other": "Lainnya"
+      }
+    }
+  },
+  "ja": {
+    "formDesc": "製品、数量、お届け先を {name} にお知らせください。",
+    "quoteForm": {
+      "label": "お問い合わせ",
+      "title": "カタログ・サンプル・お見積もりのご依頼",
+      "subtitle": "案件の詳細をご記入ください。",
+      "name": "お名前 *",
+      "company": "会社名",
+      "email": "メールアドレス",
+      "country": "国・地域 *",
+      "selectProduct": "ご希望の製品 *",
+      "quantity": "予定数量",
+      "targetPort": "仕向港または納入国",
+      "oemNeeded": "自社ブランドの希望",
+      "targetPrice": "希望価格（任意）",
+      "selectCustomerType": "業種 *",
+      "contactHint": "メールまたはWhatsApp番号を入力してください。",
+      "messagePlaceholder": "寸法、仕上げ、納期など…",
+      "submit": "見積もりを依頼",
+      "submitting": "送信中…",
+      "successLabel": "送信済み",
+      "successTitle": "お問い合わせを受け付けました",
+      "successMessage": "内容を確認し、担当者からご連絡します。",
+      "validationErrorTitle": "入力内容をご確認ください",
+      "validationErrorMessage": "必須項目と連絡先をご確認ください。",
+      "deliveryFailedTitle": "送信を確認できませんでした",
+      "deliveryFailedMessage": "入力内容は残っています。再送信するか直接ご連絡ください。",
+      "contactEmail": "メールで連絡",
+      "submitAnother": "別の問い合わせ",
+      "privacyNote": "入力情報はお問い合わせへの回答とご注文の対応に使用します。",
+      "products": {
+        "spc-flooring": "SPC床材",
+        "wall-panels": "壁パネル",
+        "uv-panels": "UV大理石調パネル",
+        "accessories": "副資材",
+        "mixed-container": "混載コンテナ",
+        "oem": "自社ブランド"
+      },
+      "oemOptions": {
+        "yes": "あり",
+        "no": "なし",
+        "unsure": "未定"
+      },
+      "customerTypes": {
+        "distributor": "販売代理店",
+        "wholesaler": "卸売業",
+        "contractor": "施工会社",
+        "oem-brand": "ブランドオーナー",
+        "retailer": "小売業",
+        "other": "その他"
+      }
+    }
+  },
+  "ko": {
+    "formDesc": "제품, 수량 및 배송지를 {name}에게 알려 주세요.",
+    "quoteForm": {
+      "label": "문의",
+      "title": "카탈로그, 샘플 및 견적 요청",
+      "subtitle": "프로젝트 요구사항을 입력해 주세요.",
+      "name": "이름 *",
+      "company": "회사",
+      "email": "이메일",
+      "country": "국가 *",
+      "selectProduct": "관심 제품 *",
+      "quantity": "예상 수량",
+      "targetPort": "도착 항구 또는 국가",
+      "oemNeeded": "자체 브랜드가 필요하신가요?",
+      "targetPrice": "목표 가격(선택)",
+      "selectCustomerType": "고객 유형 *",
+      "contactHint": "이메일 또는 WhatsApp 번호를 입력하세요.",
+      "messagePlaceholder": "규격, 마감 및 일정…",
+      "submit": "견적 요청 보내기",
+      "submitting": "전송 중…",
+      "successLabel": "전송 완료",
+      "successTitle": "문의가 접수되었습니다",
+      "successMessage": "내용을 검토한 후 연락드리겠습니다.",
+      "validationErrorTitle": "입력 내용 확인",
+      "validationErrorMessage": "필수 항목과 연락처를 확인하세요.",
+      "deliveryFailedTitle": "전송을 확인하지 못했습니다",
+      "deliveryFailedMessage": "입력 내용은 유지됩니다. 다시 시도하거나 직접 연락해 주세요.",
+      "contactEmail": "이메일 보내기",
+      "submitAnother": "추가 문의",
+      "privacyNote": "입력 정보는 문의 답변 및 주문 관리에 사용됩니다.",
+      "products": {
+        "spc-flooring": "SPC 바닥재",
+        "wall-panels": "벽 패널",
+        "uv-panels": "UV 대리석 무늬 패널",
+        "accessories": "부자재",
+        "mixed-container": "혼합 컨테이너",
+        "oem": "자체 브랜드"
+      },
+      "oemOptions": {
+        "yes": "예",
+        "no": "아니요",
+        "unsure": "미정"
+      },
+      "customerTypes": {
+        "distributor": "유통업체",
+        "wholesaler": "도매업체",
+        "contractor": "시공업체",
+        "oem-brand": "브랜드사",
+        "retailer": "소매업체",
+        "other": "기타"
+      }
+    }
+  },
+  "pt": {
+    "formDesc": "Informe a {name} o produto, o volume e o destino da entrega.",
+    "quoteForm": {
+      "label": "Consulta",
+      "title": "Solicite catálogo, amostras e orçamento",
+      "subtitle": "Descreva as necessidades do seu projeto.",
+      "name": "Nome *",
+      "company": "Empresa",
+      "email": "E-mail",
+      "country": "País *",
+      "selectProduct": "Produto *",
+      "quantity": "Quantidade estimada",
+      "targetPort": "Porto ou país de destino",
+      "oemNeeded": "Precisa de marca própria?",
+      "targetPrice": "Preço-alvo (opcional)",
+      "selectCustomerType": "Tipo de cliente *",
+      "contactHint": "Informe o e-mail ou WhatsApp.",
+      "messagePlaceholder": "Medidas, acabamento e prazo…",
+      "submit": "Enviar solicitação",
+      "submitting": "Enviando…",
+      "successLabel": "Enviado",
+      "successTitle": "Recebemos sua solicitação",
+      "successMessage": "Nossa equipe analisará os detalhes e entrará em contato.",
+      "validationErrorTitle": "Confira os dados",
+      "validationErrorMessage": "Verifique os campos obrigatórios e o contato.",
+      "deliveryFailedTitle": "Envio não confirmado",
+      "deliveryFailedMessage": "Os dados continuam no formulário. Tente novamente ou fale conosco.",
+      "contactEmail": "Enviar e-mail",
+      "submitAnother": "Nova solicitação",
+      "privacyNote": "Os dados são usados para responder à consulta e acompanhar o pedido.",
+      "products": {
+        "spc-flooring": "Piso SPC",
+        "wall-panels": "Painéis de parede",
+        "uv-panels": "Painéis marmorizados UV",
+        "accessories": "Acessórios",
+        "mixed-container": "Contêiner misto",
+        "oem": "Marca própria"
+      },
+      "oemOptions": {
+        "yes": "Sim",
+        "no": "Não",
+        "unsure": "A definir"
+      },
+      "customerTypes": {
+        "distributor": "Distribuidor",
+        "wholesaler": "Atacadista",
+        "contractor": "Empreiteiro",
+        "oem-brand": "Marca própria",
+        "retailer": "Varejista",
+        "other": "Outro"
+      }
+    }
+  },
+  "th": {
+    "formDesc": "แจ้งสินค้า ปริมาณ และปลายทางจัดส่งให้ {name} ทราบ",
+    "quoteForm": {
+      "label": "สอบถาม",
+      "title": "ขอแคตตาล็อก ตัวอย่าง และใบเสนอราคา",
+      "subtitle": "ระบุรายละเอียดโครงการของคุณ",
+      "name": "ชื่อ *",
+      "company": "บริษัท",
+      "email": "อีเมล",
+      "country": "ประเทศ *",
+      "selectProduct": "สินค้า *",
+      "quantity": "ปริมาณโดยประมาณ",
+      "targetPort": "ท่าเรือหรือประเทศปลายทาง",
+      "oemNeeded": "ต้องการผลิตภายใต้แบรนด์ของคุณหรือไม่",
+      "targetPrice": "ราคาเป้าหมาย (ไม่บังคับ)",
+      "selectCustomerType": "ประเภทลูกค้า *",
+      "contactHint": "กรอกอีเมลหรือหมายเลข WhatsApp อย่างน้อยหนึ่งรายการ",
+      "messagePlaceholder": "ขนาด ผิวสัมผัส และกำหนดการ…",
+      "submit": "ส่งคำขอ",
+      "submitting": "กำลังส่ง…",
+      "successLabel": "ส่งแล้ว",
+      "successTitle": "ได้รับคำขอแล้ว",
+      "successMessage": "ทีมงานจะตรวจสอบรายละเอียดและติดต่อกลับ",
+      "validationErrorTitle": "ตรวจสอบข้อมูล",
+      "validationErrorMessage": "ตรวจสอบช่องที่จำเป็นและข้อมูลติดต่อ",
+      "deliveryFailedTitle": "ยังไม่ยืนยันการส่ง",
+      "deliveryFailedMessage": "ข้อมูลยังอยู่ในแบบฟอร์ม กรุณาลองอีกครั้งหรือติดต่อเราโดยตรง",
+      "contactEmail": "ส่งอีเมล",
+      "submitAnother": "ส่งคำขอใหม่",
+      "privacyNote": "ใช้ข้อมูลเพื่อตอบคำถามและติดตามคำสั่งซื้อของคุณ",
+      "products": {
+        "spc-flooring": "พื้น SPC",
+        "wall-panels": "แผ่นผนัง",
+        "uv-panels": "แผ่นลายหินอ่อน UV",
+        "accessories": "อุปกรณ์เสริม",
+        "mixed-container": "ตู้สินค้ารวม",
+        "oem": "แบรนด์ของตนเอง"
+      },
+      "oemOptions": {
+        "yes": "ใช่",
+        "no": "ไม่",
+        "unsure": "ยังไม่แน่ใจ"
+      },
+      "customerTypes": {
+        "distributor": "ตัวแทนจำหน่าย",
+        "wholesaler": "ผู้ค้าส่ง",
+        "contractor": "ผู้รับเหมา",
+        "oem-brand": "เจ้าของแบรนด์",
+        "retailer": "ผู้ค้าปลีก",
+        "other": "อื่น ๆ"
+      }
+    }
+  },
+  "tr": {
+    "formDesc": "Ürünü, miktarı ve teslimat yerini {name} ile paylaşın.",
+    "quoteForm": {
+      "label": "Talep",
+      "title": "Katalog, numune ve fiyat teklifi isteyin",
+      "subtitle": "Projenizin ihtiyaçlarını belirtin.",
+      "name": "Ad soyad *",
+      "company": "Şirket",
+      "email": "E-posta",
+      "country": "Ülke *",
+      "selectProduct": "Ürün *",
+      "quantity": "Tahmini miktar",
+      "targetPort": "Varış limanı veya ülke",
+      "oemNeeded": "Özel marka gerekiyor mu?",
+      "targetPrice": "Hedef fiyat (isteğe bağlı)",
+      "selectCustomerType": "Müşteri türü *",
+      "contactHint": "E-posta veya WhatsApp numarası girin.",
+      "messagePlaceholder": "Ölçüler, yüzey ve takvim…",
+      "submit": "Talebi gönder",
+      "submitting": "Gönderiliyor…",
+      "successLabel": "Gönderildi",
+      "successTitle": "Talebiniz alındı",
+      "successMessage": "Ekibimiz bilgileri inceleyip sizinle iletişime geçecek.",
+      "validationErrorTitle": "Bilgileri kontrol edin",
+      "validationErrorMessage": "Zorunlu alanları ve iletişim bilgilerini kontrol edin.",
+      "deliveryFailedTitle": "Gönderim doğrulanamadı",
+      "deliveryFailedMessage": "Bilgiler formda kalır. Tekrar deneyin veya bize doğrudan ulaşın.",
+      "contactEmail": "E-posta gönder",
+      "submitAnother": "Yeni talep",
+      "privacyNote": "Bilgileriniz talebinize yanıt vermek ve siparişinizi takip etmek için kullanılır.",
+      "products": {
+        "spc-flooring": "SPC zemin",
+        "wall-panels": "Duvar panelleri",
+        "uv-panels": "UV mermer desenli panel",
+        "accessories": "Aksesuarlar",
+        "mixed-container": "Karma konteyner",
+        "oem": "Özel marka"
+      },
+      "oemOptions": {
+        "yes": "Evet",
+        "no": "Hayır",
+        "unsure": "Belirsiz"
+      },
+      "customerTypes": {
+        "distributor": "Distribütör",
+        "wholesaler": "Toptancı",
+        "contractor": "Yüklenici",
+        "oem-brand": "Marka sahibi",
+        "retailer": "Perakendeci",
+        "other": "Diğer"
+      }
+    }
+  },
+  "vi": {
+    "formDesc": "Gửi cho {name} tên sản phẩm, số lượng và nơi giao hàng.",
+    "quoteForm": {
+      "label": "Liên hệ",
+      "title": "Yêu cầu danh mục, mẫu và báo giá",
+      "subtitle": "Mô tả yêu cầu của dự án.",
+      "name": "Họ tên *",
+      "company": "Công ty",
+      "email": "Email",
+      "country": "Quốc gia *",
+      "selectProduct": "Sản phẩm *",
+      "quantity": "Số lượng dự kiến",
+      "targetPort": "Cảng hoặc quốc gia nhận hàng",
+      "oemNeeded": "Cần nhãn riêng?",
+      "targetPrice": "Giá mục tiêu (tùy chọn)",
+      "selectCustomerType": "Loại khách hàng *",
+      "contactHint": "Nhập email hoặc số WhatsApp.",
+      "messagePlaceholder": "Kích thước, bề mặt và tiến độ…",
+      "submit": "Gửi yêu cầu",
+      "submitting": "Đang gửi…",
+      "successLabel": "Đã gửi",
+      "successTitle": "Đã nhận yêu cầu",
+      "successMessage": "Chúng tôi sẽ xem xét và liên hệ lại với bạn.",
+      "validationErrorTitle": "Kiểm tra thông tin",
+      "validationErrorMessage": "Vui lòng kiểm tra các mục bắt buộc và thông tin liên hệ.",
+      "deliveryFailedTitle": "Chưa xác nhận được việc gửi",
+      "deliveryFailedMessage": "Dữ liệu vẫn còn trong biểu mẫu. Hãy thử lại hoặc liên hệ trực tiếp.",
+      "contactEmail": "Gửi email",
+      "submitAnother": "Gửi yêu cầu khác",
+      "privacyNote": "Thông tin được dùng để trả lời yêu cầu và theo dõi đơn hàng.",
+      "products": {
+        "spc-flooring": "Sàn SPC",
+        "wall-panels": "Tấm ốp tường",
+        "uv-panels": "Tấm vân đá UV",
+        "accessories": "Phụ kiện",
+        "mixed-container": "Container ghép",
+        "oem": "Nhãn riêng"
+      },
+      "oemOptions": {
+        "yes": "Có",
+        "no": "Không",
+        "unsure": "Chưa rõ"
+      },
+      "customerTypes": {
+        "distributor": "Nhà phân phối",
+        "wholesaler": "Nhà bán buôn",
+        "contractor": "Nhà thầu",
+        "oem-brand": "Chủ thương hiệu",
+        "retailer": "Nhà bán lẻ",
+        "other": "Khác"
+      }
+    }
   }
 }

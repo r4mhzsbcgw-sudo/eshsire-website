@@ -82,18 +82,29 @@ for (const code of ["fr", "ar", "es", "ru"] as const) {
       desc: notes[i] ?? item.desc,
     })),
   }};
-  if (code === "ru") continue;
+  if (code === "ru") {
+    dict.home.applications = { ...dict.home.applications, label:"Варианты поставки",
+      description:"Выберите задачу и проверьте, какие данные нужны для подбора покрытия, упаковки и расчёта поставки.",
+      exploreSolution:"Посмотреть условия", disclaimer:"Примеры применения материалов. Комплектацию согласуем по требованиям вашего проекта." };
+    continue;
+  }
   const { sections, info } = buyerCopy[code];
   dict.faq = { label: info[0], title: info[0], heroSubtitle: info[1],
     items: [...Object.values(sections).map(([, , , q, a]) => ({ q, a })), ...buyerCopy[code].questions] };
   dict.meta = { ...dict.meta, headings: { ...dict.meta.headings, faq: info[0] } };
 }
 
-for (const code of ["fr", "ar", "es"] as const) {
+for (const code of Object.keys(leadCopy) as (keyof typeof leadCopy)[]) {
   const dict = dictionaries[code];
   const copy = leadCopy[code];
   dict.contact = { ...dict.contact, formDesc: copy.formDesc, quoteForm: { ...dict.contact.quoteForm, ...copy.quoteForm } };
-  if (code === "es") continue;
+  const caption = code === "fr" ? "Catalogue, échantillons et devis pour votre projet." :
+    code === "th" ? "แคตตาล็อก ตัวอย่าง และใบเสนอราคา OEM" : dict.contact.heroSubtitle;
+  dict.contact.heroSubtitle = caption;
+  dict.meta = { ...dict.meta, headings: { ...dict.meta.headings, contact:copy.quoteForm.title },
+    seoTitles: { ...dict.meta.seoTitles, contact: copy.quoteForm.title + " | ESHSIRE" },
+    pageDesc: { ...dict.meta.pageDesc, contact: copy.formDesc.replace("{name}", "Jason") } };
+  if (code !== "fr" && code !== "ar") continue;
   const fr = code === "fr";
   const name = fr ? "Guides d’achat de sols SPC" : "أدلة شراء أرضيات SPC";
   const summary = fr ? "Comparez les épaisseurs, préparez le chargement et vérifiez les lots avant leur départ." : "قارن السماكات وخطط لتحميل الحاوية وافحص الدفعات قبل الشحن.";

@@ -7,6 +7,7 @@ import { SectionHeader } from "@/components/ui/SectionHeader";
 import { useLocale } from "@/context/LocaleContext";
 import { getApplicationPath } from "@/config/projectApplications";
 import { PROJECT_APPLICATIONS, localizeApplication } from "@/content/project-applications";
+import { russianPages } from "@/content/russian-products";
 import { restoredCopy } from "@/content/restored-home-copy";
 
 export function ProjectApplications() {
@@ -28,6 +29,12 @@ export function ProjectApplications() {
         <div className="mt-12 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4 lg:gap-6">
           {PROJECT_APPLICATIONS.map((card, i) => {
             const loc = localizeApplication(card, locale);
+            if (locale === "ru") {
+              const page = russianPages[getApplicationPath(locale, card.slug).slice(3)];
+              loc.tag = ["СТМ","Гостиницы","Образование","Ремонт","Офисы","Логистика","Уход","Стены"][i];
+              loc.description = page?.description ?? localized?.[2][i] ?? loc.title;
+              loc.alt = localized?.[2][i] ?? loc.description;
+            }
             return (
               <FadeIn key={card.id} delay={i * 0.04}>
                 <Link

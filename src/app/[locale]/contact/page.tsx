@@ -54,8 +54,14 @@ export default async function ContactPage({
   const locale = localeParam as Locale;
   if (locale === "ru") {
     noStore();
-    const formUrl = searchParams?.product === "wall-panels" ? null : await russianEntry(searchParams?.product);
-    const product = searchParams?.product === "lvt-flooring" ? "LVT" : searchParams?.product === "wall-panels" ? "Стеновые панели" : searchParams?.product === "spc-flooring" ? "SPC" : "ESHSIRE";
+    const topics: Record<string, string> = {
+      "wall-panels":"Стеновые панели", "spc-flooring":"SPC", "lvt-flooring":"LVT",
+      accessories:"Комплектующие", oem:"Собственная марка", "mixed-container":"Смешанная поставка",
+    };
+    const key = Object.keys(topics).find(name => name === searchParams?.product);
+    const product = key ? topics[key] : "ESHSIRE";
+    // The independent portal only supports flooring. Keep other topics in the email subject.
+    const formUrl = !key || key === "spc-flooring" || key === "lvt-flooring" ? await russianEntry(key) : null;
     const subject = encodeURIComponent("Запрос каталога и оптовых цен — " + product);
     return (
     <article className="section-padding pt-32 sm:pt-36">

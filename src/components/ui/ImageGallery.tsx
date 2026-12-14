@@ -18,6 +18,7 @@ interface ImageGalleryProps {
   images: GalleryImage[];
   closeLabel: string;
   expandHint?: string;
+  columns?: 3 | 4;
 }
 
 export function ImageGallery({
@@ -27,6 +28,7 @@ export function ImageGallery({
   images,
   closeLabel,
   expandHint = "Click to enlarge",
+  columns = 4,
 }: ImageGalleryProps) {
   const [activeIndex, setActiveIndex] = useState<number | null>(null);
 
@@ -61,7 +63,7 @@ export function ImageGallery({
         <div className="mx-auto max-w-7xl">
           <SectionHeader label={label} title={title} description={description} centered />
           <p className="mx-auto mt-2 max-w-xl text-center text-xs text-industrial-mist">{expandHint}</p>
-          <div className="mt-12 grid grid-cols-2 gap-3 sm:grid-cols-4 sm:gap-4">
+          <div className={`mt-12 grid grid-cols-2 gap-3 ${columns === 3 ? "sm:grid-cols-3" : "sm:grid-cols-4"} sm:gap-4`}>
             {images.map((img, i) => (
               <FadeIn key={img.src + i} delay={i * 0.05}>
                 <button

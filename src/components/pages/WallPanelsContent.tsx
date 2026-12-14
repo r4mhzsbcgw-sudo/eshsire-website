@@ -93,6 +93,7 @@ export function WallPanelsContent() {
         title={d.galleryTitle}
         description={d.galleryDesc}
         images={galleryItems}
+        columns={3}
         closeLabel={dict.gallery.close}
         expandHint={dict.gallery.expandHint}
       />

@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { publishingInventory } from "./check-blog-inventory.mjs";
+import { publishingInventory, overlappingArticles } from "./check-blog-inventory.mjs";
 function stock(days) {
   return Array.from({length:days}, (_, i) => {
     const date = new Date(Date.UTC(2026,8,16+i)).toISOString().slice(0,10);
@@ -20,4 +20,9 @@ test("gaps, unapproved or duplicate slots cannot inflate inventory", () => {
   assert.equal(publishingInventory(entries,"2026-09-15").remainingDays,2);
   const duplicate=stock(40);duplicate.push({...duplicate[0]});
   assert.equal(publishingInventory(duplicate,"2026-09-15").remainingDays,0);
+});
+
+test("similarity checks body text independently of case and punctuation", () => {
+  const records = ["One two three four five six seven eight.", "one TWO three four five six seven eight", "nine ten eleven twelve thirteen fourteen fifteen sixteen"];
+  assert.deepEqual(overlappingArticles(records.map((body,slug)=>({body, slug}))), [[0,1]]);
 });

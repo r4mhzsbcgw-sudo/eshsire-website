@@ -11,20 +11,16 @@ type QuoteRequestFormProps = {
   sourcePage?: string;
   id?: string;
   compact?: boolean;
+  product?: string;
 };
 
 type FormOutcome = "idle" | "submitting" | "success" | "validation_error" | "delivery_failed";
-
-function getWhatsAppHref(): string {
-  const fromEnv = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER?.replace(/\D/g, "");
-  const num = fromEnv || siteConfig.whatsapp;
-  return `https://wa.me/${num}`;
-}
 
 export function QuoteRequestForm({
   sourcePage = "website",
   id = "quote-form",
   compact = false,
+  product,
 }: QuoteRequestFormProps) {
   const { locale, dict } = useLocale();
   const pathname = usePathname();
@@ -33,6 +29,7 @@ export function QuoteRequestForm({
 
   async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
+    if (status === "submitting") return;
     setStatus("submitting");
 
     const form = e.currentTarget;
@@ -65,20 +62,29 @@ export function QuoteRequestForm({
       userAgent: typeof navigator !== "undefined" ? navigator.userAgent : undefined,
     };
 
+    // Older embedded browsers may lack AbortSignal.timeout.
+    const controller = new AbortController();
+    const timer = window.setTimeout(() => controller.abort(), 25000);
     try {
       const res = await fetch("/api/inquiries", {
         method: "POST",
+        signal: controller.signal,
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(payload),
       });
-      const json = (await res.json()) as { ok?: boolean; received?: boolean; userMessage?: string };
+      const json = (await res.json()) as { ok?: boolean; received?: boolean; duplicate?: boolean; userMessage?: string };
 
       if (json.userMessage === "validation_error" || res.status === 400) {
         setStatus("validation_error");
         return;
       }
 
-      if (!res.ok || json.ok !== true || json.userMessage !== "success") {
+      // An HTTP 200 alone also covers silently discarded honeypot submissions.
+      const acknowledged = json.received === true || json.duplicate === true;
+      if (!res.ok || json.ok !== true || json.userMessage !== "success" || !acknowledged) {
+        // Browser autofill can populate a hidden website field. Allow a clean retry.
+        const trap = form.elements.namedItem("website");
+        if (trap instanceof HTMLInputElement) trap.value = "";
         setStatus("delivery_failed");
         return;
       }
@@ -96,6 +102,8 @@ export function QuoteRequestForm({
       form.reset();
     } catch {
       setStatus("delivery_failed");
+    } finally {
+      window.clearTimeout(timer);
     }
   }
 
@@ -120,60 +128,9 @@ export function QuoteRequestForm({
     );
   }
 
-  if (status === "validation_error") {
-    return (
-      <div id={id} className="glass-card border border-amber-500/30 bg-amber-500/5 p-8 text-center">
-        <h3 className="text-xl font-bold text-white md:text-2xl">{f.validationErrorTitle}</h3>
-        <p className="mt-3 text-sm leading-relaxed text-industrial-light md:text-base">
-          {f.validationErrorMessage}
-        </p>
-        <button
-          type="button"
-          onClick={() => setStatus("idle")}
-          className="mt-6 text-sm font-semibold text-accent hover:underline"
-        >
-          {f.submitAnother}
-        </button>
-      </div>
-    );
-  }
-
-  if (status === "delivery_failed") {
-    return (
-      <div id={id} className="glass-card border border-red-500/30 bg-red-500/5 p-8 text-center">
-        <h3 className="text-xl font-bold text-white md:text-2xl">{f.deliveryFailedTitle}</h3>
-        <p className="mt-3 text-sm leading-relaxed text-industrial-light md:text-base">
-          {f.deliveryFailedMessage}
-        </p>
-        <div className="mt-6 flex flex-col items-stretch justify-center gap-3 sm:flex-row sm:items-center">
-          <a
-            href={getWhatsAppHref()}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center justify-center rounded-lg bg-[#25D366] px-6 py-3 text-sm font-bold text-white hover:opacity-90"
-          >
-            {f.contactWhatsApp}
-          </a>
-          <a
-            href={`mailto:${siteConfig.email}`}
-            className="inline-flex items-center justify-center rounded-lg border border-white/20 px-6 py-3 text-sm font-bold text-white hover:border-accent"
-          >
-            {f.contactEmail}
-          </a>
-        </div>
-        <button
-          type="button"
-          onClick={() => setStatus("idle")}
-          className="mt-6 text-sm font-semibold text-accent hover:underline"
-        >
-          {f.submitAnother}
-        </button>
-      </div>
-    );
-  }
-
   return (
-    <form id={id} onSubmit={handleSubmit} className={`relative scroll-mt-28 glass-card ${compact ? "p-5 md:p-6" : "p-6 md:p-8"}`}>
+    <form data-inquiry-form method="post" action="/api/inquiries" id={id} onSubmit={handleSubmit} className={`relative scroll-mt-28 glass-card ${compact ? "p-5 md:p-6" : "p-6 md:p-8"}`}>
+      <noscript><a className="underline" href={`mailto:${siteConfig.email}`}>{f.contactEmail} · {siteConfig.email}</a></noscript>
       {!compact && (
         <>
           <p className="text-xs font-semibold uppercase tracking-wider text-accent">{f.label}</p>
@@ -198,13 +155,13 @@ export function QuoteRequestForm({
             </option>
           ))}
         </select>
-        <select name="productInterest" required className={selectClass} defaultValue="">
+        <select name="productInterest" required className={selectClass} defaultValue={PRODUCT_INTERESTS.find(item => item === product) ?? ""}>
           <option value="" disabled className="bg-industrial-dark">
             {f.selectProduct}
           </option>
           {PRODUCT_INTERESTS.map((key) => (
             <option key={key} value={key} className="bg-industrial-dark">
-              {f.products[key]}
+              {key === "lvt-flooring" ? "LVT / LVP" : f.products[key]}
             </option>
           ))}
         </select>
@@ -242,6 +199,14 @@ export function QuoteRequestForm({
         aria-hidden="true"
         className="pointer-events-none absolute left-[-9999px] h-0 w-0 opacity-0"
       />
+      {(status === "validation_error" || status === "delivery_failed") && (
+        <div role="alert" className="mb-4 text-sm text-amber-200">
+          <strong>{status === "validation_error" ? f.validationErrorTitle : f.deliveryFailedTitle}</strong>
+          <p>{status === "validation_error" ? f.validationErrorMessage : f.deliveryFailedMessage}</p>
+          <a href={`mailto:${siteConfig.email}`} className="underline">{siteConfig.email}</a>
+          <div><a href={siteConfig.whatsappUrl} target="_blank" rel="noopener noreferrer" data-contact-location="inquiry_failure" className="inline-block py-2 text-accent hover:underline">WhatsApp · <bdi dir="ltr">{siteConfig.whatsappDisplay}</bdi></a></div>
+        </div>
+      )}
       <button
         type="submit"
         disabled={status === "submitting"}

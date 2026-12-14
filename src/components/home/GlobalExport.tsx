@@ -67,10 +67,6 @@ export function GlobalExport() {
             ))}
           </div>
         </FadeIn>
-        <p className="mt-8 text-center text-6xl font-light text-accent md:text-8xl">30+</p>
-        <p className="mt-2 text-center text-xs uppercase tracking-[0.25em] text-industrial-mist">
-          {g.countriesLabel}
-        </p>
       </div>
     </section>
   );

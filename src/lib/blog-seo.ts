@@ -1,6 +1,6 @@
 import type { BlogPost } from "@/content/blog/types";
 
-const BRAND_SUFFIX = " | Eshsire Group";
+const BRAND_SUFFIX = " | ESHSIRE";
 const MAX_TITLE_LENGTH = 60;
 const MAX_BASE_LENGTH = MAX_TITLE_LENGTH - BRAND_SUFFIX.length;
 
@@ -57,9 +57,12 @@ function shortenAtWord(value: string, maxLength: number): string {
 }
 
 export function buildBlogMetaTitle(post: BlogPost): string {
-  return `${shortenAtWord(post.title, MAX_BASE_LENGTH)}${BRAND_SUFFIX}`;
+  if (post.language && post.language !== "en") return post.metaTitle ?? post.title;
+  if (post.slug === "spc-flooring-pre-shipment-quality-inspection-checklist") return "Pre-shipment SPC Inspection Records and Measurements | ESHSIRE";
+  return post.title.length <= MAX_BASE_LENGTH ? post.title + BRAND_SUFFIX : post.title;
 }
 
 export function buildBlogMetaDescription(post: BlogPost): string {
+  if (post.language && post.language !== "en") return post.description;
   return englishDescriptions[post.slug] ?? shortenAtWord(post.description, 155);
 }

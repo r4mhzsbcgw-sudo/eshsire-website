@@ -2,7 +2,6 @@
 
 import { PageHero } from "@/components/ui/PageHero";
 import { FactoryStrength } from "@/components/home/FactoryStrength";
-import { FactoryVideo } from "@/components/home/FactoryVideo";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 import { FadeIn } from "@/components/motion/FadeIn";
 import { ContactCTA } from "@/components/home/ContactCTA";
@@ -10,6 +9,7 @@ import { useLocale } from "@/context/LocaleContext";
 import { getFactoryPageStats } from "@/config/companyFacts";
 import { factoryPageImages } from "@/lib/images";
 import { RelatedLinks } from "@/components/ui/RelatedLinks";
+import { VisualProductionTracking } from "@/components/home/VisualProductionTracking";
 
 export function FactoryContent() {
   const { locale, dict } = useLocale();
@@ -37,7 +37,7 @@ export function FactoryContent() {
         </div>
       </section>
       <FactoryStrength />
-      <FactoryVideo />
+      <VisualProductionTracking />
       <RelatedLinks excludePath="/factory" />
       <ContactCTA />
     </>

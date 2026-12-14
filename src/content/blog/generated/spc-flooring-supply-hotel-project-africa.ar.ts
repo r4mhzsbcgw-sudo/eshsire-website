@@ -15,7 +15,7 @@ export const post: BlogPost = {
     { type: "p", text: "SPC Flooring Supply for Hotel Project in Africa — Factory Case Study: توريد أرضيات SPC لمشاريع فندقية وتجارية — للموزعين والمستوردين والمقاولين الذين يشترون من الصين. التركيز على مصنع أرضيات SPC: تسعير المصنع، كفاءة الحاويات، الشراء بالجملة وشفافية سلسلة التوريد. تقييم مصنع SPC الصين ومورد أرضيات بالجملة الصين يحمي الهامش ويقلل المطالبات." },
     { type: "h2", text: "ميزة مصنع Eshsire Group: لماذا التوريد المباشر" },
     imgBlock("/images/blog/editorial/09-office-commercial-space.jpg", "SPC Flooring Supply for Hotel Project in Africa — Factory Case Study: توريد أرضيات SPC لمشاريع فندقية وتجارية. دليل B2B للموزعين: مصنع أرضيات SPC، تسعير المصنع، تحسين الحاويات والتحكم في سلسلة التوريد من الصين. — Modern office interior — commercial traffic and wear-layer planning", "حركة مرور مكتبية — اربط طبقة التآكل بكثافة المشاة قبل تثبيت SKU"),
-    { type: "p", text: "Eshsire Group شريك Eshsire Group — مصنع متكامل 6000㎡ في بكين. يختارنا الموزعون لـمصنع أرضيات SPC قابل للتحقق وبرامج حاويات لأكثر من 30 دولة." },
+    { type: "p", text: "تصنّع ESHSIRE أرضيات SPC في مصنعها الخاص في الصين. لطلبات الجملة نراجع المواصفات والعينة قبل تنسيق فحص الجودة والتعبئة والشحن." },
     { type: "rich-p", segments: ["راجع ", { link: "قدرة المصنع وخطوط الإنتاج في الصين", href: "/factory" }] },
     { type: "p", text: "التوريد المباشر مصنع SPC الصين يوفر 8–15% من هامش FOB؛ BOM ثابت ي stabilizes اللون. صور أسبوعية وسجلات تحميل معيارية لـطلب SPC بالجملة." },
     { type: "rich-p", segments: ["استكشف ", { link: "توريد ألواح جدارية بالجملة", href: "/wall-panels" }] },

@@ -127,7 +127,7 @@ export const landingPageSlugs = Object.keys(landingPages) as LandingPageSlug[];
 export const russianSpcDistributorPage: LandingPageContent = {
   ...landingPages["spc-flooring-for-distributors"],
   title: "SPC-ламинат оптом из Китая от производителя",
-  description: "Прямые поставки замковых SPC-покрытий с завода ESHSIRE в провинции Шаньдун. Для импортёров, дистрибьюторов и коммерческих проектов.",
+  description: "Прямые поставки замковых SPC-покрытий с завода ESHSIRE в Китае. Подбор ассортимента, образцов, упаковки и условий для дистрибьюторов.",
   sections: [
     {
       title: "Ассортимент для дистрибьютора",

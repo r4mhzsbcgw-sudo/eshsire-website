@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { localizedSearchCopy } from "@/lib/search-copy";
 import { usePathname } from "next/navigation";
 import { useLocale } from "@/context/LocaleContext";
 import { localizedPath, stripLocale } from "@/i18n/navigation";
@@ -34,7 +35,7 @@ export function Breadcrumbs({
   if (path === "/") return null;
 
   const labelKey = PATH_LABEL_KEYS[path];
-  const resolvedLabel = currentLabel ?? (labelKey ? dict.meta.pages[labelKey] : path);
+  const resolvedLabel = currentLabel ?? (labelKey ? dict.meta.pages[labelKey] : localizedSearchCopy(locale, path)?.[0] ?? path);
 
   return (
     <nav aria-label="Breadcrumb" className="mb-4 text-sm text-industrial-light">

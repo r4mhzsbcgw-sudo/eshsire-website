@@ -166,6 +166,10 @@ export async function sendAdminInquiryEmail(lead: StoredInquiryLead): Promise<Em
       return { ok: false, error: error.message || "send_failed", errorCode: error.name };
     }
 
+    if (!data?.id) {
+      console.error("[inquiries] admin email missing provider receipt");
+      return { ok: false, error: "missing_provider_receipt" };
+    }
     console.info(`[inquiries] admin email sent: id=${lead.id} to=redacted messageId=${data?.id ?? "unknown"}`);
     return { ok: true, messageId: data?.id };
   } catch (err) {

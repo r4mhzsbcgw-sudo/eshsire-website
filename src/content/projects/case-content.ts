@@ -46,7 +46,7 @@ export const projectCasesEn: SupplyFlowSection = {
   label: "Visual Order Follow-up System",
   title: "Visual Production Follow-up, So Customers Can See Every Step",
   description:
-    "Most factories take your payment and go quiet. We assign a follow-up team that shares photos and videos at every key stage — samples, production, packaging, QC, and loading — so overseas buyers see real progress instead of waiting for vague messages.",
+    "Agree which sample approvals, production milestones, quality checks and loading records should be documented with photos or video for your order.",
   emphasisLine: "Not waiting blindly after payment — customers continuously see their order progress.",
   highlightTags: [
     "Key-stage video updates",

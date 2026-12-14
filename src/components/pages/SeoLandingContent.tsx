@@ -7,10 +7,35 @@ import { PageHero } from "@/components/ui/PageHero";
 import { useLocale } from "@/context/LocaleContext";
 import { localizedPath } from "@/i18n/navigation";
 import type { LandingPageContent } from "@/content/landing-pages";
+import buyerCopy from "@/i18n/buyer-copy.json";
+import { localizedSearchCopy } from "@/lib/search-copy";
+import type { Locale } from "@/i18n/locales";
 import { ruQuote } from "@/content/russian-products";
 
-export function SeoLandingContent({ page }: { page: LandingPageContent }) {
+const focus = {
+  "spc-flooring-oem-manufacturer": ["brand","spc","finish","pack","check","route"],
+  "spc-flooring-for-distributors": ["dealer","finish","spc","pack","load","route"],
+  "spc-flooring-container-loading": ["load","route","pack","check","dealer","spc"],
+  "wall-panel-supplier-china": ["wall","edge","pack","check","load","route"],
+} as const;
+
+function buyerPage(source: LandingPageContent, locale: Locale): LandingPageContent {
+  if (locale !== "zh" && locale !== "es" && locale !== "fr" && locale !== "ar") return source;
+  if (source.slug === "mixed-container-spc-flooring-wall-panels") return source;
+  const search = localizedSearchCopy(locale, "/" + source.slug);
+  if (!search) return source;
+  const { info, sections } = buyerCopy[locale];
+  const rows = focus[source.slug].map(key => sections[key]);
+  return { ...source, title: search[0], description: search[1],
+    sections: rows.map(([title,first,second]) => ({ title, items:[first,second] })),
+    faq: rows.slice(0,2).map(([, , , q,a]) => ({ q,a })),
+    faqHeading:info[0], cta:info[2], ctaDescription:info[3] };
+}
+
+export function SeoLandingContent({ page: source }: { page: LandingPageContent }) {
   const { locale } = useLocale();
+  const page = buyerPage(source, locale);
+  const product = page.slug === "wall-panel-supplier-china" ? "wall-panels" : "spc-flooring";
   const isRussianDistributor = locale === "ru" && page.slug === "spc-flooring-for-distributors";
 
   return (
@@ -43,7 +68,7 @@ export function SeoLandingContent({ page }: { page: LandingPageContent }) {
               {page.ctaDescription ?? "Share your target specification, quantity, destination and OEM needs. Jason will help confirm the next step."}
             </p>
             <Link
-              href={isRussianDistributor ? ruQuote("spc-flooring") : localizedPath(locale, "/contact")}
+              href={isRussianDistributor ? ruQuote("spc-flooring") : localizedPath(locale, `/contact?product=${product}#quote-form`)}
               className="mt-6 inline-flex w-full justify-center rounded-lg bg-accent px-5 py-3 text-sm font-bold text-industrial-dark hover:bg-white"
             >
               {page.cta}

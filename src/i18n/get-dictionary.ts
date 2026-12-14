@@ -1,3 +1,4 @@
+import buyerCopy from "./buyer-copy.json";
 import leadCopy from "./lead-copy.json";
 import type { Locale } from "./locales";
 import { en } from "./dictionaries/en";
@@ -69,6 +70,24 @@ const dictionaries: Record<Locale, Dictionary> = {
   tr: getBuilt("tr"),
   vi: getBuilt("vi"),
 };
+
+for (const code of ["fr", "ar", "es", "ru"] as const) {
+  const dict = dictionaries[code];
+  const { tags, ...tracking } = buyerCopy[code].tracking;
+  const project = dict.home.projects;
+  const notes = code === "ru" ? [] : buyerCopy[code].notes;
+  dict.home = { ...dict.home, projects: { ...project, ...tracking,
+    items: project.items.map((item,i) => ({
+      ...item, cardTags: tags[i] as [string,string,string],
+      desc: notes[i] ?? item.desc,
+    })),
+  }};
+  if (code === "ru") continue;
+  const { sections, info } = buyerCopy[code];
+  dict.faq = { label: info[0], title: info[0], heroSubtitle: info[1],
+    items: [...Object.values(sections).map(([, , , q, a]) => ({ q, a })), ...buyerCopy[code].questions] };
+  dict.meta = { ...dict.meta, headings: { ...dict.meta.headings, faq: info[0] } };
+}
 
 for (const code of ["fr", "ar", "es"] as const) {
   const dict = dictionaries[code];

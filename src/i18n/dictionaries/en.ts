@@ -589,7 +589,7 @@ export const en = {
       },
       {
         q: "How long is production lead time?",
-        a: "Standard production is 15–25 days after sample approval. Peak season may require additional time — we confirm schedule before order confirmation.",
+        a: "Allow about 7–15 days for samples and 20–30 days for bulk production, excluding transit. Confirm timing for your selected finish and quantity before ordering.",
       },
       {
         q: "What product documentation can I request?",

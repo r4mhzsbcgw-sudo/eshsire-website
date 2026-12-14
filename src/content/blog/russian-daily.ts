@@ -29,8 +29,8 @@ export function russianDailySlugs(): string[] {
   return Array.from(draftsBySlug.keys());
 }
 
-export function getRussianDailyPosts(): BlogPost[] {
-  const clock = russianDailyClock(Math.max(...drafts.map((post) => post.slot)));
+export async function getRussianDailyPosts(): Promise<BlogPost[]> {
+  const clock = await russianDailyClock(Math.max(...drafts.map((post) => post.slot)));
   const launchDate = clock.preview ? RUSSIAN_REVIEW_LAUNCH_DATE : productionLaunch;
   if (typeof launchDate !== "string" || !validDay(launchDate)) return [];
 

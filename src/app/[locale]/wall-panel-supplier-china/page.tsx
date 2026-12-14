@@ -8,13 +8,15 @@ import { buildPageMetadata } from "@/lib/seo";
 
 const page = landingPages["wall-panel-supplier-china"];
 
-export async function generateMetadata({ params }: { params: { locale: string } }): Promise<Metadata> {
+export async function generateMetadata(props: { params: Promise<{ locale: string }> }): Promise<Metadata> {
+  const params = await props.params;
   if (!isLocale(params.locale)) return {};
   if (params.locale === "ru") return russianMetadata("/wall-panel-supplier-china", russianPages["/wall-panel-supplier-china"]);
   return buildPageMetadata({ locale: params.locale, path: `/${page.slug}`, title: page.title, description: page.description, ogImage: page.image });
 }
 
-export default function LandingPage({ params }: { params: { locale: string } }) {
+export default async function LandingPage(props: { params: Promise<{ locale: string }> }) {
+  const params = await props.params;
   if (params.locale === "ru") return <RussianEditorial path="/wall-panel-supplier-china" page={russianPages["/wall-panel-supplier-china"]} />;
   return <SeoLandingContent page={page} />;
 }

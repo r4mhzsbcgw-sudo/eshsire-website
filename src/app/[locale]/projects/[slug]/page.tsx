@@ -10,11 +10,12 @@ export function generateStaticParams() {
 }
 
 /** Legacy /projects/{slug} → /cases/{new-slug} */
-export default function LegacyProjectRedirect({
-  params,
-}: {
-  params: { locale: string; slug: string };
-}) {
+export default async function LegacyProjectRedirect(
+  props: {
+    params: Promise<{ locale: string; slug: string }>;
+  }
+) {
+  const params = await props.params;
   const { locale, slug } = params;
   if (!isLocale(locale)) notFound();
   const target = resolveCaseSlug(slug);

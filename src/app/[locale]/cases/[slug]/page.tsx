@@ -18,11 +18,12 @@ export function generateStaticParams() {
   return locales.flatMap((locale) => slugs.map((slug) => ({ locale, slug })));
 }
 
-export async function generateMetadata({
-  params,
-}: {
-  params: { locale: string; slug: string };
-}): Promise<Metadata> {
+export async function generateMetadata(
+  props: {
+    params: Promise<{ locale: string; slug: string }>;
+  }
+): Promise<Metadata> {
+  const params = await props.params;
   const { locale, slug } = params;
   if (!isLocale(locale)) return {};
   const resolved = resolveCaseSlug(slug);
@@ -46,11 +47,12 @@ export async function generateMetadata({
   };
 }
 
-export default async function CasePage({
-  params,
-}: {
-  params: { locale: string; slug: string };
-}) {
+export default async function CasePage(
+  props: {
+    params: Promise<{ locale: string; slug: string }>;
+  }
+) {
+  const params = await props.params;
   const { locale: localeParam, slug } = params;
   if (!isLocale(localeParam)) notFound();
   const locale = localeParam as Locale;

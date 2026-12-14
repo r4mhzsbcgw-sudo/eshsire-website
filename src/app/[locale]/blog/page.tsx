@@ -8,11 +8,12 @@ import { getBlogPosts } from "@/content/blog";
 
 export const dynamic = "force-dynamic";
 
-export async function generateMetadata({
-  params,
-}: {
-  params: { locale: string };
-}): Promise<Metadata> {
+export async function generateMetadata(
+  props: {
+    params: Promise<{ locale: string }>;
+  }
+): Promise<Metadata> {
+  const params = await props.params;
   const { locale } = params;
   if (!isLocale(locale)) return {};
   const dict = await getDictionary(locale);
@@ -26,11 +27,12 @@ export async function generateMetadata({
   return meta;
 }
 
-export default async function BlogListPage({
-  params,
-}: {
-  params: { locale: string };
-}) {
+export default async function BlogListPage(
+  props: {
+    params: Promise<{ locale: string }>;
+  }
+) {
+  const params = await props.params;
   const { locale: localeParam } = params;
   if (!isLocale(localeParam)) return null;
   const locale = localeParam as Locale;
@@ -45,7 +47,7 @@ export default async function BlogListPage({
         description={dict.meta.pageDesc.blog}
       />
       <BreadcrumbJsonLd locale={locale} path="/blog" />
-      <BlogListContent posts={getBlogPosts(locale).map((post) => ({
+      <BlogListContent posts={(await getBlogPosts(locale)).map((post) => ({
         slug: post.slug,
         title: post.title,
         description: post.description,

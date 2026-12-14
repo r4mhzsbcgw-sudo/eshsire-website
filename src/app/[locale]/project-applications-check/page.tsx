@@ -9,11 +9,12 @@ export const metadata: Metadata = {
   robots: { index: false, follow: false },
 };
 
-export default function ProjectApplicationsCheckPage({
-  params,
-}: {
-  params: { locale: string };
-}) {
+export default async function ProjectApplicationsCheckPage(
+  props: {
+    params: Promise<{ locale: string }>;
+  }
+) {
+  const params = await props.params;
   const locale = isLocale(params.locale) ? (params.locale as Locale) : "en";
 
   return (

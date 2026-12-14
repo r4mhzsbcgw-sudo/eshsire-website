@@ -101,11 +101,11 @@ function buildPostsForLocale(locale: Locale, today: string): BlogPost[] {
 
 const postsByLocale = new Map<Locale, { date: string; posts: BlogPost[] }>();
 
-export function getBlogPosts(locale: Locale, today = beijingToday()): BlogPost[] {
+export async function getBlogPosts(locale: Locale, today = beijingToday()): Promise<BlogPost[]> {
   if (locale === "ru") {
     return sortByDateDesc([
       ...russianSpcPosts.filter((post) => isBlogPostVisible(post, today)),
-      ...getRussianDailyPosts(),
+      ...await getRussianDailyPosts(),
     ]);
   }
   const cached = postsByLocale.get(locale);
@@ -115,8 +115,8 @@ export function getBlogPosts(locale: Locale, today = beijingToday()): BlogPost[]
   return posts;
 }
 
-export function getBlogPost(slug: string, locale: Locale): BlogPost | undefined {
-  return getBlogPosts(locale).find((p) => p.slug === slug);
+export async function getBlogPost(slug: string, locale: Locale): Promise<BlogPost | undefined> {
+  return (await getBlogPosts(locale)).find((p) => p.slug === slug);
 }
 
 export function getAllBlogSlugs(): string[] {

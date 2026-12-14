@@ -7,11 +7,12 @@ import { isLocale, type Locale } from "@/i18n/locales";
 import { BreadcrumbJsonLd, FaqJsonLd, WebPageJsonLd } from "@/components/seo/StructuredData";
 import { buildPageMetadata } from "@/lib/seo";
 
-export async function generateMetadata({
-  params,
-}: {
-  params: { locale: string };
-}): Promise<Metadata> {
+export async function generateMetadata(
+  props: {
+    params: Promise<{ locale: string }>;
+  }
+): Promise<Metadata> {
+  const params = await props.params;
   const { locale } = params;
   if (!isLocale(locale)) return {};
   if (locale === "ru") return russianMetadata("/faq", russianPages["/faq"]);
@@ -24,11 +25,12 @@ export async function generateMetadata({
   });
 }
 
-export default async function FaqPage({
-  params,
-}: {
-  params: { locale: string };
-}) {
+export default async function FaqPage(
+  props: {
+    params: Promise<{ locale: string }>;
+  }
+) {
+  const params = await props.params;
   const { locale: localeParam } = params;
   if (!isLocale(localeParam)) return null;
   const locale = localeParam as Locale;

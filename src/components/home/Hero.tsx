@@ -5,7 +5,6 @@ import Link from "next/link";
 import { useLocale } from "@/context/LocaleContext";
 import { manufacturerPosition, manufacturingExperience } from "@/config/manufacturer";
 import { localizedPath } from "@/i18n/navigation";
-import { homeImages } from "@/lib/images";
 
 const factoryExteriorAlt: Record<string, string> = {
   en: "ESHSIRE factory exterior visual showing the main entrance",
@@ -60,20 +59,12 @@ export function Hero() {
         >
           <Image
             data-factory-hero
-            src={homeImages.factoryExterior}
+            src="/images/home/carousel/homepage-hero-01-factory-display.webp"
             alt={factoryExteriorAlt[locale]}
             fill
             priority
-            sizes="(max-width: 767px) 180vw, 1296px"
-            style={{
-              width: "180%",
-              height: "auto",
-              left: "auto",
-              right: 0,
-              top: "-4%",
-              objectFit: "cover",
-              objectPosition: "right top",
-            }}
+            sizes="(max-width: 767px) 100vw, (max-width: 1279px) 57vw, 728px"
+            className="object-cover"
           />
         </figure>
       </div>

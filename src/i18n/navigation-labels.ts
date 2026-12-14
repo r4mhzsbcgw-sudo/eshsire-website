@@ -24,4 +24,3 @@ export function navigationLabels(locale: Locale) {
   const [, , , , , language, site] = sharedNav[locale];
   return {language,site};
 }
-

@@ -93,8 +93,9 @@ try {
         for(const [rule,pattern] of Object.entries(disallowedClaims)){
           assert.doesNotMatch(data.text+"\n"+data.publicContactLinks.join("\n"),pattern,`unapproved public content: ${rule}`);
         }
-        assert.ok(!data.publicContactLinks.some(href=>/^(?:tel:)|whatsapp\.com|wa\.me\//i.test(href)),"unverified outgoing contact link");
+        assert.ok(!data.publicContactLinks.some(href=>href!=="https://wa.me/8615313057097" && /^(?:tel:)|whatsapp\.com|wa\.me\//i.test(href)),"unverified outgoing contact link");
         if(origin===base){
+          assert.ok(data.publicContactLinks.includes("https://wa.me/8615313057097"),"approved WhatsApp missing");
           assert.ok(data.publicContactLinks.includes("mailto:jason@eshsiregroup.com"),"approved sales email missing");
           assert.equal(data.brand,manufacturerPosition[locale]);
           assert.equal(data.experience,manufacturingExperience[locale]);
@@ -253,10 +254,18 @@ try {
       await publicForm.getByText("Could not deliver your inquiry").waitFor();
       assert.equal(await publicForm.locator('[name="message"]').inputValue(),"Synthetic failure screenshot only");
       assert.equal(await publicForm.locator('[name="productInterest"]').inputValue(),"lvt-flooring");
-      assert.equal(await publicForm.locator("a").count(),1);
-      assert.equal(await publicForm.locator("a").getAttribute("href"),"mailto:jason@eshsiregroup.com");
+      assert.deepEqual(await publicForm.locator('[role="alert"] a').evaluateAll(links => links.map(a => a.getAttribute("href"))),
+        ["mailto:jason@eshsiregroup.com","https://wa.me/8615313057097"]);
       await publicForm.scrollIntoViewIfNeeded();
       await record("en","inquiry-email-fallback",null);
+
+      // A 200 response for a discarded submission must not clear the buyer's draft.
+      await page.route("**/api/inquiries",r=>r.fulfill({status:200,json:{ok:true,received:false,userMessage:"success",honeypot:true}}),{times:1});
+      await publicForm.locator('[name="website"]').evaluate(input => { input.value="autofill"; });
+      await publicForm.locator('button[type="submit"]').click();
+      await publicForm.locator('button[type="submit"]:enabled').waitFor();
+      assert.equal(await publicForm.locator('[name="website"]').inputValue(),"");
+      assert.equal(await publicForm.locator('[name="message"]').inputValue(),"Synthetic failure screenshot only");
 
       await record("ru","intake","/?product=lvt",api.cfg.origin);
       const form=page.locator("form");

@@ -26,7 +26,7 @@ function isDevLocalStore(): boolean {
 export async function processInquirySubmission(payload: InquiryLeadPayload): Promise<ProcessResult> {
   // A buyer can request different products or quantities with the same message.
   const details = JSON.stringify([payload.message, payload.productInterest, payload.quantity,
-    payload.targetPort, payload.oemNeeded, payload.targetPrice, payload.company, payload.country, payload.name]);
+    payload.targetPort, payload.oemNeeded, payload.targetPrice, payload.company, payload.country, payload.name, payload.customerType]);
   const reservation = reserveInquirySubmission(payload.email, payload.whatsapp, details);
   if (reservation.status === "duplicate") {
     console.warn("[inquiries] duplicate submission suppressed");
@@ -57,8 +57,11 @@ async function deliverInquiry(payload: InquiryLeadPayload): Promise<ProcessResul
     }
   }
 
-  const adminResult = await sendAdminInquiryEmail(lead);
-  const webhookResult = await syncInquiryLead(lead);
+  // Start both configured channels even if one provider is slow.
+  const [adminResult, webhookResult] = await Promise.all([
+    sendAdminInquiryEmail(lead),
+    syncInquiryLead(lead),
+  ]);
 
   const webhookOk = webhookResult.ok && !webhookResult.skipped;
   const webhookSkipped = webhookResult.ok && webhookResult.skipped;

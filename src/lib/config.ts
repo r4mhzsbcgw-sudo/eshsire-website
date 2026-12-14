@@ -1,5 +1,7 @@
 export const siteConfig = {
   name: "ESHSIRE",
+  whatsappUrl: "https://wa.me/8615313057097",
+  whatsappDisplay: "+86 153 1305 7097",
   contactPerson: "Jason",
   email: "jason@eshsiregroup.com",
   url: "https://www.eshsire.com",

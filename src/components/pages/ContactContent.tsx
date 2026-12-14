@@ -29,6 +29,7 @@ export function ContactContent() {
               <div className="glass-card p-4">
                 <p className="text-xs uppercase tracking-wider text-industrial-mist">{dict.common.email}</p>
                 <a href={`mailto:${siteConfig.email}`} className="mt-1 block font-semibold hover:text-accent">{siteConfig.email}</a>
+                <a href={siteConfig.whatsappUrl} target="_blank" rel="noopener noreferrer" data-contact-location="contact" className="inline-block py-2 text-accent hover:underline">WhatsApp · <bdi dir="ltr">{siteConfig.whatsappDisplay}</bdi></a>
               </div>
             </div>
           </FadeIn>

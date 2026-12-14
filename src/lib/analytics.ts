@@ -39,5 +39,9 @@ export function trackEvent(
     payload.product_interest = params.product_interest;
   }
 
-  window.gtag("event", eventName, payload);
+  try {
+    window.gtag("event", eventName, payload);
+  } catch {
+    // A blocked analytics provider must not turn an accepted inquiry into a failure.
+  }
 }

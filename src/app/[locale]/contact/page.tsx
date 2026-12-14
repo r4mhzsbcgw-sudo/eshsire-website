@@ -76,6 +76,7 @@ export default async function ContactPage({
             <h2 className="text-xl font-bold">Отдел продаж ESHSIRE</h2>
             <ul className="mt-4 space-y-4 break-words text-accent">
               <li><a href={`mailto:${siteConfig.email}`}>{siteConfig.email}</a></li>
+              <li><a href={siteConfig.whatsappUrl} target="_blank" rel="noopener noreferrer" data-contact-location="ru_contact" className="inline-block py-2 text-accent hover:underline">WhatsApp · <bdi dir="ltr">{siteConfig.whatsappDisplay}</bdi></a></li>
             </ul>
             <p className="mt-4 text-sm text-industrial-light">Параметры, минимальный объём и сроки подтверждаем по выбранной позиции.</p>
           </aside>

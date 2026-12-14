@@ -60,21 +60,29 @@ export function QuoteRequestForm({
       userAgent: typeof navigator !== "undefined" ? navigator.userAgent : undefined,
     };
 
+    // Older embedded browsers may lack AbortSignal.timeout.
+    const controller = new AbortController();
+    const timer = window.setTimeout(() => controller.abort(), 25000);
     try {
       const res = await fetch("/api/inquiries", {
         method: "POST",
-        signal: AbortSignal.timeout(25000),
+        signal: controller.signal,
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(payload),
       });
-      const json = (await res.json()) as { ok?: boolean; received?: boolean; userMessage?: string };
+      const json = (await res.json()) as { ok?: boolean; received?: boolean; duplicate?: boolean; userMessage?: string };
 
       if (json.userMessage === "validation_error" || res.status === 400) {
         setStatus("validation_error");
         return;
       }
 
-      if (!res.ok || json.ok !== true || json.userMessage !== "success") {
+      // An HTTP 200 alone also covers silently discarded honeypot submissions.
+      const acknowledged = json.received === true || json.duplicate === true;
+      if (!res.ok || json.ok !== true || json.userMessage !== "success" || !acknowledged) {
+        // Browser autofill can populate a hidden website field. Allow a clean retry.
+        const trap = form.elements.namedItem("website");
+        if (trap instanceof HTMLInputElement) trap.value = "";
         setStatus("delivery_failed");
         return;
       }
@@ -92,6 +100,8 @@ export function QuoteRequestForm({
       form.reset();
     } catch {
       setStatus("delivery_failed");
+    } finally {
+      window.clearTimeout(timer);
     }
   }
 
@@ -192,6 +202,7 @@ export function QuoteRequestForm({
           <strong>{status === "validation_error" ? f.validationErrorTitle : f.deliveryFailedTitle}</strong>
           <p>{status === "validation_error" ? f.validationErrorMessage : f.deliveryFailedMessage}</p>
           <a href={`mailto:${siteConfig.email}`} className="underline">{siteConfig.email}</a>
+          <div><a href={siteConfig.whatsappUrl} target="_blank" rel="noopener noreferrer" data-contact-location="inquiry_failure" className="inline-block py-2 text-accent hover:underline">WhatsApp · <bdi dir="ltr">{siteConfig.whatsappDisplay}</bdi></a></div>
         </div>
       )}
       <button

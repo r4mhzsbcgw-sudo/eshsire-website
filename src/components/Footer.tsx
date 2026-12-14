@@ -101,6 +101,7 @@ export function Footer() {
             <ul className="mt-4 space-y-3 text-sm text-industrial-light">
               <li><span className="text-white">{dict.common.contactPerson}:</span> {siteConfig.contactPerson}</li>
               <li><a href={`mailto:${siteConfig.email}`} className="hover:text-accent">{siteConfig.email}</a></li>
+              <li><a href={siteConfig.whatsappUrl} target="_blank" rel="noopener noreferrer" data-contact-location="footer" className="inline-block py-2 text-accent hover:underline">WhatsApp · <bdi dir="ltr">{siteConfig.whatsappDisplay}</bdi></a></li>
               <li>
                   <Link href={localizedPath(locale, "/contact") + "#quote-form"} className="font-semibold text-accent hover:underline">
                     {dict.common.requestQuote}

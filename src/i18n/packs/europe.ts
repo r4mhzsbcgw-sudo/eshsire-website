@@ -692,7 +692,7 @@ const ruBasePack = createLocalePack({
   },
   whatsapp: {
     defaultMessage:
-      "Здравствуйте Eshsire Group, интересуют SPC пол / стеновые панели. Пожалуйста, пришлите каталог и цену.",
+      "Здравствуйте, ESHSIRE! Интересуют SPC-покрытия и стеновые панели. Пожалуйста, пришлите каталог и оптовый расчёт.",
     inquiryHeader: "*Запрос с сайта Eshsire*",
     name: "Имя",
     company: "Компания",
@@ -735,7 +735,7 @@ const ruBasePack = createLocalePack({
   },
   why: {
     label: "Преимущества",
-    title: "Почему Eshsire Group",
+    title: "Почему ESHSIRE",
     items: [
       { title: "Коммерческое качество", desc: "Стабильное качество для крупных проектов" },
       { title: "Пробные и смешанные заказы", desc: "Минимальный объём и набор декоров согласуем по спецификации." },
@@ -827,6 +827,7 @@ export const ruPack = {
   home: {
     ...en.home,
     ...ruBasePack.home,
+    hero: { ...(ruBasePack.home?.hero ?? en.home.hero), label: "ESHSIRE · Китай" },
     quoteSection: {
       label: "Оптовая поставка",
       title: "Запросить каталог, образцы или расчёт",

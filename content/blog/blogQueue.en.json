@@ -14544,11 +14544,17 @@
       "imageTopic": "flooring-product",
       "applicationScenario": "wholesale flooring supply",
       "featuredImage": {
-        "src": "/images/blog/floor/spc-plank-showcase.jpg",
-        "alt": "SPC flooring plank surface and edge detail",
-        "caption": "SPC plank detail for product reference. Compare the exact construction on the sample for your order."
+        "src": "/images/content-library/spc-flooring/spc-flooring-1784365914-f30b00a9.webp",
+        "alt": "Hand holding a wood-look SPC plank above fitted flooring",
+        "caption": "Wood-look plank sample. Compare the surface and joint fit on the actual sample for your order."
       },
-      "inlineImages": []
+      "inlineImages": [
+        {
+          "src": "/images/content-library/spc-flooring/spc-flooring-1784365756-9a5dcebb.webp",
+          "alt": "SPC plank edge, click profile and underside pad",
+          "caption": "Compare the click profile and backing on the approved sample and on a plank from production."
+        }
+      ]
     },
     {
       "dayNumber": 234,

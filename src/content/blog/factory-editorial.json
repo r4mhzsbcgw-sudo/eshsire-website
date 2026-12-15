@@ -1963,7 +1963,7 @@
   {
     "date": "2027-01-06",
     "slug": "spc-flooring-20gp-container-loading",
-    "hero": "/images/home/factory/container-loading.webp",
+    "hero": "/images/blog/editorial/factory-series/container.webp",
     "category": "flooring",
     "links": [
       "/spc-flooring-container-loading",
@@ -1973,7 +1973,7 @@
       "en": {
         "title": "How Much SPC Flooring Fits a 20GP Container? Calculate Freight per m²",
         "keyword": "20GP container loading SPC flooring",
-        "alt": "Open container filled with cartons in different sizes",
+        "alt": "Illustration of cartons and usable floor area inside a container",
         "sections": [
           {
             "paragraphs": [
@@ -1984,7 +1984,7 @@
             "heading": "Check weight and space before dividing freight",
             "paragraphs": [
               "List the gross weight and coverage per carton first. Add pallets and protection, then consider whether the load will reach the applicable weight limit or run out of usable space first. Different lengths, colours and delivery zones can also change what needs to be unloaded first. Divide the shipment freight by the expected deliverable area if you want to compare a realistic cost per square metre.",
-              "Send ESHSIRE the list of SKUs, destination, proposed unloading arrangements and quantity. Our factory logistics team can draft a load plan and recalculate once the packaging is confirmed. The image shows cartons arranged inside an actual container and does not specify a measured capacity."
+              "Send ESHSIRE the list of SKUs, destination, proposed unloading arrangements and quantity. Our factory logistics team can draft a load plan and recalculate once the packaging is confirmed. The illustrated layout shows why the usable floor area matters. Use the real carton dimensions, route limits and gross weight for any loading calculation."
             ]
           }
         ]
@@ -1992,7 +1992,7 @@
       "ru": {
         "title": "Сколько SPC входит в 20-футовый контейнер и как считать доставку за м²",
         "keyword": "загрузка SPC в контейнер 20GP",
-        "alt": "Открытый контейнер с коробками разного размера",
+        "alt": "Схема упаковок и полезной площади в контейнере",
         "sections": [
           {
             "paragraphs": [
@@ -2003,7 +2003,7 @@
             "heading": "Сначала посчитайте массу и объём",
             "paragraphs": [
               "Укажите брутто и площадь в коробке. Добавьте массу упаковки и палет. Затем проверьте, что станет ограничением: доступный объём или допустимый вес. При нескольких видах товара спланируйте порядок разгрузки. Чтобы понять долю перевозки, разделите сопоставимую цену фрахта на отгружаемую площадь.",
-              "Передайте ESHSIRE перечень моделей, объём, направление и условия разгрузки. Команда логистики набросает схему и уточнит расчёт после согласования коробок и палет. На снимке видна фактическая укладка коробок; вместимость этой партии по фото не определяется."
+              "Передайте ESHSIRE перечень моделей, объём, направление и условия разгрузки. Команда логистики набросает схему и уточнит расчёт после согласования коробок и палет. На схеме показано распределение упаковок. Фактическую загрузку рассчитывают по габаритам, массе и ограничениям маршрута."
             ]
           }
         ]
@@ -2011,7 +2011,7 @@
       "ar": {
         "title": "كم مترًا من أرضيات SPC يتسع في حاوية 20GP؟",
         "keyword": "تحميل أرضيات SPC في حاوية 20 قدمًا",
-        "alt": "حاوية مفتوحة محملة بصناديق مختلفة الأبعاد",
+        "alt": "رسم لتوزيع الصناديق ومساحة التحميل في حاوية",
         "sections": [
           {
             "paragraphs": [
@@ -2022,7 +2022,7 @@
             "heading": "احسب الوزن والمساحة القابلة للشحن",
             "paragraphs": [
               "ابدأ بالوزن الإجمالي والمساحة المغطاة لكل صندوق. أضف وزن المنصات ووسائل الحماية ثم تحقق من المساحة المخصصة والوزن المسموح. وجود عدة ألوان أو منتجات يغير ترتيب التفريغ أيضًا. اقسم تكلفة الشحن على عدد الأمتار المتوقع وصولها للحصول على أساس للمقارنة.",
-              "أرسل قائمة الطرز والكميات والوجهة وطريقة التفريغ إلى ESHSIRE. يراجع فريق المصنع خطة التحميل ويحدث الحساب بعد اعتماد العبوات. توضح الصورة توزيع الصناديق داخل حاوية، ولا تحدد وحدها سعة الشحنة المصوّرة."
+              "أرسل قائمة الطرز والكميات والوجهة وطريقة التفريغ إلى ESHSIRE. يراجع فريق المصنع خطة التحميل ويحدث الحساب بعد اعتماد العبوات. يوضح الرسم توزيع الصناديق داخل الحاوية. احسب الحمولة من أبعاد العبوات وأوزانها والحدود الفعلية للمسار."
             ]
           }
         ]
@@ -2030,7 +2030,7 @@
       "zh": {
         "title": "一柜能装多少 SPC？怎样靠装柜方案控制每平方米运费",
         "keyword": "20GP 能装多少 SPC 地板",
-        "alt": "装有纸箱货物的集装箱",
+        "alt": "集装箱内纸箱排布及可用尺寸示意图",
         "sections": [
           {
             "paragraphs": [

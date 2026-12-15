@@ -183,7 +183,8 @@ export async function BreadcrumbJsonLd({ locale, path, pageName }: { locale: Loc
 export async function FaqJsonLd({ locale, path }: { locale: Locale; path: string }) {
   const productFaqPaths = ["/spc-flooring", "/wall-panels", "/accessories"];
   const isProductFaq = productFaqPaths.includes(path);
-  if (path !== "/faq" && !isProductFaq) return null;
+  const isRussianSpcSpecsFaq = path === "/spc-flooring/specs" && locale === "ru";
+  if (path !== "/faq" && !isProductFaq && !isRussianSpcSpecsFaq) return null;
 
   const dict = await getDictionary(locale);
   const items =
@@ -191,9 +192,9 @@ export async function FaqJsonLd({ locale, path }: { locale: Locale; path: string
       ? dict.wallPanels.faq.items
       : path === "/accessories"
         ? dict.accessories.faq.items
-      : isProductFaq
-        ? dict.spcFlooring.faq.items
-        : dict.faq.items;
+        : isRussianSpcSpecsFaq || isProductFaq
+          ? dict.spcFlooring.faq.items
+          : dict.faq.items;
   const schema = {
     "@context": "https://schema.org",
     "@type": "FAQPage",

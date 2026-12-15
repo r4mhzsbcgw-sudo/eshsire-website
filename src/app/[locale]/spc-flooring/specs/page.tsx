@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { SpcSpecsContent } from "@/components/pages/SpcSpecsContent";
 import { getDictionary } from "@/i18n/get-dictionary";
 import { isLocale, type Locale } from "@/i18n/locales";
-import { BreadcrumbJsonLd, WebPageJsonLd } from "@/components/seo/StructuredData";
+import { BreadcrumbJsonLd, FaqJsonLd, WebPageJsonLd } from "@/components/seo/StructuredData";
 import { buildPageMetadata } from "@/lib/seo";
 
 export async function generateMetadata(
@@ -42,6 +42,7 @@ export default async function SpcSpecsPage(
         description={dict.meta.pageDesc.spcSpecs}
       />
       <BreadcrumbJsonLd locale={locale} path="/spc-flooring/specs" />
+      <FaqJsonLd locale={locale} path="/spc-flooring/specs" />
       <SpcSpecsContent />
     </>
   );

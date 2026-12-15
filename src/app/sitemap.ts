@@ -43,7 +43,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     for (const post of await getBlogPosts(locale, today)) {
       urls.push({
         url: pageUrl(locale, `/blog/${post.slug}`),
-        lastModified: post.publishedAt ?? post.publishDate ?? post.date,
+        lastModified: post.factoryEditorialDate ?? post.publishedAt ?? post.publishDate ?? post.date,
       });
     }
     return urls;

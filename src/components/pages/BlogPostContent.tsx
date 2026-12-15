@@ -235,6 +235,20 @@ const relatedBlogLinks = [
 type Suggestion = Pick<BlogPost, "slug" | "title">;
 function BlogInternalLinks({ post, locale, suggestions }: { post: BlogPost; locale: Locale; suggestions: Suggestion[] }) {
   const reading = suggestions.map(item => <Link key={item.slug} href={localizedPath(locale, "/blog/" + item.slug)}>{item.title}</Link>);
+  if (post.factoryEditorialDate && locale !== "en" && (locale === "zh" || locale === "ru" || locale === "ar")) {
+    const captions = {
+      zh: ["全部博客", "查看产品与工厂资料", "向工厂询价与索样"],
+      ru: ["Все статьи", "Продукция и информация о производстве", "Запросить образцы и цены"],
+      ar: ["كل المقالات", "معلومات عن المنتجات والمصنع", "طلب العينات وعرض السعر"],
+    }[locale];
+    const product = post.publishSlot === "wall-panel" ? "wall-panels" : post.productCategory === "LVT Flooring" ? "lvt-flooring" : "spc-flooring";
+    return <aside className="mt-12 flex flex-wrap gap-5 border-t border-white/10 pt-8 text-accent">
+      <Link href={localizedPath(locale, "/blog")}>{captions[0]}</Link>
+      <Link href={localizedPath(locale, post.internalLinks?.[0] ?? "/factory")}>{captions[1]}</Link>
+      <Link href={localizedPath(locale, `/contact?product=${product}#quote-form`)}>{captions[2]}</Link>
+      {reading}
+    </aside>;
+  }
   if (locale === "zh" || locale === "es" || locale === "ar" || locale === "fr") {
     const [library, specs, request] = {
       zh: ["全部采购指南", "查看 SPC 规格", "申请样品与报价"],
@@ -370,7 +384,7 @@ export function BlogPostContent({ post, suggestions = [] }: { post: BlogPost; su
           {post.blocks.map((block, i) => {
             if (block.type === "h2") return <h2 key={i} id={`section-${i}`} className="mt-10 scroll-mt-32 text-2xl font-bold text-white md:text-3xl">{block.text}</h2>;
             if (block.type === "cta") {
-              return <ArticleCta product={post.publishSlot === "wall-panel" || post.productCategory === "Wall Panels" || post.slug.startsWith("wall-panel") ? "wall-panels" : "spc-flooring"} key={i} block={block} locale={locale} dict={dict} />;
+              return <ArticleCta product={post.publishSlot === "wall-panel" || post.productCategory === "Wall Panels" || post.slug.startsWith("wall-panel") ? "wall-panels" : post.productCategory === "LVT Flooring" ? "lvt-flooring" : "spc-flooring"} key={i} block={block} locale={locale} dict={dict} />;
             }
             return <BlogBlockView key={i} block={block} locale={locale} />;
           })}

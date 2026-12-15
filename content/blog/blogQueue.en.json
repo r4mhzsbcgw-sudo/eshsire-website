@@ -9,7 +9,7 @@
       "title": "SPC Flooring Wear Layer Guide: 0.2mm, 0.3mm and 0.5mm Explained",
       "slug": "spc-flooring-wear-layer-guide",
       "metaTitle": "SPC Flooring Wear Layer Guide: 0.2mm, 0.3mm and 0.5mm Explained",
-      "metaDescription": "A 0.5 mm wear layer gives 0.2 mm more material above the print than a 0.3 mm version.",
+      "metaDescription": "Compare 0.2, 0.3 and 0.5 mm SPC wear layers. Learn what thickness measures, which test reports to request, and how to write a comparable quote.",
       "targetKeyword": "wear layer selection",
       "secondaryKeywords": [
         "spc flooring",
@@ -21,7 +21,7 @@
       "status": "scheduled",
       "approvedForPublish": true,
       "isPlaceholder": false,
-      "excerpt": "A 0.5 mm wear layer gives 0.2 mm more material above the print than a 0.3 mm version. Keep a 0.2 mm option separate in the comparison. None of these numbers describes scratch resistance on its own.",
+      "excerpt": "A wear layer is the clear protective layer above the print. Compare 0.2, 0.3 and 0.5 mm alongside the finish, the intended use and the evidence for the selected SKU.",
       "category": "SPC Flooring",
       "tags": [
         "SPC Flooring",
@@ -34,14 +34,14 @@
       "internalLinks": [
         "/en/spc-flooring",
         "/en/spc-flooring/specs",
-        "/en/spc-flooring-for-distributors",
-        "/en/contact"
+        "/en/spc-flooring-oem-manufacturer",
+        "/en/contact?product=spc-flooring#quote-form"
       ],
-      "body": "A 0.5 mm wear layer gives 0.2 mm more material above the print than a 0.3 mm version. Keep a 0.2 mm option separate in the comparison. None of these numbers describes scratch resistance on its own.\n\n## Separate wear from scratching\n\nA surface can retain its clear layer and still show grit scratches. Ask which test supports the claimed performance and compare the cleaning routine in the intended area with the test conditions.\n\n## Explain warranty scope at retail\n\nWrite one line for residential use and another for commercial use, quoting only the confirmed terms for that model. Keep the exclusions and claim contact beside the display sample.\n\n## Read a VOC report beyond the cover\n\nLocate the product identifier, sample date, test period, measured substances and units. Compare the tested construction with the proposed backing and coating. Ask the reviewer to identify missing evidence before sample approval.\n\n## Rewrite ambiguous thickness shorthand\n\nReplace “5 mm with IXPE” with a drawing that states board thickness excluding pad, attached pad thickness and total height. Identify the wear layer within the construction so it is not added twice.",
+      "body": "A wear layer is the clear protective layer over the decorative print. Its thickness is separate from the finished plank height, attached pad and surface coating. Compare 0.2, 0.3 and 0.5 mm on the same unit and finish before judging the quote.\n\n## Compare the options on the same basis\n\n| Nominal wear layer | What to ask for |\n| --- | --- |\n| 0.2 mm (about 8 mil) | A reference sample and the intended use for this exact SKU. Confirm the model fits your programme. |\n| 0.3 mm (about 12 mil) | A comparable sample with the same decor and finish. Confirm the use classification and warranty scope before approving. |\n| 0.5 mm (about 20 mil) | Evidence for the project conditions you intend to quote, including relevant test reports and confirmed warranty terms. |\n\nThe mil values are rounded equivalents. A 0.5 mm layer has 0.2 mm more nominal clear material than a 0.3 mm layer. Scratch resistance also depends on the finish, the test method and the conditions of use. Use the SKU's records when evaluating abrasion, scratches and warranty.\n\n## Put dimensions and approvals on one order line\n\nAn illustrative quote line is: 5 mm finished SPC plank excluding pad, 0.5 mm nominal wear layer within the plank, 1 mm attached IXPE, 6 mm nominal total. Add the selected decor, finish or EIR, lock profile, intended use and order area. Keep the approved reference sample and the report identifier with that line.\n\n## Check the report and the production sample\n\nAsk for the tested SKU or construction, date, test method, measured result and the applicable limits. Match the finish and backing to the proposed model. Where commercial terms matter, ask the supplier to confirm warranty coverage and exclusions for the actual use. Agree the sampling plan and how the approved sample will be matched to the production batch.",
       "faq": [],
       "cta": {
-        "title": "Request SPC samples and pricing",
-        "text": "Include your preferred construction, area and destination.",
+        "title": "Compare SPC wear-layer samples",
+        "text": "Share the intended use, preferred construction, quantity and destination for a model-specific quote.",
         "href": "/en/contact"
       }
     },
@@ -12186,10 +12186,10 @@
     {
       "dayNumber": 199,
       "locale": "en",
-      "title": "SPC Underlayment With Attached IXPE: Can You Add a Second Pad?",
+      "title": "SPC Flooring Underlayment: Attached IXPE or a Separate Pad?",
       "slug": "spc-flooring-underlayment-choices-markets",
-      "metaTitle": "SPC Underlayment With Attached IXPE: Can You Add a Second Pad?",
-      "metaDescription": "Check whether the SPC plank already has bonded IXPE.",
+      "metaTitle": "SPC Flooring Underlayment: Attached IXPE or a Separate Pad?",
+      "metaDescription": "Compare attached IXPE, bare SPC and a separate pad. Check total height, subfloor requirements and click-lock compatibility before an OEM order.",
       "targetKeyword": "SPC flooring underlayment",
       "secondaryKeywords": [
         "SPC flooring underlayment",
@@ -12201,7 +12201,7 @@
       "status": "scheduled",
       "approvedForPublish": true,
       "isPlaceholder": false,
-      "excerpt": "Check whether the SPC plank already has bonded IXPE. Extra cushioning can increase movement under a click joint. Use an additional layer only if the manufacturer approves the complete assembly in writing.",
+      "excerpt": "Most attached-pad SPC systems should be installed as specified for that model. Before adding another layer, request written approval for the complete assembly and check how it affects total height and the click-lock joint.",
       "category": "SPC Flooring",
       "tags": [
         "SPC Flooring",
@@ -12214,14 +12214,14 @@
       "internalLinks": [
         "/en/spc-flooring",
         "/en/spc-flooring/specs",
-        "/en/spc-flooring-for-distributors",
-        "/en/contact"
+        "/en/spc-flooring-oem-manufacturer",
+        "/en/contact?product=spc-flooring#quote-form"
       ],
-      "body": "Check whether the SPC plank already has bonded IXPE. Extra cushioning can increase movement under a click joint. Use an additional layer only if the manufacturer approves the complete assembly in writing.\n\n## Specify the reverse face\n\nPhotograph the back of the proposed plank and its edge. Record whether the pad is factory attached, its material and thickness. Ask whether any additional layer is permitted over the intended substrate.\n\n## Measure the backing separately\n\nA board sold as 5 + 1 mm occupies 6 mm when the first number describes the finished plank without its pad. Check the label against the cut section before allowing for door clearance.\n\n## Diagnose a joint that will not close\n\nStop forcing the board. Check for debris, crushed lips, incorrect assembly angle and incompatible profile codes. Try an unused pair on a verified flat surface and record which edge fails.\n\n## Test the short end separately\n\nAssemble two rows with staggered ends from different cartons. Photograph a long edge and an end joint at the same angle. A tight long edge can conceal an end that opens when the next row goes in.",
+      "body": "Start with the selected plank and its installation guide. If the SPC already has an attached IXPE pad, use the specified assembly. Add another resilient layer only with written approval for that model, pad and substrate. Extra cushioning can allow more movement at a click joint.\n\n## Compare the three assemblies\n\n| Assembly | What to check before ordering |\n| --- | --- |\n| SPC with attached IXPE | Verify the backing material, thickness and requirements for the actual subfloor. Check which moisture-control layers, if any, the model allows. |\n| SPC without attached backing | Confirm whether a separate pad is required or allowed. Ask for its approved type and thickness. |\n| Attached backing plus a separate pad | Obtain approval for this exact combination. If the model guide gives no approval, keep the added pad out of the order. |\n\n## Check a 5 mm + 1 mm example\n\nA 5 mm finished plank measured without its attached 1 mm IXPE pad has a nominal installed thickness of 6 mm before any separate layers. If the quotation calls the plank “5 mm including IXPE,” the nominal total is 5 mm. Ask for a labelled cross-section so both quotes use the same measurement. Use the installed stack to check door clearance and transitions.\n\n## Compare samples and test reports\n\n- Request a photo of the reverse side and both locking edges, with the SKU and backing details visible.\n- Use the flatness and moisture limits in the selected model's installation instructions.\n- If acoustic performance matters, request the report for the complete tested assembly and match the subfloor and layers to your project.\n- Assemble two rows from the selected samples. Check the long edge and end joint independently, without forcing the profile.\n\n## What to send with an SPC quote request\n\nSend the finished plank thickness before backing, attached backing type and thickness, substrate, estimated square metre quantity and destination. If two constructions are under review, request separate SKU and packaging entries for each.",
       "faq": [],
       "cta": {
-        "title": "Request SPC samples and pricing",
-        "text": "Include your preferred construction, area and destination.",
+        "title": "Request SPC assemblies and samples",
+        "text": "Share your substrate, target plank thickness, backing requirements, volume and destination.",
         "href": "/en/contact"
       },
       "publishGroupDate": "2026-11-28",

@@ -76,7 +76,7 @@ export default async function LvtPage(props: { params: Promise<{ locale: string 
   const hero = lvtFlooringImages.hero;
   const mediaLocale = locale === "zh" || locale === "ru" ? locale : "en";
   const faqSchema = {"@context":"https://schema.org","@type":"FAQPage",inLanguage:locale,mainEntity:faq.map(([name,text])=>({"@type":"Question",name,acceptedAnswer:{"@type":"Answer",text}}))};
-  const quote = ru ? ruQuote("lvt-flooring","price") : localizedPath(locale,"/contact#quote-form");
+  const quote = ru ? ruQuote("lvt-flooring","price") : localizedPath(locale,"/contact?product=lvt-flooring#quote-form");
   const numbers = (values: string[]) => values.map(value => new Intl.NumberFormat(locale).format(Number(value))).join(" / ");
 
   return (
@@ -122,12 +122,11 @@ export default async function LvtPage(props: { params: Promise<{ locale: string 
                 <div className="grid gap-2 py-4 sm:grid-cols-2"><dt>{installation}</dt><dd>{types.join(" · ")}</dd></div>
                 <div className="grid gap-2 py-4 sm:grid-cols-2"><dt>{dimensions}</dt><dd>{confirm}</dd></div>
               </dl>
-              <p className="mt-4 text-industrial-light">{confirm}</p>
             </div>
             <div>
               <h2 className="section-heading">{dimensions}</h2>
               <p className="mt-6 text-lg font-semibold">{finishes}</p>
-              <p className="mt-3 text-industrial-light">{guide?.sections[1][1] ?? confirm}</p>
+              {guide && <p className="mt-3 text-industrial-light">{guide.sections[1][1]}</p>}
             </div>
           </div>
         </section>

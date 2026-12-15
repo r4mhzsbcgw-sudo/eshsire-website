@@ -827,7 +827,7 @@ export const ruPack = {
   home: {
     ...en.home,
     ...ruBasePack.home,
-    hero: { ...ruBasePack.home.hero, label: "ESHSIRE · Китай" },
+    hero: { ...(ruBasePack.home?.hero ?? en.home.hero), label: "ESHSIRE · Китай" },
     quoteSection: {
       label: "Оптовая поставка",
       title: "Запросить каталог, образцы или расчёт",

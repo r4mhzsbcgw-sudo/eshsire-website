@@ -5,7 +5,7 @@ import {
   locales,
   type Locale,
 } from "@/i18n/locales";
-import { hasFactoryEditorialEdition } from "@/content/blog/factory-editorial";
+import { hasPlannedFactoryEdition } from "@/content/blog/factory-editorial";
 import { shouldRedirectToPublishedEnglishQueuePost } from "@/content/blog/queue-redirects";
 import { RUSSIAN_REVIEW_HEADER, RUSSIAN_REVIEW_PARAM } from "@/content/blog/russian-daily-schedule.mjs";
 
@@ -28,7 +28,7 @@ function englishBlogFallbackRedirect(pathname: string): string | null {
     !locale ||
     !slug ||
     !ENGLISH_BLOG_FALLBACK_LOCALES.has(locale) ||
-    hasFactoryEditorialEdition(slug, locale) ||
+    hasPlannedFactoryEdition(slug, locale) ||
     !shouldRedirectToPublishedEnglishQueuePost(slug)
   ) {
     return null;

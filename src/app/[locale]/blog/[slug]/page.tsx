@@ -4,7 +4,8 @@ import { BlogPostContent } from "@/components/pages/BlogPostContent";
 import { ArticleJsonLd, BreadcrumbJsonLd } from "@/components/seo/StructuredData";
 import { cache } from "react";
 import { getBlogPost, getBlogPosts } from "@/content/blog";
-import { factoryEditorialSlugs } from "@/content/blog/factory-editorial";
+import { factoryEditorialSlugs, hasPlannedFactoryEdition } from "@/content/blog/factory-editorial";
+import { isPublishedEnglishQueueSlug } from "@/content/blog/queue-redirects";
 import { getDictionary } from "@/i18n/get-dictionary";
 import { isLocale } from "@/i18n/locales";
 import { buildBlogMetaDescription, buildBlogMetaTitle } from "@/lib/blog-seo";
@@ -66,7 +67,9 @@ export default async function BlogPostPage(
   const locale = localeParam;
   const post = await getPostForRequest(slug, locale);
   if (!post) {
-    if (["ru", "fr", "ar"].includes(locale) && await getPostForRequest(slug, "en")) {
+    const englishFallback = ["ru", "fr", "ar"].includes(locale) ||
+      (locale === "zh" && hasPlannedFactoryEdition(slug, locale) && isPublishedEnglishQueueSlug(slug));
+    if (englishFallback && await getPostForRequest(slug, "en")) {
       permanentRedirect(`/en/blog/${slug}`);
     }
     notFound();

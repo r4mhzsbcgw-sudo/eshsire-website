@@ -52,6 +52,8 @@ export default async function BlogListPage(
         title: post.title,
         description: post.description,
         heroImage: post.heroImage,
+        imageAlt: post.imageAlt,
+        factoryEditorialDate: post.factoryEditorialDate,
         date: post.date,
         productCategory: post.productCategory,
         publishSlot: post.publishSlot,

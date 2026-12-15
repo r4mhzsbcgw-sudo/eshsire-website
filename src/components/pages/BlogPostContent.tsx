@@ -360,7 +360,7 @@ export function BlogPostContent({ post, suggestions = [] }: { post: BlogPost; su
               alt={post.imageAlt ?? post.title}
               title={post.imageAlt ?? post.title}
               fill
-              className="object-cover"
+              className={post.factoryEditorialDate ? "object-contain bg-industrial-dark" : "object-cover"}
               priority
               sizes="(max-width: 768px) 100vw, 800px"
             />

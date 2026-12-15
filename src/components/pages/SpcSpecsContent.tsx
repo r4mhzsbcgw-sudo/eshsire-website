@@ -83,7 +83,7 @@ export function SpcSpecsContent() {
           </div>
         </div>
       </section>
-      {isEnglish ? <ProductFaqSection faq={ENGLISH_SPECS_FAQ} /> : null}
+      {isEnglish ? <ProductFaqSection faq={ENGLISH_SPECS_FAQ} /> : locale === "ru" ? <ProductFaqSection faq={dict.spcFlooring.faq} /> : null}
       <RelatedLinks excludePath="/spc-flooring/specs" />
     </>
   );

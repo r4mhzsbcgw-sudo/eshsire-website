@@ -1,5 +1,6 @@
 import type { Locale } from "@/i18n/locales";
 import type { BlogBlock, BlogPost } from "./types";
+import { beijingToday } from "./publishing";
 import series from "./factory-editorial.json";
 
 export const factoryEditorialLocales = ["zh", "en", "ru", "ar"] as const;
@@ -23,7 +24,13 @@ type Release = {
 
 const releases: Release[] = series;
 
-export const factoryEditorialSlugs = new Set(releases.map(({ slug }) => slug));
+const releaseDayBySlug = new Map(releases.map(({ slug, date }) => [slug, date]));
+export const factoryEditorialSlugs = new Set(releaseDayBySlug.keys());
+
+export function hasFactoryEditorialEdition(slug: string, locale: string, today = beijingToday()): boolean {
+  const day = releaseDayBySlug.get(slug);
+  return !!day && day <= today && factoryEditorialLocales.some((code) => code === locale);
+}
 
 const lvtSampleAlt: Record<EditorialLocale, string> = {
   zh: "手持并弯曲 LVT 实物样板，露出背面",

@@ -14499,22 +14499,21 @@
     {
       "dayNumber": 233,
       "locale": "en",
-      "title": "SPC Flooring Purchase Contract Points for B2B Buyers",
+      "title": "SPC Flooring Purchase Checklist: Quotes, Samples and QC",
       "slug": "spc-flooring-purchase-contract-points",
-      "metaTitle": "SPC Flooring Purchase Contract Points for B2B Buyers",
-      "metaDescription": "Imagine the signed sample carries registered embossing but the quotation says only oak.",
-      "targetKeyword": "SPC flooring purchase contract",
+      "metaTitle": "SPC Flooring Purchase Checklist: Quotes, Samples and QC",
+      "metaDescription": "Compare SPC flooring quotes on the same specification, approve a full plank sample and agree batch checks before placing a wholesale order.",
+      "targetKeyword": "SPC flooring purchase checklist",
       "secondaryKeywords": [
-        "SPC flooring purchase contract",
-        "SPC flooring supplier China",
-        "B2B importer guide",
-        "wholesale flooring"
+        "SPC flooring wholesale quote",
+        "SPC flooring samples",
+        "SPC flooring pre-shipment inspection"
       ],
       "publishDate": "2026-12-15",
       "status": "scheduled",
       "approvedForPublish": true,
       "isPlaceholder": false,
-      "excerpt": "Imagine the signed sample carries registered embossing but the quotation says only oak. Attach photographs, decor code, finish reference and a dated construction drawing. Identify the person who can approve a change and what happens to production while approval is pending.",
+      "excerpt": "Before choosing a supplier, compare the same specification, ask for a complete sample and agree how the production batch will be checked.",
       "category": "SPC Flooring",
       "tags": [
         "SPC Flooring",
@@ -14527,14 +14526,14 @@
       "internalLinks": [
         "/en/spc-flooring",
         "/en/spc-flooring/specs",
-        "/en/spc-flooring-for-distributors",
-        "/en/contact"
+        "/en/spc-flooring-oem-manufacturer",
+        "/en/contact?product=spc-flooring#quote-form"
       ],
-      "body": "Imagine the signed sample carries registered embossing but the quotation says only oak. Attach photographs, decor code, finish reference and a dated construction drawing. Identify the person who can approve a change and what happens to production while approval is pending.\n\n## What happens when the finish changes?\n\nIf the purchase order specifies registered embossing but the first carton shows a regular texture, hold that finish for review. Identify the controlling sample by date and code. Record the revised price and production date if the buyer accepts a substitute. Keep any unaffected colours on their original approval record.\n\n## Rewrite ambiguous thickness shorthand\n\nReplace “5 mm with IXPE” with a drawing that states board thickness excluding pad, attached pad thickness and total height. Identify the wear layer within the construction so it is not added twice.\n\n## Tie payments to evidence\n\nIdentify the document required at each commercial milestone. Distinguish a packing photograph from an inspection release. Verify any change in beneficiary through a known contact before acting on revised instructions.",
+      "body": "A useful SPC flooring quote tells you exactly what will arrive. Before choosing between factories, compare the same construction and price scope, ask for a full plank sample, and agree which production checks will confirm that the shipment matches what you approved.\n\n## Compare like for like on the quotation\n\nRequest three separate measurements: finished plank thickness without backing, attached backing thickness, and total installed plank height before any other layers. State the wear layer separately. It is part of the plank and should not be added again. For example, a finished 5 mm plank with an attached 1 mm pad has a nominal total of 6 mm. A supplier's “5 mm including pad” is a different construction.\n\n| Quote field | What the buyer should record |\n| --- | --- |\n| Model and construction | Plank format, plank thickness without the backing, wear layer, backing and total height |\n| Surface and assembly | Decor code, finish, embossing option, long-edge and short-end locking profiles |\n| Wholesale quantities | Square metres by decor, minimum order by decor, coverage and gross weight per carton |\n| Delivery and packing | Carton and pallet specification, agreed delivery point, inclusions and exclusions |\n\nIf prices differ, ask which field changed. A cheaper price with a different backing, packing method or delivery point is a different offer. For a project with a limited transition height, send the actual opening and confirm the assembled height before approving the sample.\n\n## Approve samples before committing to a batch\n\nAsk for a full plank, offcuts showing the long edge and short end, a product label and the installation instructions for the proposed SKU. Compare two construction options with the same decor and finish where possible. Under the light expected at the project, lay several planks together to check shade, pattern repetition and the joint appearance. Test the lock using the model's installation method without forcing the profile.\n\nSave the approved reference plank, color code, finish, sample date and proposed carton proof. If a report, named locking system or performance requirement is specified, ask which documents apply to that model and the intended use. The sample identifies what to buy. The written specification and model documents define what should be checked.\n\n## Agree the checks that make a shipment traceable\n\nAsk how many cartons the inspection will sample and how their pallet and carton numbers will be recorded. Agree how to measure the plank and backing, how to assess color against the reference, and how to check the long edge and end joint. Ask for photos of carton labels, pallet condition and the approved model code before accepting the packing record.\n\nWhen a finish or construction differs, identify the affected cartons and compare them with the approved sample. Agree any replacement before production or shipping continues. Keep the final packing list with the inspection record so future repeat orders can refer to the same model and batch.\n\n## Send a request the factory can price\n\nShare intended use, target construction, expected area by decor, destination and any required label or carton design. Tell ESHSIRE which specifications are fixed and which you want to compare. Ask for the quote, the corresponding samples and the proposed inspection fields together so your team can choose a supplier on the same basis.",
       "faq": [],
       "cta": {
-        "title": "Request SPC samples and pricing",
-        "text": "Include your preferred construction, area and destination.",
+        "title": "Request an SPC quote and matching samples",
+        "text": "Send the intended use, plank and wear-layer specifications, square metres by decor and destination.",
         "href": "/en/contact"
       },
       "publishGroupDate": "2026-12-15",
@@ -14545,24 +14544,11 @@
       "imageTopic": "flooring-product",
       "applicationScenario": "wholesale flooring supply",
       "featuredImage": {
-        "src": "/images/content-library/spc-flooring/spc-flooring-spc-img-0015-0e1e727c.webp",
-        "alt": "Real SPC flooring specs material and product detail",
-        "caption": "SPC flooring specs imagery from local product material."
+        "src": "/images/blog/floor/spc-plank-showcase.jpg",
+        "alt": "SPC flooring plank surface and edge detail",
+        "caption": "SPC plank detail for product reference. Compare the exact construction on the sample for your order."
       },
-      "inlineImages": [
-        {
-          "src": "/images/content-library/spc-flooring/spc-flooring-spc-img-0018-74442733.webp",
-          "alt": "Real SPC flooring specs material and product detail",
-          "caption": "SPC flooring specs imagery from local product material.",
-          "position": "after-introduction"
-        },
-        {
-          "src": "/images/content-library/spc-flooring/spc-flooring-spc-img-0019-de1757e0.webp",
-          "alt": "Real SPC flooring product material and product detail",
-          "caption": "SPC flooring product imagery from local product material.",
-          "position": "before-final-recommendation"
-        }
-      ]
+      "inlineImages": []
     },
     {
       "dayNumber": 234,

@@ -9,7 +9,7 @@ import { localizedPath } from "@/i18n/navigation";
 import type { BlogPost } from "@/content/blog/types";
 import { homeImages } from "@/lib/images";
 
-type BlogCard = Pick<BlogPost, "slug" | "title" | "description" | "heroImage" | "date" | "productCategory" | "publishSlot">;
+type BlogCard = Pick<BlogPost, "slug" | "title" | "description" | "heroImage" | "imageAlt" | "factoryEditorialDate" | "date" | "productCategory" | "publishSlot">;
 
 export function BlogListContent({ posts }: { posts: BlogCard[] }) {
   const { locale, dict } = useLocale();
@@ -34,12 +34,12 @@ export function BlogListContent({ posts }: { posts: BlogCard[] }) {
             <FadeIn key={post.slug} delay={Math.min(i, 4) * 0.08}>
               <Link prefetch={false} href={localizedPath(locale, `/blog/${post.slug}`)} className="group block overflow-hidden rounded-xl border border-white/10 bg-white/5">
                 <div className="relative aspect-[16/10]">
-                  <Image src={post.heroImage} alt={post.title} fill className="object-cover transition-transform duration-500 group-hover:scale-105" sizes="(max-width: 768px) 100vw, 600px" />
+                  <Image src={post.heroImage} alt={post.imageAlt ?? post.title} fill className={post.factoryEditorialDate ? "object-contain bg-industrial-dark" : "object-cover transition-transform duration-500 group-hover:scale-105"} sizes="(max-width: 768px) 100vw, 600px" />
                 </div>
                 <div className="p-6">
                   <div className="flex flex-wrap items-center gap-2">
                     <p className="text-xs uppercase tracking-wider text-industrial-mist">{post.date}</p>
-                    {post.productCategory ? <span className="rounded bg-accent/10 px-2 py-1 text-[11px] font-semibold uppercase tracking-wide text-accent">{post.publishSlot === "wall-panel" ? "Wall Panels" : post.publishSlot === "flooring" ? "SPC Flooring" : post.productCategory}</span> : null}
+                    {post.productCategory ? <span className="rounded bg-accent/10 px-2 py-1 text-[11px] font-semibold uppercase tracking-wide text-accent">{post.productCategory}</span> : null}
                   </div>
                   <h2 className="mt-2 text-lg font-bold text-white group-hover:text-accent">{post.title}</h2>
                   <p className="mt-3 line-clamp-3 text-sm text-industrial-light">{post.description}</p>

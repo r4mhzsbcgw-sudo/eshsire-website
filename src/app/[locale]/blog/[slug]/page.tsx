@@ -4,7 +4,8 @@ import { BlogPostContent } from "@/components/pages/BlogPostContent";
 import { ArticleJsonLd, BreadcrumbJsonLd } from "@/components/seo/StructuredData";
 import { cache } from "react";
 import { getBlogPost, getBlogPosts } from "@/content/blog";
-import { factoryEditorialLocales, factoryEditorialSlugs } from "@/content/blog/factory-editorial";
+import { factoryEditorialSlugs, hasPlannedFactoryEdition } from "@/content/blog/factory-editorial";
+import { isPublishedEnglishQueueSlug } from "@/content/blog/queue-redirects";
 import { getDictionary } from "@/i18n/get-dictionary";
 import { isLocale } from "@/i18n/locales";
 import { buildBlogMetaDescription, buildBlogMetaTitle } from "@/lib/blog-seo";
@@ -33,7 +34,7 @@ export async function generateMetadata(
   });
 
   if (metadata.openGraph) metadata.openGraph = { ...metadata.openGraph, type: "article", publishedTime: post.publishedAt ?? post.date };
-  const editorial = factoryEditorialSlugs.has(slug);
+  const editorial = post.factoryEditorialDate || (factoryEditorialSlugs.has(slug) && (await getPostForRequest(slug, "en"))?.factoryEditorialDate);
   if (locale === "ru" && !editorial) {
     return {
       ...metadata,
@@ -46,7 +47,7 @@ export async function generateMetadata(
 
   const path = `/blog/${slug}`;
   // Scheduled English posts redirect in other languages. Only pair native editions.
-  const editionChecks = await Promise.all((editorial ? factoryEditorialLocales : translatedArticles).map(async code => ({ code, native: (await getPostForRequest(slug, code))?.language === code })));
+  const editionChecks = await Promise.all((editorial ? [...translatedArticles, "ru" as const] : translatedArticles).map(async code => ({ code, native: (await getPostForRequest(slug, code))?.language === code })));
   const editions = editionChecks.filter(edition => edition.native).map(edition => edition.code);
   const canonical = pageUrl(editions.some(code => code === locale) ? locale : "en", path);
   const languages = editions.length > 1 && canonical === pageUrl(locale, path)
@@ -66,7 +67,9 @@ export default async function BlogPostPage(
   const locale = localeParam;
   const post = await getPostForRequest(slug, locale);
   if (!post) {
-    if (["ru", "fr", "ar"].includes(locale) && await getPostForRequest(slug, "en")) {
+    const englishFallback = ["ru", "fr", "ar"].includes(locale) ||
+      (locale === "zh" && hasPlannedFactoryEdition(slug, locale) && isPublishedEnglishQueueSlug(slug));
+    if (englishFallback && await getPostForRequest(slug, "en")) {
       permanentRedirect(`/en/blog/${slug}`);
     }
     notFound();

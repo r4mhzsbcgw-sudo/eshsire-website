@@ -57,12 +57,14 @@ function shortenAtWord(value: string, maxLength: number): string {
 }
 
 export function buildBlogMetaTitle(post: BlogPost): string {
+  if (post.factoryEditorialDate) return post.title;
   if (post.language && post.language !== "en") return post.metaTitle ?? post.title;
   if (post.slug === "spc-flooring-pre-shipment-quality-inspection-checklist") return "Pre-shipment SPC Inspection Records and Measurements | ESHSIRE";
   return post.title.length <= MAX_BASE_LENGTH ? post.title + BRAND_SUFFIX : post.title;
 }
 
 export function buildBlogMetaDescription(post: BlogPost): string {
+  if (post.factoryEditorialDate) return shortenAtWord(post.description, post.language === "zh" ? 108 : 155);
   if (post.language && post.language !== "en") return post.description;
   return englishDescriptions[post.slug] ?? shortenAtWord(post.description, 155);
 }

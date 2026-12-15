@@ -25,6 +25,17 @@ const releases: Release[] = series;
 
 export const factoryEditorialSlugs = new Set(releases.map(({ slug }) => slug));
 
+export function hasPlannedFactoryEdition(slug: string, locale: string): boolean {
+  return factoryEditorialSlugs.has(slug) && factoryEditorialLocales.some((code) => code === locale);
+}
+
+const lvtSampleAlt: Record<EditorialLocale, string> = {
+  zh: "手持并弯曲 LVT 实物样板，露出背面",
+  en: "A flexible LVT sample held up to show its back",
+  ru: "Гибкий образец LVT, поднятый для осмотра тыльной стороны",
+  ar: "عينة LVT مرنة تُرفع لإظهار ظهرها",
+};
+
 const cta: Record<EditorialLocale, string> = {
   zh: "向 ESHSIRE 工厂询价与索样",
   en: "Ask the ESHSIRE factory for samples and pricing",
@@ -42,6 +53,14 @@ export function getFactoryEditorialPosts(locale: Locale, today: string): BlogPos
       ...(heading ? [{ type: "h2" as const, text: heading }] : []),
       ...paragraphs.map((text) => ({ type: "p" as const, text })),
     ]);
+    if (release.slug === "hotel-office-flooring-spc-lvt-factory-selection") {
+      blocks.splice(3, 0, {
+        type: "img",
+        src: "/images/products/lvt/04-lvt-backing-flexibility-sample.webp",
+        alt: lvtSampleAlt[code],
+        caption: lvtSampleAlt[code],
+      });
+    }
     blocks.push({ type: "cta", title: cta[code] });
     return {
       slug: release.slug,
@@ -51,6 +70,7 @@ export function getFactoryEditorialPosts(locale: Locale, today: string): BlogPos
       author: "ESHSIRE",
       language: code,
       date: release.date,
+      factoryEditorialDate: release.date,
       publishDate: release.date,
       publishSlot: slot,
       productCategory: slot === "wall-panel" ? "Wall Panels" : release.links.includes("/lvt-flooring") && !release.links.includes("/spc-flooring") ? "LVT Flooring" : "SPC Flooring",
@@ -63,4 +83,16 @@ export function getFactoryEditorialPosts(locale: Locale, today: string): BlogPos
       blocks,
     };
   });
+}
+
+export function withFactoryEditorialPosts(locale: Locale, today: string, published: BlogPost[]): BlogPost[] {
+  const olderBySlug = new Map(published.map((post) => [post.slug, post]));
+  const editorial = getFactoryEditorialPosts(locale, today);
+  const refreshed = editorial.map((post) => {
+    const older = olderBySlug.get(post.slug);
+    if (!older || older.language !== locale) return post;
+    return { ...post, publishedAt: older.publishedAt ?? older.publishDate ?? older.date };
+  });
+  const updatedSlugs = new Set(refreshed.map(({ slug }) => slug));
+  return [...refreshed, ...published.filter(({ slug }) => !updatedSlugs.has(slug))];
 }

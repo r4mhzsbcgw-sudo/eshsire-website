@@ -298,7 +298,7 @@ export function ArticleJsonLd({ locale, post }: { locale: Locale; post: BlogPost
     description: post.description,
     image: imageUrl,
     datePublished: post.publishedAt ?? post.date,
-    dateModified: post.publishedAt ?? post.date,
+    dateModified: post.factoryEditorialDate ?? post.publishedAt ?? post.date,
     inLanguage: post.language ?? htmlLangMap[locale],
     author: {
       "@type": "Organization",

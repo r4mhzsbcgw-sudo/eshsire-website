@@ -268,7 +268,7 @@
   },
   {
     "date": "2026-12-18",
-    "slug": "spc-flooring-formaldehyde-emissions-and-voc",
+    "slug": "spc-flooring-voc-formaldehyde-testing",
     "hero": "/images/blog/editorial/factory-series/emissions.webp",
     "category": "flooring",
     "links": [
@@ -358,7 +358,7 @@
   },
   {
     "date": "2026-12-19",
-    "slug": "spc-wear-layer-scratch-and-indentation-selection",
+    "slug": "spc-flooring-wear-layer-guide",
     "hero": "/images/content-library/spc-flooring/spc-flooring-spc-img-0023-e6d7a89c.webp",
     "category": "flooring",
     "links": [
@@ -619,6 +619,2056 @@
               "锁扣 SPC 可作为需要浮铺和标高控制场景的一个方案。干背 LVT 适合能按胶粘工艺处理基层、追求较低整体铺装厚度的项目，基层和胶水需要由施工方按型号说明确认。如果客户想让两种产品保持视觉统一，我们可以把彩膜、光泽和纹理匹配放到打样阶段，同一光源下比较实物。",
               "交给我们的资料可以很简单，一张平面图、每区预计面积、基层与最终标高、颜色偏好。我们把拟用地板、适用工艺、收边和样品列成方案，让采购方、设计师和施工队用同一张清单沟通。",
               "以有客房和小餐厅的翻新为例，可以让同系列暖木花色分别落在两种结构上，然后取样比较色温与拼接边线。餐厅若需要防滑等单独指标，先让采购和设计方明确用途与测试要求，两处面积及条件分开核算。"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  {
+    "date": "2026-12-22",
+    "slug": "4mm-vs-5mm-vs-6mm-spc-flooring",
+    "hero": "/images/content-library/spc-flooring/spc-flooring-1784365756-9a5dcebb.webp",
+    "category": "flooring",
+    "links": [
+      "/spc-flooring",
+      "/spc-flooring/specs"
+    ],
+    "editions": {
+      "en": {
+        "title": "4, 5 or 6 mm SPC Flooring: How to Count the IXPE Pad",
+        "keyword": "SPC flooring thickness with IXPE",
+        "alt": "Side views of SPC planks showing the click edges and backing",
+        "sections": [
+          {
+            "paragraphs": [
+              "An SPC quote marked 5 mm may describe the board alone or the overall flooring with pad. At ESHSIRE we write these dimensions separately. A 5 mm board with 1 mm IXPE has a nominal overall thickness of 6 mm. The wear layer is part of the board, so it is already included in the 5 mm. This detail matters at door openings, between rooms and under fitted cabinetry."
+            ]
+          },
+          {
+            "heading": "Measure the opening before selecting the build-up",
+            "paragraphs": [
+              "Give the factory the finished height available at the lowest clearance and the substrate’s highest point. At a nominal 6 mm opening, 5 mm plus 1 mm uses all of that height before allowance for tolerances and transition details. If you specify heating, share the system and operating limits so we can review the selected pad and installation instructions as well. For a retail range, two thicknesses of the same decor make a useful comparison.",
+              "Ask us to label the board, pad and assembled thickness on the same cross-section sample. For renovation work, the installer can check a real transition before the batch is ordered. We can also quote matching trims once the adjacent floor height and door detail are known."
+            ]
+          }
+        ]
+      },
+      "ru": {
+        "title": "SPC толщиной 4, 5 или 6 мм: когда подложка IXPE входит в размер",
+        "keyword": "толщина SPC с подложкой IXPE",
+        "alt": "Вид торцов SPC с замками и прикреплённой подложкой",
+        "sections": [
+          {
+            "paragraphs": [
+              "В прайс-листе 5 мм могут относиться к плите или к готовой панели с подложкой. ESHSIRE указывает три значения отдельно: толщину плиты, подложки и собранного изделия. Плита 5 мм с IXPE 1 мм имеет общую номинальную толщину 6 мм. Слой износа входит в толщину плиты."
+            ]
+          },
+          {
+            "heading": "Сначала проверьте высоту в проёме",
+            "paragraphs": [
+              "Передайте самую низкую отметку дверного проёма и самую высокую точку основания. При доступных 6 мм комбинация 5 + 1 мм уже занимает всю номинальную высоту, до учёта допусков и переходных профилей. Для тёплого пола нужно проверить выбранную модель, режим системы и допустимое сочетание с подложкой. Для магазина удобно сравнить один декор в двух толщинах.",
+              "Попросите образцы с маркировкой плиты, подложки и общей толщины. Монтажник сможет проверить переход на реальном узле. Если сообщите высоту соседнего покрытия и размеры проёма, мы обсудим подходящие варианты профиля."
+            ]
+          }
+        ]
+      },
+      "ar": {
+        "title": "اختيار سماكة SPC ‏4 أو 5 أو 6 مم مع بطانة IXPE",
+        "keyword": "سماكة SPC مع بطانة IXPE",
+        "alt": "حواف ألواح SPC توضح الوصلات وخامة البطانة",
+        "sections": [
+          {
+            "paragraphs": [
+              "قد تشير سماكة 5 مم في العرض إلى اللوح وحده أو إلى مجموع اللوح والبطانة. في ESHSIRE نكتب السماكتين والسماكة النهائية كلًا على حدة. لوح 5 مم مع بطانة IXPE بسماكة 1 مم يعطي سماكة اسمية 6 مم. طبقة التآكل تدخل ضمن سماكة اللوح."
+            ]
+          },
+          {
+            "heading": "قياس الارتفاع المتاح أولًا",
+            "paragraphs": [
+              "حدّد أقل خلوص تحت الأبواب وأعلى نقطة في القاعدة. عند خلوص 6 مم يشغل تركيب 5 + 1 مم الارتفاع الاسمي كاملًا قبل مراجعة التفاوتات وقطعة الانتقال. وإذا كان هناك تدفئة أرضية، أرسل نوع النظام وظروف التشغيل حتى نراجع الطراز والبطانة مع تعليمات التركيب.",
+              "اطلب عينتين تحملان بيانات سماكة اللوح والبطانة والسماكة النهائية. يستطيع منفذ التجديد تجربة قطعة حقيقية عند المدخل قبل اعتماد الدفعة. وعند معرفة ارتفاع الأرضية المجاورة وتفاصيل الفتحة يمكننا مراجعة خيارات الانتقال المناسبة."
+            ]
+          }
+        ]
+      },
+      "zh": {
+        "title": "4、5、6 mm SPC 怎么选？我们怎样配芯板、锁扣和 IXPE",
+        "keyword": "4mm 5mm 6mm SPC 地板区别",
+        "alt": "地板板材截面、锁扣和背垫",
+        "sections": [
+          {
+            "paragraphs": [
+              "地板标注“5 mm”有时指板体，有时指含背垫的成品厚度。我们做 ESHSIRE 订单时会把板体、背垫和成品名义厚度分开。比如 5 mm 板体加 1 mm IXPE，成品约 6 mm，耐磨层已经包含在板体内。装修翻新客户发来一个门口尺寸，我们会再问基层最高点在哪里、门扇要留多少余量，避免光看现场一处就定型。"
+            ]
+          },
+          {
+            "heading": "把板体、背垫与成品厚度拆开",
+            "paragraphs": [
+              "4、5、6 mm 是常见对比。可配的锁扣、耐磨层、背垫和尺寸取决于系列。用于住宅翻新，我们先看标高与基层；用于经销供货，可以把不同价位的方案统一花色，通过截面和拼接展示差别。需要地暖的项目，还应把实际地暖类型、表面温度控制、背垫组合和安装条件与型号说明逐项核对。",
+              "向工厂询样时，建议同时寄两种结构的样块，写明每一块的板体与背垫。安装方可先做一小块门口样板，再确定大货。告诉我们项目是否配地暖或过渡条，我们可把对应问题一起放进报价说明。",
+              "举例，一处门槛只有约 6 mm 的空间，5 mm 加 1 mm 的名义成品厚度已经用完全部高度。我们建议安装人员再核对公差、基层最高点和过渡件。同样的面层放到有足够净高的房间，选项范围会更大。"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  {
+    "date": "2026-12-23",
+    "slug": "spc-click-flooring-long-and-short-edge-profile",
+    "hero": "/images/content-library/spc-flooring/spc-flooring-1784365920-40d92db6.webp",
+    "category": "flooring",
+    "links": [
+      "/spc-flooring",
+      "/spc-flooring-oem-manufacturer"
+    ],
+    "editions": {
+      "en": {
+        "title": "How to Compare SPC Click Profiles: Inspect the Long and Short Edges",
+        "keyword": "SPC flooring click profiles I4F UNILIN 2G",
+        "alt": "Close-up of a wood-look plank edge at a flooring joint",
+        "sections": [
+          {
+            "paragraphs": [
+              "If you ask about I4F, UNILIN or 2G, our factory checks the model and the type of profile available for the order. Buyers may find more than one profile referred to by the same broader name. What matters on site is the actual long-edge and end-joint connection, assembly procedure and any sales-region or licensing requirements agreed for the product."
+            ]
+          },
+          {
+            "heading": "Join two real boards",
+            "paragraphs": [
+              "On a flat surface, follow the supplied instructions for joining the long edges and then the short ends. Inspect the meeting point from above and at a low angle. Request both edge profiles if you are screening more than one model, and keep each sample in a labelled bag. Comparing the profiles by hand also helps when installers need to understand how to replace planks later.",
+              "Tell ESHSIRE whether this purchase is for a new installation or for matching a previous floor. A complete piece of the older plank with both edge types gives us a better starting point for an initial compatibility check. For private label supply, discuss the profile, bevel and dimensions with the proposed packaging during sample sign-off."
+            ]
+          }
+        ]
+      },
+      "ru": {
+        "title": "Как сравнить замки SPC: зачем смотреть длинную кромку и торец",
+        "keyword": "замки SPC I4F UNILIN 2G",
+        "alt": "Крупный план кромки планки с древесным рисунком",
+        "sections": [
+          {
+            "paragraphs": [
+              "Когда покупатель пишет I4F, UNILIN или 2G, мы уточняем модель и конкретный профиль замка. У одного общего наименования могут быть варианты. Для закупки важны соединение кромки и торца, способ сборки и согласованные условия для рынка продажи."
+            ]
+          },
+          {
+            "heading": "Как собрать пробный стык",
+            "paragraphs": [
+              "На ровной поверхности соедините две планки в соответствии с инструкцией модели. Оцените длинную и короткую стороны, а затем посмотрите на стык сверху и под углом. При сравнении держите замки каждой модели в подписанном пакете. Монтажник сможет быстрее оценить, как собирать и впоследствии заменять планки.",
+              "Сообщите ESHSIRE, закупаете ли вы SPC для нового пола или хотите подобрать планки к старому. Уцелевшая планка с обеими кромками поможет провести предварительную проверку. Для поставки под своей маркой до утверждения образца стоит одновременно согласовать профиль, фаску, размеры и маркировку."
+            ]
+          }
+        ]
+      },
+      "ar": {
+        "title": "كيف تقارن وصلات SPC على الحافة الطويلة والطرف القصير؟",
+        "keyword": "وصلات أرضيات SPC ‏I4F وUNILIN و2G",
+        "alt": "لقطة مقرّبة لحافة لوح أرضية بنقشة الخشب",
+        "sections": [
+          {
+            "paragraphs": [
+              "عند طلب I4F أو UNILIN أو 2G نحدد الطراز وشكل الوصلة المعروض للطلب. قد يشير الاسم إلى أكثر من مقطع. ما يحتاجه المشتري هو وصلة حقيقية على الحافتين والطريقة التي ستُركّب بها، إضافة إلى متطلبات السوق والترخيص عند انطباقها."
+            ]
+          },
+          {
+            "heading": "تجميع لوحين فعليين",
+            "paragraphs": [
+              "على سطح مستوٍ ركّب لوحين وفق تعليمات الطراز. راجع الحافة الطولية والطرف القصير، ثم انظر إلى الفاصل من الأعلى ومن الجانب. وإذا كنت تقارن أكثر من وصلة، اطلب فصل العينات وتسمية كل طراز حتى يستطيع الفني تمييز طريقة التركيب والاستبدال.",
+              "أخبر ESHSIRE إذا كان الطلب لمشروع جديد أو لاستبدال جزء من أرضية قديمة. إرسال لوح سليم بحافتيه يساعدنا في المقارنة الأولية. وفي طلبات العلامة الخاصة نناقش الوصلة والأبعاد والحواف المشطوفة وبيانات العبوة قبل اعتماد العينة."
+            ]
+          }
+        ]
+      },
+      "zh": {
+        "title": "SPC 锁扣为什么重要？我们会让你看到真实的长边和短边接头",
+        "keyword": "SPC 锁扣地板",
+        "alt": "板边及交接处的锁扣细节",
+        "sections": [
+          {
+            "paragraphs": [
+              "锁扣系统会影响施工手法、接缝外观以及工程维修时怎么更换板材。客户问 I4F、UNILIN、2G，我们会先把对应型号、具体扣型和可供授权安排确认清楚。同一个系统名称下也可能有多个截面，供应商说得出名字，还需要拿出真实锁扣样。工厂寄样时，我们会建议采购方同时看长边与短边，并按安装说明实拼。"
+            ]
+          },
+          {
+            "heading": "看长边和短边的真实扣型",
+            "paragraphs": [
+              "拼装应在满足基本平整要求的台面上做。采购员可以看接缝是否平齐，安装人员可以试长边入位与短边锁合的流程。量产核对则把截面样、产品型号和成品拼接表现关联起来。项目如果希望替换旧地板、混拼不同规格或要求专用锁扣，先寄一块完整旧样给我们核对。",
+              "在 ESHSIRE 做地板定制，可以把板材尺寸、边缘倒角、锁扣和包装标签视作同一组确认项。需要贴牌或特定市场销售授权时，把销往地区、系列和预计数量提前列清楚，工厂会按实际可供方案答复。",
+              "我们寄两组截面样时，可以单独装袋标记属于哪种板厚、尺寸和系列。现场如果想配一片旧地板，先拍完整长短边并寄切有两侧扣型的样，双方先实拼，再讨论替换和备货。"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  {
+    "date": "2026-12-24",
+    "slug": "custom-oak-decor-film-for-spc-flooring",
+    "hero": "/images/content-library/spc-flooring/spc-flooring-1784365710-7ba76b93.webp",
+    "category": "flooring",
+    "links": [
+      "/spc-flooring",
+      "/oem-service"
+    ],
+    "editions": {
+      "en": {
+        "title": "How We Match Oak Decor Film for Custom SPC Flooring",
+        "keyword": "custom SPC flooring decor film",
+        "alt": "Fan of finished wood-look flooring samples in several shades",
+        "sections": [
+          {
+            "paragraphs": [
+              "A photograph of pale oak gives us a direction. It rarely captures the target’s undertone, knot density, contrast and sheen accurately enough to approve production. At ESHSIRE we compare available decorative films and then show the resulting finished board, because the wear layer, embossing and final sheen influence what the customer actually sees."
+            ]
+          },
+          {
+            "heading": "Compare finished samples, then record the version",
+            "paragraphs": [
+              "Review the samples under daylight, the main room lighting and, where relevant, warmer corridor lighting. Look at full planks if the project cares about pattern repeats and the frequency of dark knots. We can check whether an available film is close to an existing range or whether a reference sample is needed to discuss a custom choice. Record the approved board and finish together so a later batch can be compared against the right sample.",
+              "Send an original physical sample for a match when possible. Tell our factory whether a warm undertone, pattern density or gloss level is the priority. For repeat orders, discuss which sample and film reference to retain and the current options for the planned quantity."
+            ]
+          }
+        ]
+      },
+      "ru": {
+        "title": "Как завод подбирает декоративную плёнку «дуб» для SPC",
+        "keyword": "декоративная плёнка SPC под заказ",
+        "alt": "Веер готовых вариантов древесного декора",
+        "sections": [
+          {
+            "paragraphs": [
+              "Фото светлого дуба помогает начать подбор. Для заказа по нему трудно точно согласовать подтон, рисунок сучков и блеск. На заводе ESHSIRE сначала подбираем доступные плёнки, затем сравниваем их на готовой планке с выбранным слоем износа, фактурой и лаком."
+            ]
+          },
+          {
+            "heading": "Утвердите готовую планку",
+            "paragraphs": [
+              "Рассмотрите образцы у окна и при основном освещении. Для гостиницы полезно также проверить декор в более тёплом свете коридора. Планка целиком показывает повторяемость рисунка и частоту крупных сучков. Мы можем сравнить доступные опции или обсудить подбор по физическому образцу. Зафиксируйте утверждённую модель вместе с обозначением плёнки и финиша.",
+              "Если цель — заменить старый цвет или создать свою коллекцию, пришлите оригинал и приоритеты: подтон, рисунок или степень блеска. Мы предложим варианты и согласуем, какой эталон хранить для повторной закупки."
+            ]
+          }
+        ]
+      },
+      "ar": {
+        "title": "كيف نطابق فيلم زخرفة البلوط لأرضيات SPC المخصصة؟",
+        "keyword": "تخصيص فيلم زخرفة أرضيات SPC",
+        "alt": "تشكيلة من عينات الأرضية النهائية بنقشات خشبية وألوان متعددة",
+        "sections": [
+          {
+            "paragraphs": [
+              "تساعد صورة البلوط الفاتح في فهم الاتجاه، لكنّها قد تخفي درجة الدفء أو تباين العقد أو اللمعان. في مصنع ESHSIRE نراجع أفلام الزخرفة المتاحة ثم نعرضها على لوح نهائي، لأن طبقة التآكل والنقش ودرجة اللمعان تؤثر في اللون الذي يراه العميل."
+            ]
+          },
+          {
+            "heading": "قارن اللوح النهائي وثبّت مرجعه",
+            "paragraphs": [
+              "ضع العينات في ضوء النهار ثم في الإضاءة الرئيسية للمكان. افحص الألواح الكاملة إذا كان تكرار العروق وكمية العقد مهمين. نستطيع مقارنة الخيارات الموجودة أو مناقشة تطوير لون من عينة مرجعية. احفظ اللوح المعتمد مع رقم الفيلم والتشطيب لكي يسهل الرجوع إليه عند طلب دفعة أخرى.",
+              "أرسل لنا عينة أصلية عند مطابقة لون قديم. حدّد أولوية الدرجة اللونية أو الملمس أو اللمعان. بعد تجربة الألواح النهائية يمكننا مراجعة الكمية المتوقعة وطريقة الاحتفاظ بعينة مرجعية لإعادة الطلب."
+            ]
+          }
+        ]
+      },
+      "zh": {
+        "title": "SPC 彩膜怎么定制？工厂怎样做出更接近真实橡木的花色",
+        "keyword": "SPC 地板彩膜定制",
+        "alt": "工厂地板木纹样板组",
+        "sections": [
+          {
+            "paragraphs": [
+              "做浅橡木色时，客户发来一张手机照片，我们先把倾向拆成底色、木纹反差、结疤数量和反光程度。手机屏幕的暖冷偏差、彩膜底色和压在板材上的最终效果都可能不同。工厂的优势在于能把彩膜、耐磨层、压纹和光泽一起打样，让客户看真正接近大货的成品，而后把选中的实物封下来。"
+            ]
+          },
+          {
+            "heading": "从色膜到饰面怎样确认",
+            "paragraphs": [
+              "ESHSIRE 可从现有彩膜中选取相近方案，也可按参考样讨论定制。已有彩膜通常能减少初轮筛选时间。定制前，我们会和客户确认样板尺寸、花纹重复感、所属系列以及批量和补单要求。用于客房或展厅时，建议同时在自然光、主照明和走廊灯光下比较整板。一个花色放大铺开后，色调和重复感会比手掌大的样块更明显。",
+              "有指定品牌定位或旧款要补配的客户，可以寄实物目标样并说明希望偏暖、偏灰还是维持现状。我们会协助比对实物，确认彩膜和饰面组合后再谈起订数量和批量安排。",
+              "如果买家在目录上看到暖木、大结疤和直纹三种橡木，我们可以先挑两三个接近的膜样，再试完整一组。定版时同时保留彩膜编号、整板样、表面说明和客户确认日期。将来若有共用墙板色系，工厂可以在这一组实物上对比。"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  {
+    "date": "2026-12-25",
+    "slug": "eir-versus-standard-embossed-spc-flooring",
+    "hero": "/images/blog/editorial/factory-series/eir.webp",
+    "category": "flooring",
+    "links": [
+      "/spc-flooring",
+      "/oem-service"
+    ],
+    "editions": {
+      "en": {
+        "title": "EIR vs Standard Embossing: How to Compare SPC Samples",
+        "keyword": "EIR vs standard embossing SPC flooring",
+        "alt": "Illustration of aligned and non-aligned embossing over the same woodgrain",
+        "sections": [
+          {
+            "paragraphs": [
+              "With embossed-in-register flooring, the raised or recessed surface pattern is aligned with details in the printed design. On woodgrain boards, look for a distinct knot or line and follow its position with your finger. Standard embossing can also have a tactile texture, but it does not need to track each printed feature. The decor and sheen change the effect of both alternatives."
+            ]
+          },
+          {
+            "heading": "Use the same decor in the comparison",
+            "paragraphs": [
+              "Place the two samples in the same direction and light them from the same angle. Observe a knot with a clear outline and check how the texture follows its edge. Depending on the product, we can discuss the decorative film, surface texture and sheen together. If you already have a film in mind, we first review compatible texture and production options for that decor.",
+              "Working on a hotel, distributor line or a natural oak range? Tell ESHSIRE the intended decor and finish. We can advise where an EIR option is available and which standard surface samples to compare. The two illustrated samples show the principle of aligned and non-aligned texture. Confirm the process on labelled finished boards."
+            ]
+          }
+        ]
+      },
+      "ru": {
+        "title": "SPC с тиснением EIR и обычным рельефом: как сравнить образцы",
+        "keyword": "SPC с синхронным тиснением EIR",
+        "alt": "Схема совмещённого и несовмещённого тиснения поверх древесного рисунка",
+        "sections": [
+          {
+            "paragraphs": [
+              "При EIR рисунок декоративной плёнки совмещён с рельефом поверхности. На планке найдите хорошо различимый сучок и проверьте, совпадает ли углубление с линией рисунка. Обычное тиснение тоже даёт ощутимую фактуру, но рельеф не обязан повторять отдельные элементы печати. Блеск и сам декор влияют на оба варианта."
+            ]
+          },
+          {
+            "heading": "Поставьте рядом образцы одного цвета",
+            "paragraphs": [
+              "Расположите две планки одинаково и осветите их сбоку. Сравните то, что видите и чувствуете у одного сучка. На заводе мы согласуем плёнку, рельеф и блеск вместе. Если покупатель выбрал конкретную плёнку, проверяем совместимые варианты тиснения и производства.",
+              "Сообщите ESHSIRE, какой декор нужен для гостиницы, шоурума или дилерской коллекции. Мы предложим доступные образцы EIR и обычного рельефа для сравнения. Схема иллюстрирует совпадение и несовпадение рельефа с рисунком. Готовые доски стоит сравнить по подписанным образцам."
+            ]
+          }
+        ]
+      },
+      "ar": {
+        "title": "الفرق بين النقش المتزامن EIR والنقش العادي في أرضيات SPC",
+        "keyword": "أرضيات SPC بنقش EIR",
+        "alt": "رسم يوضح نقشًا متطابقًا وآخر غير متطابق فوق الزخرفة نفسها",
+        "sections": [
+          {
+            "paragraphs": [
+              "في EIR يتطابق الملمس البارز أو الغائر مع تفاصيل الزخرفة المطبوعة. ابحث عن عقدة واضحة أو عرق خشبي وتتبع موقع الملمس بإصبعك. يوفّر النقش العادي ملمسًا محسوسًا أيضًا، وقد لا يتطابق مع كل تفاصيل الزخرفة. يؤثر اللون واللمعان في مظهر النوعين."
+            ]
+          },
+          {
+            "heading": "اختبار اللون نفسه",
+            "paragraphs": [
+              "ضع عينتين من الزخرفة نفسها بالاتجاه نفسه وسلّط عليهما الضوء من جانب واحد. قارن حدود عقدة الخشب مع الملمس الذي تحسّه عليها. داخل المصنع نراجع الفيلم ونوع النقش واللمعان معًا. عند اختيار فيلم محدد، نتحقق أولًا من النقش وخط الإنتاج القادرين على تنفيذ التوافق المطلوب.",
+              "أرسل نوع المشروع واللون والتشطيب إلى ESHSIRE، وسنناقش العينات المتاحة للمقارنة. يوضح الرسم تطابق الملمس مع الزخرفة في أحد المثالين. قارن الألواح النهائية بعينات تحمل اسم كل تقنية."
+            ]
+          }
+        ]
+      },
+      "zh": {
+        "title": "同步对花 EIR 和普通压纹有何区别？我们用同花色实物演示",
+        "keyword": "EIR 同步对花 SPC",
+        "alt": "同一木纹下同步和非同步压纹的差别示意",
+        "sections": [
+          {
+            "paragraphs": [
+              "看一块木纹地板像不像木头，先找一处颜色很清楚的木结或导管线，用手摸纹理在不在同一个位置。EIR 同步对花的特点就是把可见花纹与对应的凹凸纹理配在一起。普通压纹也能提供明显触感，外观取决于膜纹、通用纹理和光泽。我们通常建议客户拿同色的两块实物，在同样光线下对比。"
+            ]
+          },
+          {
+            "heading": "同花色下比较纹理",
+            "paragraphs": [
+              "作为自有工厂，ESHSIRE 可以在打样阶段同时讨论彩膜、压纹、耐磨层和光泽。若要在某个既有花色上做 EIR，要先核对图案和可配套的纹理方案，也要看规格和订单条件。一个系列进不同国家销售，还可以用同一设计做出两个价位，前提是每一款的样品标签明确，渠道能够讲清区别。",
+              "若你在做高端橡木、酒店样板间或代理系列，给我们目标木色和表面效果。我们会建议哪些颜色适合做 EIR，哪些已有普通压纹效果值得先试，并协助把实物样和包装说明统一起来。",
+              "做同色对照，用一盏偏侧面打光的灯，保持两块样板同方向和同角度。先看木节位置，再看手掌从纹理过渡处滑过时的触感。在工厂拍对照视频，会给两块板各自贴上工艺名称，便于客户远程指出喜欢哪一个。"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  {
+    "date": "2026-12-26",
+    "slug": "glue-down-lvt-2mm-or-3mm-project-flooring",
+    "hero": "/images/products/lvt/04-lvt-backing-flexibility-sample.webp",
+    "category": "flooring",
+    "links": [
+      "/lvt-flooring",
+      "/factory"
+    ],
+    "editions": {
+      "en": {
+        "title": "2 mm vs 3 mm Glue-Down LVT: How We Prepare Samples for Projects",
+        "keyword": "2 mm 3 mm glue-down LVT flooring",
+        "alt": "Flexible LVT sample showing its back",
+        "sections": [
+          {
+            "paragraphs": [
+              "We make glue-down LVT as one of our vinyl flooring constructions. It can be considered in hotels and retail refurbishments where height is limited and the substrate can be prepared to suit an approved adhesive. A good result depends on the baseline condition of the substrate, moisture checks and the adhesive used with the offered product."
+            ]
+          },
+          {
+            "heading": "Specify the whole sample, not just the thickness",
+            "paragraphs": [
+              "Alongside 2 or 3 mm overall thickness, state the wear layer, decor, surface and dimensions. A wood plank and a large stone-look tile behave differently in a finished pattern. A larger sample shows the seam and changes in appearance that cannot be seen on a small swatch. If you are considering a larger square pattern, confirm production dimensions and get your installer to review preparation and adhesive requirements.",
+              "Give ESHSIRE the installed area, number of colours, region, use and rough drawing. We can discuss the available size, sample options, minimum order conditions and dispatch stages with you while the installation team reviews the floor."
+            ]
+          }
+        ]
+      },
+      "ru": {
+        "title": "Клеевой LVT 2 или 3 мм: как выбрать образец для проекта",
+        "keyword": "клеевой LVT 2 и 3 мм от производителя",
+        "alt": "Гибкий образец LVT виден со стороны основания",
+        "sections": [
+          {
+            "paragraphs": [
+              "Клеевой LVT подойдёт для рассмотрения в реконструкции магазина или гостиницы, где ограничена высота и можно подготовить основание под согласованный клей. Важны его ровность, влажность, технология подготовки и совместимость выбранного клея с покрытием."
+            ]
+          },
+          {
+            "heading": "Толщина — один параметр образца",
+            "paragraphs": [
+              "Кроме 2 или 3 мм указывайте слой износа, рисунок, поверхность и формат. Длинная планка и крупный квадрат по-разному покажут стыки и масштаб рисунка. Попросите образец достаточного размера для пробной раскладки. Если нужный крупный формат указан на плане, сверим производственные варианты, а монтажник сможет подобрать подходящее основание и клей.",
+              "Сообщите ESHSIRE площадь, количество цветов, регион и назначение помещения. Мы поможем определить возможные размеры, образцы и условия производства, пока подрядчик проверяет параметры монтажа."
+            ]
+          }
+        ]
+      },
+      "ar": {
+        "title": "عينات LVT اللاصقة بسمك 2 أو 3 مم للمشروعات",
+        "keyword": "أرضيات LVT لاصقة 2 مم و3 مم",
+        "alt": "عينة LVT مرنة يظهر ظهرها",
+        "sections": [
+          {
+            "paragraphs": [
+              "نصنع LVT اللاصق للمشروعات التي تسمح بتجهيز القاعدة واستخدام لاصق مناسب. يمكن دراسته عند تجديد فندق أو متجر بارتفاع تركيب محدود. يعتمد الأداء على استواء القاعدة ورطوبتها وطريقة تجهيزها وتوافق اللاصق مع المنتج."
+            ]
+          },
+          {
+            "heading": "مواصفات العينة بجانب السماكة",
+            "paragraphs": [
+              "حدّد طبقة التآكل والزخرفة والتشطيب وأبعاد اللوح بجانب سماكته الإجمالية البالغة 2 أو 3 مم. يتغير شكل خط التقاء الألواح عند استخدام ألواح خشبية طويلة أو مربعات حجرية كبيرة. اطلب عينة كبيرة تُظهر الرسم والفاصل. وإذا اخترت مقاسًا خاصًا، نراجعه معك بينما يفحص الفني تجهيز القاعدة واللاصق.",
+              "أرسل إلى ESHSIRE مساحة المشروع وعدد الألوان والمنطقة والاستخدام ومخطط التوزيع. يمكننا تحديد المقاسات المتاحة والعينات وشروط الدفعات، ليتمكّن منفذ التركيب من تجهيز الموقع بالتوازي."
+            ]
+          }
+        ]
+      },
+      "zh": {
+        "title": "干背 LVT 为什么受到工程采购欢迎？2 mm、3 mm 怎么打样",
+        "keyword": "干背 LVT 地板厂家",
+        "alt": "可弯曲的 LVT 实物样板",
+        "sections": [
+          {
+            "paragraphs": [
+              "我们生产的 LVT 有多个结构。干背 LVT 这类是按要求用适用胶粘剂贴到已经处理好的基层上。对需要较低铺装高度的大面积翻新，或需要木纹长条、石纹方块搭配的商业空间，这是值得讨论的方案。工程效果还取决于基层平整度、湿度、胶粘剂与施工技术。"
+            ]
+          },
+          {
+            "heading": "样品与施工材料怎样配合",
+            "paragraphs": [
+              "以 2 mm 和 3 mm 为例，我们的打样资料会同时写总厚、耐磨层、正面纹理和尺寸。颜色、光泽、倒角或拼缝也要在大样上看。若客户需要 914.4 mm 方块或更大规格，可以给我们目标尺寸判断可供组合，并按胶粘铺装的环境做实际样板。与地板对色一样，墙纸、墙板或定制家具旁边的配色也建议拿实物在现场验证。",
+              "采购方把铺装面积、色数、施工地区、预期使用范围和图纸发给 ESHSIRE，我们便能把可供规格、每色起订、样品及订单资料先确认好，施工方也能提前选胶并核对基层。",
+              "项目如果把长条木纹用于客房、方形石纹用于公共区，拿样时请同时确认方块的整片效果与相邻两块的拼缝。用同一种胶水兼顾两种结构的要求，也可请施工方先拿这两块样做兼容性验证。"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  {
+    "date": "2026-12-27",
+    "slug": "spc-carbon-crystal-hollow-wall-panel-cross-sections",
+    "hero": "/images/content-library/wall-panels/wall-panels-1784364602-0fe702ee.webp",
+    "category": "wall-panel",
+    "links": [
+      "/wall-panels",
+      "/wall-panel-supplier-china"
+    ],
+    "editions": {
+      "en": {
+        "title": "SPC, Carbon Crystal and Hollow Wall Panels: Comparing Factory Samples",
+        "keyword": "SPC vs carbon crystal vs hollow wall panels",
+        "alt": "Stack of wall panels showing hollow channels along their edges",
+        "sections": [
+          {
+            "paragraphs": [
+              "Our factory asks what will sit behind the wall panels, what joins they need and how the corners will finish. SPC, carbon crystal and hollow-core panels all offer decor finishes, while their structure and mounting details differ. The edge of an actual sample shows the face, rear, structure and joint more clearly than a photo of a styled room."
+            ]
+          },
+          {
+            "heading": "Calculate the wall using its usable coverage",
+            "paragraphs": [
+              "SPC and carbon crystal options can be discussed in standard widths of 600 or 1,220 mm with lengths confirmed for the order. Hollow panels commonly use 400 or 600 mm widths. Verify effective installed width against the profile before calculating quantities. Two boards with the same overall width can cover different areas once a tongue, groove or overlap is engaged.",
+              "Give ESHSIRE wall dimensions, decor direction and details around windows, corners and trims. For UV printing, we can discuss sending a white-primed sample so you can validate print and coating adhesion using your own system. For areas with humidity or fire documentation requirements, ask us to review the complete selected panel and installation design."
+            ]
+          }
+        ]
+      },
+      "ru": {
+        "title": "Панели SPC, карбоновые и пустотелые: что видно на заводском образце",
+        "keyword": "стеновые панели SPC карбоновые и пустотелые",
+        "alt": "Стопка панелей, на торцах видны полые каналы",
+        "sections": [
+          {
+            "paragraphs": [
+              "Для отделки стены нам важно знать основание, способ крепления, оформление углов и стыков. Панели SPC, карбоновые и пустотелые можно подобрать с разными декорами. Структуру и профиль лучше сравнить на реальных образцах. На срезе видны лицевая часть, тыльная поверхность, каналы и форма соединения."
+            ]
+          },
+          {
+            "heading": "Считайте по полезной ширине",
+            "paragraphs": [
+              "Для панелей SPC и карбоновых доступны к обсуждению номинальные ширины 600 и 1 220 мм, длину подтверждают по заказу. Для полых панелей часто рассматривают 400 и 600 мм. Если профиль входит в паз, рабочая ширина может быть меньше общей, что влияет на число панелей.",
+              "Пришлите размеры, направление укладки, проёмы и желаемый вид углов. При прямой УФ-печати можно обсудить белый грунтованный образец для проверки на своём оборудовании. Для влажных помещений и объектов с пожарными требованиями согласуем проверку подходящей конструкции и монтажа."
+            ]
+          }
+        ]
+      },
+      "ar": {
+        "title": "مقارنة مقاطع ألواح الجدران SPC والكربون كريستال والألواح المجوفة",
+        "keyword": "ألواح جدران SPC وكربون كريستال وألواح مجوفة",
+        "alt": "مجموعة ألواح جدارية تظهر القنوات المجوفة عند حوافها",
+        "sections": [
+          {
+            "paragraphs": [
+              "يسأل مصنعنا عن قاعدة الجدار وطريقة التثبيت وشكل الفواصل والزوايا. تتوفر خيارات متعددة للزخارف في ألواح SPC والكربون كريستال والمجوفة. تظهر العينة الحقيقية شكل مقدمة اللوح وظهره ومقطعه، وتوضح كيف تتصل القطع ببعضها."
+            ]
+          },
+          {
+            "heading": "حساب عرض التغطية الفعلي",
+            "paragraphs": [
+              "يمكن مناقشة المقاسين 600 و1220 مم لألواح SPC والكربون كريستال، وتُحدد الأطوال حسب الطلب. للألواح المجوفة يتكرر استخدام 400 و600 مم. عرض اللوح الكامل قد يختلف عن المساحة التي يغطيها بعد التداخل، خصوصًا عند تركيب نظام اللسان والمجرى.",
+              "أرسل إلى ESHSIRE قياسات الحائط واتجاه التوزيع وتفاصيل الزوايا والأبواب. ويمكن طلب عينة بوجه أبيض تمهيدي لاختبار الطباعة الرقمية بأجهزة UV. وللمناطق الرطبة أو المشاريع ذات اشتراطات حريق محددة، راجعوا بنية اللوح المختار وطريقة تثبيته."
+            ]
+          }
+        ]
+      },
+      "zh": {
+        "title": "SPC 墙板、碳晶板和中空墙板怎么选？看截面和饰面就明白",
+        "keyword": "SPC 墙板和碳晶板区别",
+        "alt": "墙板实物的中空截面和面材",
+        "sections": [
+          {
+            "paragraphs": [
+              "客户寄来一张墙面效果图时，我们还会问基层、安装位置和怎么收边。碳晶板、SPC 墙板和中空墙板都能做不同饰面，截面、接口、跨度和安装附件却需要逐一确认。我们的工厂可用实体样把不同系统放在一起，客户能直接看板体、正面、背面、边口和接缝。"
+            ]
+          },
+          {
+            "heading": "看截面、板宽和拼接",
+            "paragraphs": [
+              "碳晶和 SPC 墙板可讨论 600 mm 或 1220 mm 的常规宽度及定制长度。中空墙板常用 400 mm 或 600 mm 宽。实际铺装面积按有效覆盖宽度和排板图计算，配件则以阴阳角、门窗边和同类转角为准。需要白色底涂样板做 UV 数码打印的客户，可把打印设备、油墨和后续涂装要求发来，先用真实样件做附着与效果验证。",
+              "给我们墙面尺寸、预期图案、排版方向和是否需要转角配件，工厂可同时准备板样和接口样。潮湿区域、防火工程或室外项目的适用性，再按最终选定产品及配套做法核实。",
+              "例如 600 mm 名义宽度的两款板，平接结构和企口结构的有效覆盖宽度有可能不同。采购前我们会据具体截面和从哪一面起铺核算块数。试样若能包含一个阴角和一段实际收口，项目预测出来的用量会更准确。"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  {
+    "date": "2026-12-28",
+    "slug": "pvc-ceiling-panel-moisture-trims-and-layout",
+    "hero": "/images/products/wall-panels/cards/pvc-ceiling-finishes.webp",
+    "category": "wall-panel",
+    "links": [
+      "/wall-panels",
+      "/factory"
+    ],
+    "editions": {
+      "en": {
+        "title": "PVC Ceiling Panels: How We Check Layout, Trims and Cleaning Needs",
+        "keyword": "PVC ceiling panels wholesale trims",
+        "alt": "Close-up of light PVC ceiling panels and their joining edge",
+        "sections": [
+          {
+            "paragraphs": [
+              "ESHSIRE asks for room dimensions, framing details, luminaire positions and access openings before quoting a job. In a suitable indoor room, a wipeable PVC surface can simplify routine cleaning. The building still needs to manage ventilation, leaks and the ceiling’s installation details. Access panels, lighting and vents need their own support according to the project design."
+            ]
+          },
+          {
+            "heading": "Lay out the panels before confirming quantities",
+            "paragraphs": [
+              "250 by 2,900 mm at 7 mm thick is a common example to discuss. Set the run direction and calculate coverage using the working panel width. Identify which ends need trim, what can be cut from full lengths and where leftover material can be re-used. We quote the panels and suitable trim options separately so the installer can review both.",
+              "Send the size and layout of the bathroom, shop or accommodation unit to our factory. We can discuss the finish and joining sample, and coordinate the outer dimensions and protection of long packages. The right photo or mock-up shows the joining edge and perimeter detail, which are often harder to check once all material arrives."
+            ]
+          }
+        ]
+      },
+      "ru": {
+        "title": "Потолочные панели ПВХ: раскладка, стыки и планки",
+        "keyword": "потолочные панели ПВХ оптом",
+        "alt": "Светлые панели ПВХ и их соединительная кромка",
+        "sections": [
+          {
+            "paragraphs": [
+              "Для расчёта потолка ESHSIRE запрашивает размеры помещения, параметры каркаса, светильники и люки. Моющаяся поверхность облегчает уборку подходящего интерьера. Вентиляцию, влагу и несущие элементы проверяет проектировщик. Тяжёлые светильники и другие элементы требуют предусмотренного в проекте крепления."
+            ]
+          },
+          {
+            "heading": "Согласуйте раскладку",
+            "paragraphs": [
+              "250 × 2 900 мм при толщине 7 мм — распространённый вариант. Задайте направление панелей и считайте по эффективной ширине. Добавьте планки для примыканий и укажите места, где понадобятся вырезы. Панели и отделочные элементы указываем отдельно для сверки монтажником.",
+              "Пришлите размеры санузла, магазина или жилого помещения. Можем подготовить образец отделки и стыка, а затем проверим упаковку для длинных панелей. На образце полезно оценить и соединение, и прилегание к стене до заказа партии."
+            ]
+          }
+        ]
+      },
+      "ar": {
+        "title": "ألواح سقف PVC وطريقة حساب الفواصل وحواف التشطيب",
+        "keyword": "ألواح سقف PVC بالجملة",
+        "alt": "لقطة للألواح السقفية الفاتحة وحافة الاتصال",
+        "sections": [
+          {
+            "paragraphs": [
+              "نطلب أبعاد الغرفة وتفاصيل الهيكل ومواقع الإضاءة وفتحات الصيانة قبل عرض السعر. سطح PVC قابل للمسح في البيئات الداخلية المناسبة. تبقى التهوية وتسرب المياه والدعامات ضمن مراجعة تصميم المشروع. وتحتاج الإنارة والفتحات إلى تثبيت مناسب حسب التصميم."
+            ]
+          },
+          {
+            "heading": "ترتيب الألواح قبل التوريد",
+            "paragraphs": [
+              "من المقاسات الشائعة 250 × 2900 مم بسماكة 7 مم. حدّد اتجاه التركيب واحسب التغطية حسب العرض الظاهر بعد التعشيق. أضف حواف التشطيب ومواقع القص إلى المخطط. نوضح سعر الألواح والملحقات على حدة لكي يتمكن فني التركيب من مراجعتها.",
+              "أرسل أبعاد الغرفة أو المتجر إلى ESHSIRE لمناقشة عينات اللون والوصلات. ونراجع معًا طريقة حماية العبوات الطويلة أثناء النقل. يتيح نموذج الحافة والفاصل التحقق من تفاصيل يصعب ملاحظتها في صورة كاملة للسقف."
+            ]
+          }
+        ]
+      },
+      "zh": {
+        "title": "PVC 天花板怎么做到日常好清洁？工厂怎样做板材、收边和灯口样",
+        "keyword": "PVC 天花板厂家",
+        "alt": "PVC 天花板接口",
+        "sections": [
+          {
+            "paragraphs": [
+              "我们做 PVC 天花板时，会请客户把房间尺寸、龙骨条件、灯具位置、检修口和安装方向一起发来。PVC 饰面在一些潮湿室内区域可作为便于擦拭的选项，通风、排湿和顶面漏水仍需由项目处理。装完看起来整洁，取决于板材排版、墙边收口，以及灯口开孔与底层支撑。"
+            ]
+          },
+          {
+            "heading": "排板与收边如何核算",
+            "paragraphs": [
+              "已明确的常用规格包括 250 × 2900 mm、厚度 7 mm，其他厚度与批量按系列确认。做报价时我们把面板、收边及选配件分开列。长板装箱前还会考虑端部保护和长度导致的装运限制。带灯具、风口和检修口的区域，设计方应先核对荷载和支撑，以及用材需要的等级。",
+              "如果你正在为公寓、宿舍或商铺准备天花，我们可以用一张排板图核对实际覆盖宽度、裁损和配件类别。先拿颜色与接口样，现场看平整度和拼缝，再按批量采购与装运方案安排。",
+              "图纸只有面积、没标走向时，工厂可先示意两种排板方向，把房间长边、过道、检修口和边角裁损列出来。客户选定方向后，我们再建议相应的长度与包装，给施工方留够转角和维修备板。"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  {
+    "date": "2026-12-29",
+    "slug": "spc-factory-samples-decor-cross-section-click",
+    "hero": "/images/content-library/spc-flooring/spc-flooring-1784365396-09a3d114.webp",
+    "category": "flooring",
+    "links": [
+      "/spc-flooring",
+      "/spc-flooring/specs"
+    ],
+    "editions": {
+      "en": {
+        "title": "Which SPC Flooring Samples Should You Request from the Factory?",
+        "keyword": "SPC flooring factory samples",
+        "alt": "A set of physical flooring sample boards in several finishes",
+        "sections": [
+          {
+            "paragraphs": [
+              "ESHSIRE can help you choose samples according to the decision you need to make. A colour chip helps narrow shades. A cross-section explains the board and backing. Larger pieces with both edges give installers something they can click together. An overall finish decision, especially on a woodgrain with visible repeats, benefits from a longer board."
+            ]
+          },
+          {
+            "heading": "Use one reference from sample to order",
+            "paragraphs": [
+              "We suggest identifying the decor, dimensions, finish, wear layer and pad on the sample label. A signed board and reference number are useful at the production check. If you are matching an existing floor, send a real piece and tell us whether the colour, the click fit or the threshold height matters most. We can then recommend what to include in your sample pack.",
+              "Give us the planned use, approximate volume and three checks the sample should pass. We can organise the pieces so you can recognise every finish, structure and profile when they arrive, then retain the confirmed reference for the order."
+            ]
+          }
+        ]
+      },
+      "ru": {
+        "title": "Какие образцы кварцвинила SPC заказать у завода?",
+        "keyword": "образцы SPC от завода",
+        "alt": "Набор образцов напольного покрытия с разными отделками",
+        "sections": [
+          {
+            "paragraphs": [
+              "Для предварительного выбора подходят маленькие образцы цвета. Срез позволяет проверить плиту и подложку. Две планки с кромками нужны для сборки замка. Для оценки повторяемости древесного рисунка лучше взять более крупный образец."
+            ]
+          },
+          {
+            "heading": "Свяжите образец с заказом",
+            "paragraphs": [
+              "Мы предлагаем указать на этикетке декор, размеры, финиш, слой износа и подложку. Подписанная планка становится эталоном для сравнения с продукцией. Если подбираете замену к существующему полу, пришлите реальный фрагмент и скажите, что важнее: цвет, совместимость замка или высота у порога.",
+              "Сообщите ESHSIRE, куда пойдёт покрытие, какой объём вы планируете и какие проверки хотите провести. По этим данным подберём комплект, в котором отделку, конструкцию и профиль можно проверить по отдельности и затем подтвердить заказ."
+            ]
+          }
+        ]
+      },
+      "ar": {
+        "title": "ما العينات التي يحتاجها مستورد أرضيات SPC من المصنع؟",
+        "keyword": "عينات أرضيات SPC من المصنع",
+        "alt": "مجموعة عينات أرضيات بتشطيبات مختلفة",
+        "sections": [
+          {
+            "paragraphs": [
+              "تساعد العينة الصغيرة في حصر الألوان. يوضح المقطع سماكة اللوح والبطانة، بينما تتيح عينتان بالحافتين تركيب الوصلة فعليًا. وإذا كان تكرار عروق الخشب مهمًا، تُظهر العينة الأطول تكرار الرسم بشكل أفضل."
+            ]
+          },
+          {
+            "heading": "ربط العينة بالدفعة",
+            "paragraphs": [
+              "ننصح بوضع رقم الزخرفة والأبعاد والتشطيب وطبقة التآكل والبطانة على بطاقة العينة. يُحتفظ باللوح المعتمد للمقارنة مع الإنتاج. عند استكمال أرضية قائمة أرسل قطعة فعلية وحدّد الأهم: تطابق اللون أو الوصلة أو ارتفاع العتبة. نختار العينات حسب هذا الهدف.",
+              "أرسل إلى ESHSIRE الاستخدام والكمية التقريبية والفحوص التي تريد إجراءها. نرتب قطعًا واضحة التسمية لتقييم اللون والبنية والوصلة، ثم يمكن اعتماد مرجع واحد يرافق الطلب إلى الإنتاج."
+            ]
+          }
+        ]
+      },
+      "zh": {
+        "title": "从工厂拿 SPC 样品，为什么我们建议寄截面、整板和实际锁扣",
+        "keyword": "SPC 地板厂家样品",
+        "alt": "不同花色板材实物样件",
+        "sections": [
+          {
+            "paragraphs": [
+              "客户第一次拿颜色册，经常会选中两三个很接近的木纹。小块色卡能定方向，整板才看得出纹理重复、消光效果和板边的视觉。工厂准备新项目样品时，我们建议给客户色样、用于检查板体和背垫的截面、能实拼的整板或锁扣样，各自写清用途。要核实安装的客户，可另外确认配件和施工资料。"
+            ]
+          },
+          {
+            "heading": "从样品编号查到实物",
+            "paragraphs": [
+              "ESHSIRE 的样品标签可以写上系列、花色、板体、耐磨层、背垫和表面工艺。客户如果寄来目标样，我们根据实物确认要优先匹配哪个特征。目标市场的预期售价、准备经营的产品梯度、项目要求的表面测试，也会改变打样组合。确认顺序一般是先定可供结构，再选饰面，再用约定尺寸做样。",
+              "为了让后续量产有清晰参照，我们会建议把签样照片与样品编号关联，并明确最终选中的版本。你可以把样品希望验证的三件事告诉我们，例如浅橡色、锁扣合缝和门口预留高度，工厂会按这三个目标配置样品。",
+              "寄样前有一个简单的确认方法。面板上写实际用途，比如“看颜色”“做锁扣测试”“按项目做安装样板”。客户验完后只需回复样板号、喜欢的角度和需要调整的点，工厂就能把反馈送回相应的打样环节。"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  {
+    "date": "2026-12-30",
+    "slug": "track-spc-flooring-production-before-shipment",
+    "hero": "/images/content-library/video-frames/flooring-12-50.webp",
+    "category": "flooring",
+    "links": [
+      "/factory",
+      "/spc-flooring"
+    ],
+    "editions": {
+      "en": {
+        "title": "How ESHSIRE Shows SPC Production Progress to Remote Buyers",
+        "keyword": "SPC factory production progress video",
+        "alt": "Wood-look planks next to flooring production equipment",
+        "sections": [
+          {
+            "paragraphs": [
+              "For a confirmed SPC order, you can agree how to follow the work with our factory. The decor arrival or trial board, surface processing, click assembly and packaging each show something different. Request footage of the stage most important to you. When a check needs a discussion, agree a time for a remote call, with the model or an approved batch reference visible where possible."
+            ]
+          },
+          {
+            "heading": "Give each update a useful identifier",
+            "paragraphs": [
+              "For an order with pale oak, warmer oak and dark grey, one shade may reach trial production before the other two. An update should identify which has reached that point, what is awaiting film or inspection and what action is due next. Clear photos are helpful for visual questions. Dimensions, quantities and release decisions belong in the agreed inspection and order records.",
+              "Tell ESHSIRE which checkpoints you want to see before production starts. We can plan the image or call around the actual custom colour, profile, or approved box, and keep the next decisions easy to trace."
+            ]
+          }
+        ]
+      },
+      "ru": {
+        "title": "Как завод ESHSIRE показывает производство и статус заказа SPC",
+        "keyword": "видео производства SPC и статус заказа",
+        "alt": "Планки с древесным декором рядом с оборудованием на производстве",
+        "sections": [
+          {
+            "paragraphs": [
+              "Для подтверждённой партии можно заранее согласовать, что завод будет показывать: поступление плёнки, пробную панель, сборку замка или упаковку. Если нужно обсудить деталь вживую, согласуем время видеосвязи. В кадре полезно видеть обозначение модели или разрешённый номер партии."
+            ]
+          },
+          {
+            "heading": "Указывайте, о какой позиции идёт речь",
+            "paragraphs": [
+              "Три декора одного заказа могут быть на разных стадиях. В обновлении стоит отдельно указать, где готова пробная панель, где ждут плёнку и что передано на контроль. Фото помогают проверить внешность, а размеры, количества и допуск к отгрузке фиксируют в согласованных документах.",
+              "Назовите ESHSIRE этапы, которые хотите увидеть. Мы сможем готовить обновления по нужному цвету, профилю и оформлению коробок, чтобы следующие решения опирались на фактический статус."
+            ]
+          }
+        ]
+      },
+      "ar": {
+        "title": "كيف يعرض مصنع ESHSIRE تقدم إنتاج طلبات SPC للعملاء عن بُعد؟",
+        "keyword": "متابعة إنتاج أرضيات SPC بالفيديو",
+        "alt": "ألواح خشبية المظهر بجانب معدات تصنيع الأرضيات",
+        "sections": [
+          {
+            "paragraphs": [
+              "يمكن الاتفاق مقدمًا على مراحل المتابعة: وصول فيلم الزخرفة وتجهيز أول لوح وتجميع الوصلة والتعبئة. اطلب تصوير المرحلة التي تحتاج إلى التدقيق فيها. وعندما يتطلب الفحص نقاشًا مباشرًا يمكن تنسيق مكالمة مع إظهار طراز اللوح أو علامة الدفعة المسموح بعرضها."
+            ]
+          },
+          {
+            "heading": "ربط كل تحديث بلون أو طراز",
+            "paragraphs": [
+              "قد تصل الألوان الثلاثة للطلب إلى مراحل مختلفة. نوضح أيها وصل إلى إنتاج العينة وأيها ينتظر الفيلم أو الفحص، وما الذي يحتاج إلى قرار. الصور مفيدة لمراجعة المظهر، وتبقى قياسات الأبعاد والكميات واعتماد الشحن مرتبطة بسجلات الطلب والفحص المتفق عليها.",
+              "أخبر ESHSIRE بالمراحل التي ترغب في متابعتها قبل بدء الإنتاج. يمكن ترتيب المشاهد حول اللون الفعلي ونوع التعشيق والعبوة المطلوبة، فتكون القرارات التالية مبنية على تقدم واضح للطلب."
+            ]
+          }
+        ]
+      },
+      "zh": {
+        "title": "工厂可视化生产怎么做？远程也能看到自己的地板做到哪一步",
+        "keyword": "地板工厂可视化生产",
+        "alt": "工厂地板加工生产线",
+        "sections": [
+          {
+            "paragraphs": [
+              "ESHSIRE 可以与客户约定按生产节点同步实拍。彩膜到齐以后看色号与试板，进入加工以后看板体和表面，开槽完成看一组拼装，包装前看标签和外箱。对需要实时核对的节点，订单开始前可沟通视频连线时段。客户看见正在做的工序，也看得见还有哪些事项需要确认。"
+            ]
+          },
+          {
+            "heading": "怎样同步订单的关键节点",
+            "paragraphs": [
+              "给客户的画面会尽量使用同一型号的特征作识别，例如已确认的板面或样卡、可公开的批次标记。同步时地板形状、颜色、正在加工的数量状态和下一节点可以一起说明。影像能帮助远程判断，关键的尺寸、抽检和包装数量仍有相应记录。若计划有变化，我们会把受影响的颜色、预计时间及需要客户确认的决策讲清。",
+              "第一次合作，可以在生产前选定最想核对的三项。做独家花色的客户通常关心出片与首批颜色，工程客户可能更在意锁扣与发货前资料。我们会围绕实际订单搭建便于核对的进度同步方式。",
+              "例如一张订单包含浅橡、烟熏橡木和深灰三个色号。若浅橡先完成，可先发同批拼接样和当前计划。另两个色号逐一报告在等彩膜、加工还是检验，让客户能用照片和时间点对着自己的 SKU 查。"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  {
+    "date": "2026-12-31",
+    "slug": "spc-first-article-approval-from-signed-sample",
+    "hero": "/images/home/factory/quality-process.webp",
+    "category": "flooring",
+    "links": [
+      "/factory",
+      "/spc-flooring"
+    ],
+    "editions": {
+      "en": {
+        "title": "Why We Compare the First SPC Production Board with the Signed Sample",
+        "keyword": "SPC flooring first article approval",
+        "alt": "A wood-look board moving through flooring equipment",
+        "sections": [
+          {
+            "paragraphs": [
+              "The signed sample defines what the buyer approved. At the start of production, the first board made with the intended settings gives the factory a chance to check whether film, surface texture, sheen and board structure are producing the agreed result. The first board is also an opportunity to check the assembled joint, dimensions and backing against the sample record."
+            ]
+          },
+          {
+            "heading": "Review under the same light and identify the board",
+            "paragraphs": [
+              "Put the trial board beside the signed sample under the same light. If one appears brighter, look again at a second angle to distinguish reflection from a possible difference in the decor or texture. Record which model, finish and shade the comparison covers. Where the order requires approval for a difference, explain which items are affected and agree the next action before sign-off.",
+              "ESHSIRE can capture the actual comparison at a scheduled review stage. Tell us which visual or technical characteristics are essential to your project and what changes need a buyer decision. The photograph depicts a production step, rather than a matched first-board result."
+            ]
+          }
+        ]
+      },
+      "ru": {
+        "title": "Первое изделие SPC: зачем завод сравнивает его с согласованным образцом",
+        "keyword": "первый образец SPC перед серийным выпуском",
+        "alt": "Плита с древесным декором проходит через оборудование",
+        "sections": [
+          {
+            "paragraphs": [
+              "Подписанный образец показывает, что именно утвердил покупатель. Первое изделие, сделанное по планируемой технологии, помогает проверить цвет, рельеф, блеск, толщину, подложку и замок до выпуска всей партии."
+            ]
+          },
+          {
+            "heading": "Сравнивайте при одинаковом свете",
+            "paragraphs": [
+              "Положите эталон и первую планку рядом. Если одна выглядит ярче, посмотрите на неё под другим углом: так легче отличить отражение света от изменения цвета или фактуры. Запишите, к какой модели и цвету относится сравнение. Если условия заказа требуют согласования различий, сообщим, какие позиции затронуты и что необходимо подтвердить.",
+              "Назовите ESHSIRE параметры, которые особенно важны для проекта. На согласованном этапе можем заснять сравнение реальных изделий для удалённой проверки. На фотографии показан один из этапов работы с панелью."
+            ]
+          }
+        ]
+      },
+      "ar": {
+        "title": "لماذا نقارن أول لوح SPC من الإنتاج بالعينة المعتمدة؟",
+        "keyword": "اعتماد أول لوح SPC قبل الإنتاج الكمي",
+        "alt": "لوح بنقشة الخشب يمر داخل معدات الأرضيات",
+        "sections": [
+          {
+            "paragraphs": [
+              "العينة الموقعة تحدد اللون والبنية اللذين وافق عليهما العميل. يتيح أول لوح بظروف الإنتاج المقترحة مراجعة الزخرفة والملمس واللمعان والسماكة والبطانة والوصلة قبل متابعة الدفعة."
+            ]
+          },
+          {
+            "heading": "المقارنة في ظروف إضاءة متطابقة",
+            "paragraphs": [
+              "ضع العينة المعتمدة واللوح الأول جنبًا إلى جنب. إذا بدا أحدهما أكثر لمعانًا، غيّر زاوية النظر لمعرفة ما إذا كان الفرق بسبب الانعكاس أو اللون أو الملمس. سجّل اسم الطراز واللون. عندما يشترط الطلب اعتماد أي اختلاف، يجب توضيح البنود المتأثرة وما يحتاج إلى قرار.",
+              "أخبر ESHSIRE بالصفات التي تهم المشروع والتغييرات التي تحتاج لموافقة. يمكننا تصوير الفحص الفعلي في مرحلة تتفق معنا عليها. الصورة المرفقة توضح إحدى خطوات معالجة اللوح."
+            ]
+          }
+        ]
+      },
+      "zh": {
+        "title": "为什么要先做首件？我们怎样把签样变成大货的颜色和规格",
+        "keyword": "SPC 地板首件确认",
+        "alt": "地板试板与同类表面纹理",
+        "sections": [
+          {
+            "paragraphs": [
+              "小样获批之后，我们会关注第一个可按量产工艺做出来的样品。客户订的是一整批木色，工厂要把颜色、光泽、压纹、尺寸、边缘和锁扣都对应起来。生产线上的色膜和实际表面可能受工艺组合影响，所以开工后可根据双方确认的检验安排，用首件复核签样要求。"
+            ]
+          },
+          {
+            "heading": "把首件和签样放在一起",
+            "paragraphs": [
+              "典型的对照方式是把签样与首件放在同一光源下，先看主色，再看纹理方向和边缘外观。厚度、板型与锁扣看截面和实拼。发现差异时，先把差异是哪一种、涉及哪一组规格写清楚，并通知客户确认是否需要重新打样或调整。对于不同颜色的订单，用每个颜色的确认记录分别追踪。",
+              "客户也可以事先指定哪些变化需要重新批准，比如色差、哑度、包装设计。这样工厂、买家与现场收货方能使用同一套对照条件，验首件和验大货都更清晰。",
+              "首件如果比签样略亮，先在两处光线下看是反光角度、表面处理还是色调问题，确认后再决定如何继续。工厂能把首件与签样同框，让远程采购方也能指出差异出现在整体底色还是木纹的局部。"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  {
+    "date": "2027-01-01",
+    "slug": "spc-flooring-quality-control-before-shipment",
+    "hero": "/images/content-library/spc-flooring/spc-flooring-1784365434-79d565b6.webp",
+    "category": "flooring",
+    "links": [
+      "/factory",
+      "/spc-flooring"
+    ],
+    "editions": {
+      "en": {
+        "title": "SPC Flooring Quality Control: What We Check Before Shipment",
+        "keyword": "SPC flooring pre-shipment inspection",
+        "alt": "A close view of several plank edges and floor seams",
+        "sections": [
+          {
+            "paragraphs": [
+              "An SPC inspection starts with the approved order, reference sample and agreed criteria. Relevant checks normally include dimensions, board or backing thickness as specified, visual finish, and assembly on both the long and short ends. Samples can come from different boxes or pallets according to the agreed plan. If testing or a specific tolerance is required, include it in the instructions before production."
+            ]
+          },
+          {
+            "heading": "Connect the measurement, label and installed joint",
+            "paragraphs": [
+              "For a 5 mm board with 1 mm pad, label what the thickness measurement refers to and record the position. A real assembly demonstrates whether a visible joint agrees with the sample. A box and pallet label help buyers connect the inspection to the material they receive. Photographing those items together makes a remote review easier.",
+              "For a distributor shipment, also agree the number of pieces and square metres per box. For a project, include the relevant product documentation and batch identifiers. ESHSIRE can coordinate a requested third-party inspection window with the buyer before shipment, subject to the agreed scope and timing."
+            ]
+          }
+        ]
+      },
+      "ru": {
+        "title": "Контроль SPC перед отгрузкой: размеры, замки и упаковка",
+        "keyword": "предотгрузочный контроль SPC",
+        "alt": "Крупный план кромок планок и стыков напольного покрытия",
+        "sections": [
+          {
+            "paragraphs": [
+              "Испытание партии начинается с заказа, образца и согласованных критериев. Проверяют размеры, толщину плиты или подложки по спецификации, внешний вид, замки длинной и короткой стороны. Отбор из разных коробок или палет согласуют заранее. Если нужен отдельный тест или допуск, учитываем его в плане контроля."
+            ]
+          },
+          {
+            "heading": "Связь между замером, стыком и коробкой",
+            "paragraphs": [
+              "Для плиты 5 мм с подложкой 1 мм полезно подписать, какую толщину и в каком месте измерили. Пробная сборка показывает стык в готовом виде. Этикетка коробки и палеты позволяет связать результат с фактически полученной партией.",
+              "Дистрибьютору важно заранее сверить число планок и площадь в коробке. Для объекта нужна привязка к модели, документам и партии. Если нужен сторонний инспектор, ESHSIRE может согласовать дату и перечень проверок до отправки."
+            ]
+          }
+        ]
+      },
+      "ar": {
+        "title": "فحص جودة SPC قبل الشحن: السماكة والوصلات والعبوة",
+        "keyword": "فحص أرضيات SPC قبل الشحن",
+        "alt": "لقطة قريبة لحواف ألواح أرضية وفواصلها",
+        "sections": [
+          {
+            "paragraphs": [
+              "يبدأ الفحص بمراجعة الطلب والعينة المعتمدة ومعايير القبول. نراجع الأبعاد والسماكة المحددة للوح أو البطانة والمظهر والوصلتين الطولية والقصيرة. ونتفق على طريقة أخذ عينات من صناديق أو منصات مختلفة. أي اختبار أو تفاوت خاص يجب إدراجه في خطة الفحص مبكرًا."
+            ]
+          },
+          {
+            "heading": "ربط القياس باللوح والعبوة",
+            "paragraphs": [
+              "في مثال لوح 5 مم مع بطانة 1 مم نكتب نوع القياس وموضعه. ويُظهر تركيب لوحين شكل الفاصل. تساعد بيانات الصندوق والمنصة على ربط نتيجة الفحص بالبضاعة التي تصل. ويمكن جمع هذه التفاصيل في صور تيسّر المراجعة عن بعد.",
+              "للموزع نراجع أيضًا عدد القطع والمساحة في الصندوق. وللمشروع نربط بيانات الطراز والدفعة بالوثائق. إذا طلب العميل فحصًا من جهة مستقلة يمكن تنسيق الوقت ونطاق الفحص مع ESHSIRE قبل الشحن."
+            ]
+          }
+        ]
+      },
+      "zh": {
+        "title": "从板厚到锁扣，ESHSIRE 出货前会怎样查一批 SPC 地板",
+        "keyword": "SPC 地板质检",
+        "alt": "工厂检查地板的生产环节",
+        "sections": [
+          {
+            "paragraphs": [
+              "出货前的检验从订单上最关键的项目开始。SPC 可以核对型号、尺寸、板体和背垫厚度、饰面外观及长短边锁扣。我们建议按确认的抽样规则，从不同箱或不同托盘抽样，先看标识和拼装，再核对是否与封样一致。如果订单有特定的报告、测试或允许偏差，提前写进双方确认的验收项。"
+            ]
+          },
+          {
+            "heading": "一起检查大货和标签",
+            "paragraphs": [
+              "镜头里最容易看的是花色和拼缝。我们也可以在同一镜头记录样板标签、量尺位置、拼装效果，再补上纸箱和托盘。这样客户看到的数据能与实物对应。出现需要复核的问题时，应明确涉及哪个型号和彩色批次，现场处理后再按约定确认放行。需要第三方检验的订单，检验时间和可检项目可以提前沟通。",
+              "对经销商，我们还会建议核对箱内片数、每箱面积和标签版本。对工程订单，重点往往是同项目的整批色号和资料。双方在投产前把关键项目确认好，最终验货就有可执行的依据。",
+              "做 5 mm 板体加 1 mm 背垫的订单，建议至少把板体定义、成品总厚与测量位置说清楚。记录做好后，客户复核时会同时看到标尺、板型与批次。签样、测量和箱标能对在一起，收货时也能照这个次序抽查。"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  {
+    "date": "2027-01-02",
+    "slug": "spc-flooring-repeat-orders-decor-color-consistency",
+    "hero": "/images/content-library/spc-flooring/spc-flooring-spc-img-0022-03ce6ad0.webp",
+    "category": "flooring",
+    "links": [
+      "/spc-flooring",
+      "/oem-service"
+    ],
+    "editions": {
+      "en": {
+        "title": "How We Check SPC Colour on Repeat Orders",
+        "keyword": "SPC flooring repeat order colour matching",
+        "alt": "Wood-look planks in different shades compared side by side",
+        "sections": [
+          {
+            "paragraphs": [
+              "For repeat SPC orders, a saved sample and a documented decor reference are more useful than a photograph alone. Our factory looks for the original signed board, film number, finish and box marks. We compare the new sample under the same light, checking the undertone, sheen and texture. Sunlight and normal use may also have changed a plank already on a floor."
+            ]
+          },
+          {
+            "heading": "Tell us whether the boards will meet",
+            "paragraphs": [
+              "There is an important difference between a top-up for stock and a continuation directly against installed planks in the same room. If matching an existing floor closely is vital, send a physical board. Retain spare boxes and batch details where the project will have multiple phases or future maintenance. Consider a sample layout before mixing batches in adjacent areas.",
+              "Tell ESHSIRE the expected area, whether it will be used in a new zone, and what original material is available. We can review film availability and prepare an identifiable comparison before the repeat order is confirmed."
+            ]
+          }
+        ]
+      },
+      "ru": {
+        "title": "Повторный заказ SPC: как уменьшить заметность разнотона",
+        "keyword": "SPC повторный заказ со сверкой цвета",
+        "alt": "Планки разных древесных оттенков расположены рядом",
+        "sections": [
+          {
+            "paragraphs": [
+              "Для повторного заказа полезно сохранить подписанную планку, номер плёнки, финиш и маркировку коробки. Новый образец сравнивают при одинаковом свете. Смотрят подтон, блеск и фактуру. Уже уложенное покрытие тоже может поменять вид из-за света и эксплуатации."
+            ]
+          },
+          {
+            "heading": "Будут ли две партии рядом?",
+            "paragraphs": [
+              "Пополнение склада и продолжение существующей укладки предъявляют разные требования. Если новые планки должны вплотную примыкать к старым, пришлите физический образец. Для объекта с несколькими очередями держите ремонтный резерв и коробочные этикетки. Пробная раскладка поможет оценить различие до того, как планки окажутся рядом на объекте.",
+              "Сообщите ESHSIRE планируемую площадь, назначение материала и номер предыдущей партии, если он известен. Мы проверим доступность плёнки и предложим новый образец для сравнения перед выпуском повторной партии."
+            ]
+          }
+        ]
+      },
+      "ar": {
+        "title": "كيف نقلل تفاوت اللون عند تكرار طلب أرضيات SPC؟",
+        "keyword": "مطابقة دفعات أرضيات SPC عند إعادة الطلب",
+        "alt": "ألواح بنقشات خشبية متعددة معروضة جنبًا إلى جنب",
+        "sections": [
+          {
+            "paragraphs": [
+              "عند تكرار الطلب نبحث عن اللوح المعتمد ورقم فيلم الزخرفة والتشطيب وبيانات الصندوق. نقارن العينة الجديدة في الإضاءة نفسها لنراجع الدرجة واللمعان والملمس. وقد تتغير الأرضية القديمة بفعل الشمس والاستخدام، لذلك تفيد قطعة فعلية إذا كانت المطابقة الدقيقة ضرورية."
+            ]
+          },
+          {
+            "heading": "هل ستجاور الدفعتان بعضهما؟",
+            "paragraphs": [
+              "تجديد مخزون الموزع يختلف عن إكمال تركيب في الغرفة نفسها. للمشروع الممتد على مراحل احتفظ بكمية صيانة وبطاقات الدفعات. وإذا كان لا بد من وضع ألواح من دفعتين متجاورتين، جرّب ترتيب العينات على مساحة صغيرة قبل الشراء.",
+              "أخبر ESHSIRE بالمساحة والدفعة السابقة وما إذا كان الاستخدام استكمالًا لموقع قائم أو منطقة جديدة. نراجع توفر الفيلم ونقترح عينة مقارنة تحمل بيانات واضحة قبل اعتماد إعادة الطلب."
+            ]
+          }
+        ]
+      },
+      "zh": {
+        "title": "补单怎样尽量减少地板批次色差？从彩膜和封样做起",
+        "keyword": "地板补货色差",
+        "alt": "成组摆放的不同批次参考板材",
+        "sections": [
+          {
+            "paragraphs": [
+              "一家经销商几个月后再补木纹，最常问能不能接在前批旁边。我们通常先找前批封样、彩膜号、包装日期和实际批次，再把新样放在同光源下对比。颜色、哑度、纹理和不同光线下的反差会共同影响长距离铺开后的观感。已铺过一段时间的地板，还可能受日照或维护方式影响。"
+            ]
+          },
+          {
+            "heading": "留样、批次与补货",
+            "paragraphs": [
+              "首单设计时，我们建议为每个色号建立好查的编号，保存整板和订单确认项。对长周期酒店或公寓项目，可以提前沟通预留维修量，避免小面积补货打断现场。补单若需要同区域无过渡相接，最好寄一块旧实物给我们。独立房间补料和大厅直接续铺，可以接受的观感差异往往不同。",
+              "让我们知道是补库存还是要直接接原来的铺装，ESHSIRE 可以按不同目的核对彩膜可供性、工艺搭配与确认样。大批量确定前，客户能先看到实际新样和前批参考的比较结果。",
+              "一个项目如果后续还要铺另外两层，采购可在首单划出换货和检修备板，并保存原箱标。若补货跨几个批次，工厂会建议在样板区分别铺看。必要时可按不同楼层或区域安排同批板材，降低相邻区域的视觉差异。"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  {
+    "date": "2027-01-03",
+    "slug": "spc-flooring-carton-labels-importer-checklist",
+    "hero": "/images/content-library/spc-flooring/spc-flooring-spc-img-0026-2bbf77d7.webp",
+    "category": "flooring",
+    "links": [
+      "/oem-service",
+      "/spc-flooring-oem-manufacturer"
+    ],
+    "editions": {
+      "en": {
+        "title": "Private Label SPC Flooring Packaging: Cartons, Labels and Traceability",
+        "keyword": "private label SPC flooring packaging",
+        "alt": "Printed SPC flooring cartons stacked together",
+        "sections": [
+          {
+            "paragraphs": [
+              "A useful carton label lets a warehouse identify the model, decor, pieces, square metres and batch without opening the box. For a private label project, ESHSIRE can discuss printed cartons, neutral cartons, external labels and related documentation. The format needs to match the sales channel and the actual product, including the market languages and relevant markings."
+            ]
+          },
+          {
+            "heading": "Approve the physical carton after the artwork",
+            "paragraphs": [
+              "Once the final board structure is known, check total thickness, weight, pieces and square metres per box. Review a real box after approving the artwork so the label placement and internal protection can be assessed. If two versions of a decor ship together, a clear specification field and consistent SKU system help prevent warehouse mistakes.",
+              "Share your layout, intended market, product list and expected quantities with ESHSIRE. We can review which packaging options and minimums apply. When distributors order by store or share one pallet across finishes, we can also discuss making the cartons easier to sort and identify at arrival."
+            ]
+          }
+        ]
+      },
+      "ru": {
+        "title": "Упаковка SPC под своим брендом: коробки и этикетки от завода",
+        "keyword": "упаковка SPC под своим брендом OEM",
+        "alt": "Сложенные коробки с надписью SPC flooring",
+        "sections": [
+          {
+            "paragraphs": [
+              "Этикетка позволяет определить модель, цвет, количество планок, площадь и партию без вскрытия. Для собственной торговой марки обсуждаем печатные или нейтральные коробки, этикетки и вложения. Параметры упаковки должны соответствовать рынку и фактической спецификации изделия."
+            ]
+          },
+          {
+            "heading": "Проверьте коробку после согласования макета",
+            "paragraphs": [
+              "После выбора конструкции сверяем общую толщину, вес, число планок и площадь в коробке. Далее полезно проверить физический образец упаковки и место этикетки. Если в одном контейнере два варианта декора с разным слоем износа, маркируйте их разными артикулами и выделяйте различие на коробке.",
+              "Передайте ESHSIRE рынок продаж, дизайн, перечень моделей и объёмы. Мы уточним варианты и минимумы. Если склад сортирует поставку по магазинам или цветам, заранее согласуем, как сделать отгрузку удобнее для разгрузки и идентификации."
+            ]
+          }
+        ]
+      },
+      "ar": {
+        "title": "تعبئة أرضيات SPC بعلامة خاصة وكيف تُراجع بيانات الصندوق",
+        "keyword": "تعبئة أرضيات SPC بعلامة خاصة",
+        "alt": "صناديق مطبوعة لأرضيات SPC مكدسة معًا",
+        "sections": [
+          {
+            "paragraphs": [
+              "تمكّن بطاقة الصندوق المستودع من معرفة الطراز واللون وعدد القطع والمساحة والدفعة من دون فتحه. يناقش مصنع ESHSIRE الصندوق المطبوع أو المحايد والملصقات والنشرات مع العميل، حسب لغة السوق ومتطلبات التوزيع والطراز الفعلي."
+            ]
+          },
+          {
+            "heading": "فحص الصندوق الفعلي بعد اعتماد التصميم",
+            "paragraphs": [
+              "بعد تحديد اللوح نراجع السماكة النهائية والوزن وعدد القطع والمساحة في كل صندوق. ثم يمكن فحص عينة التغليف لتحديد موضع الملصق والحماية الداخلية. عند شحن بنية أو سماكة مختلفة للون نفسه يُفيد استخدام رموز SKU واضحة وإبراز المواصفة المختلفة على كل صندوق.",
+              "أرسل تصميم التغليف والسوق المستهدف وقائمة الطرز والكميات إلى ESHSIRE. نوضح خيارات التعبئة وحدود الطلب. كما يمكن مناقشة فرز الصناديق حسب اللون أو الفرع عند التوريد إلى شبكة متاجر."
+            ]
+          }
+        ]
+      },
+      "zh": {
+        "title": "地板 OEM 定制包装能做什么？怎样让整箱到货后好卖也好查",
+        "keyword": "SPC 地板 OEM 定制包装",
+        "alt": "待装运纸箱和托盘",
+        "sections": [
+          {
+            "paragraphs": [
+              "经销商拿到一箱地板，要从侧面的箱标找到产品、颜色、片数、面积和批次。客户做自己的品牌时，可以与 ESHSIRE 沟通彩箱、中性包装、标签或适用的说明书形式。出样阶段，我们会让客户同时看正面和侧面，核对配色、版面、原产国标识、目标市场语言和渠道所需信息。"
+            ]
+          },
+          {
+            "heading": "箱标、样箱与渠道要求",
+            "paragraphs": [
+              "确定板材结构后才能定包装信息。一款从 5 mm 板体改成加 IXPE 的版本，总厚、重量和型号字段可能都要重新核对。箱标的批次字段也要与后续装箱单和售后追溯安排匹配。我们建议先批平面稿，再核首个实物样箱；客户确认箱内防护、每箱片数、堆叠方式与外观后，再按订单安排包装。",
+              "如果要做多语标签或同柜多款产品，把市场语言、SKU、尺寸、每箱面积和需要随货的说明资料一次发给工厂。我们能把可供包装及其起订条件列清楚，方便客户把样品和渠道销售当作一个项目推进。",
+              "箱标也服务于仓库操作。比如同柜发 0.3 mm 和 0.5 mm 两个版本，可以给外箱做醒目的规格区分，同时沿用有规律的 SKU。选择托盘时再看仓库是否用叉车、是否需要按门店拆零分发，这两点决定箱标和托盘标应放在哪里。"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  {
+    "date": "2027-01-04",
+    "slug": "white-wall-panel-samples-for-uv-digital-printing",
+    "hero": "/images/content-library/video-frames/wall-02-75.webp",
+    "category": "wall-panel",
+    "links": [
+      "/wall-panels",
+      "/oem-service"
+    ],
+    "editions": {
+      "en": {
+        "title": "White Wall Panel Samples for Direct UV Digital Printing",
+        "keyword": "UV printable white wall panel samples",
+        "alt": "Light-faced panel sample showing its cross-section",
+        "sections": [
+          {
+            "paragraphs": [
+              "If you are sourcing a white panel for UV printing, start with your exact printer, ink, curing conditions and any downstream topcoat. A pale board may look like another white finish in a photograph and still behave differently under ink. We can discuss supplying different sample finishes such as a roller-applied white primer or a finished matt white face. Agree how each piece is marked before comparing them."
+            ]
+          },
+          {
+            "heading": "Print the same target on each specimen",
+            "paragraphs": [
+              "Use the same printer settings for colour blocks, fine lines and lighter shades on the trial pieces. Check appearance, curing and adhesion with the agreed test for the intended use. Also assess a real panel section for edge detail, flatness and fit in the installation. The picture shows a light-faced sample and its section; the actual print surface needs confirmation on the offered sample.",
+              "Tell ESHSIRE the board type, size, quantity and printing process you intend to run. We can arrange a suitable trial where available before the final surface and packaging are approved."
+            ]
+          }
+        ]
+      },
+      "ru": {
+        "title": "Белые стеновые панели для прямой УФ-печати: как выбрать пробный образец",
+        "keyword": "белая панель под прямую УФ-печать",
+        "alt": "Светлый образец панели с видимым срезом",
+        "sections": [
+          {
+            "paragraphs": [
+              "Перед заказом панели для УФ-печати сообщите принтер, чернила, режим отверждения и дальнейшее покрытие. Внешне похожие белые поверхности могут по-разному удерживать чернила. Обсудим образцы с белым грунтом или матовой отделкой и отметим каждую поверхность отдельно."
+            ]
+          },
+          {
+            "heading": "Проверьте на своём оборудовании",
+            "paragraphs": [
+              "На одинаковых настройках напечатайте цветовые блоки, тонкие линии и светлые оттенки. После отверждения сравните вид и адгезию по согласованной методике. На полноразмерном образце проверьте плоскость, кромку и монтаж. Фото показывает светлую лицевую часть и срез; конкретную печатную поверхность указываем у заказанного образца.",
+              "Сообщите ESHSIRE конструкцию, размер, количество и условия печати. Мы обсудим имеющиеся поверхности для пробы и уточним, какие варианты доступны для серии."
+            ]
+          }
+        ]
+      },
+      "ar": {
+        "title": "عينات ألواح الجدران البيضاء للطباعة الرقمية المباشرة بالأشعة فوق البنفسجية",
+        "keyword": "لوح أبيض قابل للطباعة الرقمية UV",
+        "alt": "عينة لوح بسطح فاتح يظهر مقطعها",
+        "sections": [
+          {
+            "paragraphs": [
+              "عند اختيار لوح للطباعة UV حدّد الطابعة والحبر وطريقة التثبيت بالضوء وأي طبقة نهائية لاحقة. قد تتشابه العينات البيضاء في الصورة مع اختلاف استجابتها للحبر. يمكننا مناقشة عينات بطبقة أساس بيضاء أو بوجه أبيض مطفي، مع وضع علامة على كل عينة."
+            ]
+          },
+          {
+            "heading": "طباعة الاختبار نفسه على كل لوح",
+            "paragraphs": [
+              "اطبع ألوانًا قوية وفاتحة وخطوطًا دقيقة بالإعدادات نفسها. بعد التثبيت راجع اللون والتصاق الحبر وفق طريقة متفق عليها. وعلى عينة أكبر افحص استواء اللوح والحافة والتثبيت. تُظهر الصورة سطحًا فاتحًا ومقطع اللوح، أما وجه الطباعة فيُعتمد بالعينة الفعلية.",
+              "أرسل إلى ESHSIRE نوع اللوح والأبعاد والكمية وعملية الطباعة. نراجع الأسطح المتاحة للتجربة قبل الاتفاق على التشطيب والدفعة وتغليفها."
+            ]
+          }
+        ]
+      },
+      "zh": {
+        "title": "墙板可以直接做 UV 数码打印吗？工厂会先准备哪几种样板",
+        "keyword": "白色底涂墙板 UV 数码打印",
+        "alt": "浅色饰面实物样件",
+        "sections": [
+          {
+            "paragraphs": [
+              "做平板打印的客户经常要比较白底的平整度、白度以及油墨覆盖后的颜色。我们可以按项目讨论白色辊涂底样、哑光白色饰面或既有成品饰面，给客户明确标记每一块。对需要直接 UV 数码打印的项目，我们建议把目标打印设备、油墨、固化与后续面漆条件发给工厂，再用双方确认的底材实测。"
+            ]
+          },
+          {
+            "heading": "白底样和实际设备匹配",
+            "paragraphs": [
+              "一块样可能打出来很漂亮，批量项目还需要关注色差、附着、边缘和面饰稳定性。确认前，可以在同一板材上打印饱和色、浅色和细线，然后按双方约定的方法判断附着、耐清洁及成品外观。墙板安装还要看板幅、接缝、接口和现场裁切，客户可以用相同结构的整片样板检查一遍。",
+              "给我们目标板种、宽度、长度、预计数量和打印工艺。我们会协助安排不同可供表面作为样件，让你先选适合自己设备的材料，再确认批量和包装。",
+              "做打印实验时，可把同一图案印到两种经确认的底面上，记录相同设备设置下的灰阶、重色和文字边缘。完成约定的固化后再比对附着。这样买家反馈“附着好”时，工厂知道对应的是哪一种底涂和条件。"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  {
+    "date": "2027-01-05",
+    "slug": "factory-logistics-for-spc-flooring-exports",
+    "hero": "/images/home/factory/carton-staging.webp",
+    "category": "flooring",
+    "links": [
+      "/factory",
+      "/spc-flooring-container-loading"
+    ],
+    "editions": {
+      "en": {
+        "title": "How Our Factory Logistics Team Helps Compare SPC Shipping Costs",
+        "keyword": "SPC flooring factory shipping costs",
+        "alt": "Packed cargo and stacked crates in the shipping area",
+        "sections": [
+          {
+            "paragraphs": [
+              "ESHSIRE’s in-house logistics team can use the actual dimensions, carton weights and shipment requirements to discuss factory pickup, delivery to port or an available warehouse-delivery option. Buyers can also appoint their own forwarder. Comparing realistic load plans with the factory can identify unused space and opportunities to manage the freight cost allocated to each square metre."
+            ]
+          },
+          {
+            "heading": "Compare the same service scope",
+            "paragraphs": [
+              "Ask which quote includes pickup, loading, main carriage, insurance, destination handling and the final delivery. If the address has restricted hours or needs an appointment or unloading equipment, put that into both proposals. Rates, carriage options and estimated transit time depend on the actual origin, destination and time of booking.",
+              "Send us the destination, expected quantity, product mix and receiving conditions. We can help provide carton counts and weights and discuss what services fall within each transport estimate. That gives you a usable comparison with quotes from your own logistics providers."
+            ]
+          }
+        ]
+      },
+      "ru": {
+        "title": "Как логистика завода ESHSIRE помогает сравнить стоимость доставки SPC",
+        "keyword": "доставка SPC из Китая расчёт стоимости",
+        "alt": "Упакованные грузы и деревянные ящики в зоне отгрузки",
+        "sections": [
+          {
+            "paragraphs": [
+              "Логистическая команда ESHSIRE изучает габариты и вес упаковок и может оценить вывоз с завода, до порта или, где доступно, до склада. Покупатель также может назначить своего перевозчика. Зная реальные параметры груза, легче спланировать загрузку и оценить долю перевозки на квадратный метр."
+            ]
+          },
+          {
+            "heading": "Сравнивайте одинаковый набор услуг",
+            "paragraphs": [
+              "Проверьте, включены ли вывоз, погрузка, основная перевозка, страхование, терминальные расходы и местная доставка. Для склада с ограниченными часами или особой разгрузкой сообщите условия обеим сторонам. Тарифы и сроки зависят от маршрута, партии и даты бронирования.",
+              "Передайте нам пункт назначения, предполагаемое количество, список моделей и требования склада. Сможем уточнить вес, количество коробок и состав вариантов доставки. Эти сведения пригодятся и для расчёта через собственного экспедитора."
+            ]
+          }
+        ]
+      },
+      "ar": {
+        "title": "كيف يساعد فريق المصنع في مقارنة تكاليف شحن أرضيات SPC؟",
+        "keyword": "تكلفة شحن أرضيات SPC من الصين",
+        "alt": "بضائع وصناديق محمية في منطقة التحضير للشحن",
+        "sections": [
+          {
+            "paragraphs": [
+              "يحسب فريق ESHSIRE اللوجستي الخيارات المتاحة انطلاقًا من الأبعاد والأوزان الفعلية واحتياجات الشحنة. يمكن للمشتري تعيين وكيله أو مناقشة الاستلام من المصنع أو التسليم إلى ميناء أو مستودع حسب الإمكان. يفيد ترتيب الحمولة في تقليل الفراغ وتقدير حصة النقل لكل متر مربع."
+            ]
+          },
+          {
+            "heading": "توحيد نطاق عرض الشحن",
+            "paragraphs": [
+              "حدّد ما إذا كان العرض يشمل الاستلام والتحميل والنقل الرئيسي والتأمين وخدمات الوصول والتسليم الأخير. أضف مواعيد الاستلام ومعدات التفريغ المطلوبة في المستودع إلى كل عرض تقارنه. تتغير الأسعار ومدد النقل تبعًا للمسار والحجز الفعلي.",
+              "أرسل وجهة البضاعة والكمية والطرز وشروط المستودع. نراجع عدد العبوات وأوزانها ونوضح ما يشمله تقدير الشحن، لتتمكن من مقارنته بعرض وكيلك بنفس النطاق."
+            ]
+          }
+        ]
+      },
+      "zh": {
+        "title": "中国地板工厂的物流有什么优势？让自有物流团队把到货费用算清",
+        "keyword": "中国进口 SPC 地板运费",
+        "alt": "待发运的包装件和木箱",
+        "sections": [
+          {
+            "paragraphs": [
+              "当进口商问我们能否把地板送到仓库，自有物流团队先看实际规格和运输路线，再根据客户采购方式协调可选渠道。你可以让自己的货代提货，也可以请我们的物流团队配合报港口或到仓方案。我们能把包装、托盘、装柜和运输放在一张清单上讨论，有时通过优化柜型和减少空位能降低每平方米分摊的运费。"
+            ]
+          },
+          {
+            "heading": "物流范围和费用怎么算",
+            "paragraphs": [
+              "比较运费要把出发和交货点写得一样，并核对国际运费、装卸、保险、进口相关费用和当地派送由谁承担。走海运、铁路或公路等方案，是否可用、价格与交付时间随目的地、货物和报价当时的渠道确认。当地有预约、卸货设备或时间窗口的仓库，费用也可能变化。我们的报价会按实际范围说明这些条件，以便你和自有货代用同一口径比较。",
+              "把目的地、预计平方米数、SKU 和仓库收货要求发给 ESHSIRE。我们协助提供货重、箱数和包装数据，给出可核对的方案与费用范围。最终选哪条线，由价格、工期和现场条件一起决定。",
+              "询运费时一份有效清单会包含货物规格、托盘数量、估计毛重、最晚可提货日和到货点。我们可以在其基础上和客户货代比对。如果一个方案报到港，另一个包含送仓，先把目的港和后段费用补齐，再比较总价。"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  {
+    "date": "2027-01-06",
+    "slug": "spc-flooring-20gp-container-loading",
+    "hero": "/images/blog/editorial/factory-series/container.webp",
+    "category": "flooring",
+    "links": [
+      "/spc-flooring-container-loading",
+      "/spc-flooring"
+    ],
+    "editions": {
+      "en": {
+        "title": "How Much SPC Flooring Fits a 20GP Container? Calculate Freight per m²",
+        "keyword": "20GP container loading SPC flooring",
+        "alt": "Illustration of cartons and usable floor area inside a container",
+        "sections": [
+          {
+            "paragraphs": [
+              "Under one reference configuration, a 20GP may carry roughly 2,150 square metres of 6 mm SPC. Treat that figure as a starting point. Carton dimensions, the number of boards per carton, gross weights, pallet material and the weight permitted by the intended route determine the actual result."
+            ]
+          },
+          {
+            "heading": "Check weight and space before dividing freight",
+            "paragraphs": [
+              "List the gross weight and coverage per carton first. Add pallets and protection, then consider whether the load will reach the applicable weight limit or run out of usable space first. Different lengths, colours and delivery zones can also change what needs to be unloaded first. Divide the shipment freight by the expected deliverable area if you want to compare a realistic cost per square metre.",
+              "Send ESHSIRE the list of SKUs, destination, proposed unloading arrangements and quantity. Our factory logistics team can draft a load plan and recalculate once the packaging is confirmed. The illustrated layout shows why the usable floor area matters. Use the real carton dimensions, route limits and gross weight for any loading calculation."
+            ]
+          }
+        ]
+      },
+      "ru": {
+        "title": "Сколько SPC входит в 20-футовый контейнер и как считать доставку за м²",
+        "keyword": "загрузка SPC в контейнер 20GP",
+        "alt": "Схема упаковок и полезной площади в контейнере",
+        "sections": [
+          {
+            "paragraphs": [
+              "Для одной конфигурации SPC 6 мм ориентир составляет около 2 150 м² на контейнер 20GP. Точное количество зависит от размеров и веса коробок, количества планок, палет, фактического маршрута и допустимого веса."
+            ]
+          },
+          {
+            "heading": "Сначала посчитайте массу и объём",
+            "paragraphs": [
+              "Укажите брутто и площадь в коробке. Добавьте массу упаковки и палет. Затем проверьте, что станет ограничением: доступный объём или допустимый вес. При нескольких видах товара спланируйте порядок разгрузки. Чтобы понять долю перевозки, разделите сопоставимую цену фрахта на отгружаемую площадь.",
+              "Передайте ESHSIRE перечень моделей, объём, направление и условия разгрузки. Команда логистики набросает схему и уточнит расчёт после согласования коробок и палет. На схеме показано распределение упаковок. Фактическую загрузку рассчитывают по габаритам, массе и ограничениям маршрута."
+            ]
+          }
+        ]
+      },
+      "ar": {
+        "title": "كم مترًا من أرضيات SPC يتسع في حاوية 20GP؟",
+        "keyword": "تحميل أرضيات SPC في حاوية 20 قدمًا",
+        "alt": "رسم لتوزيع الصناديق ومساحة التحميل في حاوية",
+        "sections": [
+          {
+            "paragraphs": [
+              "مرجعنا الأولي لإحدى عبوات SPC بسمك 6 مم يقارب 2150 مترًا مربعًا في حاوية 20GP. تختلف الحمولة الفعلية وفق أبعاد العبوات وأوزانها والمنصات وقيود الوزن على مسار الشحن."
+            ]
+          },
+          {
+            "heading": "احسب الوزن والمساحة القابلة للشحن",
+            "paragraphs": [
+              "ابدأ بالوزن الإجمالي والمساحة المغطاة لكل صندوق. أضف وزن المنصات ووسائل الحماية ثم تحقق من المساحة المخصصة والوزن المسموح. وجود عدة ألوان أو منتجات يغير ترتيب التفريغ أيضًا. اقسم تكلفة الشحن على عدد الأمتار المتوقع وصولها للحصول على أساس للمقارنة.",
+              "أرسل قائمة الطرز والكميات والوجهة وطريقة التفريغ إلى ESHSIRE. يراجع فريق المصنع خطة التحميل ويحدث الحساب بعد اعتماد العبوات. يوضح الرسم توزيع الصناديق داخل الحاوية. احسب الحمولة من أبعاد العبوات وأوزانها والحدود الفعلية للمسار."
+            ]
+          }
+        ]
+      },
+      "zh": {
+        "title": "一柜能装多少 SPC？怎样靠装柜方案控制每平方米运费",
+        "keyword": "20GP 能装多少 SPC 地板",
+        "alt": "集装箱内纸箱排布及可用尺寸示意图",
+        "sections": [
+          {
+            "paragraphs": [
+              "问一柜能装多少时，要先确定板材和包装。以 6 mm SPC 的一种包装方案为例，20GP 可参考约 2,150 平方米，用于前期测算。大货装载量要按订单的实际箱重、托盘重、可用空间和线路允许重量重新确认。同一面积的薄款和厚款，单箱面积、重量与箱体外尺寸都可能不同。"
+            ]
+          },
+          {
+            "heading": "用单箱数据核算装柜",
+            "paragraphs": [
+              "工厂物流可和生产一起讨论装柜方式。一个实用的核算顺序是先列出单箱面积与箱数，再加托盘、隔板与固定材料，最后看重量与空间谁先受限。多个颜色或项目一起走柜，卸货顺序也会改变摆放。报价时可以把运费除以预计可交付面积，比较每平方米运费和潜在的额外装卸。",
+              "你若同时采购 SPC、LVT 和墙板，把尺寸、箱数计划、目的地和预计卸货方式告诉我们。ESHSIRE 可以据此给出初步的柜型选择和装载分布，再在包装确认后核实最终数据。",
+              "举个运费分摊例，客户收到的是每柜总运费，可以除以该方案的实际发货平方米数。若多种材料共柜，可先约定按占用空间、重量或真实报价构成分摊。工厂物流团队会结合单箱和托盘数据核算，帮助采购方把总账算明白。"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  {
+    "date": "2027-01-07",
+    "slug": "protect-wall-panels-and-flooring-in-mixed-loads",
+    "hero": "/images/content-library/wall-panels/wall-panels-1784364737-976961c9.webp",
+    "category": "wall-panel",
+    "links": [
+      "/mixed-container-spc-flooring-wall-panels",
+      "/wall-panels"
+    ],
+    "editions": {
+      "en": {
+        "title": "How We Pack Long Wall Panels and Heavy Flooring for a Mixed Shipment",
+        "keyword": "wall panel export packaging and cargo protection",
+        "alt": "Long panel packs stacked and wrapped for handling",
+        "sections": [
+          {
+            "paragraphs": [
+              "Flooring cartons are often dense and need restraint against movement. Wall panels and ceilings can be longer, with edges and ends that need support. Our factory logistics team reviews how each item will be packed, lifted and secured, taking into account the load and the plan to unload it. Heavy loads and long bundles need suitable positions rather than simply being placed wherever a gap remains."
+            ]
+          },
+          {
+            "heading": "Plan around handling and inspection",
+            "paragraphs": [
+              "Confirm if the receiver has a suitable forklift and whether some goods must come out first. Share special stacking limits early. Ask for the approved carton label, package overview and protective details. At arrival keep images of package condition, labels and any affected product for tracing under the transport or insurance terms.",
+              "When sending your order list to ESHSIRE, include each pack’s intended use if it changes unloading sequence. We can discuss which protection and separation to arrange before the packing plan is finalised."
+            ]
+          }
+        ]
+      },
+      "ru": {
+        "title": "Как упаковать длинные панели и тяжёлый пол в одной поставке",
+        "keyword": "упаковка стеновых панелей и пола для экспорта",
+        "alt": "Длинные упаковки панелей в защитной плёнке",
+        "sections": [
+          {
+            "paragraphs": [
+              "Коробки с полом тяжёлые, поэтому их надо удерживать от смещения. У длинных стеновых и потолочных панелей особое внимание уделяют кромкам и торцам. Команда завода смотрит, как каждую позицию упаковать, поднять, закрепить и впоследствии разгрузить."
+            ]
+          },
+          {
+            "heading": "Проверьте оснащение склада и порядок выгрузки",
+            "paragraphs": [
+              "Уточните возможности погрузчика, длину вил и порядок выгрузки. До упаковки сообщите ограничения по штабелированию. Запросите фото маркировки, упаковки и ключевых защитных деталей. При повреждениях сохраните упаковку и фото товара, этикетки и места повреждения согласно условиям перевозки.",
+              "Передайте ESHSIRE список и последовательность получения. Можно заранее обсудить раздельную защиту разных изделий и разместить длинные пачки так, чтобы снизить риск повреждения при перегрузке."
+            ]
+          }
+        ]
+      },
+      "ar": {
+        "title": "حماية ألواح الجدران الطويلة والأرضيات الثقيلة في شحنة مشتركة",
+        "keyword": "تغليف ألواح الجدران للتصدير وحماية الشحنة",
+        "alt": "رزم طويلة من الألواح مغلفة ومرتبة للمناولة",
+        "sections": [
+          {
+            "paragraphs": [
+              "تحتاج صناديق الأرضيات الثقيلة إلى تثبيت يمنع تحركها، بينما تحتاج أطراف الألواح الجدارية والسقفية الطويلة إلى دعم وحماية. يراجع فريق المصنع طريقة التغليف والرفع والتثبيت والتفريغ لكل مجموعة قبل التحميل."
+            ]
+          },
+          {
+            "heading": "التحضير للاستلام والفحص",
+            "paragraphs": [
+              "أخبرنا بمعدات التفريغ المتاحة وأطوال شوكات الرافعة والقطع التي تحتاج إلى الاستلام أولًا. أبلغ المصنع بقيود التكديس مبكرًا. يمكن طلب صور العبوات والبطاقات ووسائل الحماية. عند وصول عبوة متضررة احتفظ بصور المنتج والملصق والتغليف حسب شروط النقل والتأمين.",
+              "أرسل إلى ESHSIRE قائمة المنتجات وطريقة استلامها. نناقش حماية منفصلة أو ترتيبًا مناسبًا للرزم الطويلة قبل اعتماد التغليف، مع مراعاة الوزن والدعم ومساحة التفريغ."
+            ]
+          }
+        ]
+      },
+      "zh": {
+        "title": "墙板和地板同柜怎样防止运输碰坏？看工厂如何保护边角和固定托盘",
+        "keyword": "墙板出口包装",
+        "alt": "包装后的墙板及板材边角",
+        "sections": [
+          {
+            "paragraphs": [
+              "墙板常比地板长，柜内经过装卸和长距离运输，容易出问题的部位也不同。重的地板托盘要稳定限位，长条墙板和 PVC 天花要有适当支撑并保护端部。我们会按产品、柜型、重心和卸货方式安排包装与装载，和客户确认是否存在特殊仓储或二次配送要求。"
+            ]
+          },
+          {
+            "heading": "按板型保护边角和端头",
+            "paragraphs": [
+              "客户可在装柜环节索取包装全景、托盘和箱唛、关键护角以及装载过程的抽查影像。需要特定防护或者堆叠限制，应在订货前一起确认，避免货做好才调整包材。工厂把不同 SKU 的箱数和装载位置联系起来，收货现场查货和分类会更省力。",
+              "到仓后建议先按装箱单核对数量，发现箱体受损及时保留外包装、标签和实际受损板材的画面，并按运输或保险约定报告。客户越早把仓库环境和卸货条件告诉我们，物流团队越容易把可预防的损坏考虑进装运方案。",
+              "同一柜中，墙板卸货时如果最先要用，发货前就要把取货顺序写给物流。先确认现场有没有叉车及叉臂够不够长，再排托盘朝向和产品单元。长板通常尤其需要对端部悬空、靠边碰撞和不合适堆压的风险提前安排支持。"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  {
+    "date": "2027-01-08",
+    "slug": "spc-from-china-to-russia-compare-delivered-quotes",
+    "hero": "/images/content-library/spc-flooring/spc-flooring-1784365931-e64432b8.webp",
+    "category": "flooring",
+    "links": [
+      "/spc-flooring",
+      "/spc-flooring-container-loading"
+    ],
+    "editions": {
+      "en": {
+        "title": "Buying SPC from China for Russia: How to Compare Delivered Quotes",
+        "keyword": "wholesale SPC flooring from China to Russia",
+        "alt": "Wrapped and labelled flooring cartons stacked on pallets",
+        "sections": [
+          {
+            "paragraphs": [
+              "Our in-house logistics team starts with product dimensions, weight, destination and where the buyer wants delivery to take place. Comparing only the factory amount per square metre can miss costs for moving long packs, destination services, unloading or import arrangements. Confirm who is responsible for each service before comparing two proposals."
+            ]
+          },
+          {
+            "heading": "Connect logistics to the actual specification",
+            "paragraphs": [
+              "Some Russian buyers call SPC click flooring quartz vinyl or SPC laminate. Specify the thickness, wear layer, pad and click system, especially if the order also includes glue-down LVT. Describe the receiving warehouse and any booking arrangements. Share local project and documentation requirements early so the appropriate product and papers can be checked before dispatch.",
+              "Send ESHSIRE the receiving region, intended volumes and delivery scope. We can check available options for the actual order and clarify any charges that need separate confirmation. Shown here are packed cartons as an illustration of shipment preparation, without identifying a route or consignee."
+            ]
+          }
+        ]
+      },
+      "ru": {
+        "title": "Закупка SPC из Китая в Россию: как сравнить цены до склада",
+        "keyword": "кварцвинил SPC оптом из Китая в Россию",
+        "alt": "Упакованные коробки напольного покрытия на палетах",
+        "sections": [
+          {
+            "paragraphs": [
+              "Для расчёта доставки наша команда уточняет габариты, вес, регион и точку передачи груза. При цене за м² с завода сравните также перевозку длинных упаковок, терминальные и складские услуги, разгрузку и оформление. Укажите в запросе, кто отвечает за каждый этап."
+            ]
+          },
+          {
+            "heading": "Согласуйте и материал, и доставку",
+            "paragraphs": [
+              "Если в заказе есть замковый кварцвинил SPC и клеевая плитка LVT, разделите строки. Запишите толщину плиты, слой износа, подложку и систему монтажа. Сообщите, нужна ли запись на склад и есть ли отдельные местные требования к документам. Фотография показывает подготовленные к перевозке упаковки без привязки к маршруту.",
+              "Пришлите ESHSIRE регион, объём и желаемое условие поставки. Мы обсудим доступные варианты по фактической партии и выделим услуги и расходы, которые необходимо подтвердить отдельно."
+            ]
+          }
+        ]
+      },
+      "ar": {
+        "title": "شراء SPC من الصين إلى روسيا ومقارنة تكلفة التسليم للمستودع",
+        "keyword": "توريد أرضيات SPC بالجملة من الصين إلى روسيا",
+        "alt": "صناديق أرضيات مغلفة ومكدسة على منصات",
+        "sections": [
+          {
+            "paragraphs": [
+              "يبدأ فريق الشحن ببيانات أبعاد البضاعة ووزنها ومنطقة التسليم. سعر المصنع للمتر المربع قد لا يشمل نقل العبوات الطويلة أو الرسوم والخدمات في الوجهة أو التفريغ. راجع الطرف المسؤول عن كل خطوة قبل مقارنة عرضين."
+            ]
+          },
+          {
+            "heading": "ربط عرض النقل بالمواصفة",
+            "paragraphs": [
+              "قد يرد SPC في سوق روسيا باسم كوارتز فينيل أو صفائح SPC. اكتب السماكة وطبقة التآكل والبطانة وطريقة التركيب لتحديد المنتج، خصوصًا عند شحن SPC وLVT اللاصق معًا. أخبرنا بموعد دخول المستودع والمعدات ومتطلبات مستندات المشروع محليًا قبل الإرسال.",
+              "أرسل إلى ESHSIRE المنطقة والكمية ونطاق التسليم المطلوب. نراجع الخيارات المتاحة للطلب ونبين البنود التي تحتاج إلى تأكيد منفصل. تعرض الصورة تعبئة البضاعة من دون تخصيص مسار أو عميل بعينه."
+            ]
+          }
+        ]
+      },
+      "zh": {
+        "title": "俄罗斯客户从中国采购 SPC，怎样让到仓报价更好比较",
+        "keyword": "俄罗斯采购 SPC 地板",
+        "alt": "运输前已成组装箱的地板",
+        "sections": [
+          {
+            "paragraphs": [
+              "俄罗斯进口商比较两份 SPC 报价时，单看出厂每平方米价格，常会漏掉长条包装、当地清关或到仓落地费用。我们的物流团队先收货物清单，再确认项目所在地区、进口商承担的环节和要求的到货节点。相同规格与交货范围下，把报价、运输以及当地可能发生的费用放在同一口径里比较。"
+            ]
+          },
+          {
+            "heading": "俄罗斯采购怎样比较到仓费用",
+            "paragraphs": [
+              "PVC 墙板和 SPC 地板装在同一批时，要核算箱长、地板重量、目的地卸货能力和分货习惯。文件和产品要求也应在出货前按照当地验收安排核对。俄语区采购常用 «SPC ламинат» 或 «кварцвинил SPC»，规格单里仍要写板体、耐磨层、背垫及铺装方式，避免把锁扣 SPC 和胶粘 LVT 当成同一款。",
+              "你可以把俄文要求、项目地区、货量和希望的交货范围发给我们。我们会用实际型号、包装和可用渠道说明报价包含哪些项目，把仍待确认的清关或派送条件单列，方便你评估下单成本。",
+              "买家多是先用俄语沟通花色和到仓方式，确认单仍应逐项列清厚度、数量和交货责任。需要本地防火或检测材料时，发原始要求能减少翻译差异。物流团队同步核对收货地有没有预约、卸货或中转条件。"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  {
+    "date": "2027-01-09",
+    "slug": "eshsire-flooring-order-payment-and-inspection-milestones",
+    "hero": "/images/blog/editorial/factory-series/payment.webp",
+    "category": "flooring",
+    "links": [
+      "/factory",
+      "/contact"
+    ],
+    "editions": {
+      "en": {
+        "title": "How We Confirm Payment and Shipment Milestones for Factory Orders",
+        "keyword": "China flooring factory payment terms and order verification",
+        "alt": "Illustrated sequence of order documentation, verification and shipment",
+        "sections": [
+          {
+            "paragraphs": [
+              "For a first factory order, agree how to identify the chosen model and sample, the total value and currency, the payment points and the delivery scope. Keep these details consistent across the confirmed order and supporting documents. Verify any new payment instructions through a known, independent contact channel before relying on them."
+            ]
+          },
+          {
+            "heading": "Agree what each payment milestone follows",
+            "paragraphs": [
+              "Ask how the parties will document sample approval, pre-shipment inspection and shipping paperwork. Where the order calls for an inspection, agree the inspection window, evidence and any payment condition in the actual contract. With those steps in place the customer knows what still needs a decision and the factory knows when it can proceed.",
+              "At ESHSIRE we can begin with samples and technical files, then discuss the project quantity or a dealer’s first order. Provide the required confirmation points before finalising the order. We can explain the normal process and agree how to provide the relevant records through confirmed commercial channels."
+            ]
+          }
+        ]
+      },
+      "ru": {
+        "title": "Как проверить оплату и этапы заказа напольного покрытия у завода",
+        "keyword": "оплата заказа на SPC у завода в Китае",
+        "alt": "Схема документов заказа, проверки и отправки",
+        "sections": [
+          {
+            "paragraphs": [
+              "До первой поставки согласуйте модель, эталон, общую сумму и валюту, график оплаты и место передачи. Проверьте, совпадают ли данные в документах. При изменении реквизитов подтверждайте указания по известному независимому каналу связи."
+            ]
+          },
+          {
+            "heading": "С каждым платежом связаны согласованные условия",
+            "paragraphs": [
+              "Обсудите, как фиксируются утверждение образца, результаты проверки и документы по отгрузке. Если перед отправкой нужна инспекция, её срок, объём и связь с оплатой прописывают в согласованных документах. Это делает порядок действий понятным покупателю и заводу.",
+              "С ESHSIRE можно сначала выбрать образцы и согласовать технические материалы. Далее обсуждаем пробную или проектную партию и подтверждающие документы. Для обмена официальными данными используем заранее подтверждённые деловые контакты."
+            ]
+          }
+        ]
+      },
+      "ar": {
+        "title": "كيف نؤكد مراحل الدفع والفحص والشحن في طلبات المصنع؟",
+        "keyword": "شروط دفع شراء الأرضيات من مصنع في الصين",
+        "alt": "رسم يوضح وثائق الطلب والتحقق والشحن",
+        "sections": [
+          {
+            "paragraphs": [
+              "في الطلب الأول اتفق على الطراز والعينة والكمية والمبلغ والعملة ومراحل الدفع ونقطة التسليم. راجع تطابقها في المستندات المؤكدة. وإذا ورد تغيير في معلومات الدفع، تحقّق منه عبر قناة مستقلة ومعروفة مسبقًا قبل الاعتماد عليه."
+            ]
+          },
+          {
+            "heading": "ربط مراحل الدفع بما اتفق عليه الطرفان",
+            "paragraphs": [
+              "حدّد كيف يتم إثبات اعتماد العينة والفحص قبل الشحن ومستندات النقل. وإذا اشترطت فحصًا فاتفق على الوقت والنطاق وعلاقته بأي دفعة في المستندات التعاقدية. بهذه الطريقة يعرف كل طرف متى يتخذ القرار وما يحتاجه من أدلة.",
+              "يمكن بدء العمل مع ESHSIRE بمراجعة العينات والملفات الفنية قبل الاتفاق على طلب تجريبي أو توريد مشروع. نحدد نقاط التأكيد معك، ونستخدم قنوات العمل المؤكدة لتبادل المستندات الرسمية."
+            ]
+          }
+        ]
+      },
+      "zh": {
+        "title": "海外采购地板，怎样和我们的工厂确认货款与发货安排",
+        "keyword": "从中国地板工厂采购付款",
+        "alt": "订单文件与沟通流程示意",
+        "sections": [
+          {
+            "paragraphs": [
+              "第一次从中国采购，客户需要把钱付给谁、每一笔付款对应什么、货好了怎么确认。ESHSIRE 建议先把型号、颜色、总量、样品版本、交货范围、付款节点和出货资料写在双方确认的文件里。金额和货币也应对得上。订单开始时核对已知的官方联系渠道，与可信联系人约定如何验证任何收款信息变动，可以减少误付风险。"
+            ]
+          },
+          {
+            "heading": "如何核对订单和付款节点",
+            "paragraphs": [
+              "订单具体付款方式按合同或形式发票协商。工厂可在合同安排允许时，按约同步首件、生产和包装节点。希望出货前查验的客户，可在下单前约定检验窗口及所需资料，避免货接近装船时才找人验。检验结论和款项的对应关系，也要按双方同意的文件执行。",
+              "需要第一次合作的客户，可以先做样、核对可供结构与资料，再看工程货或渠道试单。我们乐意说明订单验证步骤。正式文件只在经确认的业务渠道交换，公开页面只介绍流程。",
+              "例如样品批准后计划进入批量，客户可在付款前核对纸面上的色号、总量、币种、已确认的样号与对方认可的联系方式。若收到临时变更的付款指示，用一直在使用的号码或渠道核实原始指令，必要时请双方重新确认文件。"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  {
+    "date": "2027-01-10",
+    "slug": "spc-flooring-warranty-guide",
+    "hero": "/images/blog/editorial/factory-series/warranty.webp",
+    "category": "flooring",
+    "links": [
+      "/spc-flooring",
+      "/contact"
+    ],
+    "editions": {
+      "en": {
+        "title": "SPC Flooring Warranty: What We Check Before and After Delivery",
+        "keyword": "SPC flooring warranty and claims",
+        "alt": "Illustration of an identified floor sample, its carton, and service record",
+        "sections": [
+          {
+            "paragraphs": [
+              "Before ordering, ask for the written warranty for the exact model and use. ESHSIRE can discuss options such as 20 years for residential use and five years for commercial use when applicable. The approved model, installation, maintenance and written terms establish the final scope and start date."
+            ]
+          },
+          {
+            "heading": "Keep the information that helps us diagnose the issue",
+            "paragraphs": [
+              "A carton with damage on arrival should be documented together with its label and the visible packaging. A gap that appears after installation needs information about the substrate, installation conditions and the specific batch. If similar defects appear in several unopened boxes, note the quantity and retain physical samples for examination.",
+              "Tell ESHSIRE the room type, expected traffic and any warranty conditions in your project before final sample approval. For a problem after delivery, share the batch, order reference, images and affected amount through the agreed contact route so we can match the case with the actual terms."
+            ]
+          }
+        ]
+      },
+      "ru": {
+        "title": "Гарантия на SPC и сервис после поставки: что проверить?",
+        "keyword": "гарантия на SPC и претензии по партии",
+        "alt": "Схема образца пола, коробки и документа для обращения",
+        "sections": [
+          {
+            "paragraphs": [
+              "Перед заказом запросите письменную гарантию на конкретную модель и тип использования. Для применимых серий можно обсудить 20 лет для жилья и пять лет для коммерческого применения. Срок, начало действия, покрытие и порядок обращения определяются согласованными условиями."
+            ]
+          },
+          {
+            "heading": "Сохраните сведения о партии и монтаже",
+            "paragraphs": [
+              "При повреждении при получении снимите упаковку и этикетку. Если стык разошёлся после монтажа, понадобятся описание основания, условия установки и номер партии. При похожем дефекте из нескольких закрытых коробок укажите количество и сохраните образцы.",
+              "Сообщите ESHSIRE назначение помещения, нагрузку и требования к гарантии до согласования образца. При обращении после поставки передайте номер заказа, данные партии, фото и количество затронутых планок. Это поможет связать случай с фактическими условиями заказа."
+            ]
+          }
+        ]
+      },
+      "ar": {
+        "title": "ضمان أرضيات SPC وما الذي نراجعه في خدمة ما بعد البيع",
+        "keyword": "ضمان أرضيات SPC وخدمة ما بعد البيع",
+        "alt": "رسم لعينة أرضية وعبوتها وسجل المتابعة",
+        "sections": [
+          {
+            "paragraphs": [
+              "اطلب الضمان المكتوب للطراز والاستخدام المحددين. يمكن مناقشة عشرين عامًا للاستخدام السكني وخمس سنوات للاستخدام التجاري عندما ينطبق ذلك. يتحدد نطاق الضمان وتاريخ بدايته وفق طراز الطلب والتركيب والصيانة والشروط المكتوبة."
+            ]
+          },
+          {
+            "heading": "الاحتفاظ بمعلومات الدفعة والتركيب",
+            "paragraphs": [
+              "عند تضرر صندوق أثناء النقل التقط صورًا للعبوة وملصقها. وإذا ظهر فراغ بعد التركيب نحتاج إلى بيانات القاعدة وظروف التركيب ورقم الدفعة. وعند تكرار الخلل في صناديق غير مفتوحة احتفظ بالعينات وسجّل الكمية المتأثرة.",
+              "أخبر ESHSIRE بنوع الغرفة وكثافة الحركة ومتطلبات الضمان قبل اعتماد العينة. بعد التسليم أرسل مرجع الطلب والدفعة والصور والكمية عبر قناة التواصل المتفق عليها، لكي نراجع الحالة وفق الشروط الفعلية."
+            ]
+          }
+        ]
+      },
+      "zh": {
+        "title": "地板质保覆盖哪些问题？我们怎样帮客户区分产品、安装和运输问题",
+        "keyword": "SPC 地板质保",
+        "alt": "地板样片、包装与售后记录示意",
+        "sections": [
+          {
+            "paragraphs": [
+              "问质保时，可以请我们拿目标型号的书面条款，同时看适用场景、期限起算、覆盖范围和提交问题所需资料。ESHSIRE 的项目评估可讨论住宅 20 年、商用 5 年这类质保选项，最终以成交型号、使用条件和实际书面条款为准。报价里列清适用条款，采购商就知道如何给终端客户解释。"
+            ]
+          },
+          {
+            "heading": "按批次判断并处理问题",
+            "paragraphs": [
+              "比如到货时边角已经破损，先核对运输、装卸和包装证据；铺装后只有过道某处开缝，要把基层、温湿度、安装时间和批次一并排查；多箱同规格出现一致问题，则需要尽快追到样板和成品批次。客户可以发照片、现场视频、箱标、订单号和受影响数量。必要时保留实物，便于远程先核对、随后安排样件或现场检查。",
+              "项目对质保有特别要求，请在签样前提供用途、清洁制度和使用强度。我们可以核对制造商条款与工程要求，并和客户确认出现问题后的联系人与处理路径。",
+              "发现产品出现争议时，一张照片可先拍整个铺装区，再补同一位置近景和对应批次。运输问题则往往要保留开箱前的外包装与受损位置。我们知道问题范围后，可按实际订单与适用条款安排下一步核查。"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  {
+    "date": "2027-01-11",
+    "slug": "factory-lead-times-spc-lvt-samples-to-shipment",
+    "hero": "/images/content-library/video-frames/flooring-08-50.webp",
+    "category": "flooring",
+    "links": [
+      "/factory",
+      "/spc-flooring",
+      "/lvt-flooring"
+    ],
+    "editions": {
+      "en": {
+        "title": "SPC and LVT Factory Lead Times: From Sampling to Shipment",
+        "keyword": "SPC flooring factory production lead time",
+        "alt": "Flooring stock moving through a factory work area",
+        "sections": [
+          {
+            "paragraphs": [
+              "A 30-day lead time can only help a buyer if the starting point and included stages are clear. We separate sample preparation, approval, materials, production, inspection, packaging and shipment booking. Special film, printed cartons and multiple shades can change the plan and should be confirmed before the order."
+            ]
+          },
+          {
+            "heading": "Identify the real critical dates",
+            "paragraphs": [
+              "Samples can often be discussed on a reference range of 7–15 days and production on 20–30 days, subject to the actual design, confirmed supplies and available capacity. Neither describes the transit time. If a site is under construction, give the factory your latest receiving date and list which phase needs materials first. On custom colours we can agree a deadline to approve the sample and calculate from that date.",
+              "For deadline-sensitive jobs, ESHSIRE can review whether available films or commonly offered configurations can meet the required schedule. We can also discuss phased production alongside the shipment team to make sure the packing matches the receiving sequence."
+            ]
+          }
+        ]
+      },
+      "ru": {
+        "title": "Сроки производства SPC и LVT: образец, выпуск партии и отправка",
+        "keyword": "срок производства SPC на заводе",
+        "alt": "Панели рядом с оборудованием в заводском цехе",
+        "sections": [
+          {
+            "paragraphs": [
+              "Предварительный срок полезен, когда понятно, от какой даты и для какого этапа он указан. Мы выделяем образцы, согласование, материалы, выпуск, проверку, упаковку и бронирование отправки. Особая плёнка, печать коробок и дополнительные цвета могут изменить график."
+            ]
+          },
+          {
+            "heading": "Определите даты, от которых зависит проект",
+            "paragraphs": [
+              "В предварительном плане можно рассмотреть 7–15 дней для образцов и 20–30 дней для выпуска. Фактические сроки уточняют по отделке, материалам и загрузке, отдельно от перевозки. Если объект уже строится, укажите последнюю дату приёмки и какие зоны нужно обеспечить в первую очередь.",
+              "ESHSIRE может оценить доступные плёнки и типовые конструкции для срочного графика. Если нужны несколько поставок, обсудим, как согласовать выпуск, упаковку и разгрузку с очередями объекта."
+            ]
+          }
+        ]
+      },
+      "ar": {
+        "title": "مهلة تصنيع SPC وLVT من العينة إلى الشحن",
+        "keyword": "مدة تصنيع أرضيات SPC في المصنع",
+        "alt": "ألواح أرضيات بالقرب من معدات التصنيع",
+        "sections": [
+          {
+            "paragraphs": [
+              "تكون مهلة التوريد واضحة عندما يحدد العرض تاريخ بدايتها والمراحل التي تشملها. نوضح تجهيز العينة واعتمادها وتوفر المواد والإنتاج والفحص والتعبئة وحجز الشحن. قد تغير أفلام الزخرفة الخاصة والعبوات المطبوعة وتعدد الألوان الجدول."
+            ]
+          },
+          {
+            "heading": "تحديد المواعيد التي يعتمد عليها المشروع",
+            "paragraphs": [
+              "يمكن استخدام 7–15 يومًا للعينة و20–30 يومًا للإنتاج كتقدير أولي، ويُراجع حسب التصميم والمواد والطاقة المتاحة. زمن الشحن يُحسب بصورة منفصلة. إذا بدأ التنفيذ فأرسل آخر موعد للاستلام وبيّن المناطق التي تحتاج إلى المواد أولًا.",
+              "يمكن أن يراجع ESHSIRE الأفلام المتاحة والمواصفات الشائعة لتحديد إمكان التسليم في الوقت المطلوب. وعند الحاجة إلى توريدات متتالية نناقش كيف يُرتب الإنتاج والتغليف مع توقيت الاستلام في الموقع."
+            ]
+          }
+        ]
+      },
+      "zh": {
+        "title": "从首份报价到装柜，地板订单哪些时间点可以提前确认",
+        "keyword": "SPC 地板工厂交期",
+        "alt": "地板工厂中的生产设备",
+        "sections": [
+          {
+            "paragraphs": [
+              "采购方收到一个“约 30 天”的答复时，往往还需要知道什么时候开始算。我们会把样品制作、确认、备料、量产、质检、包装和运输安排分别说清，尤其是有定制彩膜、专属彩箱或多色规格的订单。经销商可以据此排上新，工程客户也能安排施工队和到货窗口。"
+            ]
+          },
+          {
+            "heading": "把样品、排产和发货时间拆开",
+            "paragraphs": [
+              "常规计划中，可先参考样品约 7–15 天、大货约 20–30 天，再结合现有库存、彩膜是否已确认、包装和当时产能核实。定制样和其他运输时段另行确认。时间特别紧的项目，优先评估能否先用已具备条件的花色或常用规格，检查能否在同一工期满足质量及验收安排，再形成书面节点。",
+              "如果现场已经开工，把最晚到货时间、目的地、装饰材料数量和哪些房间优先发给我们。工厂可评估按楼层、颜色或货量分批的可行性，物流团队也能同步核对分批成本与到仓条件。",
+              "若同一工程包含现有花色和一个新定制花色，可以分别写出最晚批准日和能发货的批次。现场要先铺哪一层，也在报价阶段一并告诉我们。这样排产和运输可以围绕工程进度讨论，验收和打样仍有自己的节点。"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  {
+    "date": "2027-01-12",
+    "slug": "build-your-own-spc-flooring-range-with-china-factory",
+    "hero": "/images/content-library/spc-flooring/spc-flooring-spc-img-0007-5f746cba.webp",
+    "category": "flooring",
+    "links": [
+      "/spc-flooring-oem-manufacturer",
+      "/oem-service"
+    ],
+    "editions": {
+      "en": {
+        "title": "Building Your Own SPC Flooring Range with Our China Factory",
+        "keyword": "China OEM SPC flooring factory for distributors",
+        "alt": "A fan of wood-look flooring boards with exposed edges",
+        "sections": [
+          {
+            "paragraphs": [
+              "A new distributor range can start by dividing the target products by intended customer and use. One reliable oak decor may suit a volume line while a second range can use a different sheen, texture or specification. At ESHSIRE we review available films first, then discuss a custom film or an EIR texture where the product and order allow it."
+            ]
+          },
+          {
+            "heading": "Plan the display and repeat supply together",
+            "paragraphs": [
+              "Ask for full sample boards so the showroom team can inspect joints, pattern repeat and light reflection. Separate private label SKUs by model and construction. Save the approved board and box artwork for the second order, especially when the distributor needs prices and replenishment for several finishes.",
+              "Send your target market, current best-sellers, the specification range and expected volumes. We can prepare samples for the relevant range and discuss lead time, colour minimums and packaging. Feedback from the first batches can then shape the next order without losing the original reference."
+            ]
+          }
+        ]
+      },
+      "ru": {
+        "title": "Как разработать собственную коллекцию SPC с заводом в Китае",
+        "keyword": "производитель SPC OEM для дилеров",
+        "alt": "Образцы древесных декоров SPC с видимой кромкой",
+        "sections": [
+          {
+            "paragraphs": [
+              "Дилер может собрать базовую коллекцию вокруг стабильного древесного цвета, а для следующего сегмента подобрать другой рельеф, блеск или слой износа. ESHSIRE сначала предлагает доступные плёнки, затем при необходимости обсуждает индивидуальный декор или EIR для подходящей серии."
+            ]
+          },
+          {
+            "heading": "Планируйте образцы вместе с пополнением",
+            "paragraphs": [
+              "В шоуруме целая планка позволяет оценить стык, повторяемость и блеск. Обозначайте отдельным артикулом каждую конструкцию. Для будущих заказов сохраните эталон и макет коробки. Это особенно важно, когда дилер поддерживает разные толщины и цвета.",
+              "Сообщите рынок, удачные цвета, нужные конструкции и предполагаемый объём. Мы предложим образцы и обсудим минимумы по цвету, упаковку и выпуск. По результатам продаж можно уточнить следующий заказ, сохранив согласованные эталоны."
+            ]
+          }
+        ]
+      },
+      "ar": {
+        "title": "بناء مجموعة أرضيات SPC بعلامتك مع مصنعنا في الصين",
+        "keyword": "مصنع SPC بعلامة خاصة للموزعين",
+        "alt": "ألواح خشبية المظهر تعرض اللون وحافة اللوح",
+        "sections": [
+          {
+            "paragraphs": [
+              "يمكن أن يختار الموزع لون بلوط ثابتًا للمجموعة الرئيسية، ثم يطوّر مجموعة ثانية بتشطيب أو ملمس أو مواصفة مختلفة. نبدأ في ESHSIRE بأفلام الزخرفة المتاحة، ثم نناقش الخيار المخصص أو نقش EIR عندما تسمح به البنية والكمية."
+            ]
+          },
+          {
+            "heading": "ربط عينات العرض بطلبات التجديد",
+            "paragraphs": [
+              "تساعد الألواح الكاملة صالة العرض على تقييم الفواصل وتكرار الرسم واللمعان. خصص رقم منتج مختلفًا لكل بنية. احتفظ بالعينة المعتمدة وتصميم الصندوق للمرة التالية، خاصة عندما يشمل الطلب عدة سماكات وألوان.",
+              "أرسل السوق والألوان المطلوبة والمواصفات والكميات إلى ESHSIRE. نقترح عينات مناسبة ونناقش شروط الدفعة لكل لون والتعبئة ووقت الإنتاج. يمكن للموزع بعد بيع الدفعة الأولى تعديل تفضيلاته مع الاحتفاظ بمرجع ثابت."
+            ]
+          }
+        ]
+      },
+      "zh": {
+        "title": "一家中国地板工厂怎样支持经销商打造自己的 SPC 系列",
+        "keyword": "中国 SPC 地板 OEM 工厂",
+        "alt": "不同木色的地板样品",
+        "sections": [
+          {
+            "paragraphs": [
+              "有的经销商正在把橡木色做成稳定引流款，还想推出一个更高规格的展厅系列。我们可以按客户所在市场，把预期售价、铺装场景、色系、耐磨层、锁扣和纹理一起讨论。先用现有色膜筛出样品，针对品牌需求再考虑 EIR、特殊哑度或定制彩膜。样板走完终端展示和铺装验证以后，再定每色数量与包装版本。"
+            ]
+          },
+          {
+            "heading": "首个渠道系列怎样定版",
+            "paragraphs": [
+              "ESHSIRE 的自有工厂可以把工艺和后续供货放在一起考虑。选好的花色有实体样和编号，生产有对应节点，定制包装可以让渠道一眼找到批次。仓库和物流团队也能协助按 SKU 组织装箱。把这些要求在首单写清楚，下一次补单就能从原样、批次和实际销售数据继续调整。",
+              "如果你是准备做自有品牌的进口商，可以给我们已有畅销色、目标客户、每个系列的预计采购量，以及需要标准箱还是彩箱。我们可以把能先验证的实物样和大货配置做成两步，保留颜色方向与批量选择的空间。",
+              "经销商首柜可以先用一个稳定木色做主销，再用一组独立花色或更高表面规格测试市场。遇到需要同花色不同档位的情况，工厂可以确认两款的可供结构，分别出样、定 SKU，再考虑有没有必要让包装风格相互统一。"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  {
+    "date": "2027-01-13",
+    "slug": "eshsire-flooring-wall-panel-factory-from-sample-to-delivery",
+    "hero": "/images/content-library/video-frames/flooring-10-25.webp",
+    "category": "flooring",
+    "links": [
+      "/factory",
+      "/spc-flooring",
+      "/lvt-flooring",
+      "/wall-panels"
+    ],
+    "editions": {
+      "en": {
+        "title": "From Sample to Delivery: How ESHSIRE Works with Flooring and Wall Panel Buyers",
+        "keyword": "China flooring and wall panel manufacturer ESHSIRE",
+        "alt": "Wood-look panels on the factory production rollers",
+        "sections": [
+          {
+            "paragraphs": [
+              "ESHSIRE manufactures SPC click flooring, LVT, interior wall panels and PVC ceilings in our own factory in China, with 30 years of manufacturing experience. For a distributor, we can discuss which flooring fits local demand and set up a manageable sample range. For a project buying more than one material, we can examine how colours, protection and delivery will work together."
+            ]
+          },
+          {
+            "heading": "Discuss the real order with the factory",
+            "paragraphs": [
+              "We can coordinate the approved sample, click profile, decor film, cartons and agreed inspection steps. We can show specific stages of a confirmed order as agreed. Once dimensions and packaging are known, our in-house logistics team can compare customer pickup with available transport options and explain what each covers.",
+              "Send your planned use, approximate quantity, reference sample and final destination. We will explain the options we can supply, what needs testing and which samples are likely to give you the most useful comparison. The same record gives the production, logistics and service teams a reliable reference."
+            ]
+          }
+        ]
+      },
+      "ru": {
+        "title": "От образца до поставки: как ESHSIRE работает с покупателями пола и стеновых панелей",
+        "keyword": "завод напольных покрытий и стеновых панелей в Китае ESHSIRE",
+        "alt": "Панели с древесным декором на заводском конвейере",
+        "sections": [
+          {
+            "paragraphs": [
+              "На собственном заводе ESHSIRE в Китае мы выпускаем замковый SPC, LVT, интерьерные стеновые и потолочные ПВХ-панели. Наш производственный опыт — 30 лет. Дилеру помогаем собрать образцы под рынок, а на объекте с несколькими материалами заранее обсуждаем сочетание декоров, защиту груза и приёмку."
+            ]
+          },
+          {
+            "heading": "Согласуйте фактический заказ с заводом",
+            "paragraphs": [
+              "Можно вместе проверить образец, замок, декоративную плёнку, коробки и этапы контроля. По договорённости показываем нужный этап производства. После определения упаковки своя логистическая команда может сравнить самовывоз с доступными вариантами перевозки.",
+              "Сообщите ESHSIRE назначение, объём, желаемый декор и место получения. Мы объясним доступные конструкции, необходимые проверки и образцы, с которых лучше начать. После утверждения эти сведения связывают производство, поставку и дальнейшее обслуживание."
+            ]
+          }
+        ]
+      },
+      "ar": {
+        "title": "من العينة إلى التسليم: كيف يعمل مصنع ESHSIRE مع مستوردي الأرضيات والألواح؟",
+        "keyword": "مصنع أرضيات وألواح جدران في الصين ESHSIRE",
+        "alt": "ألواح بنقشة الخشب فوق بكرات خط الإنتاج",
+        "sections": [
+          {
+            "paragraphs": [
+              "نصنع SPC بالتعشيق وLVT وألواح الجدران الداخلية وألواح سقف PVC في مصنعنا في الصين بخبرة تصنيع تمتد 30 عامًا. نساعد الموزع في إعداد عينات تلائم سوقه. وعند توريد عدة مواد لمشروع واحد نناقش توافق الألوان والحماية والتسليم في مرحلة مبكرة."
+            ]
+          },
+          {
+            "heading": "مراجعة الطلب الفعلي مع المصنع",
+            "paragraphs": [
+              "يمكن الاتفاق على العينة والوصلة وفيلم الزخرفة والصناديق ومراحل الفحص. ونعرض مراحل الإنتاج المتفق عليها للطلب. بعد اعتماد الأبعاد والعبوة يقارن فريقنا اللوجستي بين الاستلام بواسطة العميل وخيارات النقل المتاحة ويوضح نطاق كل خيار.",
+              "أرسل الاستخدام والكمية واللون المرجعي ومكان الاستلام. نوضح ما يمكن تصنيعه وما يحتاج إلى اختبار وأي عينات تساعدك على المقارنة. تصبح المعلومات التي تعتمدها مرجعًا مشتركًا للإنتاج والتسليم وخدمة ما بعد البيع."
+            ]
+          }
+        ]
+      },
+      "zh": {
+        "title": "为什么从 ESHSIRE 自有工厂采购？从一块样板到交货由哪些人跟进",
+        "keyword": "ESHSIRE 地板厂家",
+        "alt": "工厂地板生产线的实拍",
+        "sections": [
+          {
+            "paragraphs": [
+              "ESHSIRE 在中国拥有自有工厂，积累了 30 年制造经验。我们制造 SPC 锁扣地板、LVT 地板、室内装饰墙板和 PVC 天花板。客户把产品和现场需求交给我们后，能直接和工厂讨论结构、表面、颜色及后续配套。对于只买地板的经销商，这能帮助选出适合本地渠道的产品。对于同时采购地板、墙板和天花的工程客户，也能较早发现颜色与包装运输上的问题。"
+            ]
+          },
+          {
+            "heading": "把工厂能力落实到项目",
+            "paragraphs": [
+              "我们可以按订单与客户核对样品版本、锁扣、彩膜、包装和验收资料。生产过程按约同步，客户想看的环节可以提前列入计划。包装规格确定后，自有物流团队能配合比较客户自提及不同运输服务的实际费用。进度和运输条件均按订单确认，售后的批次与型号也有对应资料可查。",
+              "你要做一款渠道产品，给我们目标市场、数量和喜欢的色样。你要采购工程材料，给我们平面图、用途、采购期限和验收要求。我们先说明能提供哪些样，哪些规格需要进一步验证，再用清楚的步骤把采购方案推进到供货。",
+              "一个完整询价可以写成“酒店项目，需要客房地板、走廊地板和客房墙板，给出区域面积和饰面参考”。第一轮我们先对适用结构和样品，后续再按双方同意的品质、包装和交货范围形成报价。对比方案时客户能直接看哪一步做过实物验证。"
             ]
           }
         ]

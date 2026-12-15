@@ -13,7 +13,7 @@ import { applyBlogImageAssignment } from "./image-plan";
 import { beijingToday } from "./publishing";
 import type { BlogPost } from "./types";
 import { publicBlogDay } from "./editorial-hold.mjs";
-import { factoryEditorialSlugs, getFactoryEditorialPosts } from "./factory-editorial";
+import { factoryEditorialSlugs, withFactoryEditorialPosts } from "./factory-editorial";
 
 const manualNative = {
   en: [
@@ -98,18 +98,17 @@ function buildPostsForLocale(locale: Locale, today: string): BlogPost[] {
     .filter(post => isBlogPostVisible(post, today))
     .map(post => edition(post, locale))
     .filter(post => (locale !== "fr" && locale !== "ar") || post.language === locale);
-  return sortByDateDesc([...getFactoryEditorialPosts(locale, today), ...originals, ...queuePosts.filter(post => isBlogPostVisible(post, today))]);
+  return sortByDateDesc(withFactoryEditorialPosts(locale, today, [...originals, ...queuePosts.filter(post => isBlogPostVisible(post, today))]));
 }
 
 const postsByLocale = new Map<Locale, { date: string; posts: BlogPost[] }>();
 
 export async function getBlogPosts(locale: Locale, today = beijingToday()): Promise<BlogPost[]> {
   if (locale === "ru") {
-    return sortByDateDesc([
-      ...getFactoryEditorialPosts(locale, today),
+    return sortByDateDesc(withFactoryEditorialPosts(locale, today, [
       ...russianSpcPosts.filter((post) => isBlogPostVisible(post, today)),
       ...await getRussianDailyPosts(),
-    ]);
+    ]));
   }
   const cached = postsByLocale.get(locale);
   if (cached?.date === today) return cached.posts;

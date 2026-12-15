@@ -1,4 +1,5 @@
 import type { BlogQueueEntry } from "./types";
+import { publicBlogDay } from "./editorial-hold.mjs";
 
 const MINIMUM_COMPLETE_BODY_CHARACTERS = 1000;
 
@@ -17,6 +18,6 @@ export function isBlogQueueEntryPublishable(entry: BlogQueueEntry, today = beiji
     (entry.status === "scheduled" || entry.status === "published") &&
     entry.approvedForPublish === true &&
     /^\d{4}-\d{2}-\d{2}$/.test(entry.publishDate) &&
-    entry.publishDate <= today &&
+    entry.publishDate <= publicBlogDay(today) &&
     hasCompleteQueueBody(entry);
 }

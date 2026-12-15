@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+import { publicBlogTime } from "../src/content/blog/editorial-hold.mjs";
 import assert from "node:assert/strict";
 import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
@@ -79,9 +80,9 @@ async function verify(base, asOf) {
     return;
   }
 
-  const plan = russianReleasePlan(posts, launch, now, preview);
+  const plan = russianReleasePlan(posts, launch, publicBlogTime(now), preview);
   const remaining = russianConsecutiveStock(plan, now);
-  const lowStock = remaining < RUSSIAN_LOW_STOCK_DAYS;
+  const lowStock = now === publicBlogTime(now) && remaining < RUSSIAN_LOW_STOCK_DAYS;
   if (process.env.GITHUB_OUTPUT) {
     const { appendFileSync } = await import("node:fs");
     appendFileSync(process.env.GITHUB_OUTPUT, `remaining=${remaining}\nlow_stock=${lowStock}\n`);

@@ -270,6 +270,8 @@ function BlogInternalLinks({ post, locale, suggestions }: { post: BlogPost; loca
   const labels: Record<string, string> = {
     "/spc-flooring": "SPC flooring", "/spc-flooring/specs": "SPC specifications",
     "/spc-flooring-for-distributors": "Wholesale SPC supply",
+    "/spc-flooring-oem-manufacturer": "Private-label SPC flooring",
+    "/contact?product=spc-flooring#quote-form": "Request SPC samples and a quote",
     "/wall-panels": "Wall panel collections", "/wall-panel-supplier-china": "Wall panel sourcing",
     "/lvt-flooring": "LVT product options", "/accessories": "Trims and accessories",
     "/oem-service": "Private label packaging", "/contact": "Request pricing and samples",

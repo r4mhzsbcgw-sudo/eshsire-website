@@ -12,6 +12,7 @@ import { getRussianDailyPosts } from "./russian-daily";
 import { applyBlogImageAssignment } from "./image-plan";
 import { beijingToday } from "./publishing";
 import type { BlogPost } from "./types";
+import { publicBlogDay } from "./editorial-hold.mjs";
 
 const manualNative = {
   en: [
@@ -56,7 +57,7 @@ function hasApprovedBody(post: BlogPost): boolean {
 export function isBlogPostVisible(post: BlogPost, today = beijingToday()): boolean {
   const status = post.status ?? "published";
   const publishDate = post.publishDate ?? post.date;
-  if (publishDate > today) return false;
+  if (publishDate > publicBlogDay(today)) return false;
   if (status === "draft") return false;
   if (!hasApprovedBody(post)) return false;
   if (status === "published") return true;

@@ -3,6 +3,7 @@ type AnalyticsParams = Record<string, string | number | boolean | undefined>;
 declare global {
   interface Window {
     gtag?: (...args: unknown[]) => void;
+    eshsireRussianAnalyticsActive?: boolean;
   }
 }
 
@@ -24,7 +25,19 @@ export function trackEvent(
     product_interest?: string;
   }
 ) {
-  if (typeof window === "undefined" || typeof window.gtag !== "function") return;
+  if (typeof window === "undefined") return;
+  if (params.language === "ru") {
+    let consent=false;
+    try{consent=localStorage.getItem("eshsire_ru_analytics_consent_v2")==="yes"}catch{}
+    if (!consent || window.eshsireRussianAnalyticsActive !== true) return;
+    if(eventName==="generate_lead"){
+      const id=process.env.NEXT_PUBLIC_YANDEX_METRICA_ID??"";
+      if(/^\d{5,12}$/.test(id)) {
+        try{window.ym?.(Number(id),"reachGoal","lead_submit_success")}catch{}
+      }
+    }
+  }
+  if (typeof window.gtag !== "function") return;
 
   const payload: AnalyticsParams = {
     page_path: params.page_path,

@@ -72,7 +72,7 @@ export function QuoteRequestForm({
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(payload),
       });
-      const json = (await res.json()) as { ok?: boolean; received?: boolean; duplicate?: boolean; userMessage?: string };
+      const json = (await res.json()) as { ok?: boolean; received?: boolean; duplicate?: boolean; test?: boolean; userMessage?: string };
 
       if (json.userMessage === "validation_error" || res.status === 400) {
         setStatus("validation_error");
@@ -89,7 +89,8 @@ export function QuoteRequestForm({
         return;
       }
 
-      if (json.received === true) {
+      const markedTest=json.test===true || /^\s*\[TEST\]/i.test(String(payload.message??""));
+      if (json.received === true && json.duplicate !== true && !markedTest) {
         trackEvent("generate_lead", {
           page_path: pathname,
           language: locale,

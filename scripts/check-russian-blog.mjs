@@ -45,6 +45,7 @@ function validatePack() {
     assert.ok(p.blocks.some((b) => b.type === "table" && b.rows.length >= 4), `Missing buyer tool: ${p.slug}`);
     assert.ok(p.blocks.some((b) => b.type === "cta"), `Missing quote CTA: ${p.slug}`);
     assert.ok(existsSync(join("public", p.heroImage)), `Missing photo: ${p.heroImage}`);
+    assert.match(p.imageAlt ?? "", /\p{Script=Cyrillic}/u, `Russian image alt required: ${p.slug}`);
     return words;
   });
   if (approvedLaunchDate !== null) {

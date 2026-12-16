@@ -10,7 +10,7 @@ permissions:
 
 jobs:
   screenshots:
-    if: github.event.pull_request.head.repo.full_name == github.repository && github.head_ref == 'codex/ru-growth-seo'
+    if: github.event.pull_request.head.repo.full_name == github.repository && (github.head_ref == 'codex/ru-growth-seo' || github.head_ref == 'codex/seo-integration-20261216')
     runs-on: ubuntu-latest
     timeout-minutes: 18
     steps:
@@ -35,7 +35,7 @@ jobs:
       - name: Upload screenshots and index
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
-          name: eshsire-pr5-acceptance-screenshots
+          name: eshsire-acceptance-screenshots
           path: artifacts/sitewide-board-qa/
           if-no-files-found: error
           retention-days: 30

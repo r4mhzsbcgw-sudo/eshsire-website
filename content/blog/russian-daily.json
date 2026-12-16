@@ -269,7 +269,7 @@
     "title": "Когда нужна приклеенная подложка IXPE для SPC?",
     "description": "Как сравнить конструкции на уровне толщины, основания и документов по готовой системе.",
     "heroImage": "/images/products/spc/gallery/02.jpg",
-    "imageAlt": "Сечение и поверхность образца SPC для проверки подложки",
+    "imageAlt": "Напольное покрытие под дерево; обратную сторону и подложку проверяют на образце",
     "readMinutes": 5,
     "blocks": [
       {
@@ -908,8 +908,8 @@
     "slug": "spc-carton-pallet-landed-cost",
     "title": "Почему дешёвая коробка SPC может оказаться дороже на складе?",
     "description": "Расчёт стоимости полезного квадратного метра с массой паллеты, доставкой и резервом.",
-    "heroImage": "/images/blog/editorial/05-warehouse-inventory-aisle.jpg",
-    "imageAlt": "Складское хранение коробок и паллет напольного покрытия",
+    "heroImage": "/images/home/factory/carton-staging.webp",
+    "imageAlt": "Коробки на паллетах перед отгрузкой",
     "readMinutes": 5,
     "blocks": [
       {
@@ -1292,8 +1292,8 @@
     "slug": "wall-panel-corridor-mockup",
     "title": "Как принять пробный участок стеновых панелей в коридоре?",
     "description": "Проверка примыканий, света, защиты кромок и ремонта до закупки всего объёма.",
-    "heroImage": "/images/blog/wall-panel/wall-install-detail.jpg",
-    "imageAlt": "Установка декоративных стеновых панелей в интерьере",
+    "heroImage": "/images/products/wall-panels/cards/wpc-wall-panels.png",
+    "imageAlt": "Пример декоративной облицовки стен с образцами профиля",
     "readMinutes": 5,
     "blocks": [
       {
@@ -1421,7 +1421,7 @@
     "title": "Как понять, что два замка SPC собираются по-разному?",
     "description": "Сопоставление профилей, порядка монтажа и пригодности для повторного заказа.",
     "heroImage": "/images/cases/scenario-spc-flooring-details.jpg",
-    "imageAlt": "Детали SPC-покрытия и соединения планок",
+    "imageAlt": "Крупный план поверхности планки; профиль замка проверяют отдельно",
     "readMinutes": 5,
     "blocks": [
       {
@@ -2828,8 +2828,8 @@
     "slug": "spc-sample-order-to-production",
     "title": "Как превратить одобренный образец SPC в точное задание на производство?",
     "description": "Что внести в подтверждение заказа после выбора цвета, конструкции и упаковки.",
-    "heroImage": "/images/blog/editorial/03-production-quality-station.jpg",
-    "imageAlt": "Производственный контроль после утверждения образца",
+    "heroImage": "/images/home/factory/01-production.jpg",
+    "imageAlt": "Производственная линия для напольных покрытий",
     "readMinutes": 5,
     "blocks": [
       {
@@ -3085,7 +3085,7 @@
     "title": "Как посчитать запас SPC на раскрой и будущий ремонт?",
     "description": "Раздельный расчёт чистой площади, резерва на раскрой и фонда замены.",
     "heroImage": "/images/products/spc/gallery/05.jpg",
-    "imageAlt": "Образцы SPC для расчёта количества и запаса на объект",
+    "imageAlt": "Фактура поверхности покрытия под дерево",
     "readMinutes": 5,
     "blocks": [
       {
@@ -3212,8 +3212,8 @@
     "slug": "spc-footfall-sound-request",
     "title": "Что проверить в акустическом отчёте для пола SPC?",
     "description": "Как сопоставить заявленный показатель с подложкой, основанием и типом измерения.",
-    "heroImage": "/images/products/spc/gallery/06.jpg",
-    "imageAlt": "SPC-покрытие для оценки эксплуатационных характеристик",
+    "heroImage": "/images/blog/floor/office-commercial-floor.jpg",
+    "imageAlt": "Помещение с напольным покрытием; акустические показатели проверяют по протоколу",
     "readMinutes": 5,
     "blocks": [
       {
@@ -3468,8 +3468,8 @@
     "slug": "spc-packing-documents-reconciliation",
     "title": "Как сверить коробки SPC с упаковочным листом до брони и погрузки?",
     "description": "Практическая сверка артикула, метража, массы и паллет для закупщика.",
-    "heroImage": "/images/home/factory/04-loading.jpg",
-    "imageAlt": "Проверка упаковки и погрузки перед отправкой",
+    "heroImage": "/images/home/factory/container-loading.webp",
+    "imageAlt": "Коробки, уложенные в грузовой контейнер",
     "readMinutes": 5,
     "blocks": [
       {

@@ -161,6 +161,7 @@ try {
           }
           if(name==="spc") assert.equal(await page.locator("#spc-technical dl > div").count(),4);
           if(name==="blog" && indexedLocales.includes(locale)) {
+            if(locale==="es") assert.match(await page.locator("main h1").innerText(),/Guías de compra/,"Spanish blog heading must not inherit English");
             const nav=page.locator("[data-procurement-navigation]");
             assert.equal(await nav.count(),1,"missing blog buyer navigation");
             const hrefs=await nav.locator("a").evaluateAll(items=>items.map(item=>item.getAttribute("href")));

@@ -36,6 +36,7 @@ jobs:
       - run: npm run typecheck
       - run: node scripts/check-preview-isolation.mjs
       - run: node scripts/global-inquiry-fixture-qa.mjs
+      - run: node --test scripts/test-inquiry-guard.mjs
       - name: Install QA browser
         run: |
           npm install --ignore-scripts --no-save --package-lock=false playwright@1.62.1

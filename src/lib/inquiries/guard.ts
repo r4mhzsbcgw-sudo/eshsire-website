@@ -32,11 +32,13 @@ export function reserveInquirySubmission(email: string, whatsapp: string, messag
   const hit = dedupeCache.get(key);
   if (hit?.delivered && hit.receipt) return { status: "duplicate", receipt:hit.receipt } as const;
   if (hit) return { status: "pending" } as const;
-  const entry: CacheEntry = { delivered: false, expiresAt: Infinity };
+  const entry: CacheEntry = { delivered: false, expiresAt: Date.now() + DEDUPE_TTL_MS };
   dedupeCache.set(key, entry);
   return {
     status: "reserved",
     finish(delivered: boolean, receipt?: Receipt) {
+      // An expired/aborted invocation must not delete a newer retry's reservation.
+      if (dedupeCache.get(key) !== entry) return;
       if (!delivered) {
         dedupeCache.delete(key);
         return;

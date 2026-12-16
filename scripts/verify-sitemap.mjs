@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 // Usage: node scripts/verify-sitemap.mjs [baseUrl] [--blog-only] [--audit-window]
 import { readFileSync } from "node:fs";
+import { readBlogArchives } from "./lib/blog-archives.mjs";
 import { beijingToday, isBlogQueueEntryPublishable } from "../src/content/blog/publishing.ts";
 
 const site = "https://www.eshsire.com";
@@ -49,7 +50,7 @@ async function verifyPage(path) {
 }
 
 async function main() {
-  const [sitemap, blog] = await Promise.all([readPath("/sitemap.xml"), readPath("/en/blog")]);
+  const [sitemap, archive] = await Promise.all([readPath("/sitemap.xml"), readBlogArchives("en", readPath)]);
   if (!sitemap.includes("<urlset")) throw new Error("/sitemap.xml did not return a sitemap");
   const paths = new Set();
   for (const [, loc] of sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)) {
@@ -61,8 +62,7 @@ async function main() {
     }
     paths.add(url.pathname);
   }
-  const blogPaths = new Set([...blog.matchAll(/<a\b[^>]*\bhref=["'](\/en\/blog\/[^"'?#/]+)["']/gi)]
-    .map((match) => match[1]));
+  const blogPaths = archive.articles;
   if (!blogPaths.size) failures.push("No article links in rendered English blog list");
 
   for (const path of duePaths) {

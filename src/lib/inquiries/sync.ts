@@ -45,7 +45,7 @@ export async function syncInquiryLead(lead: StoredInquiryLead): Promise<WebhookS
       return { ok: false, error: "webhook_not_acknowledged" };
     }
 
-    console.info(`[inquiries] webhook success: id=${lead.id} sourcePage=${lead.sourcePage}`);
+    console.info(`[inquiries] webhook success: id=${lead.id}`);
     return { ok: true };
   } catch (error) {
     const message = error instanceof Error ? error.message : "Unknown webhook error";

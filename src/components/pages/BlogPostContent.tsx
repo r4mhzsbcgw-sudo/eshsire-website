@@ -125,11 +125,13 @@ function BlogBlockView({
 }
 
 function ArticleCta({
+  slug,
   product,
   block,
   locale,
   dict,
 }: {
+  slug: string;
   product: BlogBuyerProduct;
   block: Extract<BlogBlock, { type: "cta" }>;
   locale: Locale;
@@ -137,7 +139,7 @@ function ArticleCta({
 }) {
   const title = block.title ?? dict.blog.ctaTitle;
   const text = block.text ?? dict.blog.ctaDesc;
-  const quoteHref = localizedPath(locale, `/contact?product=${product}#quote-form`);
+  const quoteHref = localizedPath(locale, `/contact?product=${product}&article=${encodeURIComponent(slug)}#quote-form`);
 
   if (block.variant === "b2b-procurement") {
     const labels = getBlogProcurementLabels(locale);
@@ -229,7 +231,7 @@ function BlogInternalLinks({ post, locale, suggestions }: { post: BlogPost; loca
     return <aside className="mt-12 flex flex-wrap gap-5 border-t border-white/10 pt-8 text-accent">
       <Link href={localizedPath(locale, "/blog")}>{captions[0]}</Link>
       <Link href={localizedPath(locale, blogProductPath(product))}>{captions[1]}</Link>
-      <Link href={localizedPath(locale, `/contact?product=${product}#quote-form`)}>{captions[2]}</Link>
+      <Link href={localizedPath(locale, `/contact?product=${product}&article=${encodeURIComponent(post.slug)}#quote-form`)}>{captions[2]}</Link>
       {reading}
     </aside>;
   }
@@ -243,7 +245,7 @@ function BlogInternalLinks({ post, locale, suggestions }: { post: BlogPost; loca
     return <aside className="mt-12 flex flex-wrap gap-5 border-t border-white/10 pt-8 text-accent">
       <Link href={localizedPath(locale, "/blog")}>{library}</Link>
       <Link href={localizedPath(locale, blogProductPath(product))}>{productLabel}</Link>
-      <Link href={localizedPath(locale, `/contact?product=${product}#quote-form`)}>{request}</Link>
+      <Link href={localizedPath(locale, `/contact?product=${product}&article=${encodeURIComponent(post.slug)}#quote-form`)}>{request}</Link>
       {reading}
     </aside>;
   }
@@ -254,7 +256,7 @@ function BlogInternalLinks({ post, locale, suggestions }: { post: BlogPost; loca
         <div className="mt-4 flex flex-wrap gap-4 text-sm font-semibold text-accent">
           {reading}
           <Link href="/ru/blog">Все статьи о закупках</Link>
-          <Link href={`/ru/contact?product=${product}#quote-form`}>Запросить образцы и расчёт</Link>
+          <Link href={`/ru/contact?product=${product}&article=${encodeURIComponent(post.slug)}#quote-form`}>Запросить образцы и расчёт</Link>
           <Link href="/ru/wall-panels">Стеновые панели</Link>
           <Link href="/ru/lvt-flooring">Плитка LVT</Link>
           <Link href="/ru/spc-flooring/specs">Характеристики SPC</Link>
@@ -334,7 +336,7 @@ export function BlogPostContent({ post, suggestions = [] }: { post: BlogPost; su
           </p>
           {post.productCategory && (
             <span className="mt-4 inline-flex rounded border border-accent/30 bg-accent/10 px-3 py-1 text-xs font-semibold uppercase tracking-wide text-accent">
-              {post.productCategory}
+              {blogPrimaryProduct(post) === "wall-panels" ? dict.nav.wallPanels : blogPrimaryProduct(post) === "lvt-flooring" ? "LVT / LVP" : dict.nav.spcFlooring}
             </span>
           )}
         </FadeIn>
@@ -370,7 +372,7 @@ export function BlogPostContent({ post, suggestions = [] }: { post: BlogPost; su
           {post.blocks.map((block, i) => {
             if (block.type === "h2") return <h2 key={i} id={`section-${i}`} className="mt-10 scroll-mt-32 text-2xl font-bold text-white md:text-3xl">{block.text}</h2>;
             if (block.type === "cta") {
-              return <ArticleCta product={blogPrimaryProduct(post)} key={i} block={block} locale={locale} dict={dict} />;
+              return <ArticleCta slug={post.slug} product={blogPrimaryProduct(post)} key={i} block={block} locale={locale} dict={dict} />;
             }
             return <BlogBlockView key={i} block={block} locale={locale} />;
           })}
@@ -383,7 +385,7 @@ export function BlogPostContent({ post, suggestions = [] }: { post: BlogPost; su
               const label = product === "spc-flooring" ? dict.nav.spcFlooring : product === "wall-panels" ? dict.nav.wallPanels : "LVT / LVP";
               return <div key={product} className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-white/10 p-4">
                 <Link href={localizedPath(locale, blogProductPath(product))} className="font-semibold text-white hover:text-accent">{label}</Link>
-                <Link href={localizedPath(locale, `/contact?product=${product}#quote-form`)} className="font-semibold text-accent hover:underline">{dict.common.requestQuote} · {label}</Link>
+                <Link href={localizedPath(locale, `/contact?product=${product}&article=${encodeURIComponent(post.slug)}#quote-form`)} className="font-semibold text-accent hover:underline">{dict.common.requestQuote} · {label}</Link>
               </div>;
             })}
           </nav>

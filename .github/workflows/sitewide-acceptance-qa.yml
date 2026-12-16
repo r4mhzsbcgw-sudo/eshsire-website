@@ -12,7 +12,7 @@ jobs:
   screenshots:
     env:
       NEXT_PUBLIC_YANDEX_METRICA_ID: "123456789"
-    if: github.event.pull_request.head.repo.full_name == github.repository && (github.head_ref == 'codex/ru-growth-seo' || github.head_ref == 'codex/seo-integration-20261216' || github.head_ref == 'codex/search-recovery-23')
+    if: github.event.pull_request.head.repo.full_name == github.repository && (github.head_ref == 'codex/ru-growth-seo' || github.head_ref == 'codex/seo-integration-20261216' || github.head_ref == 'codex/search-recovery-23' || github.head_ref == 'codex/acquisition-25')
     runs-on: ubuntu-latest
     timeout-minutes: 18
     steps:
@@ -37,6 +37,10 @@ jobs:
         run: node scripts/sitewide-board-qa.mjs
       - name: Controlled lead goals and consent
         run: node scripts/ru-analytics-qa.mjs
+        env:
+          PLAYWRIGHT_CHANNEL: chromium
+      - name: Attributed buyer journeys (synthetic, no live mail)
+        run: node scripts/acquisition-browser-qa.mjs
         env:
           PLAYWRIGHT_CHANNEL: chromium
       - name: Upload screenshots and index

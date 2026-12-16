@@ -12,6 +12,9 @@ export type CtaEventName =
   | "contact_click"
   | "email_click"
   | "lead_form_open"
+  | "lead_form_start"
+  | "lead_form_validation_error"
+  | "lead_form_delivery_failed"
   | "catalog_request"
   | "whatsapp_click"
   | "sample_request";
@@ -23,6 +26,7 @@ export function trackEvent(
     language: string;
     cta_location: string;
     product_interest?: string;
+    source_article?: string;
   }
 ) {
   if (typeof window === "undefined") return;
@@ -50,6 +54,9 @@ export function trackEvent(
   }
   if (params.product_interest) {
     payload.product_interest = params.product_interest;
+  }
+  if (params.source_article && /^\/[a-z]{2}\/blog\/[a-z0-9-]+$/.test(params.source_article)) {
+    payload.source_article = params.source_article;
   }
 
   try {

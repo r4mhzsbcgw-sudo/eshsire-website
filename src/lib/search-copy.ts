@@ -2,6 +2,8 @@
 type Entry = [string, string];
 const copy: Record<string, Record<string, Entry>> = {
   en: {
+    "/factory": ["Flooring & Wall Panel Factory: Production and QC | ESHSIRE","Review ESHSIRE's China factory production, sample checks, quality control, packaging and container loading for flooring and wall panel orders. Confirm checks for the selected model."],
+    "/oem-service": ["OEM Flooring & Wall Panel Packaging | ESHSIRE","Plan private-label flooring and wall panel supply with ESHSIRE: sample approval, carton artwork, labels, batch checks and loading requirements confirmed before production."],
     "": ["SPC, LVT Flooring & Wall Panel Manufacturer | ESHSIRE","Source SPC and LVT flooring, WPC and decorative wall panels from ESHSIRE's factory in China. Samples, wholesale supply, OEM packing and quality checks for B2B buyers."],
     "/contact": ["Request Factory Catalog, Samples & Pricing | ESHSIRE","Request SPC or LVT flooring and wall panel samples, a wholesale quote or OEM packaging options. Share the product, volume and delivery destination."],
     "/blog": ["SPC, LVT & Wall Panel Buying Guides | ESHSIRE","Practical China sourcing guides for importers and distributors: flooring and wall panel specifications, samples, quality inspection, OEM packaging and shipping."],

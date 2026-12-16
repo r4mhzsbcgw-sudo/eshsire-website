@@ -7,6 +7,7 @@ on:
       - 'services/ru-leads/**'
       - '.github/workflows/ru-leads-postgres-qa.yml'
       - 'package-lock.json'
+      - 'scripts/audit-acquisition.mjs'
 
 permissions:
   contents: read

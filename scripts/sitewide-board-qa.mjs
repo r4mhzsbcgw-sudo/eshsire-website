@@ -267,7 +267,7 @@ try {
         for(const product of products) {
           const productPath=product==="spc-flooring"?"/spc-flooring/specs":"/"+product;
           assert.ok(links.includes("/"+locale+productPath),"missing product path: "+path+" "+product);
-          const quote="/"+locale+"/contact?product="+product+"#quote-form";
+          const quote="/"+locale+"/contact?product="+product+"&article="+encodeURIComponent(path.split("/").pop())+"#quote-form";
           assert.ok(links.includes(quote),"missing matching quote path: "+path+" "+product);
           await page.goto(base+quote,{waitUntil:"domcontentloaded"});
           assert.equal(await page.locator("form[data-inquiry-form] select[name=productInterest]").first().inputValue(),product,"quote product not preselected");
@@ -434,8 +434,8 @@ try {
     }catch(error){problems.push({path,detail:error.message.split("\n")[0]});}
   }));
   const qaEnv={...process.env,RU_AUDIT_OUTPUT:dir+"/ru-seo.json"};
-  for(const qa of ["scripts/audit-ru-release.mjs","scripts/verify-sitemap.mjs","scripts/audit-search-integration.mjs"]){
-    try{execFileSync(process.execPath,[qa,base,...(qa.endsWith("audit-search-integration.mjs")?[dir+"/search-integration.json"]:[])],{stdio:"inherit",env:qaEnv});}
+  for(const qa of ["scripts/audit-ru-release.mjs","scripts/verify-sitemap.mjs","scripts/check-blog-discovery.mjs","scripts/audit-search-integration.mjs","scripts/audit-acquisition.mjs"]){
+    try{execFileSync(process.execPath,[qa,base,...(qa.endsWith("audit-search-integration.mjs")?[dir+"/search-integration.json"]:qa.endsWith("audit-acquisition.mjs")?[dir+"/acquisition"]:[])],{stdio:"inherit",env:qaEnv});}
     catch(error){problems.push({qa,status:error.status});}
   }
   const summary={commit,pagesOpened:results.length,screenshots:results.filter(x=>x.screenshot).length,sitemapUrls:sitemap.length,httpLinksPassed:checked,applicationRoutesPassed:applicationChecks.length,problems};

@@ -43,6 +43,18 @@ export const PAGE_OG_IMAGES: Record<string, string> = {
   "/certifications": "/images/home/factory/quality-process.webp",
   "/blog": "/images/blog/choose-supplier/01.jpg",
   "/spc-flooring/specs": "/images/products/spc/featured.jpg",
+  "/spc-flooring-for-distributors": "/images/blog/editorial/13-distribution-center.jpg",
+  "/spc-flooring-oem-manufacturer": "/images/applications/private-label-spc-flooring-supply/private-label-spc-packaging-hero.webp",
+  "/spc-flooring-container-loading": "/images/home/factory/container-loading.webp",
+  "/wall-panel-supplier-china": "/images/products/wall-panels/hero.jpg",
+  "/mixed-container-spc-flooring-wall-panels": "/images/cases/scenario-mixed-container-solution.jpg",
+  "/applications/private-label-spc-flooring-supply": "/images/applications/private-label-spc-flooring-supply/private-label-spc-packaging-hero.webp",
+  "/applications/hospitality-commercial-flooring": "/images/blog/floor/hotel-lobby-finished.jpg",
+  "/applications/education-high-traffic-flooring": "/images/blog/floor/school-corridor-floor.jpg",
+  "/applications/residential-renovation-supply": "/images/blog/floor/apartment-living-floor.jpg",
+  "/applications/office-retail-flooring-supply": "/images/blog/floor/office-commercial-floor.jpg",
+  "/applications/easy-maintenance-public-spaces": "/images/blog/floor/install-detail-floor.jpg",
+  "/applications/interior-wall-panel-solutions": "/images/blog/wall-panel/living-room-wall-panel.jpg",
 };
 
 const TITLE_OVERRIDES: Record<string, string> = {

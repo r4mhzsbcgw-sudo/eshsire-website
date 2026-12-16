@@ -78,7 +78,7 @@ export default async function LocaleLayout(
         <Header />
         <main>{children}</main>
         <Footer />
-        {locale === "ru" && <RussianAnalytics approved={process.env.RU_ANALYTICS_APPROVED === "1" && process.env.VERCEL_ENV === "production"} />}
+        {locale === "ru" && <RussianAnalytics approved={process.env.RU_ANALYTICS_APPROVED === "1"} />}
       </LocaleProvider>
     </div>
   );

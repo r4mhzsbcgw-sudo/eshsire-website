@@ -1,0 +1,34 @@
+name: Russian independent origin QA
+on:
+  pull_request:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  standalone:
+    if: github.event.pull_request.head.repo.full_name == github.repository && github.head_ref == 'codex/ru-access-resilience'
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '24'
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run typecheck
+      - run: node --test services/ru-leads/test.mjs
+      - run: node services/ru-leads/pg16.qa.mjs --docker
+      - name: Build independent production image
+        run: docker build -f deploy/ru-origin/Dockerfile -t eshsire-origin:qa .
+      - name: Start staging without provider credentials
+        run: docker run -d --name ru-origin -p 127.0.0.1:3300:3000 -e VERCEL_ENV=preview -e RU_ANALYTICS_APPROVED=0 eshsire-origin:qa
+      - name: Complete bodies and local resource smoke
+        run: |
+          for i in $(seq 1 30); do curl -fsS http://127.0.0.1:3300/ru >/dev/null && break; sleep 2; done
+          node scripts/ru-origin-smoke.mjs http://127.0.0.1:3300
+      - name: Stop isolated fixture
+        if: ${{ always() }}
+        run: docker rm -f ru-origin || true

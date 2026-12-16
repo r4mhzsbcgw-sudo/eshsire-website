@@ -1,0 +1,11 @@
+# Optional independent same-origin form. Not enabled by the site-only config.
+# Service runs on loopback; legal/residency/notice flags must be separately approved.
+{$RU_STAGE_HOST} {
+    header X-Robots-Tag "noindex, nofollow"
+    handle_path /inquiry/* {
+        # The reviewed service assumes root-relative paths; use a separate
+        # same-origin hostname for it instead of this prefix in production.
+        respond "Independent inquiry host not configured" 503
+    }
+    reverse_proxy 127.0.0.1:3300
+}

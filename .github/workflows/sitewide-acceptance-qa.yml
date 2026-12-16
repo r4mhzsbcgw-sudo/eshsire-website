@@ -10,7 +10,7 @@ permissions:
 
 jobs:
   screenshots:
-    if: github.event.pull_request.head.repo.full_name == github.repository && github.head_ref == 'codex/ru-growth-seo'
+    if: github.event.pull_request.head.repo.full_name == github.repository && (github.head_ref == 'codex/ru-growth-seo' || github.head_ref == 'codex/seo-integration-20261216')
     runs-on: ubuntu-latest
     timeout-minutes: 18
     steps:
@@ -26,6 +26,7 @@ jobs:
       - run: npm run build
       - run: npm run lint
       - run: npm run typecheck
+      - run: node scripts/check-preview-isolation.mjs
       - name: Install QA browser
         run: |
           npm install --ignore-scripts --no-save --package-lock=false playwright@1.62.1
@@ -33,9 +34,10 @@ jobs:
       - name: Browser and sitemap QA (local build, synthetic fixture)
         run: node scripts/sitewide-board-qa.mjs
       - name: Upload screenshots and index
+        if: ${{ always() }}
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
-          name: eshsire-pr5-acceptance-screenshots
+          name: eshsire-acceptance-screenshots
           path: artifacts/sitewide-board-qa/
-          if-no-files-found: error
+          if-no-files-found: warn
           retention-days: 30

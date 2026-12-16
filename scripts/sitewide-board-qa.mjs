@@ -6,6 +6,7 @@ import { disallowedClaims } from "./public-claims-qa.mjs";
 import { manufacturerDescription, manufacturerPosition, manufacturingExperience } from "../src/config/manufacturer.ts";
 import lvt from "../services/ru-leads/lvt-options.json" with { type: "json" };
 import { APPLICATION_SLUGS } from "../src/config/projectApplications.ts";
+import { localizedSearchCopy } from "../src/lib/search-copy.ts";
 
 const { chromium } = await import(process.env.PLAYWRIGHT_MODULE ?? "playwright");
 const dir = "artifacts/sitewide-board-qa";
@@ -112,7 +113,7 @@ try {
             },{},{timeout:12000});
           };
           if(name==="home") {
-            assert.equal(data.description,manufacturerDescription(locale),"home SEO description differs from shared copy");
+            assert.equal(data.description,localizedSearchCopy(locale,"")?.[1] ?? manufacturerDescription(locale),"home SEO description differs from selected copy");
             for(const section of mainSections) assert.equal(await page.locator(section).count(),1,`missing homepage module ${section}`);
             assert.deepEqual(await page.locator("[data-product-category]").evaluateAll(cards=>cards.map(c=>c.dataset.productCategory)),
               ["spc","lvt","wpc","wall-panel-series","pvc","accessories"]);
@@ -128,13 +129,7 @@ try {
             assert.match(await page.locator("[data-factory-hero]").getAttribute("src"),/homepage-hero-01-factory/);
             assert.equal(await page.locator("main video").count(),0,"homepage must not include an unrequested video");
             assert.equal(await page.locator('main a[data-contact-location="final_cta_whatsapp"]').count(),1);
-            if(locale!=="ru"){
-              assert.equal(await page.locator('#get-quote form [name="productInterest"]').count(),1);
-            }
-            if(locale==="ru"){
-              assert.equal(await page.locator("#get-quote form").count(),0);
-              assert.equal(await page.locator('#get-quote a[href="/ru/contact#quote-form"]').count(),1);
-            }
+            assert.equal(await page.locator('#get-quote form[data-inquiry-form] [name="productInterest"]').count(),1);
           }
           if(name==="products") {
             await checkPhotos("[data-product-category] img",6);
@@ -184,7 +179,7 @@ try {
               assert.ok(data.text.includes(expected+" mm"),"independent LVT data missing");
             }
             if(indexedLocales.includes(locale)) {
-              assert.equal(await page.locator("[data-lvt-buying-guide] h2").count(),4);
+              assert.equal(await page.locator("[data-lvt-buying-guide] h2").count(),locale==="ru"?5:4);
               assert.ok(await page.locator("[data-product-detail=lvt] details").count()>=3);
               assert.match(data.text,/"@type":"FAQPage"/);
             }
@@ -243,7 +238,60 @@ try {
     if(viewport==="mobile") for(const locale of indexedLocales) {
       for(const [i,path] of applicationRoutes.entries()) await record(locale,`application-${i+1}`,`/${locale}${path}`);
     }
+    if(viewport==="mobile") {
+      // Exercise Russian consent opt-in and revocation in a preview-like environment.
+      // The local QA server has RU_ANALYTICS_APPROVED=0; consent must never load third-party analytics.
+      const analyticsRequests=[];
+      page.on("request",request=>{
+        const host=new URL(request.url()).hostname.toLowerCase();
+        if(host==="mc.yandex.ru" || host.endsWith(".googletagmanager.com") || host==="google-analytics.com") analyticsRequests.push(request.url());
+      });
+      await page.goto(base+"/ru",{waitUntil:"domcontentloaded"});
+      const allow=page.getByRole("button",{name:"Разрешить аналитику",exact:true});
+      await allow.waitFor({state:"visible"});
+      await page.getByText("Статистика пока не активирована",{exact:false}).waitFor({state:"visible"});
+      await allow.click();
+      await page.getByRole("button",{name:"Отозвать согласие на аналитику",exact:true}).waitFor({state:"visible"});
+      assert.equal(await page.evaluate(()=>localStorage.getItem("eshsire_ru_analytics_consent_v2")),"yes");
+      assert.deepEqual(analyticsRequests,[],"analytics request sent before production activation");
+      await page.getByRole("button",{name:"Отозвать согласие на аналитику",exact:true}).click();
+      await page.getByRole("button",{name:"Разрешить аналитику",exact:true}).waitFor({state:"visible"});
+      assert.equal(await page.evaluate(()=>localStorage.getItem("eshsire_ru_analytics_consent_v2")),"no");
+      assert.deepEqual(analyticsRequests,[],"analytics request sent after consent revocation");
+      results.push({locale:"ru",viewport,width,height,commit,source:"local-build",name:"analytics-consent-opt-in-revocation",status:"pass",screenshot:null});
+    }
     if(doForm) {
+      if(viewport==="mobile"){
+        for(const [label,path,selector] of [["home","/ru","#get-quote"],["contact","/ru/contact","#quote-form"]]){
+          await page.goto(base+path);
+          const form=page.locator(`${selector} form[data-inquiry-form], form${selector}[data-inquiry-form]`);
+          const draft="Synthetic Russian inquiry for QA only";
+          await form.locator('[name="name"]').fill("Synthetic QA");
+          await form.locator('[name="email"]').fill("qa@example.invalid");
+          await form.locator('[name="country"]').fill("QA");
+          await form.locator('[name="customerType"]').selectOption("distributor");
+          await form.locator('[name="productInterest"]').selectOption("spc-flooring");
+          await form.locator('[name="message"]').fill(draft);
+          let simulated=0;
+          const endpoint="**/api/inquiries";
+          await page.route(endpoint,async r=>{
+            simulated++;
+            if(simulated===1) await r.fulfill({status:503,json:{ok:false,userMessage:"delivery_failed"}});
+            else await r.fulfill({status:200,json:{ok:true,id:"synthetic-ru",received:true,userMessage:"success"}});
+          });
+          try {
+            await form.locator('button[type="submit"]').click();
+            const alert=page.locator(`${selector} [role="alert"]`);
+            await alert.locator('a[href="mailto:jason@eshsiregroup.com"]').waitFor();
+            assert.equal(await form.locator('[name="message"]').inputValue(),draft);
+            await record("ru",`inquiry-${label}-mock-failure`,null);
+            await form.locator('button[type="submit"]').click();
+            await form.waitFor({state:"detached"});
+            assert.equal(simulated,2);
+            await record("ru",`inquiry-${label}-mock-success`,null);
+          } finally {await page.unroute(endpoint);}
+        }
+      }
       // Intercept the standard form; never send a notification or call a real receiver.
       await page.goto(base+"/en/contact");
       const publicForm=page.locator("#quote-form");
@@ -350,8 +398,8 @@ try {
     }catch(error){problems.push({path,detail:error.message.split("\n")[0]});}
   }));
   const qaEnv={...process.env,RU_AUDIT_OUTPUT:dir+"/ru-seo.json"};
-  for(const qa of ["scripts/audit-ru-release.mjs","scripts/verify-sitemap.mjs"]){
-    try{execFileSync(process.execPath,[qa,base],{stdio:"inherit",env:qaEnv});}
+  for(const qa of ["scripts/audit-ru-release.mjs","scripts/verify-sitemap.mjs","scripts/audit-search-integration.mjs"]){
+    try{execFileSync(process.execPath,[qa,base,...(qa.endsWith("audit-search-integration.mjs")?[dir+"/search-integration.json"]:[])],{stdio:"inherit",env:qaEnv});}
     catch(error){problems.push({qa,status:error.status});}
   }
   const summary={commit,pagesOpened:results.length,screenshots:results.filter(x=>x.screenshot).length,sitemapUrls:sitemap.length,httpLinksPassed:checked,applicationRoutesPassed:applicationChecks.length,problems};

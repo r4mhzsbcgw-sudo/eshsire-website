@@ -32,11 +32,39 @@ function buyerPage(source: LandingPageContent, locale: Locale): LandingPageConte
     faqHeading:info[0], cta:info[2], ctaDescription:info[3] };
 }
 
+const procurementEvidence = {
+  en: {
+    title: "Factory packaging and inspection",
+    photos: [
+      { src: "/images/home/factory/carton-staging.webp", label: "Palletized cartons staged for packing" },
+      { src: "/images/home/factory/quality-process.webp", label: "Flooring panel at the factory inspection station" },
+    ],
+    guides: [
+      { href: "/en/blog/spc-flooring-pre-shipment-quality-inspection-checklist", label: "SPC pre-shipment inspection records" },
+      { href: "/en/spc-flooring", label: "SPC flooring constructions" },
+    ],
+  },
+  ru: {
+    title: "Упаковка и загрузка на заводе",
+    photos: [
+      { src: "/images/home/factory/carton-staging.webp", label: "Коробки на паллетах в зоне упаковки" },
+      { src: "/images/home/factory/container-loading.webp", label: "Загрузка коробок в контейнер" },
+    ],
+    guides: [
+      { href: "/ru/blog/tolshchina-spc-4-5-6-mm-optom", label: "Выбор толщины SPC для оптовой закупки" },
+      { href: "/ru/blog/eir-ili-obychnoe-tisnenie-spc", label: "Обычное тиснение и EIR" },
+      { href: "/ru/blog/sebestoimost-spc-optom-do-sklada", label: "Расчёт себестоимости SPC до склада" },
+    ],
+  },
+} as const;
+
 export function SeoLandingContent({ page: source }: { page: LandingPageContent }) {
   const { locale } = useLocale();
   const page = buyerPage(source, locale);
   const product = page.slug === "wall-panel-supplier-china" ? "wall-panels" : "spc-flooring";
   const isRussianDistributor = locale === "ru" && page.slug === "spc-flooring-for-distributors";
+  const evidence = isRussianDistributor ? procurementEvidence.ru
+    : locale === "en" && page.slug === "spc-flooring-oem-manufacturer" ? procurementEvidence.en : null;
 
   return (
     <>
@@ -59,7 +87,7 @@ export function SeoLandingContent({ page: source }: { page: LandingPageContent }
             ))}
           </div>
 
-          <aside className="h-fit rounded-lg border border-accent/30 bg-accent/5 p-6">
+          <aside className={`h-fit rounded-lg border border-accent/30 bg-accent/5 p-6 ${evidence ? "order-first lg:order-none" : ""}`}>
             <div className="relative aspect-[16/10] overflow-hidden rounded-lg border border-white/10">
               <Image src={page.image} alt={page.title} fill className="object-cover" sizes="360px" />
             </div>
@@ -83,6 +111,29 @@ export function SeoLandingContent({ page: source }: { page: LandingPageContent }
           </aside>
         </div>
       </section>
+
+      {evidence && (
+        <section className="section-padding border-t border-white/10" aria-label={evidence.title}>
+          <div className="mx-auto max-w-5xl">
+            <h2 className="text-2xl font-bold text-white">{evidence.title}</h2>
+            <div className="mt-6 grid gap-5 sm:grid-cols-2">
+              {evidence.photos.map(({ src, label }) => (
+                <figure key={src} className="overflow-hidden rounded-lg border border-white/10">
+                  <div className="relative aspect-[16/10] bg-industrial-dark">
+                    <Image src={src} alt={label} fill className="object-contain" sizes="(min-width: 1024px) 500px, (min-width: 640px) 46vw, 100vw" />
+                  </div>
+                  <figcaption className="px-4 py-3 text-sm text-industrial-light">{label}</figcaption>
+                </figure>
+              ))}
+            </div>
+            <ul className="mt-6 flex flex-wrap gap-x-6 gap-y-3 text-sm font-semibold text-accent">
+              {evidence.guides.map(({ href, label }) => (
+                <li key={href}><Link href={href} className="hover:underline">{label}</Link></li>
+              ))}
+            </ul>
+          </div>
+        </section>
+      )}
 
       <section className="section-padding bg-industrial-slate/30">
         <div className="mx-auto max-w-5xl">

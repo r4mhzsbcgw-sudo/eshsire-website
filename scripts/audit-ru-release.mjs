@@ -6,6 +6,8 @@ import { APPLICATION_SLUGS } from "../src/config/projectApplications.ts";
 
 // Read-only. Test deployed production or a local build. Do not use preview credentials.
 const canonicalOrigin = "https://www.eshsire.com";
+const factoryEditions = new Map(JSON.parse(await readFile(new URL("../src/content/blog/factory-editorial.json",import.meta.url),"utf8"))
+  .map(entry=>[entry.slug,Object.keys(entry.editions)]));
 const base = new URL(process.argv[2] ?? canonicalOrigin).origin;
 const productionBaseline = process.argv.includes("--production-baseline");
 const output = process.env.RU_AUDIT_OUTPUT;
@@ -114,7 +116,13 @@ await batch([...canonicalPaths].sort(), async path => {
     }
     check((await get(new URL(image).pathname)).status === 200, "LVT social image is unavailable");
   }
-  if (/^\/ru\/blog\//.test(path)) check(alternates(h).length === 0, path + ": native RU article advertises foreign translation");
+  if (/^\/ru\/blog\//.test(path)) {
+    const slug=path.split("/").at(-1);
+    const editions=(factoryEditions.get(slug)??[]).filter(locale=>mapPaths.has(`/${locale}/blog/${slug}`) || sitemapUrls.some(u=>u.href===`${canonicalOrigin}/${locale}/blog/${slug}`));
+    const expected=editions.includes("en")?[...editions,"x-default"]:editions;
+    const advertised=alternates(h);
+    check(advertised.length===expected.length && expected.every(locale=>advertised.some(tag=>tag.hreflang===locale&&tag.href===`${canonicalOrigin}/${locale==="x-default"?"en":locale}/blog/${slug}`)),path+": alternates must reference only real, published editorial editions");
+  }
   for (const item of alternates(h)) alternateTests.push([path, item.hreflang, item.href]);
   const anchors = tags(h, /<a\b[^>]*>/gi);
   pageSource.set(path, anchors);

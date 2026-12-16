@@ -1,4 +1,4 @@
-import { sharedNav } from "./navigation-labels";
+import { sharedNav, spcSpecificationLabels } from "./navigation-labels";
 import { localizeProducts } from "./localize-products";
 import buyerCopy from "./buyer-copy.json";
 import leadCopy from "./lead-copy.json";
@@ -19,6 +19,7 @@ function getBuilt(locale: Locale): Dictionary {
     const dict = buildLocaleDictionary(pack);
     const [accessories,blog,faq,certifications,resources] = sharedNav[locale];
     built[locale] = {...dict,
+      meta: {...dict.meta, pages: {...dict.meta.pages, spcSpecs:spcSpecificationLabels[locale]}},
       nav:{...dict.nav,accessories,blog,faq,certifications},
       common:{...dict.common,resources,requestQuote:dict.common.requestQuote===en.common.requestQuote?dict.common.getQuote:dict.common.requestQuote},
       home:{...dict.home,quoteSection:dict.home.quoteSection.title===en.home.quoteSection.title

@@ -49,7 +49,7 @@ export async function syncInquiryLead(lead: StoredInquiryLead): Promise<WebhookS
     return { ok: true };
   } catch (error) {
     const message = error instanceof Error ? error.message : "Unknown webhook error";
-    console.error(`[inquiries] webhook error: id=${lead.id} message=${message.slice(0, 120)}`);
+    console.error(`[inquiries] webhook error: id=${lead.id} code=transport_exception`);
     return { ok: false, error: message };
   }
 }

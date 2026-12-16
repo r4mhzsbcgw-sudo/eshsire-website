@@ -160,6 +160,13 @@ try {
             assert.match(await page.locator("main h1").innerText(),/\p{Script=Cyrillic}/u,"untranslated Russian product H1");
           }
           if(name==="spc") assert.equal(await page.locator("#spc-technical dl > div").count(),4);
+          if(name==="blog" && indexedLocales.includes(locale)) {
+            const nav=page.locator("[data-procurement-navigation]");
+            assert.equal(await nav.count(),1,"missing blog buyer navigation");
+            const hrefs=await nav.locator("a").evaluateAll(items=>items.map(item=>item.getAttribute("href")));
+            for(const target of ["/spc-flooring","/spc-flooring/specs","/lvt-flooring","/wall-panels","/oem-service","/factory","/contact#quote-form"])
+              assert.ok(hrefs.includes("/"+locale+target),"missing localized buyer navigation: "+target);
+          }
           if(name.startsWith("application-") && ["fr","ar"].includes(locale)) {
             const article=page.locator(`article[data-application-language="${locale}"]`);
             assert.equal(await article.count(),1,"application body language");

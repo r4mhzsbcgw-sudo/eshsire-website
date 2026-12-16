@@ -26,6 +26,7 @@ export function BlogListContent({ posts }: { posts: BlogCard[] }) {
           {[
             ["/spc-flooring",dict.nav.spcFlooring],
             ["/spc-flooring/specs",dict.meta.pages.spcSpecs],
+            ["/lvt-flooring","LVT / LVP"],
             ["/wall-panels",dict.nav.wallPanels],
             ["/oem-service",dict.nav.oemService],
             ["/factory",dict.nav.factory],

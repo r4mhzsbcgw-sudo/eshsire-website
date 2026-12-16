@@ -4,6 +4,7 @@ import { execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import parser from "next/dist/compiled/node-html-parser/index.js";
 import { readBlogArchives } from "./lib/blog-archives.mjs";
+import { PROJECT_SLUGS, LEGACY_PROJECT_SLUG_REDIRECTS } from "../src/content/projects/slugs.ts";
 
 const base=new URL(process.argv[2]??"http://127.0.0.1:3198");
 const out=process.argv[3]??"artifacts/acquisition-25";
@@ -18,6 +19,9 @@ const read=async path=>{
   return r.text();
 };
 const sitemap=await read("/sitemap.xml");
+const sitemapDates=new Map([...sitemap.matchAll(/<url>([\s\S]*?)<\/url>/g)].map(([,entry])=>[
+  new URL(entry.match(/<loc>([^<]+)<\/loc>/)[1]).pathname,entry.match(/<lastmod>([^<]+)<\/lastmod>/)?.[1],
+]));
 const paths=[...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m=>new URL(m[1]).pathname);
 const indexedPaths=new Set(paths), archiveDiscovery=new Set(), archives=[];
 for(const locale of indexed){
@@ -64,7 +68,12 @@ async function inspect(path){
     row.structuredData=[];
     for(const script of doc.querySelectorAll('script[type="application/ld+json"]')){
       try{const object=JSON.parse(script.textContent);row.structuredData.push(object["@type"]);
-        if(object["@type"]==="Article")row.publishedAt=object.datePublished;
+        if(object["@type"]==="Article"){
+          row.publishedAt=object.datePublished;
+          row.dateModified=object.dateModified;
+          row.sitemapLastmod=sitemapDates.get(path);
+          if(Date.parse(row.sitemapLastmod)!==Date.parse(row.dateModified))errors.push("Sitemap lastmod differs from article dateModified");
+        }
       }catch{errors.push("Invalid structured JSON")}
     }
     row.links=[...new Set(main.querySelectorAll("a[href]").map(a=>a.getAttribute("href")))];
@@ -121,7 +130,40 @@ for(let i=0;i<pendingLinks.length;i+=8)await Promise.all(pendingLinks.slice(i,i+
   }catch(error){failedLinks.push({path,error:error.message})}
 }));
 const duplicates=rows.filter(r=>r.type==="article").filter((r,i,all)=>all.findIndex(o=>o.contentHash===r.contentHash&&o.locale===r.locale)!==i).map(r=>r.url);
-const summary={sha,startedAt,completedAt:new Date().toISOString(),environment:"LOCAL_PRODUCTION_BUILD",sitemapUrls:paths.length,checkedUrls:rows.length,archives:archives.length,articles:rows.filter(r=>r.type==="article").length,failedUrls:rows.filter(r=>r.technicalStatus==="FAIL").map(r=>({url:r.url,errors:r.errors})),assets:assets.size,missingAssets,internalLinks:linkTargets.size,failedLinks,duplicateArticleBodies:duplicates,editorialWarnings:rows.filter(r=>r.warnings.length).map(r=>({url:r.url,warnings:r.warnings})),actualIndexing:"NOT_VERIFIED"};
+// Also account for deliberately excluded internal/legacy routes, not just sitemap pages.
+const excluded=[];
+for(const locale of [...indexed,...other]){
+  excluded.push({path:"/"+locale+"/privacy",status:locale==="ru"?200:404});
+  for(const suffix of ["/cases-image-check","/project-applications-check",...PROJECT_SLUGS.map(s=>"/cases/"+s)])excluded.push({path:"/"+locale+suffix,status:200});
+  for(const [old,target] of Object.entries(LEGACY_PROJECT_SLUG_REDIRECTS)){
+    for(const group of ["projects","cases"])excluded.push({path:"/"+locale+"/"+group+"/"+old,status:308,target:"/"+locale+"/cases/"+target});
+  }
+}
+const technicalRows=[];
+for(let i=0;i<excluded.length;i+=8)await Promise.all(excluded.slice(i,i+8).map(async({path,status,target})=>{
+  const errors=[];
+  const row={url:site+path,actualTestUrl:base.origin+path,sha,locale:path.split("/")[1],type:target?"legacy-redirect":"excluded-technical",indexEligibility:false,expectedStatus:status,errors,warnings:[],actualGoogleStatus:"UNVERIFIED_ACCOUNT_REQUIRED",actualYandexStatus:"UNVERIFIED_ACCOUNT_REQUIRED"};
+  try{
+    const r=await fetch(new URL(path,base),{redirect:"manual",signal:AbortSignal.timeout(30000)});
+    row.http=r.status;
+    if(r.status!==status)errors.push("Expected HTTP "+status);
+    if(indexedPaths.has(path))errors.push("Excluded route in sitemap");
+    if(target){
+      row.redirectTarget=new URL(r.headers.get("location")??"",base).pathname;
+      if(row.redirectTarget!==target)errors.push("Incorrect redirect target");
+    }else{
+      const doc=parser.parse(await r.text());
+      row.robots=attribute(doc,'meta[name="robots"]')+" "+(r.headers.get("x-robots-tag")??"");
+      row.canonical=attribute(doc,'link[rel="canonical"]',"href");
+      row.title=doc.querySelector("title")?.text;
+      if(!/\bnoindex\b/.test(row.robots))errors.push("Excluded technical route missing noindex");
+    }
+  }catch(e){errors.push(e.message)}
+  row.technicalStatus=errors.length?"FAIL":"PASS";
+  technicalRows.push(row);
+}));
+rows.push(...technicalRows);
+const summary={sha,startedAt,completedAt:new Date().toISOString(),environment:"LOCAL_PRODUCTION_BUILD",sitemapUrls:paths.length,checkedUrls:rows.length,technicalAndLegacyRoutes:technicalRows.length,archives:archives.length,articles:rows.filter(r=>r.type==="article").length,failedUrls:rows.filter(r=>r.technicalStatus==="FAIL").map(r=>({url:r.url,errors:r.errors})),assets:assets.size,missingAssets,internalLinks:linkTargets.size,failedLinks,duplicateArticleBodies:duplicates,editorialWarnings:rows.filter(r=>r.warnings.length).map(r=>({url:r.url,warnings:r.warnings})),actualIndexing:"NOT_VERIFIED"};
 rows.sort((a,b)=>a.url.localeCompare(b.url));
 await writeFile(out+"/url-ledger.json",JSON.stringify({summary,rows},null,2));
 const columns=["url","locale","type","http","technicalStatus","title","description","primaryIntentCandidate","product","buyerStage","publishedAt","visibleChars","htmlBytes","canonical","robots","editorialStatus","imageRelevance","claimEvidence","actualGoogleStatus","actualYandexStatus","errors","warnings"];

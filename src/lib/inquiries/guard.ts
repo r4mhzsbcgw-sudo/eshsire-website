@@ -1,12 +1,14 @@
 /**
  * In-memory rate limit & dedupe (best-effort on serverless warm instances).
  */
+import { createHash } from "node:crypto";
+type Receipt = { id: string; createdAt: string; nextFollowUpDate: string };
 
 const DEDUPE_TTL_MS = 10 * 60 * 1000;
 const RATE_WINDOW_MS = 60 * 60 * 1000;
 const RATE_MAX_PER_IP = 12;
 
-type CacheEntry = { expiresAt: number; delivered: boolean };
+type CacheEntry = { expiresAt: number; delivered: boolean; receipt?: Receipt };
 
 const dedupeCache = new Map<string, CacheEntry>();
 const rateCache = new Map<string, { count: number; windowStart: number }>();
@@ -18,28 +20,29 @@ function purgeExpired(map: Map<string, CacheEntry>) {
   }
 }
 
-export function buildDedupeKey(email: string, whatsapp: string, message: string): string {
+export function buildDedupeKey(email: string, whatsapp: string, message: string, context = ""): string {
   const norm = (s: string) => s.trim().toLowerCase().replace(/\s+/g, " ");
-  return `${norm(email)}|${norm(whatsapp)}|${norm(message)}`;
+  return createHash("sha256").update(JSON.stringify([norm(email),norm(whatsapp),norm(message),context])).digest("hex");
 }
 
 /** Reserve a submission on this instance until its delivery outcome is known. */
-export function reserveInquirySubmission(email: string, whatsapp: string, message: string) {
+export function reserveInquirySubmission(email: string, whatsapp: string, message: string, context = "") {
   purgeExpired(dedupeCache);
-  const key = buildDedupeKey(email, whatsapp, message);
+  const key = buildDedupeKey(email, whatsapp, message, context);
   const hit = dedupeCache.get(key);
-  if (hit?.delivered) return { status: "duplicate" } as const;
+  if (hit?.delivered && hit.receipt) return { status: "duplicate", receipt:hit.receipt } as const;
   if (hit) return { status: "pending" } as const;
-  const entry = { delivered: false, expiresAt: Infinity };
+  const entry: CacheEntry = { delivered: false, expiresAt: Infinity };
   dedupeCache.set(key, entry);
   return {
     status: "reserved",
-    finish(delivered: boolean) {
+    finish(delivered: boolean, receipt?: Receipt) {
       if (!delivered) {
         dedupeCache.delete(key);
         return;
       }
       entry.delivered = true;
+      entry.receipt = receipt;
       entry.expiresAt = Date.now() + DEDUPE_TTL_MS;
     },
   } as const;

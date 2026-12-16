@@ -96,20 +96,22 @@ export function RussianAnalytics({ approved }: { approved: boolean }) {
     return () => document.removeEventListener("click", track);
   }, [approved]);
 
-  if (!approved) return null;
   return <>
     {allowed && <GoogleAnalytics russian />}
     {allowed && counter > 0 && <Script id="eshsire-yandex-metrica" src="https://mc.yandex.ru/metrika/tag.js" strategy="afterInteractive" />}
     <div className="border-t border-white/10 px-4 py-4 text-center text-xs text-industrial-light">
-      <p>Необязательная аналитика и сохранение рекламного источника в этой вкладке. Без согласия они отключены.</p>
-      <button type="button" aria-pressed={allowed} className="underline hover:text-white" onClick={() => {
+      <p>{approved
+        ? "Необязательная аналитика и сохранение рекламного источника в этой вкладке. Без согласия они отключены."
+        : "Статистика пока не активирована. Вы можете сохранить свой выбор; сбор данных начнётся только после активации статистики и при наличии вашего согласия."}</p>
+      <button type="button" aria-pressed={consent} className="underline hover:text-white" onClick={() => {
         try {
-          localStorage.setItem(preferenceKey, allowed ? "no" : "yes");
-          // Tear down the already-loaded third-party script in this document.
-          if (allowed) { clearRussianAttribution(); location.reload(); }
+          localStorage.setItem(preferenceKey, consent ? "no" : "yes");
+          // Revoke consent immediately when analytics has already been loaded.
+          if (consent && allowed) { clearRussianAttribution(); location.reload(); }
+          else if (consent) { clearRussianAttribution(); window.dispatchEvent(new Event(preferenceChanged)); }
           else window.dispatchEvent(new Event(preferenceChanged));
         } catch { /* storage disabled: keep analytics off */ }
-      }}>{allowed ? "Отозвать согласие на аналитику" : "Разрешить аналитику"}</button>
+      }}>{consent ? "Отозвать согласие на аналитику" : "Разрешить аналитику"}</button>
     </div>
   </>;
 }

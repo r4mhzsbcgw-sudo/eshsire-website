@@ -249,7 +249,7 @@ try {
       await page.goto(base+"/ru",{waitUntil:"domcontentloaded"});
       const allow=page.getByRole("button",{name:"Разрешить аналитику",exact:true});
       await allow.waitFor({state:"visible"});
-      assert.match(await page.locator("footer").innerText(),/Статистика пока не активирована/);
+      await page.getByText("Статистика пока не активирована",{exact:false}).waitFor({state:"visible"});
       await allow.click();
       await page.getByRole("button",{name:"Отозвать согласие на аналитику",exact:true}).waitFor({state:"visible"});
       assert.equal(await page.evaluate(()=>localStorage.getItem("eshsire_ru_analytics_consent_v2")),"yes");

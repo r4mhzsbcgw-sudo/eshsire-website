@@ -4,6 +4,7 @@ import { BlogPostContent } from "@/components/pages/BlogPostContent";
 import { ArticleJsonLd, BreadcrumbJsonLd } from "@/components/seo/StructuredData";
 import { cache } from "react";
 import { getBlogPost, getBlogPosts } from "@/content/blog";
+import { blogBuyerProducts, blogPrimaryProduct } from "@/content/blog/buyer-products";
 import { factoryEditorialSlugs, hasPlannedFactoryEdition } from "@/content/blog/factory-editorial";
 import { isPublishedEnglishQueueSlug } from "@/content/blog/queue-redirects";
 import { getDictionary } from "@/i18n/get-dictionary";
@@ -76,12 +77,13 @@ export default async function BlogPostPage(
   }
   await getDictionary(locale);
   // Resolve links against the visible inventory on the server, never future posts.
-  const wall = (p: typeof post) => p?.publishSlot === "wall-panel" || p?.productCategory === "Wall Panels" || p?.slug.startsWith("wall-panel");
+  const products = blogBuyerProducts(post);
+  const primary = blogPrimaryProduct(post);
   const related = (await getBlogPosts(locale))
-    .filter(other => other.slug !== slug && wall(other) === wall(post))
+    .filter(other => other.slug !== slug && products.includes(blogPrimaryProduct(other)))
     .map(other => ({
       title: other.title, slug: other.slug,
-      score: other.slug.split("-").filter(word => word.length > 3 && slug.split("-").includes(word)).length,
+      score: other.slug.split("-").filter(word => word.length > 3 && slug.split("-").includes(word)).length + (blogPrimaryProduct(other) === primary ? 1 : 0),
     }))
     .sort((a, b) => b.score - a.score)
     .slice(0, 2);

@@ -1,13 +1,22 @@
 // Localized titles and summaries for pages with shared fallback metadata.
 type Entry = [string, string];
 const copy: Record<string, Record<string, Entry>> = {
+  en: {
+    "": ["SPC, LVT Flooring & Wall Panel Manufacturer | ESHSIRE","Source SPC and LVT flooring, WPC and decorative wall panels from ESHSIRE's factory in China. Samples, wholesale supply, OEM packing and quality checks for B2B buyers."],
+    "/contact": ["Request Factory Catalog, Samples & Pricing | ESHSIRE","Request SPC or LVT flooring and wall panel samples, a wholesale quote or OEM packaging options. Share the product, volume and delivery destination."],
+    "/blog": ["SPC, LVT & Wall Panel Buying Guides | ESHSIRE","Practical China sourcing guides for importers and distributors: flooring and wall panel specifications, samples, quality inspection, OEM packaging and shipping."],
+  },
   zh: {
+    "": ["中国 SPC、LVT 地板与墙板制造商 | ESHSIRE","ESHSIRE 中国自有工厂，提供 SPC、LVT 地板与装饰墙板，面向进口商、经销商和工程客户提供选样、批发供货、定制包装及出货质检。"],
+    "/contact": ["联系 ESHSIRE 工厂 | 地板与墙板目录、样品及报价","提交 SPC、LVT 地板或装饰墙板的采购需求、数量和目的地，获取工厂目录、样品、批发报价或定制包装方案。"],
     "/spc-flooring-oem-manufacturer": ["SPC 地板 OEM 生产与贴牌包装", "按目标市场确认地板结构、花色、锁扣、样板、彩箱条码和出货检验要求。"],
     "/spc-flooring-container-loading": ["SPC 地板装柜量与混装方案", "用每箱面积、托盘毛重和运输限重估算装柜量，核对墙板及配件的混装位置。"],
     "/spc-flooring-for-distributors": ["经销商 SPC 地板批发与补货", "对比 4、5、6 mm 地板选型，按花色与备货量索取样品、目录及批发报价。"],
     "/wall-panel-supplier-china": ["中国墙板供应与配件选型", "了解竹木纤维、WPC 格栅和 PVC 墙板，按墙面尺寸确认收边、接缝及混装方案。"],
   },
   es: {
+    "": ["Fabricante de suelos SPC, LVT y paneles murales | ESHSIRE","Desde nuestra fábrica en China, suministramos suelos SPC y LVT y paneles decorativos para importadores, distribuidores y proyectos. Muestras, embalaje OEM y control de calidad."],
+    "/contact": ["Catálogo, muestras y presupuesto de fábrica | ESHSIRE","Indique el tipo de suelo SPC o LVT, panel de pared, cantidad y destino para solicitar muestras, precios mayoristas o embalaje personalizado."],
     "/spc-flooring-oem-manufacturer": ["Fabricación de suelo SPC con marca propia", "Defina el acabado, la base y el sistema de unión. Revise muestras, códigos de barras y cajas antes de producir."],
     "/spc-flooring-container-loading": ["Carga de contenedores de suelo SPC", "Estime los metros por contenedor con el peso bruto, las cajas por palé y el espacio reservado para paneles y perfiles."],
     "/spc-flooring-for-distributors": ["Suelo SPC al por mayor para distribuidores", "Compare espesores, colores y cantidades por diseño para solicitar una colección de muestras y precios de reposición."],
@@ -16,6 +25,7 @@ const copy: Record<string, Record<string, Entry>> = {
     "/blog": ["Guías de compra de suelo SPC para importadores", "Artículos en español sobre proveedores, control de lotes, costes de transporte y planificación de pedidos de suelo SPC."],
   },
   fr: {
+    "": ["Fabricant de sols SPC, LVT et panneaux muraux | ESHSIRE","Notre usine en Chine fournit sols SPC et LVT et panneaux décoratifs aux importateurs, distributeurs et professionnels. Échantillons, emballage OEM et contrôle qualité."],
     "/blog": ["Guides d’achat de sols SPC pour importateurs", "Préparez votre commande de sol SPC en comparant épaisseurs, poids des palettes, contrôles avant expédition et documents d’importation."],
     "/spc-flooring-oem-manufacturer": ["Fabrication de sols SPC sous marque privée", "Définissez la structure, les décors et les emballages de votre gamme avant la validation des échantillons."],
     "/spc-flooring-container-loading": ["Chargement de sols SPC en conteneur", "Estimez la quantité selon le poids brut des palettes, la surface par boîte et la place nécessaire aux accessoires."],
@@ -60,6 +70,7 @@ const copy: Record<string, Record<string, Entry>> = {
     "/applications/interior-wall-panel-solutions": ["Декоративные стеновые панели для интерьерных проектов", "Подберите стеновые панели по ширине, длине, толщине, поверхности и профилям соединения. Согласуйте углы, стыки, крепление и отделочные аксессуары."],
   },
   ar: {
+    "": ["مصنع أرضيات SPC وLVT وألواح الجدران | ESHSIRE","نوفر من مصنعنا في الصين أرضيات SPC وLVT وألواح الجدران للمستوردين والموزعين والمشاريع، مع العينات والتغليف المخصص وفحص الجودة."],
     "/blog": ["أدلة شراء واستيراد أرضيات SPC", "قارن سماكة الألواح واحسب حمولة الحاوية وتعرف على خطوات فحص الأرضيات ووثائق الشحنة قبل الاستيراد."],
     "/spc-flooring-oem-manufacturer": ["تصنيع أرضيات SPC بعلامة تجارية خاصة", "حدّد تركيب اللوح واللون والتغليف والباركود واعتمد العينات قبل بدء الإنتاج."],
     "/spc-flooring-container-loading": ["تخطيط تحميل حاويات أرضيات SPC", "احسب مساحة الأرضيات في الحاوية وفق وزن المنصة وعدد الصناديق والمساحة المطلوبة للألواح والملحقات."],

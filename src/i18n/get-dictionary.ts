@@ -83,6 +83,8 @@ for (const code of Object.keys(leadCopy) as (keyof typeof leadCopy)[]) {
     pageDesc: { ...dict.meta.pageDesc, contact: copy.formDesc.replace("{name}", "Jason") } };
   if (code !== "fr" && code !== "ar") continue;
   const fr = code === "fr";
+  dict.common = { ...dict.common, relatedPages: fr ? "Pages associées" : "صفحات ذات صلة" };
+  dict.meta = { ...dict.meta, pages: { ...dict.meta.pages, accessories: dict.nav.accessories } };
   const name = fr ? "Guides d’achat de sols SPC" : "أدلة شراء أرضيات SPC";
   const summary = fr ? "Comparez les épaisseurs, préparez le chargement et vérifiez les lots avant leur départ." : "قارن السماكات وخطط لتحميل الحاوية وافحص الدفعات قبل الشحن.";
   dict.meta = { ...dict.meta, pages: { ...dict.meta.pages, blog: name }, headings: { ...dict.meta.headings, blog: name },

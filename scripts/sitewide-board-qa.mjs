@@ -160,6 +160,18 @@ try {
             assert.match(await page.locator("main h1").innerText(),/\p{Script=Cyrillic}/u,"untranslated Russian product H1");
           }
           if(name==="spc") assert.equal(await page.locator("#spc-technical dl > div").count(),4);
+          if(name==="contact" && indexedLocales.includes(locale)) {
+            const unnamed=await page.locator("form[data-inquiry-form] input:not([name=website]), form[data-inquiry-form] select, form[data-inquiry-form] textarea").evaluateAll(items=>items.filter(item=>!item.getAttribute("aria-label")?.trim() || !item.closest("label")).map(item=>item.name));
+            assert.deepEqual(unnamed,[],"quote fields need persistent accessible labels");
+          }
+          if(name==="blog" && indexedLocales.includes(locale)) {
+            if(locale==="es") assert.match(await page.locator("main h1").innerText(),/Guías de compra/,"Spanish blog heading must not inherit English");
+            const nav=page.locator("[data-procurement-navigation]");
+            assert.equal(await nav.count(),1,"missing blog buyer navigation");
+            const hrefs=await nav.locator("a").evaluateAll(items=>items.map(item=>item.getAttribute("href")));
+            for(const target of ["/spc-flooring","/spc-flooring/specs","/lvt-flooring","/wall-panels","/oem-service","/factory","/contact#quote-form"])
+              assert.ok(hrefs.includes("/"+locale+target),"missing localized buyer navigation: "+target);
+          }
           if(name.startsWith("application-") && ["fr","ar"].includes(locale)) {
             const article=page.locator(`article[data-application-language="${locale}"]`);
             assert.equal(await article.count(),1,"application body language");
@@ -237,6 +249,30 @@ try {
     }
     if(viewport==="mobile") for(const locale of indexedLocales) {
       for(const [i,path] of applicationRoutes.entries()) await record(locale,`application-${i+1}`,`/${locale}${path}`);
+    }
+    if(viewport==="mobile") {
+      // Verify product-specific commercial paths on actual published articles, not synthetic data.
+      for(const [path,products] of [
+        ["/en/blog/wall-panel-payment-terms-order-control", ["wall-panels"]],
+        ["/en/blog/spc-flooring-vs-lvt-wholesale-programs", ["spc-flooring","lvt-flooring"]],
+        ["/ru/blog/wall-panel-project-documents", ["wall-panels"]],
+        ["/fr/blog/4mm-vs-5mm-vs-6mm-spc-flooring", ["spc-flooring"]],
+        ["/ar/blog/waterproof-spc-flooring-core-and-joints", ["spc-flooring"]],
+      ]) {
+        await page.goto(base+path,{waitUntil:"domcontentloaded"});
+        const locale=path.split("/")[1];
+        const nav=page.locator("[data-article-procurement]");
+        assert.equal(await nav.count(),1,"article purchase paths missing: "+path);
+        const links=await nav.locator("a").evaluateAll(items=>items.map(item=>item.getAttribute("href")));
+        for(const product of products) {
+          const productPath=product==="spc-flooring"?"/spc-flooring/specs":"/"+product;
+          assert.ok(links.includes("/"+locale+productPath),"missing product path: "+path+" "+product);
+          const quote="/"+locale+"/contact?product="+product+"#quote-form";
+          assert.ok(links.includes(quote),"missing matching quote path: "+path+" "+product);
+          await page.goto(base+quote,{waitUntil:"domcontentloaded"});
+          assert.equal(await page.locator("form[data-inquiry-form] select[name=productInterest]").first().inputValue(),product,"quote product not preselected");
+        }
+      }
     }
     if(viewport==="mobile") {
       // Exercise Russian consent opt-in and revocation in a preview-like environment.

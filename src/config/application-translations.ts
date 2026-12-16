@@ -40,8 +40,33 @@ export function translatedApplication(locale: string, index: number) {
   const row=t.rows[index];
   if(!row) return undefined;
   const [title,audience,summary,option] = row;
+  // Distinct buyer checklists for the exact pages flagged by Google Search Console.
+  const mixed = index === 5 ? (locale === "fr" ? {
+    options: ["Sols SPC : épaisseur, couche d’usure et sous-couche par référence.", "Panneaux muraux WPC et PVC : dimensions, profils de finition et longueur des emballages.", "Plinthes, seuils et accessoires : mètres linéaires et quantités par décor."],
+    support: ["Envoyez une liste par référence avec surface, nombre de boîtes, destination et exigences de marquage. Comparez le poids brut total au volume réellement disponible."],
+    quality: ["Faites valider les échantillons de chaque famille et vérifiez la concordance des références sur les cartons."],
+    shipment: ["Demandez un plan de chargement indiquant les palettes lourdes, leur stabilité et les protections des colis longs ; faites confirmer les limites de transport pour votre itinéraire."],
+    faq: {q:"Comment estimer le coût d’une commande mixte ?",a:"Séparez surface, poids, dimensions et frais de chaque famille. Faites confirmer le plan de chargement avant de comparer les coûts par mètre carré livré."},
+    links: [{href:"/spc-flooring/specs",label:"Caractéristiques des sols SPC"},{href:"/wall-panels",label:"Panneaux muraux"},{href:"/accessories",label:"Accessoires de finition"},{href:"/spc-flooring-container-loading",label:"Planification du chargement"}],
+  } : {
+    options: ["أرضيات SPC: السماكة وطبقة التآكل والبطانة لكل طراز.", "ألواح الجدران WPC وPVC: أبعاد الألواح وقطع التشطيب وطول العبوة.", "الوزرات والقطاعات: الأمتار الطولية والكميات لكل لون."],
+    support: ["أرسل جدول المنتجات والمساحات وعدد الصناديق ووجهة التسليم ومتطلبات الملصقات. قارِن الوزن الإجمالي مع الحجم المتاح فعلياً داخل الحاوية."],
+    quality: ["اعتمد عينات منفصلة لكل فئة وتحقّق من تطابق مراجع المنتجات على الصناديق مع جدول الطلب."],
+    shipment: ["اطلب خطة تحميل تحدد أماكن المنصات الثقيلة وحماية العبوات الطويلة. تحقّق من حدود وزن النقل على المسار قبل اعتماد الكميات."],
+    faq:{q:"كيف أحسب تكلفة الشحنة المختلطة؟",a:"افصل مساحة ووزن وأبعاد كل فئة وتكاليفها، ثم اعتمد خطة التحميل قبل مقارنة التكلفة لكل متر مربع عند التسليم."},
+    links:[{href:"/spc-flooring/specs",label:"مواصفات أرضيات SPC"},{href:"/wall-panels",label:"ألواح الجدران"},{href:"/accessories",label:"ملحقات التشطيب"},{href:"/spc-flooring-container-loading",label:"تخطيط تحميل الحاوية"}],
+  }) : undefined;
+  const renovation = index === 3 && locale === "ar" ? {
+    options:["قارن سماكة لوح SPC مع سماكة البطانة المنفصلة أو المدمجة قبل اختيار ارتفاع الأرضية عند الأبواب.", "اطلب كميات كل لون حسب مساحة الغرف ومخطط القص، وحدد الوزرات وقطاعات الانتقال في قائمة منفصلة."],
+    support:["حدّد إن كان الشراء لمشروع تجديد واحد أو لتوريد متكرر لموزّع. أرسل المساحة لكل نموذج والوجهة ومتطلبات التعبئة."],
+    quality:["تحقّق من استواء القاعدة ومن عينة الوصلة وملاءمتها مع الأبواب قبل اعتماد الدفعة. اطلب تعليمات التركيب وبيانات الطراز."],
+    shipment:["راجع مساحة التغطية وعدد الألواح في كل صندوق واحفظ مرجع اللون المعتمد للطلبات اللاحقة."],
+    faq:{q:"كيف أطلب عينات لتجديد عدة وحدات سكنية؟",a:"أرسل قائمة الألوان والمساحات وسماكة الأرضية المطلوبة. جرّب عينة أرضية مع الوزرة وقطاع الانتقال في وحدة ممثّلة قبل طلب الدفعة."},
+    links:[{href:"/spc-flooring/specs",label:"مواصفات أرضيات SPC"},{href:"/accessories",label:"الوزرات وقطاعات الانتقال"}],
+  } : undefined;
+  const guide=mixed ?? renovation;
   return {tag:t.ui[1],title,summary,metaTitle:`${title} | ESHSIRE`,metaDescription:summary,alt:title,
-    suitableFor:[audience],productOptions:[option],eshsireSupport:[t.steps[0]],qualityWorkflow:[t.steps[1]],shipmentSupport:[t.steps[2]],
-    faq:[{q:t.question,a:t.answer}],cta:t.ui[2],
-    relatedLinks:[{href:index===7?"/wall-panels":"/spc-flooring",label:t.ui[3]},{href:"/contact#quote-form",label:t.ui[2]}]};
+    suitableFor:[audience],productOptions:[option,...(guide?.options??[])],eshsireSupport:[t.steps[0],...(guide?.support??[])],qualityWorkflow:[t.steps[1],...(guide?.quality??[])],shipmentSupport:[t.steps[2],...(guide?.shipment??[])],
+    faq:[{q:t.question,a:t.answer},...(guide?[guide.faq]:[])],cta:t.ui[2],
+    relatedLinks:[{href:index===7?"/wall-panels":"/spc-flooring",label:t.ui[3]},...(guide?.links??[]),{href:"/contact#quote-form",label:t.ui[2]}]};
 }

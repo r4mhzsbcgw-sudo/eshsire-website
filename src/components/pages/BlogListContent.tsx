@@ -22,6 +22,17 @@ export function BlogListContent({ posts }: { posts: BlogCard[] }) {
         image={homeImages.factoryStrength[0]}
       />
       <section className="section-padding">
+        <nav data-procurement-navigation aria-label={dict.common.products} className="mx-auto mb-10 flex max-w-7xl flex-wrap gap-3">
+          {[
+            ["/spc-flooring",dict.nav.spcFlooring],
+            ["/spc-flooring/specs",dict.meta.pages.spcSpecs],
+            ["/lvt-flooring","LVT / LVP"],
+            ["/wall-panels",dict.nav.wallPanels],
+            ["/oem-service",dict.nav.oemService],
+            ["/factory",dict.nav.factory],
+            ["/contact#quote-form",dict.common.requestQuote],
+          ].map(([path,label])=><Link key={path} href={localizedPath(locale,path)} className="rounded-lg border border-white/15 px-4 py-3 text-sm font-semibold hover:border-accent hover:text-accent">{label}</Link>)}
+        </nav>
         {locale === "en" ? (
           <div className="mx-auto mb-10 max-w-7xl rounded-xl border border-accent/20 bg-accent/5 p-6">
             <p className="section-label">B2B Procurement Guide Library</p>

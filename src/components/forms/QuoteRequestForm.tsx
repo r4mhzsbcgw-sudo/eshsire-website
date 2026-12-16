@@ -141,12 +141,12 @@ export function QuoteRequestForm({
       )}
 
       <div className={`grid grid-cols-1 gap-4 sm:grid-cols-2 ${compact ? "mt-0" : "mt-6"}`}>
-        <input name="name" required placeholder={f.name} className={inputClass} autoComplete="name" />
-        <input name="company" placeholder={f.company} className={inputClass} autoComplete="organization" />
-        <input name="email" type="email" placeholder={f.email} className={inputClass} autoComplete="email" />
-        <input name="whatsapp" placeholder={f.whatsapp} className={inputClass} autoComplete="tel" />
-        <input name="country" required placeholder={f.country} className={inputClass} autoComplete="country-name" />
-        <select name="customerType" required className={selectClass} defaultValue="">
+        <label className="block space-y-1.5 text-sm text-industrial-light"><span className="block">{f.name}</span><input name="name" aria-label={f.name} required className={inputClass} autoComplete="name" /></label>
+        <label className="block space-y-1.5 text-sm text-industrial-light"><span className="block">{f.company}</span><input name="company" aria-label={f.company} className={inputClass} autoComplete="organization" /></label>
+        <label className="block space-y-1.5 text-sm text-industrial-light"><span className="block">{f.email}</span><input name="email" aria-label={f.email} type="email" className={inputClass} autoComplete="email" /></label>
+        <label className="block space-y-1.5 text-sm text-industrial-light"><span className="block">{f.whatsapp}</span><input name="whatsapp" aria-label={f.whatsapp} className={inputClass} autoComplete="tel" /></label>
+        <label className="block space-y-1.5 text-sm text-industrial-light"><span className="block">{f.country}</span><input name="country" aria-label={f.country} required className={inputClass} autoComplete="country-name" /></label>
+        <label className="block space-y-1.5 text-sm text-industrial-light"><span className="block">{f.selectCustomerType}</span><select name="customerType" aria-label={f.selectCustomerType} required className={selectClass} defaultValue="">
           <option value="" disabled className="bg-industrial-dark">
             {f.selectCustomerType}
           </option>
@@ -155,8 +155,8 @@ export function QuoteRequestForm({
               {f.customerTypes[key]}
             </option>
           ))}
-        </select>
-        <select name="productInterest" required className={selectClass} defaultValue={PRODUCT_INTERESTS.find(item => item === product) ?? ""}>
+        </select></label>
+        <label className="block space-y-1.5 text-sm text-industrial-light"><span className="block">{f.selectProduct}</span><select name="productInterest" aria-label={f.selectProduct} required className={selectClass} defaultValue={PRODUCT_INTERESTS.find(item => item === product) ?? ""}>
           <option value="" disabled className="bg-industrial-dark">
             {f.selectProduct}
           </option>
@@ -165,10 +165,10 @@ export function QuoteRequestForm({
               {key === "lvt-flooring" ? "LVT / LVP" : f.products[key]}
             </option>
           ))}
-        </select>
-        <input name="quantity" placeholder={f.quantity} className={inputClass} />
-        <input name="targetPort" placeholder={f.targetPort} className={inputClass} />
-        <select name="oemNeeded" className={selectClass} defaultValue="">
+        </select></label>
+        <label className="block space-y-1.5 text-sm text-industrial-light"><span className="block">{f.quantity}</span><input name="quantity" aria-label={f.quantity} className={inputClass} /></label>
+        <label className="block space-y-1.5 text-sm text-industrial-light"><span className="block">{f.targetPort}</span><input name="targetPort" aria-label={f.targetPort} className={inputClass} /></label>
+        <label className="block space-y-1.5 text-sm text-industrial-light"><span className="block">{f.oemNeeded}</span><select name="oemNeeded" aria-label={f.oemNeeded} className={selectClass} defaultValue="">
           <option value="" className="bg-industrial-dark">
             {f.oemNeeded}
           </option>
@@ -181,17 +181,18 @@ export function QuoteRequestForm({
           <option value="unsure" className="bg-industrial-dark">
             {f.oemOptions.unsure}
           </option>
-        </select>
-        <input name="targetPrice" placeholder={f.targetPrice} className={inputClass} />
+        </select></label>
+        <label className="block space-y-1.5 text-sm text-industrial-light"><span className="block">{f.targetPrice}</span><input name="targetPrice" aria-label={f.targetPrice} className={inputClass} /></label>
       </div>
       <p className="mt-3 text-xs text-industrial-mist">{f.contactHint}</p>
+      <label className="mt-4 block space-y-1.5 text-sm text-industrial-light"><span className="block">{f.messagePlaceholder}</span>
       <textarea
-        name="message"
+        name="message" aria-label={f.messagePlaceholder}
         required
         rows={compact ? 3 : 4}
-        placeholder={f.messagePlaceholder}
-        className={`${inputClass} mt-4`}
-      />
+       
+        className={inputClass}
+      /></label>
       <input
         type="text"
         name="website"

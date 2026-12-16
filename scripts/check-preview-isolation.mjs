@@ -16,7 +16,7 @@ try {
     assert.match(res.headers.get("x-robots-tag")??"",/noindex/);
     const text=await res.text();
     assert.doesNotMatch(text,/<script\b[^>]*src="https:\/\/(?:www\.googletagmanager\.com|mc\.yandex\.ru)/i);
-    if(path==="/ru") assert.match(text,/Разрешить аналитику/);
+    if(path.startsWith("/ru")) assert.match(text,/Разрешить аналитику/);
     else assert.doesNotMatch(text,/Разрешить аналитику/);
   }
   const blocked=await fetch(base+"/api/inquiries",{method:"POST",headers:{"Content-Type":"application/json"},body:"{}"});

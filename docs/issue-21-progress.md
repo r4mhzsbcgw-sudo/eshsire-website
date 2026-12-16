@@ -4,6 +4,8 @@ Baseline: main `3b71a9aca9887427cab409471b16beb9815d74ec`. Original worktrees co
 
 ## Stage 1: independent staging origin
 
+Local verification: opt-in configuration assertion, ESLint, standalone production build and PGlite passed. The packaged standalone server (not `next start`) returned complete HTML for 16 locale homepages and Russian product/contact pages; 22 routes, 69 local JS/CSS/image resources passed. Synthetic staging POST returned 503. CI also passed TypeScript and real PostgreSQL 16 Docker transaction/queue/restore tests; independent image build/execution results must be read from the current PR run. These are non-Russian test environments, not Moscow availability evidence.
+
 Opt-in standalone output leaves normal Vercel builds unchanged. The Docker image packages standalone server, public assets and Next static assets, runs without root and has an HTML-body health check. Fonts are bundled by Next at build time, not fetched by customers at runtime. Build requires registry and font-provider access; reproducible means lockfile installation, not byte-identical base images. Production operators must pin approved base/image digests before deployment.
 
 Commands on an approved RU staging machine:

@@ -48,6 +48,7 @@ try{
     await page.goto(base+"/en/blog?page=2");
     assert.equal(await page.locator('[data-blog-pagination] a[aria-current="page"]').textContent(),"2");
     await page.locator('[data-blog-pagination] a[href="/en/blog"]').click();
+    await page.waitForURL(base+"/en/blog");
     assert.equal(new URL(page.url()).search,"");
     const contact=await fetch(base+"/en/contact?article=not-a-public-article&product=lvt-flooring");
     assert.equal(contact.status,200);

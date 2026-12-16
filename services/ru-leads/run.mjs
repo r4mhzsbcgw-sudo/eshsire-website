@@ -71,5 +71,8 @@ if (command==="migrate") {
   };
   const server=service(pool,cfg,authorise);
   server.requestTimeout=20000;server.headersTimeout=10000;
-  server.listen(Number(e.RU_LEAD_PORT??3195),"127.0.0.1");
+  const bind=e.RU_LEAD_BIND_HOST??"127.0.0.1";
+  if(!["127.0.0.1","0.0.0.0"].includes(bind)) throw Error("Invalid RU_LEAD_BIND_HOST");
+  if(bind==="0.0.0.0"&&!test&&e.RU_LEAD_PRIVATE_PROXY!=="1") throw Error("Container ingress requires approved private proxy");
+  server.listen(Number(e.RU_LEAD_PORT??3195),bind);
 } else throw new Error("Use migrate, serve, worker or maintenance");

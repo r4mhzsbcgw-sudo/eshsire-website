@@ -21,6 +21,13 @@ jobs:
       - run: npm run typecheck
       - run: node --test services/ru-leads/test.mjs
       - run: node services/ru-leads/pg16.qa.mjs --docker
+      - name: Synthetic same-origin lead container
+        run: |
+          docker compose -p ru-synthetic -f services/ru-leads/compose.synthetic.yml up -d --build --wait
+          for i in $(seq 1 30); do curl -fsS http://127.0.0.1:3195/ >/dev/null && break; sleep 2; done
+          node scripts/ru-intake-container-qa.mjs
+          test "$(docker compose -p ru-synthetic -f services/ru-leads/compose.synthetic.yml exec -T postgres psql -U synthetic -d eshsire_synthetic -Atc 'SELECT count(*) FROM leads')" = "1"
+          test "$(docker compose -p ru-synthetic -f services/ru-leads/compose.synthetic.yml exec -T postgres psql -U synthetic -d eshsire_synthetic -Atc 'SELECT count(*) FROM notification_outbox')" = "1"
       - name: Build independent production image
         run: docker build -f deploy/ru-origin/Dockerfile -t eshsire-origin:qa .
       - name: Start staging without provider credentials
@@ -57,3 +64,6 @@ jobs:
         env:
           ESHSIRE_SITE_IMAGE: eshsire-origin:qa
         run: docker compose -f deploy/ru-origin/compose.yml -f deploy/ru-origin/compose.tls-qa.yml down
+      - name: Stop synthetic database
+        if: ${{ always() }}
+        run: docker compose -p ru-synthetic -f services/ru-leads/compose.synthetic.yml down -v

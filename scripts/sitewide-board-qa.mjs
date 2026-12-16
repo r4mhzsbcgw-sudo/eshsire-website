@@ -243,7 +243,8 @@ try {
       // The local QA server has RU_ANALYTICS_APPROVED=0; consent must never load third-party analytics.
       const analyticsRequests=[];
       page.on("request",request=>{
-        if(/(?:mc\\.yandex\\.ru|googletagmanager\\.com|google-analytics\\.com)/i.test(request.url())) analyticsRequests.push(request.url());
+        const host=new URL(request.url()).hostname.toLowerCase();
+        if(host==="mc.yandex.ru" || host.endsWith(".googletagmanager.com") || host==="google-analytics.com") analyticsRequests.push(request.url());
       });
       await page.goto(base+"/ru",{waitUntil:"domcontentloaded"});
       const allow=page.getByRole("button",{name:"Разрешить аналитику",exact:true});

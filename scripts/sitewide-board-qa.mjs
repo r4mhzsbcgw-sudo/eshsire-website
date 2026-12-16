@@ -6,6 +6,7 @@ import { disallowedClaims } from "./public-claims-qa.mjs";
 import { manufacturerDescription, manufacturerPosition, manufacturingExperience } from "../src/config/manufacturer.ts";
 import lvt from "../services/ru-leads/lvt-options.json" with { type: "json" };
 import { APPLICATION_SLUGS } from "../src/config/projectApplications.ts";
+import { localizedSearchCopy } from "../src/lib/search-copy.ts";
 
 const { chromium } = await import(process.env.PLAYWRIGHT_MODULE ?? "playwright");
 const dir = "artifacts/sitewide-board-qa";
@@ -112,7 +113,7 @@ try {
             },{},{timeout:12000});
           };
           if(name==="home") {
-            assert.equal(data.description,manufacturerDescription(locale),"home SEO description differs from shared copy");
+            assert.equal(data.description,localizedSearchCopy(locale,"")?.[1] ?? manufacturerDescription(locale),"home SEO description differs from selected copy");
             for(const section of mainSections) assert.equal(await page.locator(section).count(),1,`missing homepage module ${section}`);
             assert.deepEqual(await page.locator("[data-product-category]").evaluateAll(cards=>cards.map(c=>c.dataset.productCategory)),
               ["spc","lvt","wpc","wall-panel-series","pvc","accessories"]);
@@ -178,7 +179,7 @@ try {
               assert.ok(data.text.includes(expected+" mm"),"independent LVT data missing");
             }
             if(indexedLocales.includes(locale)) {
-              assert.equal(await page.locator("[data-lvt-buying-guide] h2").count(),4);
+              assert.equal(await page.locator("[data-lvt-buying-guide] h2").count(),locale==="ru"?5:4);
               assert.ok(await page.locator("[data-product-detail=lvt] details").count()>=3);
               assert.match(data.text,/"@type":"FAQPage"/);
             }

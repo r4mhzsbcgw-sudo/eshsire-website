@@ -128,13 +128,7 @@ try {
             assert.match(await page.locator("[data-factory-hero]").getAttribute("src"),/homepage-hero-01-factory/);
             assert.equal(await page.locator("main video").count(),0,"homepage must not include an unrequested video");
             assert.equal(await page.locator('main a[data-contact-location="final_cta_whatsapp"]').count(),1);
-            if(locale!=="ru"){
-              assert.equal(await page.locator('#get-quote form [name="productInterest"]').count(),1);
-            }
-            if(locale==="ru"){
-              assert.equal(await page.locator("#get-quote form").count(),0);
-              assert.equal(await page.locator('#get-quote a[href="/ru/contact#quote-form"]').count(),1);
-            }
+            assert.equal(await page.locator('#get-quote form[data-inquiry-form] [name="productInterest"]').count(),1);
           }
           if(name==="products") {
             await checkPhotos("[data-product-category] img",6);
@@ -244,6 +238,37 @@ try {
       for(const [i,path] of applicationRoutes.entries()) await record(locale,`application-${i+1}`,`/${locale}${path}`);
     }
     if(doForm) {
+      if(viewport==="mobile"){
+        for(const [label,path,selector] of [["home","/ru","#get-quote"],["contact","/ru/contact","#quote-form"]]){
+          await page.goto(base+path);
+          const form=page.locator(`${selector} form[data-inquiry-form], form${selector}[data-inquiry-form]`);
+          const draft="Synthetic Russian inquiry for QA only";
+          await form.locator('[name="name"]').fill("Synthetic QA");
+          await form.locator('[name="email"]').fill("qa@example.invalid");
+          await form.locator('[name="country"]').fill("QA");
+          await form.locator('[name="customerType"]').selectOption("distributor");
+          await form.locator('[name="productInterest"]').selectOption("spc-flooring");
+          await form.locator('[name="message"]').fill(draft);
+          let simulated=0;
+          const endpoint="**/api/inquiries";
+          await page.route(endpoint,async r=>{
+            simulated++;
+            if(simulated===1) await r.fulfill({status:503,json:{ok:false,userMessage:"delivery_failed"}});
+            else await r.fulfill({status:200,json:{ok:true,id:"synthetic-ru",received:true,userMessage:"success"}});
+          });
+          try {
+            await form.locator('button[type="submit"]').click();
+            const alert=page.locator(`${selector} [role="alert"]`);
+            await alert.locator('a[href="mailto:jason@eshsiregroup.com"]').waitFor();
+            assert.equal(await form.locator('[name="message"]').inputValue(),draft);
+            await record("ru",`inquiry-${label}-mock-failure`,null);
+            await form.locator('button[type="submit"]').click();
+            await form.waitFor({state:"detached"});
+            assert.equal(simulated,2);
+            await record("ru",`inquiry-${label}-mock-success`,null);
+          } finally {await page.unroute(endpoint);}
+        }
+      }
       // Intercept the standard form; never send a notification or call a real receiver.
       await page.goto(base+"/en/contact");
       const publicForm=page.locator("#quote-form");

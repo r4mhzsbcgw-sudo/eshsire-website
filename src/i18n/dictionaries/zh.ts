@@ -22,7 +22,7 @@ export const zh: Dictionary = {
     },
     seoTitles: {
       spcFlooring: "中国 SPC 地板制造商 | OEM 批发出口 | Eshsire Group",
-      wallPanels: "中国 SPC 墙板供应商 | UV 大理石板 | Eshsire Group",
+      wallPanels: "WPC、竹木纤维与碳晶装饰墙板 | 中国工厂供应 | ESHSIRE",
       factory: "中国 SPC 地板工厂｜生产与质检｜ESHSIRE",
       oemService: "SPC 地板 OEM/ODM 定制 | 专属包装贴牌 | Eshsire Group",
       about: "关于 Eshsire Group | 30 年 SPC 地板制造经验",
@@ -35,7 +35,7 @@ export const zh: Dictionary = {
     },
     headings: {
       spcFlooring: "商用 SPC 地板 — 中国 OEM 批发出口",
-      wallPanels: "SPC 与装饰墙板 — 全球工程项目",
+      wallPanels: "WPC、竹木纤维与碳晶装饰墙板",
       factory: "SPC 地板生产制造基地",
       oemService: "OEM / ODM 定制制造服务",
       about: "关于 Eshsire Group",
@@ -50,7 +50,7 @@ export const zh: Dictionary = {
       spcFlooring:
         "中国自有工厂供应 SPC 地板。欢迎索取项目规格、样品与 OEM 报价。",
       wallPanels:
-        "SPC 墙板、UV 大理石板及室内装饰材，中国工厂直供，面向全球经销商与工程项目。",
+        "中国工厂供应 WPC、竹木纤维、碳晶装饰墙板及 PVC 天花板，服务经销商与工程采购。按具体型号核对结构、花色、尺寸和配套收边。",
       factory:
         "了解中国自有 SPC 地板工厂的生产、质检、包装与装柜流程。",
       oemService:

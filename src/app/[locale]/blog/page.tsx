@@ -7,6 +7,7 @@ import { buildPageMetadata } from "@/lib/seo";
 import { getBlogPosts } from "@/content/blog";
 import { notFound } from "next/navigation";
 import { BLOG_PAGE_SIZE, blogArchivePath, blogPageNumber } from "@/content/blog/pagination";
+import { localizedSearchCopy } from "@/lib/search-copy";
 
 type ArchiveProps = {
   params: Promise<{ locale: string }>;
@@ -35,8 +36,8 @@ export async function generateMetadata(
     const url = "https://www.eshsire.com" + blogArchivePath(locale, page);
     // Archive page numbers do not correspond across locales with different inventories.
     meta.alternates = { canonical: url };
-    meta.title = { absolute: `${dict.meta.seoTitles.blog} | ${page}` };
-    meta.description = `${dict.meta.pageDesc.blog} (${page})`;
+    meta.title = { absolute: `${localizedSearchCopy(locale, "/blog")?.[0] ?? dict.meta.seoTitles.blog} | ${page}` };
+    meta.description = `${meta.description ?? dict.meta.pageDesc.blog} (${page})`;
     meta.openGraph = { ...meta.openGraph, url };
   }
   return meta;

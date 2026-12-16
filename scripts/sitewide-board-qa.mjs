@@ -238,6 +238,27 @@ try {
     if(viewport==="mobile") for(const locale of indexedLocales) {
       for(const [i,path] of applicationRoutes.entries()) await record(locale,`application-${i+1}`,`/${locale}${path}`);
     }
+    if(viewport==="mobile") {
+      // Exercise Russian consent opt-in and revocation in a preview-like environment.
+      // The local QA server has RU_ANALYTICS_APPROVED=0; consent must never load third-party analytics.
+      const analyticsRequests=[];
+      page.on("request",request=>{
+        if(/(?:mc\\.yandex\\.ru|googletagmanager\\.com|google-analytics\\.com)/i.test(request.url())) analyticsRequests.push(request.url());
+      });
+      await page.goto(base+"/ru",{waitUntil:"domcontentloaded"});
+      const allow=page.getByRole("button",{name:"Разрешить аналитику",exact:true});
+      await allow.waitFor({state:"visible"});
+      assert.match(await page.locator("footer").innerText(),/Статистика пока не активирована/);
+      await allow.click();
+      await page.getByRole("button",{name:"Отозвать согласие на аналитику",exact:true}).waitFor({state:"visible"});
+      assert.equal(await page.evaluate(()=>localStorage.getItem("eshsire_ru_analytics_consent_v2")),"yes");
+      assert.deepEqual(analyticsRequests,[],"analytics request sent before production activation");
+      await page.getByRole("button",{name:"Отозвать согласие на аналитику",exact:true}).click();
+      await page.getByRole("button",{name:"Разрешить аналитику",exact:true}).waitFor({state:"visible"});
+      assert.equal(await page.evaluate(()=>localStorage.getItem("eshsire_ru_analytics_consent_v2")),"no");
+      assert.deepEqual(analyticsRequests,[],"analytics request sent after consent revocation");
+      results.push({locale:"ru",viewport,width,height,commit,source:"local-build",name:"analytics-consent-opt-in-revocation",status:"pass",screenshot:null});
+    }
     if(doForm) {
       if(viewport==="mobile"){
         for(const [label,path,selector] of [["home","/ru","#get-quote"],["contact","/ru/contact","#quote-form"]]){

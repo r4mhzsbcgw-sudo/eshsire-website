@@ -8,8 +8,8 @@
       "locale": "en",
       "title": "SPC Flooring Wear Layer Guide: 0.2mm, 0.3mm and 0.5mm Explained",
       "slug": "spc-flooring-wear-layer-guide",
-      "metaTitle": "SPC Flooring Wear Layer Guide: 0.2mm, 0.3mm and 0.5mm Explained",
-      "metaDescription": "A 0.5 mm wear layer gives 0.2 mm more material above the print than a 0.3 mm version.",
+      "metaTitle": "SPC Flooring Wear Layer Guide: 0.2mm, 0.3mm and 0.5mm Explained | ESHSIRE",
+      "metaDescription": "The wear layer is the transparent material above the printed design, not the full SPC board and not the attached pad.",
       "targetKeyword": "wear layer selection",
       "secondaryKeywords": [
         "spc flooring",
@@ -21,7 +21,7 @@
       "status": "scheduled",
       "approvedForPublish": true,
       "isPlaceholder": false,
-      "excerpt": "A 0.5 mm wear layer gives 0.2 mm more material above the print than a 0.3 mm version. Keep a 0.2 mm option separate in the comparison. None of these numbers describes scratch resistance on its own.",
+      "excerpt": "The wear layer is the transparent material above the printed design, not the full SPC board and not the attached pad.",
       "category": "SPC Flooring",
       "tags": [
         "SPC Flooring",
@@ -32,26 +32,45 @@
         "SPC Flooring"
       ],
       "internalLinks": [
+        "/spc-flooring/specs",
+        "/certifications",
         "/en/spc-flooring",
         "/en/spc-flooring/specs",
         "/en/spc-flooring-for-distributors",
         "/en/contact"
       ],
-      "body": "A 0.5 mm wear layer gives 0.2 mm more material above the print than a 0.3 mm version. Keep a 0.2 mm option separate in the comparison. None of these numbers describes scratch resistance on its own.\n\n## Separate wear from scratching\n\nA surface can retain its clear layer and still show grit scratches. Ask which test supports the claimed performance and compare the cleaning routine in the intended area with the test conditions.\n\n## Explain warranty scope at retail\n\nWrite one line for residential use and another for commercial use, quoting only the confirmed terms for that model. Keep the exclusions and claim contact beside the display sample.\n\n## Read a VOC report beyond the cover\n\nLocate the product identifier, sample date, test period, measured substances and units. Compare the tested construction with the proposed backing and coating. Ask the reviewer to identify missing evidence before sample approval.\n\n## Rewrite ambiguous thickness shorthand\n\nReplace “5 mm with IXPE” with a drawing that states board thickness excluding pad, attached pad thickness and total height. Identify the wear layer within the construction so it is not added twice.",
-      "faq": [],
+      "body": "The wear layer is the transparent material above the printed design, not the full SPC board and not the attached pad. Its stated thickness is only one specification. A thicker layer does not by itself prove scratch resistance, slip performance or a longer contractual warranty.\n\n## Read the protective layer separately from board height\n\nPut two offers on a construction drawing with separate rows for core, decorative film, protective layer and backing. Ask which row the quoted number describes and how the factory verifies it. For a shop assortment, distinguish expected surface wear from grit scratches and maintenance damage: increasing a thickness number cannot correct an unsuitable cleaning routine or an unsupported performance statement.\n| Procurement checkpoint | Record to obtain | Decision before ordering |\n| --- | --- | --- |\n| Layer thickness | Model-specific construction sheet with units | Compare the same layer, not total height |\n| Use conditions | Expected foot traffic and cleaning equipment | Ask for evidence relevant to that use |\n| Claim on the sample board | Applicable test and written warranty scope | Remove unsupported retail promises |\n\n\n\nDo not convert a sample label into a universal commercial-use guarantee. If the quote and report describe different coatings, ask the supplier to resolve the difference before assigning the range to a project. Keep an unconfirmed field open rather than filling it from a competitor's catalogue.\n\n## Evidence to request from the factory\n\nAsk ESHSIRE for a section view and the confirmed protective-layer option for the selected article. Tie the approved sample to that article code, then include the layer-check record in the agreed pre-shipment inspection. A photograph can identify the sample; it is not a substitute for a thickness measurement or test report.",
+      "faq": [
+        {
+          "question": "SPC Flooring Wear Layer Guide: 0.2mm, 0.3mm and 0.5mm Explained",
+          "answer": "The wear layer is the transparent material above the printed design, not the full SPC board and not the attached pad. Its stated thickness is only one specification. A thicker layer does not by itself prove scratch resistance, slip performance or a longer contractual warranty."
+        }
+      ],
       "cta": {
         "title": "Request SPC samples and pricing",
         "text": "Include your preferred construction, area and destination.",
         "href": "/en/contact"
-      }
+      },
+      "editorialRevision": {
+        "issue": 25,
+        "record": "spc-flooring-wear-layer-guide",
+        "review": "awaiting-final-acceptance",
+        "method": "separately-authored-answer-and-worksheet"
+      },
+      "featuredImage": {
+        "src": "/images/content-library/spc-flooring/spc-flooring-spc-img-0008-fa3f70c0.webp",
+        "alt": "Wood-look flooring plank faces and visible edges arranged as samples",
+        "caption": "Existing SPC product-library sample image. It does not establish a measurement, test result or batch identity."
+      },
+      "inlineImages": []
     },
     {
       "dayNumber": 4,
       "locale": "en",
       "title": "4mm SPC Flooring for Wholesale Orders: When Is It the Right Choice?",
       "slug": "4mm-spc-flooring-wholesale-orders",
-      "metaTitle": "4mm SPC Flooring for Wholesale Orders: When Is It the Right Choice?",
-      "metaDescription": "A renovation with a tight door clearance may favour 4 mm SPC.",
+      "metaTitle": "4mm SPC Flooring for Wholesale Orders: When Is It the Right Choice? | ESHSIRE",
+      "metaDescription": "Treat 4 mm as a quoted dimension to define, not as a ready-made quality grade.",
       "targetKeyword": "4mm wholesale orders",
       "secondaryKeywords": [
         "spc flooring",
@@ -63,7 +82,7 @@
       "status": "scheduled",
       "approvedForPublish": true,
       "isPlaceholder": false,
-      "excerpt": "A renovation with a tight door clearance may favour 4 mm SPC. Add the actual backing before promising that the door will swing freely. A 4 mm board with 1 mm backing already occupies 5 mm.",
+      "excerpt": "Treat 4 mm as a quoted dimension to define, not as a ready-made quality grade.",
       "category": "SPC Flooring",
       "tags": [
         "SPC Flooring",
@@ -74,26 +93,45 @@
         "SPC Flooring"
       ],
       "internalLinks": [
+        "/spc-flooring/specs",
+        "/spc-flooring-for-distributors",
         "/en/spc-flooring",
         "/en/spc-flooring/specs",
         "/en/spc-flooring-for-distributors",
         "/en/contact"
       ],
-      "body": "A renovation with a tight door clearance may favour 4 mm SPC. Add the actual backing before promising that the door will swing freely. A 4 mm board with 1 mm backing already occupies 5 mm.\n\n## Measure the backing separately\n\nA board sold as 5 + 1 mm occupies 6 mm when the first number describes the finished plank without its pad. Check the label against the cut section before allowing for door clearance.\n\n## Ask for a floor survey\n\nObtain a marked plan of high spots, cracks, moisture readings and changes of substrate. Have the installer compare results with the selected floor system's requirements before ordering preparation materials.\n\n## Test the short end separately\n\nAssemble two rows with staggered ends from different cartons. Photograph a long edge and an end joint at the same angle. A tight long edge can conceal an end that opens when the next row goes in.\n\n## Estimate square metres from two limits\n\nMultiply the number of pallet positions by cartons per pallet and coverage per carton. Separately divide permitted cargo weight by packed weight per square metre. Use the lower limit and round down to whole packs.",
-      "faq": [],
+      "body": "Treat 4 mm as a quoted dimension to define, not as a ready-made quality grade. Establish whether it excludes the attached pad. A distributor considering this construction should first check the finished floor height, sample joint and installation conditions before comparing the lower material cost.\n\n## Screen a 4 mm proposal for assembly and finished-height constraints\n\nPrepare one doorway section showing the existing substrate, proposed flooring, any approved backing and the transition to the neighbouring finish. Assemble a sample rectangle and have the intended installer inspect the short and long joints. Record what the installer needs from the model-specific instructions, especially substrate preparation and restrictions on additional soft underlay. Do not assume a thin plank can bridge an uneven base.\n| Procurement checkpoint | Record to obtain | Decision before ordering |\n| --- | --- | --- |\n| Finished height | Separate board and pad dimensions | Confirm door and threshold clearance |\n| Joint assembly | Uncut mating samples from the offered model | Identify correct assembly procedure |\n| Substrate preparation | Site survey and installation instructions | Include preparation in the landed project budget |\n\n\n\nReject a comparison that offsets a cheaper 4 mm quote against a thicker installed system without accounting for different backing, trims and preparation. Likewise, do not promise a fixed application class simply because a sample locks together on a desk.\n\n## Evidence to request from the factory\n\nSend ESHSIRE the proposed finished-height section and request the matching construction, carton coverage and sample identification. Confirm that the quotation refers to the same board used in the trial assembly. The buying decision should name the intended channel and installation assumptions, not just repeat '4 mm' on the purchase order.",
+      "faq": [
+        {
+          "question": "4mm SPC Flooring for Wholesale Orders: When Is It the Right Choice?",
+          "answer": "Treat 4 mm as a quoted dimension to define, not as a ready-made quality grade. Establish whether it excludes the attached pad. A distributor considering this construction should first check the finished floor height, sample joint and installation conditions before comparing the lower material cost."
+        }
+      ],
       "cta": {
         "title": "Request SPC samples and pricing",
         "text": "Include your preferred construction, area and destination.",
         "href": "/en/contact"
-      }
+      },
+      "editorialRevision": {
+        "issue": 25,
+        "record": "4mm-spc-flooring-wholesale-orders",
+        "review": "awaiting-final-acceptance",
+        "method": "separately-authored-answer-and-worksheet"
+      },
+      "featuredImage": {
+        "src": "/images/content-library/spc-flooring/spc-flooring-spc-img-0008-fa3f70c0.webp",
+        "alt": "Wood-look flooring plank faces and visible edges arranged as samples",
+        "caption": "Existing SPC product-library sample image. It does not establish a measurement, test result or batch identity."
+      },
+      "inlineImages": []
     },
     {
       "dayNumber": 5,
       "locale": "en",
       "title": "5mm SPC Flooring for Distributors: Balancing Cost and Performance",
       "slug": "5mm-spc-flooring-for-distributors",
-      "metaTitle": "5mm SPC Flooring for Distributors: Balancing Cost and Performance",
-      "metaDescription": "Offer a 5 mm board beside a thinner alternative in the same decor.",
+      "metaTitle": "5mm SPC Flooring for Distributors: Balancing Cost and Performance | ESHSIRE",
+      "metaDescription": "A 5 mm range should fill an identifiable gap in a distributor's offer.",
       "targetKeyword": "5mm distributor selection",
       "secondaryKeywords": [
         "spc flooring",
@@ -105,7 +143,7 @@
       "status": "scheduled",
       "approvedForPublish": true,
       "isPlaceholder": false,
-      "excerpt": "Offer a 5 mm board beside a thinner alternative in the same decor. Ask dealers which difference customers actually notice in the assembled sample. Keep the wear layer constant for the trial.",
+      "excerpt": "A 5 mm range should fill an identifiable gap in a distributor's offer.",
       "category": "SPC Flooring",
       "tags": [
         "SPC Flooring",
@@ -116,26 +154,45 @@
         "SPC Flooring"
       ],
       "internalLinks": [
+        "/spc-flooring-for-distributors",
+        "/spc-flooring/specs",
         "/en/spc-flooring",
         "/en/spc-flooring/specs",
         "/en/spc-flooring-for-distributors",
         "/en/contact"
       ],
-      "body": "Offer a 5 mm board beside a thinner alternative in the same decor. Ask dealers which difference customers actually notice in the assembled sample. Keep the wear layer constant for the trial.\n\n## Separate stocked and project thicknesses\n\nReview dealer quotations by finished height and substrate type. If one thickness appears only in a single tender, offer it against that project instead of fragmenting the regular stock range.\n\n## Design samples for resellers\n\nMark the back of each board with the order code and the corresponding showroom position. Include a removable edge pair so a dealer can demonstrate the joint without dismantling the display.\n\n## Distinguish oak undertones\n\nPlace the light oak against a neutral white card and the specified cabinetry. A honey cast that disappears in a warm photograph can be obvious beside beige joinery. Approve several grain faces together.\n\n## Divide a container by whole pallets\n\nFor a hypothetical 20-pallet order, a 50/30/20 sales mix suggests ten, six and four pallets. Check minimum runs and reserve needs before promising that split to the warehouse.",
-      "faq": [],
+      "body": "A 5 mm range should fill an identifiable gap in a distributor's offer. It is not automatically the middle or best-selling option. Compare its defined construction with products already sold, including the backing, protective layer and finished height, before adding another stock code.\n\n## Decide whether a 5 mm line fits an existing distributor assortment\n\nReview recent enquiries by required finished height and measured sales area rather than counting quotations alone. Map the proposed range to a clear customer need, such as matching an existing threshold detail or a requested surface specification. Compare a retained sample with the proposed 5 mm sample. If both serve the same buyers at the same confirmed specification, adding a second name may increase stock complexity without improving the offer.\n| Procurement checkpoint | Record to obtain | Decision before ordering |\n| --- | --- | --- |\n| Assortment gap | Actual enquiry and sales-area records | Add only a distinguishable buying choice |\n| Construction definition | Core, pad and total-height drawing | Avoid comparing unlike 5 mm labels |\n| Reorder identity | Article code and approved decor sample | Keep the range recognisable across orders |\n\n\n\nDo not let a nominal thickness stand in for local demand evidence. When sales are uncertain, make the item a sample-led option rather than describing unconfirmed inventory or guaranteed replenishment. Separate a test-order decision from a standing stock commitment.\n\n## Evidence to request from the factory\n\nAsk ESHSIRE for the proposed model's specification and an approved-sample reference that can appear consistently on quotations, cartons and reorder requests. Discuss the trial assortment and packaging separately. This makes a factory-direct offer useful to the distributor without asserting that every 5 mm combination is available.",
+      "faq": [
+        {
+          "question": "5mm SPC Flooring for Distributors: Balancing Cost and Performance",
+          "answer": "A 5 mm range should fill an identifiable gap in a distributor's offer. It is not automatically the middle or best-selling option. Compare its defined construction with products already sold, including the backing, protective layer and finished height, before adding another stock code."
+        }
+      ],
       "cta": {
         "title": "Request SPC samples and pricing",
         "text": "Include your preferred construction, area and destination.",
         "href": "/en/contact"
-      }
+      },
+      "editorialRevision": {
+        "issue": 25,
+        "record": "5mm-spc-flooring-for-distributors",
+        "review": "awaiting-final-acceptance",
+        "method": "separately-authored-answer-and-worksheet"
+      },
+      "featuredImage": {
+        "src": "/images/content-library/spc-flooring/spc-flooring-spc-img-0008-fa3f70c0.webp",
+        "alt": "Wood-look flooring plank faces and visible edges arranged as samples",
+        "caption": "Existing SPC product-library sample image. It does not establish a measurement, test result or batch identity."
+      },
+      "inlineImages": []
     },
     {
       "dayNumber": 6,
       "locale": "en",
       "title": "6mm SPC Flooring for Commercial Projects: What Buyers Should Know",
       "slug": "6mm-spc-flooring-commercial-projects",
-      "metaTitle": "6mm SPC Flooring for Commercial Projects: What Buyers Should Know",
-      "metaDescription": "Trace the route of the heaviest trolley through the proposed space.",
+      "metaTitle": "6mm SPC Flooring for Commercial Projects: What Buyers Should Know | ESHSIRE",
+      "metaDescription": "A 6 mm label does not establish a commercial performance rating.",
       "targetKeyword": "6mm commercial projects",
       "secondaryKeywords": [
         "spc flooring",
@@ -147,7 +204,7 @@
       "status": "scheduled",
       "approvedForPublish": true,
       "isPlaceholder": false,
-      "excerpt": "Trace the route of the heaviest trolley through the proposed space. A thicker board may change door and ramp details, while the rolling load still needs its own suitability check.",
+      "excerpt": "A 6 mm label does not establish a commercial performance rating.",
       "category": "SPC Flooring",
       "tags": [
         "SPC Flooring",
@@ -158,26 +215,45 @@
         "SPC Flooring"
       ],
       "internalLinks": [
+        "/spc-flooring/specs",
+        "/applications/hospitality-commercial-flooring",
         "/en/spc-flooring",
         "/en/spc-flooring/specs",
         "/en/spc-flooring-for-distributors",
         "/en/contact"
       ],
-      "body": "Trace the route of the heaviest trolley through the proposed space. A thicker board may change door and ramp details, while the rolling load still needs its own suitability check.\n\n## Follow the housekeeping cart\n\nTest the corridor threshold, lift lobby and tightest turn with the actual cart under an agreed trial load. Look for movement at joints and record wheel type along with the result.\n\n## The layer above the print\n\nA 0.5 mm wear layer gives 0.2 mm more material above the print than a 0.3 mm version. Keep a 0.2 mm option separate in the comparison. None of these numbers describes scratch resistance on its own.\n\n## Compare the tested floor build\n\nRead the specimen description alongside the proposed schedule. A change from an unbacked product to an attached pad deserves review even if the face is identical. Obtain confirmation for that exact variant.\n\n## Specify the slip test conditions\n\nRequest the method, tested finish and surface condition with any slip result. A value measured dry on one texture does not describe a wet entrance on a different finish. Have the project reviewer confirm the requirement.",
-      "faq": [],
+      "body": "A 6 mm label does not establish a commercial performance rating. Project selection must consider the complete floor system, rolling or point loads, surface requirements and supporting documents. Start with the intended room and the selected model, not a general promise that a thicker board suits every commercial site.\n\n## Assess a 6 mm floor against the actual commercial load\n\nSeparate the room schedule into walking areas, wheeled-equipment routes and positions with concentrated loads. Request model-specific limits and installation details for those conditions. Build the threshold section with adjacent finishes and check door operation. Where the project needs documented performance, have the responsible reviewer identify the required test and compare the report's sample construction with the proposed backing and coating.\n| Procurement checkpoint | Record to obtain | Decision before ordering |\n| --- | --- | --- |\n| Load case | Equipment wheels, concentrated loads and operating route | Refer the actual use to the model reviewer |\n| Floor build-up | Board and backing dimensions plus adjoining finishes | Confirm levels without assuming 6 mm includes pad |\n| Evidence scope | Report identification and tested construction | Do not substitute thickness for performance evidence |\n\n\n\nHold the selection if equipment requirements, tested construction or installation limits remain unknown. A visual mock-up can confirm appearance and a transition detail; it cannot establish fire, emissions or rolling-load performance.\n\n## Evidence to request from the factory\n\nGive ESHSIRE the project-zone schedule and request a written response for the proposed article, including any exclusions. Agree which production and pre-shipment records must identify that model. Use the reply to approve a particular project zone, rather than advertising unrestricted commercial suitability.",
+      "faq": [
+        {
+          "question": "6mm SPC Flooring for Commercial Projects: What Buyers Should Know",
+          "answer": "A 6 mm label does not establish a commercial performance rating. Project selection must consider the complete floor system, rolling or point loads, surface requirements and supporting documents. Start with the intended room and the selected model, not a general promise that a thicker board suits every commercial site."
+        }
+      ],
       "cta": {
         "title": "Request SPC samples and pricing",
         "text": "Include your preferred construction, area and destination.",
         "href": "/en/contact"
-      }
+      },
+      "editorialRevision": {
+        "issue": 25,
+        "record": "6mm-spc-flooring-commercial-projects",
+        "review": "awaiting-final-acceptance",
+        "method": "separately-authored-answer-and-worksheet"
+      },
+      "featuredImage": {
+        "src": "/images/content-library/spc-flooring/spc-flooring-spc-img-0008-fa3f70c0.webp",
+        "alt": "Wood-look flooring plank faces and visible edges arranged as samples",
+        "caption": "Existing SPC product-library sample image. It does not establish a measurement, test result or batch identity."
+      },
+      "inlineImages": []
     },
     {
       "dayNumber": 7,
       "locale": "en",
       "title": "SPC Flooring Click Systems: What Importers Should Check Before Ordering",
       "slug": "spc-flooring-click-system-guide",
-      "metaTitle": "SPC Flooring Click Systems: What Importers Should Check Before Ordering",
-      "metaDescription": "Assemble two rows with staggered ends from different cartons.",
+      "metaTitle": "SPC Flooring Click Systems: What Importers Should Check Before Ordering | ESHSIRE",
+      "metaDescription": "A click joint is a matched edge system, not merely a product description.",
       "targetKeyword": "click system inspection",
       "secondaryKeywords": [
         "spc flooring",
@@ -189,7 +265,7 @@
       "status": "scheduled",
       "approvedForPublish": true,
       "isPlaceholder": false,
-      "excerpt": "Assemble two rows with staggered ends from different cartons. Photograph a long edge and an end joint at the same angle. A tight long edge can conceal an end that opens when the next row goes in.",
+      "excerpt": "A click joint is a matched edge system, not merely a product description.",
       "category": "SPC Flooring",
       "tags": [
         "SPC Flooring",
@@ -200,26 +276,45 @@
         "SPC Flooring"
       ],
       "internalLinks": [
+        "/spc-flooring/specs",
+        "/blog/spc-flooring-click-system-importer-checklist",
         "/en/spc-flooring",
         "/en/spc-flooring/specs",
         "/en/spc-flooring-for-distributors",
         "/en/contact"
       ],
-      "body": "Assemble two rows with staggered ends from different cartons. Photograph a long edge and an end joint at the same angle. A tight long edge can conceal an end that opens when the next row goes in.\n\n## Identify the locking profile\n\nWrite the profile family and revision beside the decor. Ask for a short installation demonstration covering the first row, a cut end and the final row. Keep one joined pair for the installer.\n\n## Protect the locking lip\n\nInspect the thin projecting edge as soon as the carton opens. Photograph damage beside its position in the pack. A repeated break on the same edge may justify a different separator or end protector.\n\n## Diagnose a joint that will not close\n\nStop forcing the board. Check for debris, crushed lips, incorrect assembly angle and incompatible profile codes. Try an unused pair on a verified flat surface and record which edge fails.\n\n## Record the measuring position\n\nOn the inspection sheet show where thickness was measured, whether backing was included and how many boards were checked. A single close-up without a location cannot establish batch consistency.",
-      "faq": [],
+      "body": "A click joint is a matched edge system, not merely a product description. Buyers need the model's assembly sequence, compatible mating edges and installation restrictions. A photograph of the profile alone does not prove the joint's performance or establish permission to use a named licensed technology.\n\n## Understand the joint assembly before selecting a click floor\n\nRequest full-length mating samples and identify the long-edge and end-edge operations separately. Have an installer assemble a small section using the supplied instructions, then note tools, edge handling and any damaged joints. Keep this demonstration distinct from a laboratory strength test. If licensing is relevant to the order, request the applicable written evidence for the specific product instead of adding a famous system name to the catalogue.\n| Procurement checkpoint | Record to obtain | Decision before ordering |\n| --- | --- | --- |\n| Assembly sequence | Model-specific long/end-edge instructions | Make the sales demonstration reproducible |\n| Matching components | Samples identified as one offered construction | Do not mix profiles from different suppliers |\n| Technology name | Applicable authorisation where claimed | Use a neutral description until verified |\n\n\n\nDo not infer interchangeability from similar edge shapes. If an order replaces or extends an existing floor, test mating pieces from both identified products before accepting compatibility. An easier desk assembly is not sufficient evidence of long-term joint behaviour.\n\n## Evidence to request from the factory\n\nAsk ESHSIRE to identify the offered profile in the sample record and quotation, with the correct installation document. Include edge condition and mating checks in the agreed QC list. This article explains selection; use the separate importer checklist when defining documentary release checks.",
+      "faq": [
+        {
+          "question": "SPC Flooring Click Systems: What Importers Should Check Before Ordering",
+          "answer": "A click joint is a matched edge system, not merely a product description. Buyers need the model's assembly sequence, compatible mating edges and installation restrictions. A photograph of the profile alone does not prove the joint's performance or establish permission to use a named licensed technology."
+        }
+      ],
       "cta": {
         "title": "Request SPC samples and pricing",
         "text": "Include your preferred construction, area and destination.",
         "href": "/en/contact"
-      }
+      },
+      "editorialRevision": {
+        "issue": 25,
+        "record": "spc-flooring-click-system-guide",
+        "review": "awaiting-final-acceptance",
+        "method": "separately-authored-answer-and-worksheet"
+      },
+      "featuredImage": {
+        "src": "/images/content-library/spc-flooring/spc-flooring-spc-img-0008-fa3f70c0.webp",
+        "alt": "Wood-look flooring plank faces and visible edges arranged as samples",
+        "caption": "Existing SPC product-library sample image. It does not establish a measurement, test result or batch identity."
+      },
+      "inlineImages": []
     },
     {
       "dayNumber": 8,
       "locale": "en",
       "title": "SPC Flooring Surface Finishes: Wood Grain, EIR, Stone Texture and More",
       "slug": "spc-flooring-surface-finish-guide",
-      "metaTitle": "SPC Flooring Surface Finishes: Wood Grain, EIR, Stone Texture and More",
-      "metaDescription": "View a wood print with standard grain and registered embossing beside a stone texture in low side light.",
+      "metaTitle": "SPC Flooring Surface Finishes: Wood Grain, EIR, Stone Texture and More | ESHSIRE",
+      "metaDescription": "Finish selection involves texture, gloss and the way light reveals the printed design.",
       "targetKeyword": "surface finish selection",
       "secondaryKeywords": [
         "spc flooring",
@@ -231,7 +326,7 @@
       "status": "scheduled",
       "approvedForPublish": true,
       "isPlaceholder": false,
-      "excerpt": "View a wood print with standard grain and registered embossing beside a stone texture in low side light. Photograph the same feature from both ends. Mark the finish code independently of the design number.",
+      "excerpt": "Finish selection involves texture, gloss and the way light reveals the printed design.",
       "category": "SPC Flooring",
       "tags": [
         "SPC Flooring",
@@ -242,26 +337,45 @@
         "SPC Flooring"
       ],
       "internalLinks": [
+        "/spc-flooring",
+        "/blog/matte-vs-glossy-spc-flooring-finish",
         "/en/spc-flooring",
         "/en/spc-flooring/specs",
         "/en/spc-flooring-for-distributors",
         "/en/contact"
       ],
-      "body": "View a wood print with standard grain and registered embossing beside a stone texture in low side light. Photograph the same feature from both ends. Mark the finish code independently of the design number.\n\n## Verify EIR by following a knot\n\nFind a knot in the printed wood image. Turn the plank under a low light and trace the relief around that knot. Repeat on another feature. With standard embossing, the relief can run across the print independently.\n\n## Compare gloss under grazing light\n\nSet two boards beside the window with the grain facing the same way. Inspect reflections from standing height and then from the aisle. Ask for the finish reference used on the chosen master.\n\n## Lay out a stone pattern\n\nSpread enough pieces to see the repeat. Check whether veining has a preferred direction and whether a bevel creates the desired grid. A close-up of one tile cannot show an accidental repeated diagonal.\n\n## Send a texture comparison video\n\nFilm the same printed knot with a fixed camera while moving a light across it. Include a wider view linking the close-up to the full board. Label standard and registered samples separately.",
-      "faq": [],
+      "body": "Finish selection involves texture, gloss and the way light reveals the printed design. These are related to appearance, but they do not establish slip resistance, abrasion performance or ease of cleaning on their own. A buyer should identify which visible characteristic the sales sample is intended to approve.\n\n## Specify visible finish without confusing it with measured performance\n\nPlace the candidate planks under the room's expected lighting and compare them from the main approach direction and across the surface. Use the same viewing conditions for each option. Record whether a difference comes from gloss, embossing or the printed image. Then trial the proposed maintenance method on a spare sample, using only products permitted by the model's instructions; do not demonstrate resistance with improvised chemicals or flame.\n| Procurement checkpoint | Record to obtain | Decision before ordering |\n| --- | --- | --- |\n| Gloss appearance | Labelled sample photographed under stated lighting | Approve the viewing conditions with the sample |\n| Texture | Close and oblique views of the surface | Distinguish embossing from printed grain |\n| Cleaning compatibility | Written care instructions for the coating | Do not convert a wipe trial into a test certificate |\n\n\n\nA catalogue image is inadequate for approving subtle gloss or surface relief. If a merchant needs a performance claim for the display, obtain the supporting model-specific evidence separately and keep its scope out of an appearance-only comparison.\n\n## Evidence to request from the factory\n\nAsk ESHSIRE to retain the agreed surface sample against the decor and article reference. For the production order, specify the finish reference as well as the colour name. Request a comparison image under consistent lighting when a later batch or coating option is proposed.",
+      "faq": [
+        {
+          "question": "SPC Flooring Surface Finishes: Wood Grain, EIR, Stone Texture and More",
+          "answer": "Finish selection involves texture, gloss and the way light reveals the printed design. These are related to appearance, but they do not establish slip resistance, abrasion performance or ease of cleaning on their own. A buyer should identify which visible characteristic the sales sample is intended to approve."
+        }
+      ],
       "cta": {
         "title": "Request SPC samples and pricing",
         "text": "Include your preferred construction, area and destination.",
         "href": "/en/contact"
-      }
+      },
+      "editorialRevision": {
+        "issue": 25,
+        "record": "spc-flooring-surface-finish-guide",
+        "review": "awaiting-final-acceptance",
+        "method": "separately-authored-answer-and-worksheet"
+      },
+      "featuredImage": {
+        "src": "/images/content-library/spc-flooring/spc-flooring-1784365386-164b5409.webp",
+        "alt": "Several light and dark wood-look flooring plank samples",
+        "caption": "Physical decor examples from the existing SPC product library; final decor approval requires identified samples."
+      },
+      "inlineImages": []
     },
     {
       "dayNumber": 9,
       "locale": "en",
       "title": "SPC Flooring Size Guide: 1220x184mm and Other Popular Specifications",
       "slug": "spc-flooring-size-guide",
-      "metaTitle": "SPC Flooring Size Guide: 1220x184mm and Other Popular Specifications",
-      "metaDescription": "A 1220 × 184 mm plank covers 0.22448 m².",
+      "metaTitle": "SPC Flooring Size Guide: 1220x184mm and Other Popular Specifications | ESHSIRE",
+      "metaDescription": "Length and width affect layout, handling and carton coverage; they are not a performance class.",
       "targetKeyword": "SPC flooring size guide",
       "secondaryKeywords": [
         "spc flooring",
@@ -273,7 +387,7 @@
       "status": "scheduled",
       "approvedForPublish": true,
       "isPlaceholder": false,
-      "excerpt": "A 1220 × 184 mm plank covers 0.22448 m². At 151 mm width the same length covers 0.18422 m². Ten pieces therefore give different coverage even when the cartons look similar.",
+      "excerpt": "Length and width affect layout, handling and carton coverage; they are not a performance class.",
       "category": "SPC Flooring",
       "tags": [
         "SPC Flooring",
@@ -284,26 +398,44 @@
         "SPC Flooring"
       ],
       "internalLinks": [
+        "/spc-flooring/specs",
         "/en/spc-flooring",
         "/en/spc-flooring/specs",
         "/en/spc-flooring-for-distributors",
         "/en/contact"
       ],
-      "body": "A 1220 × 184 mm plank covers 0.22448 m². At 151 mm width the same length covers 0.18422 m². Ten pieces therefore give different coverage even when the cartons look similar.\n\n## Reconcile the packing list\n\nIf 48 cartons form a pallet and each carton holds 2.2448 m², the pallet carries 107.7504 m². Keep full precision until the invoice total. Check that spare cartons appear on their own line.\n\n## Make one end label useful\n\nInclude model, decor, dimensions, pack quantity, area and traceable lot. Place the most useful identifier on the face visible from the aisle. Scan a label through the actual pallet wrap.\n\n## Rebuild a proposed load from cartons\n\nFor 18 pallets of 48 cartons plus 12 loose cartons, the total is 876 cartons. At 2.2448 m² each, the order covers 1,966.4448 m². Treat that as a packing calculation only. Verify cargo mass and physical access before accepting it as a shipment commitment.\n\n## Run a blind sample comparison\n\nMask supplier names and compare equivalent builds against a written checklist. Note joint fit, finish, edge condition and measured dimensions before revealing price. Repeat the top choice with a second carton.",
-      "faq": [],
+      "body": "Length and width affect layout, handling and carton coverage; they are not a performance class. Confirm the dimensions of the offered model and the quantity per carton before planning an order. Do not assume that all factory thicknesses, decors and joint systems are supplied in the same formats.\n\n## Turn a plank format into coverage, handling and layout decisions\n\nDraw the principal room with the preferred plank direction, fixed obstacles and doorways. Compare candidate formats using actual dimensions from the quote, keeping perimeter and movement requirements subject to the installation instructions. Work out carton coverage from the specified piece count and stated measuring basis. Ask whether the quoted area uses nominal dimensions or another declared convention, and use one basis throughout the budget.\n| Procurement checkpoint | Record to obtain | Decision before ordering |\n| --- | --- | --- |\n| Plank format | Length and width with the model reference | Select a layout that can be installed and handled |\n| Carton coverage | Pieces per carton and declared area | Reconcile area and whole-carton ordering |\n| Transport handling | Packed carton dimensions and gross mass | Check receiving and internal movement limits |\n\n\n\nDo not order fractional cartons or advertise an unconfirmed custom format. A room calculation also needs a documented cutting and reserve policy; avoid inserting an arbitrary waste percentage as if it were a factory specification.\n\n## Evidence to request from the factory\n\nSend ESHSIRE the required format and order area, asking which exact model/format combinations can be quoted. Keep the confirmed packed dimensions beside the product dimensions. This guide defines the unit basis; the room-by-room rounding article handles allocation of whole cartons and offcuts.",
+      "faq": [
+        {
+          "question": "SPC Flooring Size Guide: 1220x184mm and Other Popular Specifications",
+          "answer": "Length and width affect layout, handling and carton coverage; they are not a performance class. Confirm the dimensions of the offered model and the quantity per carton before planning an order. Do not assume that all factory thicknesses, decors and joint systems are supplied in the same formats."
+        }
+      ],
       "cta": {
         "title": "Request SPC samples and pricing",
         "text": "Include your preferred construction, area and destination.",
         "href": "/en/contact"
-      }
+      },
+      "editorialRevision": {
+        "issue": 25,
+        "record": "spc-flooring-size-guide",
+        "review": "awaiting-final-acceptance",
+        "method": "separately-authored-answer-and-worksheet"
+      },
+      "featuredImage": {
+        "src": "/images/content-library/spc-flooring/spc-flooring-spc-img-0008-fa3f70c0.webp",
+        "alt": "Wood-look flooring plank faces and visible edges arranged as samples",
+        "caption": "Existing SPC product-library sample image. It does not establish a measurement, test result or batch identity."
+      },
+      "inlineImages": []
     },
     {
       "dayNumber": 10,
       "locale": "en",
       "title": "How to Choose SPC Flooring Colors for Wholesale Markets",
       "slug": "spc-flooring-color-selection-guide",
-      "metaTitle": "How to Choose SPC Flooring Colors for Wholesale Markets",
-      "metaDescription": "Put a warm oak, a neutral oak and a cooler shade against the customer's actual wall finish.",
+      "metaTitle": "How to Choose SPC Flooring Colors for Wholesale Markets | ESHSIRE",
+      "metaDescription": "A colour name or screen photograph cannot define the decor a buyer will receive.",
       "targetKeyword": "color selection",
       "secondaryKeywords": [
         "spc flooring",
@@ -315,7 +447,7 @@
       "status": "scheduled",
       "approvedForPublish": true,
       "isPlaceholder": false,
-      "excerpt": "Put a warm oak, a neutral oak and a cooler shade against the customer's actual wall finish. Move them from the shop window to an interior aisle. Record which shade changes rank under artificial light.",
+      "excerpt": "A colour name or screen photograph cannot define the decor a buyer will receive.",
       "category": "SPC Flooring",
       "tags": [
         "SPC Flooring",
@@ -326,26 +458,45 @@
         "SPC Flooring"
       ],
       "internalLinks": [
+        "/spc-flooring",
+        "/blog/spc-flooring-color-selection-distributor-stock",
         "/en/spc-flooring",
         "/en/spc-flooring/specs",
         "/en/spc-flooring-for-distributors",
         "/en/contact"
       ],
-      "body": "Put a warm oak, a neutral oak and a cooler shade against the customer's actual wall finish. Move them from the shop window to an interior aisle. Record which shade changes rank under artificial light.\n\n## Measure demand beyond sample requests\n\nFor each colour record samples issued, quotations and paid orders by month. A striking dark decor may lead enquiries but lose at specification. Use completed sales and return rates to decide stock depth.\n\n## Control digital sample photos\n\nPhotograph a full plank and detail crop in the same session. Include a neutral target and sample code in the reference frame. Keep the unedited file to resolve later colour questions.\n\n## Approve the colour reference\n\nKeep a signed physical master away from direct sunlight. Photograph new samples beside it in one frame with a neutral reference. Identify which differences in grain and shade the buyer will accept.\n\n## Lay out the sample board\n\nShow a broad face, cut section and working joint. Print the decor code and total build directly beside each piece. Leave a slot for a replaceable label if availability changes.",
-      "faq": [],
+      "body": "A colour name or screen photograph cannot define the decor a buyer will receive. Review physical samples, visible pattern variation and the intended lighting. The useful output is an approved decor reference for a particular construction, not a universal list of popular colours.\n\n## Approve a decor in a room rather than from a colour name\n\nArrange several sample planks so the reviewer can see repeat patterns and variation across a larger area. Compare them beside the planned wall finish and under both natural and artificial lighting where relevant. Have the buyer distinguish a deliberate printed variation from a batch difference. Record the chosen sample reference and the viewing method so a warehouse or dealer can explain what the approval covered.\n| Procurement checkpoint | Record to obtain | Decision before ordering |\n| --- | --- | --- |\n| Room relationship | Sample beside adjacent finishes | Judge the combination, not a detached thumbnail |\n| Pattern variation | Several identified planks laid together | Understand repeat and intentional visual range |\n| Approval reference | Signed decor card and construction code | Avoid relying on a translated colour name |\n\n\n\nDo not infer demand in a country from the factory's sample count or a stock room photograph. If a retailer needs evidence of sell-through, collect its own enquiry and sales data; colour approval and stock planning are different decisions.\n\n## Evidence to request from the factory\n\nAsk ESHSIRE for physical decor samples corresponding to the proposed articles and confirm what larger-format viewing material is available. Retain the selected reference for batch comparison. Where the decor cannot be evaluated remotely, keep approval pending instead of turning a screen image into a production instruction.",
+      "faq": [
+        {
+          "question": "How to Choose SPC Flooring Colors for Wholesale Markets",
+          "answer": "A colour name or screen photograph cannot define the decor a buyer will receive. Review physical samples, visible pattern variation and the intended lighting. The useful output is an approved decor reference for a particular construction, not a universal list of popular colours."
+        }
+      ],
       "cta": {
         "title": "Request SPC samples and pricing",
         "text": "Include your preferred construction, area and destination.",
         "href": "/en/contact"
-      }
+      },
+      "editorialRevision": {
+        "issue": 25,
+        "record": "spc-flooring-color-selection-guide",
+        "review": "awaiting-final-acceptance",
+        "method": "separately-authored-answer-and-worksheet"
+      },
+      "featuredImage": {
+        "src": "/images/content-library/spc-flooring/spc-flooring-1784365386-164b5409.webp",
+        "alt": "Several light and dark wood-look flooring plank samples",
+        "caption": "Physical decor examples from the existing SPC product library; final decor approval requires identified samples."
+      },
+      "inlineImages": []
     },
     {
       "dayNumber": 11,
       "locale": "en",
       "title": "SPC Flooring Sample Orders: What Importers Should Confirm First",
       "slug": "spc-flooring-sample-order-guide",
-      "metaTitle": "SPC Flooring Sample Orders: What Importers Should Confirm First",
-      "metaDescription": "A small chip answers a colour question.",
+      "metaTitle": "SPC Flooring Sample Orders: What Importers Should Confirm First | ESHSIRE",
+      "metaDescription": "Order samples according to the decision they must support.",
       "targetKeyword": "sample orders",
       "secondaryKeywords": [
         "spc flooring",
@@ -357,7 +508,7 @@
       "status": "scheduled",
       "approvedForPublish": true,
       "isPlaceholder": false,
-      "excerpt": "A small chip answers a colour question. To evaluate a repeating pattern, request several faces. For a joint trial, ask for adjoining pieces with the original factory edges intact and specify which edges must meet.",
+      "excerpt": "Order samples according to the decision they must support.",
       "category": "SPC Flooring",
       "tags": [
         "SPC Flooring",
@@ -368,26 +519,45 @@
         "SPC Flooring"
       ],
       "internalLinks": [
+        "/contact?product=spc-flooring#quote-form",
+        "/blog/approve-spc-flooring-samples-before-bulk-order",
         "/en/spc-flooring",
         "/en/spc-flooring/specs",
         "/en/spc-flooring-for-distributors",
         "/en/contact"
       ],
-      "body": "A small chip answers a colour question. To evaluate a repeating pattern, request several faces. For a joint trial, ask for adjoining pieces with the original factory edges intact and specify which edges must meet.\n\n## Plan the sample parcel\n\nSeparate lightweight colour chips from full planks needed for assembly. Ask for packed length, weight and courier cost in two configurations. Choose the smallest parcel that answers the installation question.\n\n## Send a texture comparison video\n\nFilm the same printed knot with a fixed camera while moving a light across it. Include a wider view linking the close-up to the full board. Label standard and registered samples separately.\n\n## Run a blind sample comparison\n\nMask supplier names and compare equivalent builds against a written checklist. Note joint fit, finish, edge condition and measured dimensions before revealing price. Repeat the top choice with a second carton.\n\n## Check colour across pallets\n\nPull a sample from the start, middle and end of the lot. Assemble them together before distributing cartons across rooms. Record the batch allocation where adjoining rooms share an open doorway.",
-      "faq": [],
+      "body": "Order samples according to the decision they must support. A small decor chip can assist colour screening, but joint evaluation needs mating pieces and height comparison needs an identifiable construction. Sending more unrelated colours is not a substitute for a properly labelled sample brief.\n\n## Choose a sample package that can answer the next buying decision\n\nList the unresolved decisions before requesting the package: decor shortlist, construction, backing, edge system and the intended trial assembly. Specify which samples must mate and which may be display-only pieces. On arrival, photograph the package label and assign a receiving reference before separating samples among sales staff. Use a result sheet to turn each observation into an accepted, rejected or still-open decision.\n| Procurement checkpoint | Record to obtain | Decision before ordering |\n| --- | --- | --- |\n| Purpose | A question beside each requested sample | Avoid samples that cannot answer the procurement need |\n| Identification | Article, construction and decor on the sample card | Keep observations attached to the right offer |\n| Disposition | Named approver and recorded next action | Do not treat receipt as production approval |\n\n\n\nA courier delivery is not evidence that a bulk order has been approved. If pieces arrive unlabelled, ask for identification before comparing them with a quotation or a test report. Do not guess the thickness or backing from the appearance.\n\n## Evidence to request from the factory\n\nAsk ESHSIRE to confirm the proposed sample contents and dispatch reference before shipment. Samples usually take 7–15 days as a planning reference, with the specific timing subject to order confirmation. Keep that reference separate from transport estimates and from the later bulk-production schedule.",
+      "faq": [
+        {
+          "question": "SPC Flooring Sample Orders: What Importers Should Confirm First",
+          "answer": "Order samples according to the decision they must support. A small decor chip can assist colour screening, but joint evaluation needs mating pieces and height comparison needs an identifiable construction. Sending more unrelated colours is not a substitute for a properly labelled sample brief."
+        }
+      ],
       "cta": {
         "title": "Request SPC samples and pricing",
         "text": "Include your preferred construction, area and destination.",
         "href": "/en/contact"
-      }
+      },
+      "editorialRevision": {
+        "issue": 25,
+        "record": "spc-flooring-sample-order-guide",
+        "review": "awaiting-final-acceptance",
+        "method": "separately-authored-answer-and-worksheet"
+      },
+      "featuredImage": {
+        "src": "/images/content-library/spc-flooring/spc-flooring-1784365386-164b5409.webp",
+        "alt": "Several light and dark wood-look flooring plank samples",
+        "caption": "Physical decor examples from the existing SPC product library; final decor approval requires identified samples."
+      },
+      "inlineImages": []
     },
     {
       "dayNumber": 12,
       "locale": "en",
       "title": "SPC Flooring MOQ Guide for Distributors and Project Buyers",
       "slug": "spc-flooring-moq-guide",
-      "metaTitle": "SPC Flooring MOQ Guide for Distributors and Project Buyers",
-      "metaDescription": "Ask whether the minimum applies to the whole order, each film, each construction or each printed carton.",
+      "metaTitle": "SPC Flooring MOQ Guide for Distributors and Project Buyers | ESHSIRE",
+      "metaDescription": "There is no useful single MOQ number without a defined product and order breakdown.",
       "targetKeyword": "MOQ planning",
       "secondaryKeywords": [
         "spc flooring",
@@ -399,7 +569,7 @@
       "status": "scheduled",
       "approvedForPublish": true,
       "isPlaceholder": false,
-      "excerpt": "Ask whether the minimum applies to the whole order, each film, each construction or each printed carton. If five colours share a core, the film and packaging minimums can still limit the split.",
+      "excerpt": "There is no useful single MOQ number without a defined product and order breakdown.",
       "category": "SPC Flooring",
       "tags": [
         "SPC Flooring",
@@ -410,26 +580,45 @@
         "SPC Flooring"
       ],
       "internalLinks": [
+        "/spc-flooring-for-distributors",
+        "/blog/wholesale-spc-flooring-moq-trial-order-planning",
         "/en/spc-flooring",
         "/en/spc-flooring/specs",
         "/en/spc-flooring-for-distributors",
         "/en/contact"
       ],
-      "body": "Ask whether the minimum applies to the whole order, each film, each construction or each printed carton. If five colours share a core, the film and packaging minimums can still limit the split.\n\n## Find the binding minimum\n\nCompare the decor minimum with carton printing and backing minimums. If a custom box demands a larger run, ask for neutral cartons with approved model labels and price both versions.\n\n## Start a small private label\n\nBegin with one carton design and variable end labels where the supplier permits. Confirm which minimum applies to the printed run and who holds unused boxes after a decor is withdrawn.\n\n## Check the printed carton at full size\n\nFold a printed proof around the actual stack. A barcode that reads on a flat PDF may land on a fold. Scan it from the exposed end of a wrapped pallet.\n\n## Give the trial a pass criterion\n\nSet targets for installation feedback, dealer sell-through and replacement stock before the first shipment. Reserve one labelled carton for comparison with the reorder. Decide how long the pilot will run.",
-      "faq": [],
+      "body": "There is no useful single MOQ number without a defined product and order breakdown. A minimum may relate to a construction, decor run, format or printed carton. Ask which part of the order sets the constraint before treating a mixed selection as one interchangeable quantity.\n\n## Separate minimum quantities by construction, decor and packaging\n\nBuild a proposed order with separate lines for each article and decor, plus another line for nonstandard packaging. Request the minimum and permitted increments for each line. If a requested quantity is below a confirmed minimum, compare a simpler decor mix, standard packaging or a sample-led launch rather than silently changing the agreed specification. Keep physical shipment limits separate from the factory's production minimum.\n| Procurement checkpoint | Record to obtain | Decision before ordering |\n| --- | --- | --- |\n| Model/decor line | Minimum and ordering increment on that line | Know what can be reduced independently |\n| OEM packaging | Printed-carton quantity and approval requirements | Do not hide a separate packaging commitment |\n| Shipment plan | Whole cartons, pallets and handling constraints | Distinguish production MOQ from load planning |\n\n\n\nDo not publish a fixed low MOQ or claim immediate stock without written confirmation for the selected offer. Aggregating unrelated wall panels, flooring and accessories does not automatically remove a manufacturing minimum.\n\n## Evidence to request from the factory\n\nSend ESHSIRE an article/decor quantity matrix and identify which lines are a trial. Ask for written alternatives where a line cannot be quoted as requested. The output should show a feasible order and its limitations; use the trial-order planning article for deciding how much commercial risk to take.",
+      "faq": [
+        {
+          "question": "SPC Flooring MOQ Guide for Distributors and Project Buyers",
+          "answer": "There is no useful single MOQ number without a defined product and order breakdown. A minimum may relate to a construction, decor run, format or printed carton. Ask which part of the order sets the constraint before treating a mixed selection as one interchangeable quantity."
+        }
+      ],
       "cta": {
         "title": "Request SPC samples and pricing",
         "text": "Include your preferred construction, area and destination.",
         "href": "/en/contact"
-      }
+      },
+      "editorialRevision": {
+        "issue": 25,
+        "record": "spc-flooring-moq-guide",
+        "review": "awaiting-final-acceptance",
+        "method": "separately-authored-answer-and-worksheet"
+      },
+      "featuredImage": {
+        "src": "/images/content-library/spc-flooring/spc-flooring-spc-img-0008-fa3f70c0.webp",
+        "alt": "Wood-look flooring plank faces and visible edges arranged as samples",
+        "caption": "Existing SPC product-library sample image. It does not establish a measurement, test result or batch identity."
+      },
+      "inlineImages": []
     },
     {
       "dayNumber": 13,
       "locale": "en",
       "title": "How to Evaluate an SPC Flooring Factory in China",
       "slug": "evaluate-spc-flooring-factory-china",
-      "metaTitle": "How to Evaluate an SPC Flooring Factory in China",
-      "metaDescription": "Select a finished carton during a factory walk and ask the team to retrieve the matching production record.",
+      "metaTitle": "How to Evaluate an SPC Flooring Factory in China | ESHSIRE",
+      "metaDescription": "A factory evaluation should connect the quoted model with a real production route and the party responsible for the order.",
       "targetKeyword": "factory evaluation",
       "secondaryKeywords": [
         "factory & qc",
@@ -441,7 +630,7 @@
       "status": "scheduled",
       "approvedForPublish": true,
       "isPlaceholder": false,
-      "excerpt": "Select a finished carton during a factory walk and ask the team to retrieve the matching production record. Compare its date, film reference and carton count with the label before reviewing equipment capacity.",
+      "excerpt": "A factory evaluation should connect the quoted model with a real production route and the party responsible for the order.",
       "category": "Factory & QC",
       "tags": [
         "Factory & QC",
@@ -453,26 +642,46 @@
         "SPC Flooring"
       ],
       "internalLinks": [
+        "/factory",
+        "/about",
+        "/spc-flooring",
         "/en/spc-flooring",
         "/en/spc-flooring/specs",
         "/en/spc-flooring-for-distributors",
         "/en/contact"
       ],
-      "body": "Select a finished carton during a factory walk and ask the team to retrieve the matching production record. Compare its date, film reference and carton count with the label before reviewing equipment capacity.\n\n## Audit a change of model\n\nAsk the production team to demonstrate how obsolete labels and leftover film are removed between orders. Follow a current carton through packing and compare it with the relevant signed work instruction.\n\n## Connect a lot to an installed room\n\nKeep the pallet and carton code beside each room number during distribution. Save photographs before packaging is discarded. This narrows the affected area when a replacement request arrives months later.\n\n## Follow one production change\n\nTrack the point where the last board of one decor gives way to the first board of another. Ask where offcuts are separated, when labels change and who checks the first packed carton.\n\n## Define the shipment release\n\nSet the inspection date when finished stock is available and corrections are still possible. Reserve time for a second check. Record the release decision against specific pallet numbers.",
-      "faq": [],
+      "body": "A factory evaluation should connect the quoted model with a real production route and the party responsible for the order. A large building, equipment photograph or sales presentation cannot by itself establish that connection. Start with traceability rather than an advertised capacity figure.\n\n## Check whether a factory can trace the offered product through production\n\nAsk the supplier to follow one identified sample through its construction sheet, production planning, inspection and packaging references. During a remote review, request a continuous explanation of which operations apply to that article and which are outside the shown process. Separate evidence of manufacturing from evidence that an order has actually been scheduled; a general factory tour is not a reservation of production time.\n| Procurement checkpoint | Record to obtain | Decision before ordering |\n| --- | --- | --- |\n| Offered model | Matching sample card and specification revision | Resolve any model-name inconsistency |\n| Production responsibility | Named order contact and applicable process stages | Identify who confirms changes and release |\n| Traceability demonstration | A non-confidential example linking inspection and label references | Do not substitute unrelated customer paperwork |\n\n\n\nDo not request confidential customer orders or publish another buyer's identifiers as factory proof. If an operation or model cannot be evidenced, record that limit explicitly. A manufacturer claim does not remove the need to agree responsibility for packaging, inspection and supply.\n\n## Evidence to request from the factory\n\nAsk ESHSIRE to explain the production and QC path for the proposed article from its China factory. Request relevant process images with context and agree how your own batch will later be identified. Use that evidence to assess the order, not to invent an annual output or audit certification.",
+      "faq": [
+        {
+          "question": "How to Evaluate an SPC Flooring Factory in China",
+          "answer": "A factory evaluation should connect the quoted model with a real production route and the party responsible for the order. A large building, equipment photograph or sales presentation cannot by itself establish that connection. Start with traceability rather than an advertised capacity figure."
+        }
+      ],
       "cta": {
         "title": "Request SPC samples and pricing",
         "text": "Include your preferred construction, area and destination.",
         "href": "/en/contact"
-      }
+      },
+      "editorialRevision": {
+        "issue": 25,
+        "record": "evaluate-spc-flooring-factory-china",
+        "review": "awaiting-final-acceptance",
+        "method": "separately-authored-answer-and-worksheet"
+      },
+      "featuredImage": {
+        "src": "/images/home/factory/01-production.jpg",
+        "alt": "Overview of machinery and work areas inside a building-material factory",
+        "caption": "Existing factory-interior image. The particular model's production route and batch records must be confirmed separately."
+      },
+      "inlineImages": []
     },
     {
       "dayNumber": 14,
       "locale": "en",
       "title": "SPC Flooring Production Process: From Raw Materials to Finished Planks",
       "slug": "spc-flooring-production-process",
-      "metaTitle": "SPC Flooring Production Process: From Raw Materials to Finished Planks",
-      "metaDescription": "Track the point where the last board of one decor gives way to the first board of another.",
+      "metaTitle": "SPC Flooring Production Process: From Raw Materials to Finished Planks | ESHSIRE",
+      "metaDescription": "The useful production-process question is how the approved construction survives each handover.",
       "targetKeyword": "production process",
       "secondaryKeywords": [
         "factory & qc",
@@ -484,7 +693,7 @@
       "status": "scheduled",
       "approvedForPublish": true,
       "isPlaceholder": false,
-      "excerpt": "Track the point where the last board of one decor gives way to the first board of another. Ask where offcuts are separated, when labels change and who checks the first packed carton.",
+      "excerpt": "The useful production-process question is how the approved construction survives each handover.",
       "category": "Factory & QC",
       "tags": [
         "Factory & QC",
@@ -496,26 +705,45 @@
         "SPC Flooring"
       ],
       "internalLinks": [
+        "/factory",
+        "/blog/track-spc-flooring-production-before-shipment",
         "/en/spc-flooring",
         "/en/spc-flooring/specs",
         "/en/spc-flooring-for-distributors",
         "/en/contact"
       ],
-      "body": "Track the point where the last board of one decor gives way to the first board of another. Ask where offcuts are separated, when labels change and who checks the first packed carton.\n\n## Track production by quantity\n\nRequest separate counts for boards made, inspected and packed. If 900 m² are made but only 600 m² packed, ask what holds the remaining 300 m² and whether the sailing is affected.\n\n## Make one end label useful\n\nInclude model, decor, dimensions, pack quantity, area and traceable lot. Place the most useful identifier on the face visible from the aisle. Scan a label through the actual pallet wrap.\n\n## Classify the surface mark\n\nUnder neutral lighting, record whether a mark repeats at the same printed feature or appears randomly. Compare boards from different cartons. A repeated grain feature and a handling scratch require different responses.\n\n## Draw samples across the shipment\n\nAgree the sampling plan before the visit. Record total cartons, sampled cartons and affected pieces separately. A report of three damaged planks means little without the number of planks examined and their pallet locations.",
-      "faq": [],
+      "body": "The useful production-process question is how the approved construction survives each handover. A simplified sequence may discuss preparation, board manufacture, finishing, profiling and packing, but the actual route must be confirmed for the selected article rather than copied from a generic SPC diagram.\n\n## Follow product identity through the manufacturing handovers\n\nCreate a handover sheet with the input identity, operation, check and output identity at each applicable stage. Ask where changes to the core, surface or backing are authorised and how the order revision reaches the following stage. For subcontracted or externally supplied components, record the responsible party without assuming that every operation shown in a video belongs to the same facility.\n| Procurement checkpoint | Record to obtain | Decision before ordering |\n| --- | --- | --- |\n| Incoming construction | Approved model revision and component identification | Start the route with a defined product |\n| Process handover | Stage output reference and responsible checker | Keep the same order identity between operations |\n| Finished cartons | Article/decor/batch reference linked to release records | Reconcile the end product with the approved sample |\n\n\n\nA process video cannot establish a numerical tolerance, emissions result or daily capacity. Do not label general manufacturing footage as footage of a buyer's batch unless the batch reference and timing are confirmed.\n\n## Evidence to request from the factory\n\nAsk ESHSIRE which stages apply to the quoted construction and what non-confidential records can accompany the order. Agree which milestones need a photograph or written check before production begins. A route with identifiable handovers is more useful than a long equipment list without product linkage.",
+      "faq": [
+        {
+          "question": "SPC Flooring Production Process: From Raw Materials to Finished Planks",
+          "answer": "The useful production-process question is how the approved construction survives each handover. A simplified sequence may discuss preparation, board manufacture, finishing, profiling and packing, but the actual route must be confirmed for the selected article rather than copied from a generic SPC diagram."
+        }
+      ],
       "cta": {
         "title": "Request SPC samples and pricing",
         "text": "Include your preferred construction, area and destination.",
         "href": "/en/contact"
-      }
+      },
+      "editorialRevision": {
+        "issue": 25,
+        "record": "spc-flooring-production-process",
+        "review": "awaiting-final-acceptance",
+        "method": "separately-authored-answer-and-worksheet"
+      },
+      "featuredImage": {
+        "src": "/images/home/factory/01-production.jpg",
+        "alt": "Overview of machinery and work areas inside a building-material factory",
+        "caption": "Existing factory-interior image. The particular model's production route and batch records must be confirmed separately."
+      },
+      "inlineImages": []
     },
     {
       "dayNumber": 15,
       "locale": "en",
       "title": "SPC Flooring Quality Inspection Checklist Before Shipment",
       "slug": "spc-flooring-quality-inspection-checklist",
-      "metaTitle": "SPC Flooring Quality Inspection Checklist Before Shipment",
-      "metaDescription": "Agree the sampling plan before the visit.",
+      "metaTitle": "SPC Flooring Quality Inspection Checklist Before Shipment | ESHSIRE",
+      "metaDescription": "An SPC inspection checklist is incomplete unless each check identifies the model, method, sampling plan and action after a failure.",
       "targetKeyword": "quality inspection",
       "secondaryKeywords": [
         "factory & qc",
@@ -527,7 +755,7 @@
       "status": "scheduled",
       "approvedForPublish": true,
       "isPlaceholder": false,
-      "excerpt": "Agree the sampling plan before the visit. Record total cartons, sampled cartons and affected pieces separately. A report of three damaged planks means little without the number of planks examined and their pallet locations.",
+      "excerpt": "An SPC inspection checklist is incomplete unless each check identifies the model, method, sampling plan and action after a failure.",
       "category": "Factory & QC",
       "tags": [
         "Factory & QC",
@@ -539,26 +767,46 @@
         "SPC Flooring"
       ],
       "internalLinks": [
+        "/factory",
+        "/spc-flooring/specs",
+        "/blog/spc-flooring-pre-shipment-quality-inspection-checklist",
         "/en/spc-flooring",
         "/en/spc-flooring/specs",
         "/en/spc-flooring-for-distributors",
         "/en/contact"
       ],
-      "body": "Agree the sampling plan before the visit. Record total cartons, sampled cartons and affected pieces separately. A report of three damaged planks means little without the number of planks examined and their pallet locations.\n\n## Record the measuring position\n\nOn the inspection sheet show where thickness was measured, whether backing was included and how many boards were checked. A single close-up without a location cannot establish batch consistency.\n\n## Test the short end separately\n\nAssemble two rows with staggered ends from different cartons. Photograph a long edge and an end joint at the same angle. A tight long edge can conceal an end that opens when the next row goes in.\n\n## Classify the surface mark\n\nUnder neutral lighting, record whether a mark repeats at the same printed feature or appears randomly. Compare boards from different cartons. A repeated grain feature and a handling scratch require different responses.\n\n## Ask for a photographic chain\n\nRequest a wide pallet view, a readable label, the open carton and the measurement on a board taken from that carton. Repeat for selected lots. The sequence makes it possible to link a close-up to shipped stock. Request the original files if compression hides the scale.\n\n## Define the shipment release\n\nSet the inspection date when finished stock is available and corrections are still possible. Reserve time for a second check. Record the release decision against specific pallet numbers.",
-      "faq": [],
+      "body": "An SPC inspection checklist is incomplete unless each check identifies the model, method, sampling plan and action after a failure. 'Check quality' is not an executable instruction. Separate measurable requirements from appearance approval and from performance that needs independent documentary evidence.\n\n## Create an inspection plan with defined methods and release decisions\n\nBuild the checklist before the order is released. For dimensions and mating joints, name the measuring or assembly procedure and the agreed acceptance basis. For appearance, identify the retained sample and viewing conditions. Ask the responsible inspector to record the sample source and inspected quantity, then define who can approve rework, reinspection or a shipment hold.\n| Procurement checkpoint | Record to obtain | Decision before ordering |\n| --- | --- | --- |\n| Dimensional check | Instrument/method, agreed tolerance and sampled pieces | Resolve results outside the written acceptance basis |\n| Appearance | Retained decor/finish sample and defect record | Separate intentional variation from a nonconformity |\n| Release authority | Inspection record, open defects and named approver | Do not ship against an unresolved mandatory condition |\n\n\n\nDo not invent a universal tolerance, inspection level or acceptable defect percentage for all models. A supplier's photograph of selected pieces is not the same as an agreed sampling inspection of the order.\n\n## Evidence to request from the factory\n\nAsk ESHSIRE to confirm the checklist against the selected construction and to identify the records available before shipment. Keep the approved checklist revision with the order confirmation. The separate pre-shipment article concerns the final release event; this guide defines the inspection plan itself.",
+      "faq": [
+        {
+          "question": "SPC Flooring Quality Inspection Checklist Before Shipment",
+          "answer": "An SPC inspection checklist is incomplete unless each check identifies the model, method, sampling plan and action after a failure. 'Check quality' is not an executable instruction. Separate measurable requirements from appearance approval and from performance that needs independent documentary evidence."
+        }
+      ],
       "cta": {
         "title": "Request SPC samples and pricing",
         "text": "Include your preferred construction, area and destination.",
         "href": "/en/contact"
-      }
+      },
+      "editorialRevision": {
+        "issue": 25,
+        "record": "spc-flooring-quality-inspection-checklist",
+        "review": "awaiting-final-acceptance",
+        "method": "separately-authored-answer-and-worksheet"
+      },
+      "featuredImage": {
+        "src": "/images/content-library/spc-flooring/spc-flooring-spc-img-0008-fa3f70c0.webp",
+        "alt": "Wood-look flooring plank faces and visible edges arranged as samples",
+        "caption": "Existing SPC product-library sample image. It does not establish a measurement, test result or batch identity."
+      },
+      "inlineImages": []
     },
     {
       "dayNumber": 16,
       "locale": "en",
       "title": "Why SPC Flooring May Warp, Crack or Separate After Installation",
       "slug": "spc-flooring-warp-crack-separation-causes",
-      "metaTitle": "Why SPC Flooring May Warp, Crack or Separate After Installation",
-      "metaDescription": "Mark each opening on a room plan.",
+      "metaTitle": "Why SPC Flooring May Warp, Crack or Separate After Installation | ESHSIRE",
+      "metaDescription": "Warping, cracking and joint separation are observations, not diagnoses.",
       "targetKeyword": "quality problems",
       "secondaryKeywords": [
         "factory & qc",
@@ -570,7 +818,7 @@
       "status": "scheduled",
       "approvedForPublish": true,
       "isPlaceholder": false,
-      "excerpt": "Mark each opening on a room plan. A single chipped corner, a line of lifted ends and movement beside a fixed cabinet suggest different investigations. Retain uninstalled material from the same batch for comparison.",
+      "excerpt": "Warping, cracking and joint separation are observations, not diagnoses.",
       "category": "Factory & QC",
       "tags": [
         "Factory & QC",
@@ -582,26 +830,45 @@
         "SPC Flooring"
       ],
       "internalLinks": [
+        "/contact?product=spc-flooring#quote-form",
+        "/blog/handle-after-sales-claims-spc-flooring-orders",
         "/en/spc-flooring",
         "/en/spc-flooring/specs",
         "/en/spc-flooring-for-distributors",
         "/en/contact"
       ],
-      "body": "Mark each opening on a room plan. A single chipped corner, a line of lifted ends and movement beside a fixed cabinet suggest different investigations. Retain uninstalled material from the same batch for comparison.\n\n## Diagnose a joint that will not close\n\nStop forcing the board. Check for debris, crushed lips, incorrect assembly angle and incompatible profile codes. Try an unused pair on a verified flat surface and record which edge fails.\n\n## Ask for a floor survey\n\nObtain a marked plan of high spots, cracks, moisture readings and changes of substrate. Have the installer compare results with the selected floor system's requirements before ordering preparation materials.\n\n## Compare dimensional change\n\nA 1 mm length change on a 1,000 mm reference length equals 0.1%. Record width separately. Before comparing results, match conditioning, temperature, exposure time and the interval before measurement.\n\n## Preserve a claim record\n\nBefore removing affected material, document room location, batch label and a wide view of the floor. Add close-ups with a scale and a count of affected pieces. Retain unused samples for comparison.",
-      "faq": [],
+      "body": "Warping, cracking and joint separation are observations, not diagnoses. An investigation needs to distinguish the board condition, joint damage, substrate, environmental exposure and installation history. Do not automatically assign every complaint to manufacturing or dismiss it as an installation error.\n\n## Investigate a floor complaint without deciding the cause from one photograph\n\nPreserve unused pieces and identify the affected cartons before dismantling the floor. Map where the symptoms occur relative to doors, fixed objects, sunlight and transitions. Obtain site readings and installation details using the applicable instructions and a competent site reviewer. Compare affected material with retained and unused samples from the same identified batch, keeping each evidence source separate.\n| Procurement checkpoint | Record to obtain | Decision before ordering |\n| --- | --- | --- |\n| Location pattern | Room plan with affected positions and symptom dates | Look for a reproducible exposure or installation pattern |\n| Material comparison | Batch-labelled unused and affected pieces | Avoid mixing samples from different deliveries |\n| Site history | Substrate records, assembly details and operating conditions | Assess alternative causes before proposing responsibility |\n\n\n\nA remote image cannot establish causation or a warranty entitlement. Avoid destructive experiments that remove evidence before the parties agree an investigation plan. Any urgent safety response should be handled by the responsible site team.\n\n## Evidence to request from the factory\n\nSend ESHSIRE a structured complaint file containing the article, batch, location map and preserved-sample references, without unrelated customer personal data. Ask which additional observations are needed and who reviews them. Agree corrective action only after the evidence and applicable order terms have been considered.",
+      "faq": [
+        {
+          "question": "Why SPC Flooring May Warp, Crack or Separate After Installation",
+          "answer": "Warping, cracking and joint separation are observations, not diagnoses. An investigation needs to distinguish the board condition, joint damage, substrate, environmental exposure and installation history. Do not automatically assign every complaint to manufacturing or dismiss it as an installation error."
+        }
+      ],
       "cta": {
         "title": "Request SPC samples and pricing",
         "text": "Include your preferred construction, area and destination.",
         "href": "/en/contact"
-      }
+      },
+      "editorialRevision": {
+        "issue": 25,
+        "record": "spc-flooring-warp-crack-separation-causes",
+        "review": "awaiting-final-acceptance",
+        "method": "separately-authored-answer-and-worksheet"
+      },
+      "featuredImage": {
+        "src": "/images/content-library/spc-flooring/spc-flooring-spc-img-0008-fa3f70c0.webp",
+        "alt": "Wood-look flooring plank faces and visible edges arranged as samples",
+        "caption": "Existing SPC product-library sample image. It does not establish a measurement, test result or batch identity."
+      },
+      "inlineImages": []
     },
     {
       "dayNumber": 17,
       "locale": "en",
       "title": "SPC Flooring Core Density: Why It Matters for Importers",
       "slug": "spc-flooring-core-density-guide",
-      "metaTitle": "SPC Flooring Core Density: Why It Matters for Importers",
-      "metaDescription": "A density comparison needs the volume and mass of the same material.",
+      "metaTitle": "SPC Flooring Core Density: Why It Matters for Importers | ESHSIRE",
+      "metaDescription": "Core density cannot be judged reliably by lifting two cartons or comparing a loose plank by hand.",
       "targetKeyword": "core density",
       "secondaryKeywords": [
         "factory & qc",
@@ -613,7 +880,7 @@
       "status": "scheduled",
       "approvedForPublish": true,
       "isPlaceholder": false,
-      "excerpt": "A density comparison needs the volume and mass of the same material. If one sample includes foam and the other excludes it, the result is misleading. Request a core-only measurement with the test method.",
+      "excerpt": "Core density cannot be judged reliably by lifting two cartons or comparing a loose plank by hand.",
       "category": "Factory & QC",
       "tags": [
         "Factory & QC",
@@ -625,26 +892,45 @@
         "SPC Flooring"
       ],
       "internalLinks": [
+        "/spc-flooring/specs",
+        "/certifications",
         "/en/spc-flooring",
         "/en/spc-flooring/specs",
         "/en/spc-flooring-for-distributors",
         "/en/contact"
       ],
-      "body": "A density comparison needs the volume and mass of the same material. If one sample includes foam and the other excludes it, the result is misleading. Request a core-only measurement with the test method.\n\n## Document a material claim\n\nIf virgin feedstock is required, name the component and the evidence expected for the purchased batch. Colour on a cut edge cannot establish material origin. Request traceable declarations and a process for substitutions.\n\n## Measure changes in both directions\n\nRecord original length and width on a marked sample. After the specified conditioning cycle, measure the same points again. Compare results only across matching methods and keep curling observations separate from length change.\n\n## Rewrite ambiguous thickness shorthand\n\nReplace “5 mm with IXPE” with a drawing that states board thickness excluding pad, attached pad thickness and total height. Identify the wear layer within the construction so it is not added twice.\n\n## Allow for packaging mass\n\nAn illustrative 2,000 m² at 11 kg per m² accounts for 22 tonnes before pallets and other packing. Ask for the weighed gross total and compare it against the confirmed route allowance.",
-      "faq": [],
+      "body": "Core density cannot be judged reliably by lifting two cartons or comparing a loose plank by hand. Size, backing and packaging change mass. If density matters to the purchase specification, request its definition, sample preparation and measuring method for the particular core.\n\n## Read density alongside construction, dimensions and the test basis\n\nIdentify whether the declared value concerns the core alone or a complete board. Keep mass and volume measurements on the same specimen basis and record units. Ask the reviewer to explain how surface layers, backing and any voids were handled. Compare the density information with the actual performance questions; density alone does not establish joint strength, dimensional stability or service life.\n| Procurement checkpoint | Record to obtain | Decision before ordering |\n| --- | --- | --- |\n| Specimen boundary | Core-only or complete-board definition | Compare equivalent material boundaries |\n| Measurement basis | Method, units and sample dimensions | Avoid comparing unnormalised plank weights |\n| Use in selection | Performance requirement that density is intended to inform | Obtain separate evidence for the required outcome |\n\n\n\nDo not promote a high density number as a universal quality ranking. If the supplier cannot explain the measuring basis, leave the number unconfirmed rather than reverse-engineering it from gross carton weight.\n\n## Evidence to request from the factory\n\nAsk ESHSIRE for the selected model's construction definition and any applicable measurement record. If your project requires a density criterion, provide that requirement and the accepted method before quotation. Record the confirmed value only for that construction, without extending it to an entire range.",
+      "faq": [
+        {
+          "question": "SPC Flooring Core Density: Why It Matters for Importers",
+          "answer": "Core density cannot be judged reliably by lifting two cartons or comparing a loose plank by hand. Size, backing and packaging change mass. If density matters to the purchase specification, request its definition, sample preparation and measuring method for the particular core."
+        }
+      ],
       "cta": {
         "title": "Request SPC samples and pricing",
         "text": "Include your preferred construction, area and destination.",
         "href": "/en/contact"
-      }
+      },
+      "editorialRevision": {
+        "issue": 25,
+        "record": "spc-flooring-core-density-guide",
+        "review": "awaiting-final-acceptance",
+        "method": "separately-authored-answer-and-worksheet"
+      },
+      "featuredImage": {
+        "src": "/images/content-library/spc-flooring/spc-flooring-spc-img-0008-fa3f70c0.webp",
+        "alt": "Wood-look flooring plank faces and visible edges arranged as samples",
+        "caption": "Existing SPC product-library sample image. It does not establish a measurement, test result or batch identity."
+      },
+      "inlineImages": []
     },
     {
       "dayNumber": 18,
       "locale": "en",
       "title": "Virgin Material vs Recycled Material in SPC Flooring",
       "slug": "virgin-vs-recycled-material-spc-flooring",
-      "metaTitle": "Virgin Material vs Recycled Material in SPC Flooring",
-      "metaDescription": "If virgin feedstock is required, name the component and the evidence expected for the purchased batch.",
+      "metaTitle": "Virgin Material vs Recycled Material in SPC Flooring | ESHSIRE",
+      "metaDescription": "Virgin or recycled content describes an input-material claim, not a complete assessment of a floor.",
       "targetKeyword": "raw materials",
       "secondaryKeywords": [
         "factory & qc",
@@ -656,7 +942,7 @@
       "status": "scheduled",
       "approvedForPublish": true,
       "isPlaceholder": false,
-      "excerpt": "If virgin feedstock is required, name the component and the evidence expected for the purchased batch. Colour on a cut edge cannot establish material origin. Request traceable declarations and a process for substitutions.",
+      "excerpt": "Virgin or recycled content describes an input-material claim, not a complete assessment of a floor.",
       "category": "Factory & QC",
       "tags": [
         "Factory & QC",
@@ -668,26 +954,45 @@
         "SPC Flooring"
       ],
       "internalLinks": [
+        "/spc-flooring/specs",
+        "/certifications",
         "/en/spc-flooring",
         "/en/spc-flooring/specs",
         "/en/spc-flooring-for-distributors",
         "/en/contact"
       ],
-      "body": "If virgin feedstock is required, name the component and the evidence expected for the purchased batch. Colour on a cut edge cannot establish material origin. Request traceable declarations and a process for substitutions.\n\n## Check what was weighed\n\nA density comparison needs the volume and mass of the same material. If one sample includes foam and the other excludes it, the result is misleading. Request a core-only measurement with the test method.\n\n## Connect a lot to an installed room\n\nKeep the pallet and carton code beside each room number during distribution. Save photographs before packaging is discarded. This narrows the affected area when a replacement request arrives months later.\n\n## Identify the emissions measurement\n\nA formaldehyde result answers a narrower question than a list of volatile compounds. Check test age, units and sample construction. Get the full report page that identifies the backing and surface treatment.\n\n## Build a document register\n\nFor each requested certificate record the report number, tested product, issue date, issuing body and covered construction. Flag any mismatch in thickness or backing for written review by the buyer's technical team.\n\n## Audit a change of model\n\nAsk the production team to demonstrate how obsolete labels and leftover film are removed between orders. Follow a current carton through packing and compare it with the relevant signed work instruction.",
-      "faq": [],
+      "body": "Virgin or recycled content describes an input-material claim, not a complete assessment of a floor. The phrase does not establish emissions, strength or suitability by itself. Ask what material boundary and evidence the declaration covers instead of assuming '100% virgin' from a sample's colour.\n\n## Verify a material declaration without treating a slogan as a test result\n\nRequest a model-specific material statement defining the claimed components and the basis of the percentage, if any. Ask how the manufacturer controls incoming material identity and records substitutions. Keep that supply-chain declaration separate from tests of the finished construction. A product may need both a traceable composition statement and performance evidence relevant to its intended use.\n| Procurement checkpoint | Record to obtain | Decision before ordering |\n| --- | --- | --- |\n| Claim boundary | Which core, surface and backing components are included | Do not interpret a core statement as a whole-product claim |\n| Input control | Relevant incoming identification and change-control procedure | Know how an input change reaches the order reviewer |\n| Finished product | Applicable performance/emissions evidence for the construction | Do not use a composition slogan in place of testing |\n\n\n\nDo not infer composition from a burn test, smell, plank colour or a supplier's general environmental message. Do not publish a content percentage unless the offered model and supporting evidence have been verified.\n\n## Evidence to request from the factory\n\nAsk ESHSIRE to state what composition information can be confirmed for the proposed article and which input changes require renewed approval. Where evidence is unavailable, compare the offer using confirmed specifications and applicable test records, leaving the unsupported marketing claim off the product description.",
+      "faq": [
+        {
+          "question": "Virgin Material vs Recycled Material in SPC Flooring",
+          "answer": "Virgin or recycled content describes an input-material claim, not a complete assessment of a floor. The phrase does not establish emissions, strength or suitability by itself. Ask what material boundary and evidence the declaration covers instead of assuming '100% virgin' from a sample's colour."
+        }
+      ],
       "cta": {
         "title": "Request SPC samples and pricing",
         "text": "Include your preferred construction, area and destination.",
         "href": "/en/contact"
-      }
+      },
+      "editorialRevision": {
+        "issue": 25,
+        "record": "virgin-vs-recycled-material-spc-flooring",
+        "review": "awaiting-final-acceptance",
+        "method": "separately-authored-answer-and-worksheet"
+      },
+      "featuredImage": {
+        "src": "/images/content-library/spc-flooring/spc-flooring-spc-img-0008-fa3f70c0.webp",
+        "alt": "Wood-look flooring plank faces and visible edges arranged as samples",
+        "caption": "Existing SPC product-library sample image. It does not establish a measurement, test result or batch identity."
+      },
+      "inlineImages": []
     },
     {
       "dayNumber": 19,
       "locale": "en",
       "title": "SPC Flooring Stability Test: What Serious Buyers Should Ask For",
       "slug": "spc-flooring-stability-test-guide",
-      "metaTitle": "SPC Flooring Stability Test: What Serious Buyers Should Ask For",
-      "metaDescription": "A 1 mm length change on a 1,000 mm reference length equals 0.1%.",
+      "metaTitle": "SPC Flooring Stability Test: What Serious Buyers Should Ask For | ESHSIRE",
+      "metaDescription": "A dimensional-stability result is meaningful only with the specimen, conditioning, exposure and measurement method.",
       "targetKeyword": "stability tests",
       "secondaryKeywords": [
         "factory & qc",
@@ -699,7 +1004,7 @@
       "status": "scheduled",
       "approvedForPublish": true,
       "isPlaceholder": false,
-      "excerpt": "A 1 mm length change on a 1,000 mm reference length equals 0.1%. Record width separately. Before comparing results, match conditioning, temperature, exposure time and the interval before measurement.",
+      "excerpt": "A dimensional-stability result is meaningful only with the specimen, conditioning, exposure and measurement method.",
       "category": "Factory & QC",
       "tags": [
         "Factory & QC",
@@ -711,26 +1016,45 @@
         "SPC Flooring"
       ],
       "internalLinks": [
+        "/certifications",
+        "/spc-flooring/specs",
         "/en/spc-flooring",
         "/en/spc-flooring/specs",
         "/en/spc-flooring-for-distributors",
         "/en/contact"
       ],
-      "body": "A 1 mm length change on a 1,000 mm reference length equals 0.1%. Record width separately. Before comparing results, match conditioning, temperature, exposure time and the interval before measurement.\n\n## Measure changes in both directions\n\nRecord original length and width on a marked sample. After the specified conditioning cycle, measure the same points again. Compare results only across matching methods and keep curling observations separate from length change.\n\n## Record actual room conditions\n\nLog humidity and room temperature during storage and planned installation. Distinguish a shaded room from direct solar exposure near glass. Ask for written installation limits for the actual construction.\n\n## Schedule winter delivery\n\nAsk where pallets will stand between the cold truck and the heated room. Follow the model-specific conditioning instructions and document room and floor temperatures before installation starts.\n\n## Build a document register\n\nFor each requested certificate record the report number, tested product, issue date, issuing body and covered construction. Flag any mismatch in thickness or backing for written review by the buyer's technical team.",
-      "faq": [],
+      "body": "A dimensional-stability result is meaningful only with the specimen, conditioning, exposure and measurement method. A small change observed in one trial cannot be converted into a universal claim for different backing, thicknesses or climates. Define the purchase question before comparing reports.\n\n## Check that a stability result represents the offered construction and conditions\n\nRead the report's product identification and construction first, then locate conditioning and exposure conditions, initial dimensions, final dimensions and reported units. Ask a qualified reviewer to compare those conditions with the project requirement. If the offered backing or coating differs from the tested sample, obtain a documented applicability assessment instead of assuming the result transfers unchanged.\n| Procurement checkpoint | Record to obtain | Decision before ordering |\n| --- | --- | --- |\n| Specimen identity | Article, construction and backing in the report | Match the proposal to what was actually tested |\n| Test conditions | Method, conditioning, exposure and measuring sequence | Keep unlike test programmes separate |\n| Decision basis | Required limit and responsible project reviewer | Use an agreed acceptance criterion, not a favourable-looking number |\n\n\n\nAn informal heat demonstration or a photograph of a flat plank does not replace a suitable test. Do not state that an entire SPC family is dimensionally stable under every service condition.\n\n## Evidence to request from the factory\n\nGive ESHSIRE the stability requirement and ask which evidence is available for the quoted construction. Identify any configuration difference in the enquiry. Keep the approved test/reference decision with the specification so that a later material or backing change triggers review.",
+      "faq": [
+        {
+          "question": "SPC Flooring Stability Test: What Serious Buyers Should Ask For",
+          "answer": "A dimensional-stability result is meaningful only with the specimen, conditioning, exposure and measurement method. A small change observed in one trial cannot be converted into a universal claim for different backing, thicknesses or climates. Define the purchase question before comparing reports."
+        }
+      ],
       "cta": {
         "title": "Request SPC samples and pricing",
         "text": "Include your preferred construction, area and destination.",
         "href": "/en/contact"
-      }
+      },
+      "editorialRevision": {
+        "issue": 25,
+        "record": "spc-flooring-stability-test-guide",
+        "review": "awaiting-final-acceptance",
+        "method": "separately-authored-answer-and-worksheet"
+      },
+      "featuredImage": {
+        "src": "/images/content-library/spc-flooring/spc-flooring-spc-img-0008-fa3f70c0.webp",
+        "alt": "Wood-look flooring plank faces and visible edges arranged as samples",
+        "caption": "Existing SPC product-library sample image. It does not establish a measurement, test result or batch identity."
+      },
+      "inlineImages": []
     },
     {
       "dayNumber": 20,
       "locale": "en",
       "title": "SPC Flooring Fire Rating and Certification Guide for Importers",
       "slug": "spc-flooring-fire-rating-certification-guide",
-      "metaTitle": "SPC Flooring Fire Rating and Certification Guide for Importers",
-      "metaDescription": "Ask the project reviewer which classification and supporting documents are accepted.",
+      "metaTitle": "SPC Flooring Fire Rating and Certification Guide for Importers | ESHSIRE",
+      "metaDescription": "A generic 'fire-rated SPC' statement is not enough for a project decision.",
       "targetKeyword": "fire rating certification",
       "secondaryKeywords": [
         "factory & qc",
@@ -742,7 +1066,7 @@
       "status": "scheduled",
       "approvedForPublish": true,
       "isPlaceholder": false,
-      "excerpt": "Ask the project reviewer which classification and supporting documents are accepted. Compare the tested backing, substrate and fixing arrangement with the proposed floor. A report for a different assembly needs technical review.",
+      "excerpt": "A generic 'fire-rated SPC' statement is not enough for a project decision.",
       "category": "Factory & QC",
       "tags": [
         "Factory & QC",
@@ -754,26 +1078,45 @@
         "SPC Flooring"
       ],
       "internalLinks": [
+        "/certifications",
+        "/contact?product=spc-flooring#quote-form",
         "/en/spc-flooring",
         "/en/spc-flooring/specs",
         "/en/spc-flooring-for-distributors",
         "/en/contact"
       ],
-      "body": "Ask the project reviewer which classification and supporting documents are accepted. Compare the tested backing, substrate and fixing arrangement with the proposed floor. A report for a different assembly needs technical review.\n\n## Compare the tested floor build\n\nRead the specimen description alongside the proposed schedule. A change from an unbacked product to an attached pad deserves review even if the face is identical. Obtain confirmation for that exact variant.\n\n## Build a document register\n\nFor each requested certificate record the report number, tested product, issue date, issuing body and covered construction. Flag any mismatch in thickness or backing for written review by the buyer's technical team.\n\n## Plan a school trial area\n\nUse an entrance, classroom and corridor as separate test zones. Record chair movement, tracked grit and the cleaner used by the facilities team, then collect feedback after a normal teaching week.\n\n## Reconcile shipping documents\n\nCompare invoice, packing list and booking line by line for consignee, model, cartons, weights and named destination. Have the broker confirm the applicable classification before the documentation cutoff.",
-      "faq": [],
+      "body": "A generic 'fire-rated SPC' statement is not enough for a project decision. The relevant document must identify the product and the tested or assessed assembly. The required classification and acceptable evidence depend on the destination and project; the buyer's responsible reviewer must establish them.\n\n## Decide whether fire-performance evidence applies to the project assembly\n\nRequest the complete applicable document rather than a logo or cropped cover. Compare product identity, construction, backing and installation/substrate details with the offer. Record the test or classification reference, report issuer and document scope. Have the project reviewer resolve differences or missing information before the product is advertised or accepted for a specified fire requirement.\n| Procurement checkpoint | Record to obtain | Decision before ordering |\n| --- | --- | --- |\n| Project requirement | Written requirement from the responsible reviewer | Do not select a classification by marketing preference |\n| Document scope | Full product and assembly description | Identify configuration differences explicitly |\n| Order linkage | Model revision tied to the reviewed document | Recheck applicability after a construction change |\n\n\n\nDo not invent a fire class, extend one result to all flooring, or infer compliance from a lighter/flame demonstration. A document supplied for another model cannot silently be substituted for the offered construction.\n\n## Evidence to request from the factory\n\nAsk ESHSIRE which model-specific fire-related documents can be provided for review and state the intended destination and installation. Until the scope is confirmed, describe the evidence as under review rather than promising project approval. The general certifications page is an evidence-request route, not a blanket certification claim.",
+      "faq": [
+        {
+          "question": "SPC Flooring Fire Rating and Certification Guide for Importers",
+          "answer": "A generic 'fire-rated SPC' statement is not enough for a project decision. The relevant document must identify the product and the tested or assessed assembly. The required classification and acceptable evidence depend on the destination and project; the buyer's responsible reviewer must establish them."
+        }
+      ],
       "cta": {
         "title": "Request SPC samples and pricing",
         "text": "Include your preferred construction, area and destination.",
         "href": "/en/contact"
-      }
+      },
+      "editorialRevision": {
+        "issue": 25,
+        "record": "spc-flooring-fire-rating-certification-guide",
+        "review": "awaiting-final-acceptance",
+        "method": "separately-authored-answer-and-worksheet"
+      },
+      "featuredImage": {
+        "src": "/images/content-library/spc-flooring/spc-flooring-spc-img-0008-fa3f70c0.webp",
+        "alt": "Wood-look flooring plank faces and visible edges arranged as samples",
+        "caption": "Existing SPC product-library sample image. It does not establish a measurement, test result or batch identity."
+      },
+      "inlineImages": []
     },
     {
       "dayNumber": 21,
       "locale": "en",
       "title": "SPC Flooring Formaldehyde and VOC Testing: What Buyers Should Know",
       "slug": "spc-flooring-voc-formaldehyde-testing",
-      "metaTitle": "SPC Flooring Formaldehyde and VOC Testing: What Buyers Should Know",
-      "metaDescription": "A formaldehyde result answers a narrower question than a list of volatile compounds.",
+      "metaTitle": "SPC Flooring Formaldehyde and VOC Testing: What Buyers Should Know | ESHSIRE",
+      "metaDescription": "An emissions report needs to be read by product identity, test method, conditioning and the substances actually measured.",
       "targetKeyword": "VOC formaldehyde",
       "secondaryKeywords": [
         "factory & qc",
@@ -785,7 +1128,7 @@
       "status": "scheduled",
       "approvedForPublish": true,
       "isPlaceholder": false,
-      "excerpt": "A formaldehyde result answers a narrower question than a list of volatile compounds. Check test age, units and sample construction. Get the full report page that identifies the backing and surface treatment.",
+      "excerpt": "An emissions report needs to be read by product identity, test method, conditioning and the substances actually measured.",
       "category": "Factory & QC",
       "tags": [
         "Factory & QC",
@@ -797,26 +1140,45 @@
         "SPC Flooring"
       ],
       "internalLinks": [
+        "/certifications",
+        "/blog/spc-flooring-certifications-test-reports-importers",
         "/en/spc-flooring",
         "/en/spc-flooring/specs",
         "/en/spc-flooring-for-distributors",
         "/en/contact"
       ],
-      "body": "A formaldehyde result answers a narrower question than a list of volatile compounds. Check test age, units and sample construction. Get the full report page that identifies the backing and surface treatment.\n\n## Read a VOC report beyond the cover\n\nLocate the product identifier, sample date, test period, measured substances and units. Compare the tested construction with the proposed backing and coating. Ask the reviewer to identify missing evidence before sample approval.\n\n## Document a material claim\n\nIf virgin feedstock is required, name the component and the evidence expected for the purchased batch. Colour on a cut edge cannot establish material origin. Request traceable declarations and a process for substitutions.\n\n## Review a clinic cleaning protocol\n\nGive the flooring supplier the cleaning products, concentration, contact time and frequency used by the facility. Ask for written compatibility and confirm whether the proposed joint detail suits the designated room.\n\n## Reconcile shipping documents\n\nCompare invoice, packing list and booking line by line for consignee, model, cartons, weights and named destination. Have the broker confirm the applicable classification before the documentation cutoff.",
-      "faq": [],
+      "body": "An emissions report needs to be read by product identity, test method, conditioning and the substances actually measured. 'No smell' and 'zero formaldehyde' are not interchangeable with a documented result. Do not treat a general low-emissions programme as certification of every model sold by a supplier.\n\n## Read an emissions result without converting it into a zero-emissions claim\n\nObtain the full report and identify the tested construction, including relevant coating and backing. Locate the substance list, units, exposure or collection period and any stated decision criteria. Ask the responsible reviewer which project or market requirement the report is intended to address. Where a certificate is claimed, verify the listed product scope and current status through the issuing programme rather than relying only on an image of a mark.\n| Procurement checkpoint | Record to obtain | Decision before ordering |\n| --- | --- | --- |\n| Product match | Tested model and component construction | Resolve backing/coating changes before applying the result |\n| Measured scope | Substances, units and test conditions | Do not turn unmeasured substances into a safety claim |\n| Certification claim | Issuer's listing and applicable product coverage | Publish a mark only after verification and permission |\n\n\n\nDo not claim zero emissions, zero formaldehyde, phthalate-free content or whole-range certification without the appropriate supporting evidence. An analytical result and a certification scheme are different forms of evidence.\n\n## Evidence to request from the factory\n\nAsk ESHSIRE for the documents available for the selected article and pass them to the destination/project reviewer. List unresolved evidence separately in the quotation record. The purchasing action is to verify a specific construction, not to choose the supplier with the strongest unsupported environmental slogan.",
+      "faq": [
+        {
+          "question": "SPC Flooring Formaldehyde and VOC Testing: What Buyers Should Know",
+          "answer": "An emissions report needs to be read by product identity, test method, conditioning and the substances actually measured. 'No smell' and 'zero formaldehyde' are not interchangeable with a documented result. Do not treat a general low-emissions programme as certification of every model sold by a supplier."
+        }
+      ],
       "cta": {
         "title": "Request SPC samples and pricing",
         "text": "Include your preferred construction, area and destination.",
         "href": "/en/contact"
-      }
+      },
+      "editorialRevision": {
+        "issue": 25,
+        "record": "spc-flooring-voc-formaldehyde-testing",
+        "review": "awaiting-final-acceptance",
+        "method": "separately-authored-answer-and-worksheet"
+      },
+      "featuredImage": {
+        "src": "/images/content-library/spc-flooring/spc-flooring-spc-img-0008-fa3f70c0.webp",
+        "alt": "Wood-look flooring plank faces and visible edges arranged as samples",
+        "caption": "Existing SPC product-library sample image. It does not establish a measurement, test result or batch identity."
+      },
+      "inlineImages": []
     },
     {
       "dayNumber": 22,
       "locale": "en",
       "title": "Factory Direct SPC Flooring vs Trading Company: What Is the Difference?",
       "slug": "factory-direct-spc-flooring-vs-trading-company",
-      "metaTitle": "Factory Direct SPC Flooring vs Trading Company: What Is the Difference?",
-      "metaDescription": "A trader may include consolidation or inspection that a factory quotes separately.",
+      "metaTitle": "Factory Direct SPC Flooring vs Trading Company: What Is the Difference? | ESHSIRE",
+      "metaDescription": "Factory-direct and trading-company offers can allocate responsibilities differently.",
       "targetKeyword": "factory direct vs trading",
       "secondaryKeywords": [
         "factory & qc",
@@ -828,7 +1190,7 @@
       "status": "scheduled",
       "approvedForPublish": true,
       "isPlaceholder": false,
-      "excerpt": "A trader may include consolidation or inspection that a factory quotes separately. Price those services on both offers and identify who can approve a replacement run. Ask for the same named loading point.",
+      "excerpt": "Factory-direct and trading-company offers can allocate responsibilities differently.",
       "category": "Factory & QC",
       "tags": [
         "Factory & QC",
@@ -840,18 +1202,38 @@
         "SPC Flooring"
       ],
       "internalLinks": [
+        "/factory",
+        "/about",
+        "/contact?product=spc-flooring#quote-form",
         "/en/spc-flooring",
         "/en/spc-flooring/specs",
         "/en/spc-flooring-for-distributors",
         "/en/contact"
       ],
-      "body": "A trader may include consolidation or inspection that a factory quotes separately. Price those services on both offers and identify who can approve a replacement run. Ask for the same named loading point.\n\n## Freeze comparable variables\n\nCreate columns for thickness definition, wear layer, embossing, backing, quantity and named shipping point. Mark unknown cells as open. A blank can otherwise be mistaken for an included item.\n\n## Name the place beside the term\n\nAn EXW amount, an FOB offer and a delivered quotation leave different items in the buyer's budget. Ask the forwarder to mark the exact pickup or delivery point and every excluded charge on one cost sheet.\n\n## Assign responsibility for exceptions\n\nAsk who signs the first sample, who can stop packing and who deals with a claim after delivery. Test the handoff with a hypothetical wrong label discovered after wrapping.\n\n## Build a landed cost worksheet\n\nUse separate rows for goods, packing, origin costs, freight, destination fees and local delivery. Let the broker supply applicable charges. Check currencies and divide the total by usable area after verified losses.",
-      "faq": [],
+      "body": "Factory-direct and trading-company offers can allocate responsibilities differently. Neither label establishes the final cost or the quality of order control. Compare who confirms the specification, owns sample changes, arranges inspection and resolves discrepancies, alongside the commercial scope.\n\n## Compare responsibility and delivered scope rather than assuming the lowest intermediary count wins\n\nDraw a responsibility matrix for the proposed transaction. Identify the contracting seller, manufacturing role, export coordination, inspection contact and after-sales route. Then compare quotations at the same product and handover basis. A trading company may coordinate several sources; a manufacturer may offer clearer production access. These are matters to verify for the particular offer, not assumptions to attach to every company type.\n| Procurement checkpoint | Record to obtain | Decision before ordering |\n| --- | --- | --- |\n| Specification owner | Named party authorised to confirm a model change | Avoid conflicting promises from separate contacts |\n| Cost scope | Matching construction, packing and delivery basis | Do not compare a factory-gate price with a broader service |\n| Remedy route | Written inspection and discrepancy process | Know who can commit to corrective action |\n\n\n\nDo not publish an unverified margin saving or imply that an intermediary is automatically dishonest. Likewise, a factory claim does not remove the need to verify commercial responsibility and the manufacturing link.\n\n## Evidence to request from the factory\n\nAsk ESHSIRE to explain its China manufacturing role and direct-order coordination for the selected flooring. Request the applicable sample, production and inspection communication points in one quotation record. Use the resulting responsibility matrix to decide whether the proposed arrangement suits your sourcing team.",
+      "faq": [
+        {
+          "question": "Factory Direct SPC Flooring vs Trading Company: What Is the Difference?",
+          "answer": "Factory-direct and trading-company offers can allocate responsibilities differently. Neither label establishes the final cost or the quality of order control. Compare who confirms the specification, owns sample changes, arranges inspection and resolves discrepancies, alongside the commercial scope."
+        }
+      ],
       "cta": {
         "title": "Request SPC samples and pricing",
         "text": "Include your preferred construction, area and destination.",
         "href": "/en/contact"
-      }
+      },
+      "editorialRevision": {
+        "issue": 25,
+        "record": "factory-direct-spc-flooring-vs-trading-company",
+        "review": "awaiting-final-acceptance",
+        "method": "separately-authored-answer-and-worksheet"
+      },
+      "featuredImage": {
+        "src": "/images/home/factory/01-production.jpg",
+        "alt": "Overview of machinery and work areas inside a building-material factory",
+        "caption": "Existing factory-interior image. The particular model's production route and batch records must be confirmed separately."
+      },
+      "inlineImages": []
     },
     {
       "dayNumber": 23,

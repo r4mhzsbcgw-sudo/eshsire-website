@@ -1,0 +1,31 @@
+{
+  "method":"Visual inspection of existing local files; no new image generation or factory/model certification inferred.",
+  "assets":{
+    "planks":{"src":"/images/content-library/spc-flooring/spc-flooring-spc-img-0008-fa3f70c0.webp","alt":"Wood-look flooring plank faces and visible edges arranged as samples","caption":"Existing SPC product-library sample image. It does not establish a measurement, test result or batch identity.","provenance":"Existing repository SPC product library; visually inspected in Issue #25 continuation."},
+    "decors":{"src":"/images/content-library/spc-flooring/spc-flooring-1784365386-164b5409.webp","alt":"Several light and dark wood-look flooring plank samples","caption":"Physical decor examples from the existing SPC product library; final decor approval requires identified samples.","provenance":"Existing repository SPC product library; visually inspected in Issue #25 continuation."},
+    "factory":{"src":"/images/home/factory/01-production.jpg","alt":"Overview of machinery and work areas inside a building-material factory","caption":"Existing factory-interior image. The particular model's production route and batch records must be confirmed separately.","provenance":"Existing restored factory image; visually inspected. Not labelled a model-specific SPC line or buyer's batch."},
+    "loading":{"src":"/images/home/factory/container-loading.webp","alt":"Cartons stacked inside an open shipping container","caption":"Existing loading reference showing cartons in a container; not proof of a particular order's load quantity or safe-load approval.","provenance":"Existing repository loading reference; visually inspected."}
+  },
+  "articles":{
+    "spc-flooring-wear-layer-guide":"planks",
+    "4mm-spc-flooring-wholesale-orders":"planks",
+    "5mm-spc-flooring-for-distributors":"planks",
+    "6mm-spc-flooring-commercial-projects":"planks",
+    "spc-flooring-click-system-guide":"planks",
+    "spc-flooring-surface-finish-guide":"decors",
+    "spc-flooring-size-guide":"planks",
+    "spc-flooring-color-selection-guide":"decors",
+    "spc-flooring-sample-order-guide":"decors",
+    "spc-flooring-moq-guide":"planks",
+    "evaluate-spc-flooring-factory-china":"factory",
+    "spc-flooring-production-process":"factory",
+    "spc-flooring-quality-inspection-checklist":"planks",
+    "spc-flooring-warp-crack-separation-causes":"planks",
+    "spc-flooring-core-density-guide":"planks",
+    "virgin-vs-recycled-material-spc-flooring":"planks",
+    "spc-flooring-stability-test-guide":"planks",
+    "spc-flooring-fire-rating-certification-guide":"planks",
+    "spc-flooring-voc-formaldehyde-testing":"planks",
+    "factory-direct-spc-flooring-vs-trading-company":"factory"
+  }
+}

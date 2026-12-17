@@ -34,7 +34,7 @@ export function ContactContent({ product, sourcePage = "contact-page" }: { produ
             </div>
           </FadeIn>
           <FadeIn delay={0.15} className={locale === "ru" ? "order-first lg:order-none" : undefined}>
-            <QuoteRequestForm key={product} product={product} sourcePage={sourcePage} id="quote-form" />
+            <QuoteRequestForm key={`${product ?? ""}:${sourcePage}`} product={product} sourcePage={sourcePage} id="quote-form" />
           </FadeIn>
         </div>
       </section>

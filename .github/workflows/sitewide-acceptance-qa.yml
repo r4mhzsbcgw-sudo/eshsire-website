@@ -67,6 +67,11 @@ jobs:
         run: node scripts/ru-analytics-qa.mjs
         env:
           PLAYWRIGHT_CHANNEL: chromium
+      - name: Revised article images, local links and four viewport regression
+        if: github.head_ref == 'codex/acquisition-25'
+        run: node scripts/editorial-browser-qa.mjs
+        env:
+          PLAYWRIGHT_CHANNEL: chromium
       - name: Attributed buyer journeys (synthetic, no live mail)
         run: node scripts/acquisition-browser-qa.mjs
         env:
@@ -77,5 +82,13 @@ jobs:
         with:
           name: eshsire-acceptance-screenshots
           path: artifacts/sitewide-board-qa/
+          if-no-files-found: warn
+          retention-days: 30
+      - name: Upload per-article rendered evidence
+        if: always() && github.head_ref == 'codex/acquisition-25'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: editorial-browser-screenshots
+          path: artifacts/editorial-browser-qa/
           if-no-files-found: warn
           retention-days: 30

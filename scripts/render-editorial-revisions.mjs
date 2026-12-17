@@ -28,7 +28,7 @@ for(const r of revisions){
   Object.assign(entry,{title,metaTitle:title+" | ESHSIRE",metaDescription:r.summary??r.answer.split(/(?<=\.)\s+/)[0],
     excerpt:r.summary??r.answer.split(/(?<=\.)\s+/)[0],body,
     featuredImage:{src:reviewedImage.src,alt:reviewedImage.alt,caption:reviewedImage.caption},inlineImages:[],
-    faq:[{question:r.faqQuestion??title,answer:r.faqAnswer??r.answer}],
+    faq:r.faqQuestion&&r.faqAnswer?[{question:r.faqQuestion,answer:r.faqAnswer}]:[],
     cta:{...entry.cta,title:"Request the model-specific details",text:"Share the selected model, intended use and delivery destination."},
     internalLinks:[...new Set([...(r.links??[]),...(entry.internalLinks??[]).map(l=>typeof l==="string"?l:l.href)].map(href=>href==="/spc-flooring-wholesale"?"/spc-flooring-for-distributors":href))].filter(href=>{
       const target=bySlug.get(href.replace(/^\/blog\//,""));

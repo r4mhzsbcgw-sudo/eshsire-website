@@ -277,10 +277,16 @@ function BlogInternalLinks({ post, locale, suggestions }: { post: BlogPost; loca
     "/oem-service": "Private label packaging", "/contact": "Request pricing and samples",
     "/factory": "Factory and quality checks", "/spc-flooring-container-loading": "Container loading",
     "/mixed-container-spc-flooring-wall-panels": "Combined shipments",
+    "/applications/hospitality-commercial-flooring": "Hotel and commercial flooring supply",
+    "/applications/interior-wall-panel-solutions": "Interior wall-panel project planning",
+    "/applications/office-retail-flooring-supply": "Office and retail flooring supply",
+    "/contact?product=wall-panels#quote-form": "Request wall-panel samples and a quote",
+    "/contact?product=pvc-ceiling#quote-form": "Discuss a PVC ceiling requirement",
+    "/contact#quote-form": "Request pricing and samples",
   };
   const related = suggestions.map(item => ({ slug: item.slug, label: item.title }));
   const productLinks = post.internalLinks?.length
-    ? post.internalLinks.map((href) => ({ href: href.replace(/^\/(en|zh|es|ru|fr|ar)(?=\/)/, ""), label: labels[href.replace(/^\/(en|zh|es|ru|fr|ar)(?=\/)/, "")] ?? href }))
+    ? [...new Set(post.internalLinks.map(href => href.replace(/^\/(en|zh|es|ru|fr|ar)(?=\/)/, "")))].map(href => ({href, label: labels[href] ?? href}))
     : [
         { href: blogProductPath(product), label: productLabel },
         { href: "/about", label: "About the ESHSIRE factory" },

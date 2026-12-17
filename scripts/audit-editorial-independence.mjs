@@ -26,10 +26,15 @@ function measure(posts){
   return {articles:rows.length,affected:rows.filter(r=>r.sharedParagraphs).length,sharedGroups:groups.length,rows,groups};
 }
 const today=beijingToday();
+const factoryEditions=JSON.parse(await readFile("src/content/blog/factory-editorial.json","utf8"));
+const buyerEditions=JSON.parse(await readFile("src/content/blog/buyer-editions.json","utf8"));
+const factoryRows=factoryEditions.flatMap(p=>Object.entries(p.editions).map(([language,edition])=>({slug:language+":"+p.slug,paragraphs:edition.sections.flatMap(section=>section.paragraphs??[]).map(normalize).filter(p=>p.length>=90)})));
+const buyerRows=Object.entries(buyerEditions).flatMap(([slug,editions])=>Object.entries(editions).map(([language,paragraphs])=>({slug:language+":"+slug,paragraphs:paragraphs.slice(1).map(normalize).filter(p=>p.length>=90)})));
 const report={date:today,rule:"normalized non-heading paragraphs >=90 characters; shared across distinct slugs; no SEO penalty inferred",
   englishPublished:measure(queue.filter(p=>isBlogQueueEntryPublishable(p,today)).map(p=>({slug:p.slug,paragraphs:markdown(p.body)}))),
   englishAll:measure(queue.map(p=>({slug:p.slug,paragraphs:markdown(p.body)}))),
-  russianAll:measure(ru.map(p=>({slug:p.slug,paragraphs:blocks(p.blocks)})))};
+  russianAll:measure(ru.map(p=>({slug:p.slug,paragraphs:blocks(p.blocks)}))),
+  factoryEditions:measure(factoryRows),buyerEditions:measure(buyerRows)};
 const dir=process.argv.slice(2).find(arg=>!arg.startsWith("--"))??"artifacts/editorial-25";
 await mkdir(dir,{recursive:true});await writeFile(dir+"/paragraph-reuse.json",JSON.stringify(report,null,2));
 console.log(JSON.stringify(Object.fromEntries(Object.entries(report).filter(([,v])=>typeof v==="object").map(([k,v])=>[k,{articles:v.articles,affected:v.affected,groups:v.sharedGroups}]))));

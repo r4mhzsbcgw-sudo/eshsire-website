@@ -33,5 +33,20 @@ for(const p of queue.entries){
     bodyHash:createHash("sha256").update(p.body).digest("hex")});
 }
 const dir=process.argv[2]??"artifacts/editorial-25";
-await mkdir(dir,{recursive:true});await writeFile(dir+"/english-review-ledger.json",JSON.stringify({authored:records.length,total:rows.length,rows},null,2));
+const sha=execFileSync("git",["rev-parse","HEAD"],{encoding:"utf8"}).trim();
+await mkdir(dir,{recursive:true});await writeFile(dir+"/english-review-ledger.json",JSON.stringify({sha,authored:records.length,total:rows.length,rows},null,2));
+const ru=await read("content/blog/russian-daily.json"),ruRecords=await read("content/blog/revisions/ru-paragraphs.json");
+const ruBase=JSON.parse(execFileSync("git",["show","7461e32:content/blog/russian-daily.json"],{encoding:"utf8",maxBuffer:8*1024*1024}));
+const ruProtected=p=>{const {blocks,heroImage,imageAlt,heroCaption,editorialRevision,...metadata}=p;return metadata};
+assert.deepEqual(ru.map(ruProtected),ruBase.map(ruProtected),"All Russian historical URLs, dates and release fields must remain unchanged");
+const ruRows=ru.map(p=>{
+  const r=ruRecords.find(r=>r.slot===p.slot);
+  if(r)for(const paragraph of r.paragraphs)assert.ok(p.blocks.some(b=>b.type==="p"&&b.text===paragraph),p.slug+": Russian authored paragraph not serialized");
+  return {url:"https://www.eshsire.com/ru/blog/"+p.slug,language:"ru",slot:p.slot,title:p.title,
+    sourceStatus:r?"AUTHORED_AND_SERIALIZATION_CHECKED":"NOT_REWRITTEN",publicationState:"UNCHANGED",
+    image:p.heroImage,imageAlt:p.imageAlt,imageEvidence:r?.image?images.assets[r.image].provenance:"PENDING_VISUAL_REVIEW",
+    sourceBuyerQuestion:p.title,queryEvidence:"NOT_VERIFIED_ACCOUNT_QUERY",renderedAcceptance:"NOT_CONFIRMED_BY_THIS_SOURCE_TEST",
+    imageRelevance:"REQUIRES_RENDERED_AND_SEMANTIC_REVIEW",claims:"NO_MODEL_CERTIFICATION_INFERRED"};
+});
+await writeFile(dir+"/russian-review-ledger.json",JSON.stringify({sha,authored:ruRecords.length,total:ru.length,rows:ruRows},null,2));
 console.log(JSON.stringify({checkedRecords:records.length,protectedEntries:rows.length,sourceChecks:"PASS",unrevised:rows.length-records.length,scope:"NOT_FULL_EDITORIAL_ACCEPTANCE"}));

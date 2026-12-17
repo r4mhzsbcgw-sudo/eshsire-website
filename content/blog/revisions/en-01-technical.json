@@ -1,6 +1,7 @@
 [
   {
     "slug":"spc-flooring-wear-layer-guide",
+    "targetKeyword":"SPC flooring wear layer options", "products":["spc-flooring"],
     "intent":"Read the protective layer separately from board height",
     "answer":"The wear layer is the transparent material above the printed design, not the full SPC board and not the attached pad. Nominal 0.2, 0.3 and 0.5 mm figures describe different declared layer thicknesses, not service-life years. A thicker layer does not by itself prove scratch resistance, slip performance or a longer contractual warranty.",
     "method":"Put two offers on a construction drawing with separate rows for core, decorative film, protective layer and backing. Ask which row the quoted number describes and how the factory verifies it. For a shop assortment, distinguish expected surface wear from grit scratches and maintenance damage: increasing a thickness number cannot correct an unsuitable cleaning routine or an unsupported performance statement.",
@@ -11,6 +12,7 @@
   },
   {
     "slug":"4mm-spc-flooring-wholesale-orders",
+    "targetKeyword":"4 mm SPC flooring wholesale specification", "products":["spc-flooring"],
     "intent":"Screen a 4 mm proposal for assembly and finished-height constraints",
     "answer":"Treat 4 mm as a quoted dimension to define, not as a ready-made quality grade. Establish whether it excludes the attached pad. A distributor considering this construction should first check the finished floor height, sample joint and installation conditions before comparing the lower material cost.",
     "method":"Prepare one doorway section showing the existing substrate, proposed flooring, any approved backing and the transition to the neighbouring finish. Assemble a sample rectangle and have the intended installer inspect the short and long joints. Record what the installer needs from the model-specific instructions, especially substrate preparation and restrictions on additional soft underlay. Do not assume a thin plank can bridge an uneven base.",
@@ -21,6 +23,7 @@
   },
   {
     "slug":"5mm-spc-flooring-for-distributors",
+    "targetKeyword":"5 mm SPC flooring distributor selection", "products":["spc-flooring"],
     "intent":"Decide whether a 5 mm line fits an existing distributor assortment",
     "answer":"A 5 mm range should fill an identifiable gap in a distributor's offer. It is not automatically the middle or best-selling option. Compare its defined construction with products already sold, including the backing, protective layer and finished height, before adding another stock code.",
     "method":"Review recent enquiries by required finished height and measured sales area rather than counting quotations alone. Map the proposed range to a clear customer need, such as matching an existing threshold detail or a requested surface specification. Compare a retained sample with the proposed 5 mm sample. If both serve the same buyers at the same confirmed specification, adding a second name may increase stock complexity without improving the offer.",
@@ -31,6 +34,7 @@
   },
   {
     "slug":"6mm-spc-flooring-commercial-projects",
+    "targetKeyword":"6 mm SPC flooring commercial project review", "products":["spc-flooring"],
     "intent":"Assess a 6 mm floor against the actual commercial load",
     "answer":"A 6 mm label does not establish a commercial performance rating. Project selection must consider the complete floor system, rolling or point loads, surface requirements and supporting documents. Start with the intended room and the selected model, not a general promise that a thicker board suits every commercial site.",
     "method":"Separate the room schedule into walking areas, wheeled-equipment routes and positions with concentrated loads. Request model-specific limits and installation details for those conditions. Build the threshold section with adjacent finishes and check door operation. Where the project needs documented performance, have the responsible reviewer identify the required test and compare the report's sample construction with the proposed backing and coating.",
@@ -41,6 +45,7 @@
   },
   {
     "slug":"spc-flooring-click-system-guide",
+    "targetKeyword":"SPC flooring click lock sample inspection", "products":["spc-flooring"],
     "intent":"Understand the joint assembly before selecting a click floor",
     "answer":"A click joint is a matched edge system, not merely a product description. Buyers need the model's assembly sequence, compatible mating edges and installation restrictions. A photograph of the profile alone does not prove the joint's performance or establish permission to use a named licensed technology.",
     "method":"Request full-length mating samples and identify the long-edge and end-edge operations separately. Have an installer assemble a small section using the supplied instructions, then note tools, edge handling and any damaged joints. Keep this demonstration distinct from a laboratory strength test. If licensing is relevant to the order, request the applicable written evidence for the specific product instead of adding a famous system name to the catalogue.",
@@ -51,6 +56,7 @@
   },
   {
     "slug":"spc-flooring-surface-finish-guide",
+    "targetKeyword":"SPC flooring surface finish samples", "products":["spc-flooring"],
     "intent":"Specify visible finish without confusing it with measured performance",
     "answer":"Finish selection involves texture, gloss and the way light reveals the printed design. These are related to appearance, but they do not establish slip resistance, abrasion performance or ease of cleaning on their own. A buyer should identify which visible characteristic the sales sample is intended to approve.",
     "method":"Place the candidate planks under the room's expected lighting and compare them from the main approach direction and across the surface. Use the same viewing conditions for each option. Record whether a difference comes from gloss, embossing or the printed image. Then trial the proposed maintenance method on a spare sample, using only products permitted by the model's instructions; do not demonstrate resistance with improvised chemicals or flame.",
@@ -61,6 +67,7 @@
   },
   {
     "slug":"spc-flooring-size-guide",
+    "targetKeyword":"SPC flooring plank sizes for layout", "products":["spc-flooring"],
     "intent":"Turn a plank format into coverage, handling and layout decisions",
     "answer":"Length and width affect layout, handling and carton coverage; they are not a performance class. Confirm the dimensions of the offered model and the quantity per carton before planning an order. Do not assume that all factory thicknesses, decors and joint systems are supplied in the same formats.",
     "method":"Draw the principal room with the preferred plank direction, fixed obstacles and doorways. Compare candidate formats using actual dimensions from the quote, keeping perimeter and movement requirements subject to the installation instructions. Work out carton coverage from the specified piece count and stated measuring basis. Ask whether the quoted area uses nominal dimensions or another declared convention, and use one basis throughout the budget.",
@@ -71,6 +78,7 @@
   },
   {
     "slug":"spc-flooring-color-selection-guide",
+    "targetKeyword":"SPC flooring decor range selection", "products":["spc-flooring"],
     "intent":"Approve a decor in a room rather than from a colour name",
     "answer":"A colour name or screen photograph cannot define the decor a buyer will receive. Review physical samples, visible pattern variation and the intended lighting. The useful output is an approved decor reference for a particular construction, not a universal list of popular colours.",
     "method":"Arrange several sample planks so the reviewer can see repeat patterns and variation across a larger area. Compare them beside the planned wall finish and under both natural and artificial lighting where relevant. Have the buyer distinguish a deliberate printed variation from a batch difference. Record the chosen sample reference and the viewing method so a warehouse or dealer can explain what the approval covered.",
@@ -81,6 +89,7 @@
   },
   {
     "slug":"spc-flooring-sample-order-guide",
+    "targetKeyword":"SPC flooring sample approval", "products":["spc-flooring"],
     "intent":"Choose a sample package that can answer the next buying decision",
     "answer":"Order samples according to the decision they must support. A small decor chip can assist colour screening, but joint evaluation needs mating pieces and height comparison needs an identifiable construction. Sending more unrelated colours is not a substitute for a properly labelled sample brief.",
     "method":"List the unresolved decisions before requesting the package: decor shortlist, construction, backing, edge system and the intended trial assembly. Specify which samples must mate and which may be display-only pieces. On arrival, photograph the package label and assign a receiving reference before separating samples among sales staff. Use a result sheet to turn each observation into an accepted, rejected or still-open decision.",
@@ -91,6 +100,7 @@
   },
   {
     "slug":"spc-flooring-moq-guide",
+    "targetKeyword":"SPC flooring minimum order planning", "products":["spc-flooring"],
     "intent":"Separate minimum quantities by construction, decor and packaging",
     "answer":"There is no useful single MOQ number without a defined product and order breakdown. A minimum may relate to a construction, decor run, format or printed carton. Ask which part of the order sets the constraint before treating a mixed selection as one interchangeable quantity.",
     "method":"Build a proposed order with separate lines for each article and decor, plus another line for nonstandard packaging. Request the minimum and permitted increments for each line. If a requested quantity is below a confirmed minimum, compare a simpler decor mix, standard packaging or a sample-led launch rather than silently changing the agreed specification. Keep physical shipment limits separate from the factory's production minimum.",

@@ -7,11 +7,12 @@ import { PageHero } from "@/components/ui/PageHero";
 import { useLocale } from "@/context/LocaleContext";
 import { localizedPath } from "@/i18n/navigation";
 import type { BlogPost } from "@/content/blog/types";
+import { productInterestLabel } from "@/lib/inquiries/product-labels";
 import { homeImages } from "@/lib/images";
 import { blogArchivePath } from "@/content/blog/pagination";
 import { blogPrimaryProduct } from "@/content/blog/buyer-products";
 
-type BlogCard = Pick<BlogPost, "slug" | "title" | "description" | "heroImage" | "imageAlt" | "factoryEditorialDate" | "date" | "productCategory" | "publishSlot">;
+type BlogCard = Pick<BlogPost, "slug" | "title" | "description" | "heroImage" | "imageAlt" | "factoryEditorialDate" | "date" | "productCategory" | "publishSlot" | "inquiryProducts">;
 
 export function BlogListContent({ posts, page = 1, pageCount = 1 }: { posts: BlogCard[]; page?: number; pageCount?: number }) {
   const { locale, dict } = useLocale();
@@ -52,7 +53,7 @@ export function BlogListContent({ posts, page = 1, pageCount = 1 }: { posts: Blo
                 <div className="p-6">
                   <div className="flex flex-wrap items-center gap-2">
                     <p className="text-xs uppercase tracking-wider text-industrial-mist">{post.date}</p>
-                    {post.productCategory ? <span className="rounded bg-accent/10 px-2 py-1 text-[11px] font-semibold uppercase tracking-wide text-accent">{blogPrimaryProduct(post) === "wall-panels" ? dict.nav.wallPanels : blogPrimaryProduct(post) === "lvt-flooring" ? "LVT / LVP" : dict.nav.spcFlooring}</span> : null}
+                    {post.productCategory ? <span className="rounded bg-accent/10 px-2 py-1 text-[11px] font-semibold uppercase tracking-wide text-accent">{productInterestLabel(blogPrimaryProduct(post), locale, dict.contact.quoteForm.products, dict.contact.quoteForm.selectProduct)}</span> : null}
                   </div>
                   <h2 className="mt-2 text-lg font-bold text-white group-hover:text-accent">{post.title}</h2>
                   <p className="mt-3 line-clamp-3 text-sm text-industrial-light">{post.description}</p>

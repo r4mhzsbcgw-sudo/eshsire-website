@@ -80,7 +80,7 @@ export default async function BlogPostPage(
   const products = blogBuyerProducts(post);
   const primary = blogPrimaryProduct(post);
   const related = (await getBlogPosts(locale))
-    .filter(other => other.slug !== slug && products.includes(blogPrimaryProduct(other)))
+    .filter(other => other.slug !== slug && blogBuyerProducts(other).some(product => products.includes(product)))
     .map(other => ({
       title: other.title, slug: other.slug,
       score: other.slug.split("-").filter(word => word.length > 3 && slug.split("-").includes(word)).length + (blogPrimaryProduct(other) === primary ? 1 : 0),

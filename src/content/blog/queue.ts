@@ -107,6 +107,7 @@ function queueEntryToBlogPost(entry: BlogQueueEntry): BlogPost {
     language: "en",
     author: "ESHSIRE",
     productCategory: entry.category,
+    inquiryProducts: entry.inquiryProducts,
     targetKeyword: entry.targetKeyword,
     internalLinks: entry.internalLinks.map((link) =>
       typeof link === "string" ? link : link.href

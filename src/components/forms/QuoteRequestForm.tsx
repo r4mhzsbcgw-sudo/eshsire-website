@@ -6,6 +6,7 @@ import { useLocale } from "@/context/LocaleContext";
 import { siteConfig } from "@/lib/config";
 import { trackEvent } from "@/lib/analytics";
 import { CUSTOMER_TYPES, PRODUCT_INTERESTS } from "@/lib/inquiries/types";
+import { productInterestLabel } from "@/lib/inquiries/product-labels";
 
 type QuoteRequestFormProps = {
   sourcePage?: string;
@@ -176,7 +177,7 @@ export function QuoteRequestForm({
           </option>
           {PRODUCT_INTERESTS.map((key) => (
             <option key={key} value={key} className="bg-industrial-dark">
-              {key === "lvt-flooring" ? "LVT / LVP" : f.products[key]}
+              {productInterestLabel(key, locale, f.products, f.selectProduct)}
             </option>
           ))}
         </select></label>

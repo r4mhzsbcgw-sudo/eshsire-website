@@ -19,12 +19,14 @@ for(const p of queue.entries){
     assert.equal(p.featuredImage.src,image.src,p.slug+": image assignment changed");
     assert.ok(p.body.includes("| Procurement checkpoint |"),p.slug+": worksheet not rendered");
     assert.ok(p.internalLinks.length,p.slug+": missing product path");
+    assert.deepEqual(p.inquiryProducts,r.products,p.slug+": product association differs from authored decision");
+    assert.equal(p.targetKeyword,r.targetKeyword,p.slug+": target query differs from authored decision");
     for(const item of p.faq)assert.ok(![r.answer,r.method,r.stop,r.request].includes(item.answer),p.slug+": FAQ must not repeat an existing body paragraph");
   }
   const market=/to-usa/.test(p.slug)?"USA":/to-spain/.test(p.slug)?"Spain":/to-colombia/.test(p.slug)?"Colombia":/to-europe/.test(p.slug)?"Europe; country to confirm":/to-africa/.test(p.slug)?"Africa; country to confirm":/middle-east/.test(p.slug)?"Middle East; country to confirm":"No country-specific claim; destination to confirm";
   rows.push({url:"https://www.eshsire.com/en/blog/"+p.slug,slug:p.slug,language:"en",targetMarket:market,
     searchIntent:r?.intent??"PENDING_INDIVIDUAL_REWRITE",queryEvidence:"DRAFT_INTENT_NOT_VERIFIED_ACCOUNT_QUERY",
-    product:p.publishSlot==="wall-panel"?"wall-panels":"spc-flooring",independentBuyerQuestion:r?.intent,
+    products:p.inquiryProducts??[],productReview:r?"EXPLICIT_EDITORIAL_ASSOCIATION":"PENDING_INDIVIDUAL_ASSOCIATION",targetKeyword:p.targetKeyword,independentBuyerQuestion:r?.intent,
     associatedPages:p.internalLinks,hero:p.featuredImage,
     imageEvidence:r?images.assets[images.articles[p.slug]].provenance:"PENDING_VISUAL_REVIEW",
     cta:p.cta,sourceStatus:r?"AUTHORED_AND_SERIALIZATION_CHECKED":"NOT_REWRITTEN",

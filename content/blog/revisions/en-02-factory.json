@@ -1,6 +1,7 @@
 [
   {
     "slug":"evaluate-spc-flooring-factory-china",
+    "targetKeyword":"SPC flooring manufacturer evaluation China", "products":["spc-flooring"],
     "intent":"Check whether a factory can trace the offered product through production",
     "answer":"A factory evaluation should connect the quoted model with a real production route and the party responsible for the order. A large building, equipment photograph or sales presentation cannot by itself establish that connection. Start with traceability rather than an advertised capacity figure.",
     "method":"Ask the supplier to follow one identified sample through its construction sheet, production planning, inspection and packaging references. During a remote review, request a continuous explanation of which operations apply to that article and which are outside the shown process. Separate evidence of manufacturing from evidence that an order has actually been scheduled; a general factory tour is not a reservation of production time.",
@@ -11,6 +12,7 @@
   },
   {
     "slug":"spc-flooring-production-process",
+    "targetKeyword":"SPC flooring manufacturing process", "products":["spc-flooring"],
     "intent":"Follow product identity through the manufacturing handovers",
     "answer":"The useful production-process question is how the approved construction survives each handover. A simplified sequence may discuss preparation, board manufacture, finishing, profiling and packing, but the actual route must be confirmed for the selected article rather than copied from a generic SPC diagram.",
     "method":"Create a handover sheet with the input identity, operation, check and output identity at each applicable stage. Ask where changes to the core, surface or backing are authorised and how the order revision reaches the following stage. For subcontracted or externally supplied components, record the responsible party without assuming that every operation shown in a video belongs to the same facility.",
@@ -21,6 +23,7 @@
   },
   {
     "slug":"spc-flooring-quality-inspection-checklist",
+    "targetKeyword":"SPC flooring pre shipment quality checklist", "products":["spc-flooring"],
     "intent":"Create an inspection plan with defined methods and release decisions",
     "answer":"An SPC inspection checklist is incomplete unless each check identifies the model, method, sampling plan and action after a failure. 'Check quality' is not an executable instruction. Separate measurable requirements from appearance approval and from performance that needs independent documentary evidence.",
     "method":"Build the checklist before the order is released. For dimensions and mating joints, name the measuring or assembly procedure and the agreed acceptance basis. For appearance, identify the retained sample and viewing conditions. Ask the responsible inspector to record the sample source and inspected quantity, then define who can approve rework, reinspection or a shipment hold.",
@@ -31,6 +34,7 @@
   },
   {
     "slug":"spc-flooring-warp-crack-separation-causes",
+    "targetKeyword":"SPC flooring joint separation diagnosis", "products":["spc-flooring"],
     "intent":"Investigate a floor complaint without deciding the cause from one photograph",
     "answer":"Warping, cracking and joint separation are observations, not diagnoses. An investigation needs to distinguish the board condition, joint damage, substrate, environmental exposure and installation history. Do not automatically assign every complaint to manufacturing or dismiss it as an installation error.",
     "method":"Preserve unused pieces and identify the affected cartons before dismantling the floor. Map where the symptoms occur relative to doors, fixed objects, sunlight and transitions. Obtain site readings and installation details using the applicable instructions and a competent site reviewer. Compare affected material with retained and unused samples from the same identified batch, keeping each evidence source separate.",
@@ -41,6 +45,7 @@
   },
   {
     "slug":"spc-flooring-core-density-guide",
+    "targetKeyword":"SPC flooring core density evidence", "products":["spc-flooring"],
     "intent":"Read density alongside construction, dimensions and the test basis",
     "answer":"Core density cannot be judged reliably by lifting two cartons or comparing a loose plank by hand. Size, backing and packaging change mass. If density matters to the purchase specification, request its definition, sample preparation and measuring method for the particular core.",
     "method":"Identify whether the declared value concerns the core alone or a complete board. Keep mass and volume measurements on the same specimen basis and record units. Ask the reviewer to explain how surface layers, backing and any voids were handled. Compare the density information with the actual performance questions; density alone does not establish joint strength, dimensional stability or service life.",
@@ -51,6 +56,7 @@
   },
   {
     "slug":"virgin-vs-recycled-material-spc-flooring",
+    "targetKeyword":"SPC flooring raw material verification", "products":["spc-flooring"],
     "intent":"Verify a material declaration without treating a slogan as a test result",
     "answer":"Virgin or recycled content describes an input-material claim, not a complete assessment of a floor. The phrase does not establish emissions, strength or suitability by itself. Ask what material boundary and evidence the declaration covers instead of assuming '100% virgin' from a sample's colour.",
     "method":"Request a model-specific material statement defining the claimed components and the basis of the percentage, if any. Ask how the manufacturer controls incoming material identity and records substitutions. Keep that supply-chain declaration separate from tests of the finished construction. A product may need both a traceable composition statement and performance evidence relevant to its intended use.",
@@ -61,6 +67,7 @@
   },
   {
     "slug":"spc-flooring-stability-test-guide",
+    "targetKeyword":"SPC flooring dimensional stability test evidence", "products":["spc-flooring"],
     "intent":"Check that a stability result represents the offered construction and conditions",
     "answer":"A dimensional-stability result is meaningful only with the specimen, conditioning, exposure and measurement method. A small change observed in one trial cannot be converted into a universal claim for different backing, thicknesses or climates. Define the purchase question before comparing reports.",
     "method":"Read the report's product identification and construction first, then locate conditioning and exposure conditions, initial dimensions, final dimensions and reported units. Ask a qualified reviewer to compare those conditions with the project requirement. If the offered backing or coating differs from the tested sample, obtain a documented applicability assessment instead of assuming the result transfers unchanged.",
@@ -71,6 +78,7 @@
   },
   {
     "slug":"spc-flooring-fire-rating-certification-guide",
+    "targetKeyword":"SPC flooring fire classification report review", "products":["spc-flooring"],
     "intent":"Decide whether fire-performance evidence applies to the project assembly",
     "answer":"A generic 'fire-rated SPC' statement is not enough for a project decision. The relevant document must identify the product and the tested or assessed assembly. The required classification and acceptable evidence depend on the destination and project; the buyer's responsible reviewer must establish them.",
     "method":"Request the complete applicable document rather than a logo or cropped cover. Compare product identity, construction, backing and installation/substrate details with the offer. Record the test or classification reference, report issuer and document scope. Have the project reviewer resolve differences or missing information before the product is advertised or accepted for a specified fire requirement.",
@@ -81,6 +89,7 @@
   },
   {
     "slug":"spc-flooring-voc-formaldehyde-testing",
+    "targetKeyword":"SPC flooring VOC emission report verification", "products":["spc-flooring"],
     "intent":"Read an emissions result without converting it into a zero-emissions claim",
     "answer":"An emissions report needs to be read by product identity, test method, conditioning and the substances actually measured. 'No smell' and 'zero formaldehyde' are not interchangeable with a documented result. Do not treat a general low-emissions programme as certification of every model sold by a supplier.",
     "method":"Obtain the full report and identify the tested construction, including relevant coating and backing. Locate the substance list, units, exposure or collection period and any stated decision criteria. Ask the responsible reviewer which project or market requirement the report is intended to address. Where a certificate is claimed, verify the listed product scope and current status through the issuing programme rather than relying only on an image of a mark.",
@@ -91,6 +100,7 @@
   },
   {
     "slug":"factory-direct-spc-flooring-vs-trading-company",
+    "targetKeyword":"SPC flooring factory direct and trading company comparison", "products":["spc-flooring"],
     "intent":"Compare responsibility and delivered scope rather than assuming the lowest intermediary count wins",
     "answer":"Factory-direct and trading-company offers can allocate responsibilities differently. Neither label establishes the final cost or the quality of order control. Compare who confirms the specification, owns sample changes, arranges inspection and resolves discrepancies, alongside the commercial scope.",
     "method":"Draw a responsibility matrix for the proposed transaction. Identify the contracting seller, manufacturing role, export coordination, inspection contact and after-sales route. Then compare quotations at the same product and handover basis. A trading company may coordinate several sources; a manufacturer may offer clearer production access. These are matters to verify for the particular offer, not assumptions to attach to every company type.",

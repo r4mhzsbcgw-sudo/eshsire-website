@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import { productInterestLabel } from "@/lib/inquiries/product-labels";
 import Link from "next/link";
 import { FadeIn } from "@/components/motion/FadeIn";
 import { useLocale } from "@/context/LocaleContext";
@@ -9,7 +10,7 @@ import { localizedPath } from "@/i18n/navigation";
 import { getSalesEmailUrl, siteConfig } from "@/lib/config";
 import { getBlogProcurementLabels } from "@/content/blog/b2b-blocks";
 import type { BlogBlock, BlogPost } from "@/content/blog/types";
-import { blogBuyerProducts, blogPrimaryProduct, blogProductPath, type BlogBuyerProduct } from "@/content/blog/buyer-products";
+import { blogBuyerProducts, blogPrimaryProduct, blogProductPath, blogQuotePath, type BlogBuyerProduct } from "@/content/blog/buyer-products";
 
 function resolveHref(locale: Locale, href: string) {
   if (href.startsWith("/#")) {
@@ -132,14 +133,14 @@ function ArticleCta({
   dict,
 }: {
   slug: string;
-  product: BlogBuyerProduct;
+  product?: BlogBuyerProduct;
   block: Extract<BlogBlock, { type: "cta" }>;
   locale: Locale;
   dict: ReturnType<typeof useLocale>["dict"];
 }) {
   const title = block.title ?? dict.blog.ctaTitle;
   const text = block.text ?? dict.blog.ctaDesc;
-  const quoteHref = localizedPath(locale, `/contact?product=${product}&article=${encodeURIComponent(slug)}#quote-form`);
+  const quoteHref = localizedPath(locale, blogQuotePath(slug, product));
 
   if (block.variant === "b2b-procurement") {
     const labels = getBlogProcurementLabels(locale);
@@ -220,7 +221,7 @@ type Suggestion = Pick<BlogPost, "slug" | "title">;
 function BlogInternalLinks({ post, locale, suggestions }: { post: BlogPost; locale: Locale; suggestions: Suggestion[] }) {
   const { dict } = useLocale();
   const product = blogPrimaryProduct(post);
-  const productLabel = product === "wall-panels" ? dict.nav.wallPanels : product === "lvt-flooring" ? "LVT / LVP" : dict.meta.pages.spcSpecs;
+  const productLabel = productInterestLabel(product, locale, dict.contact.quoteForm.products, dict.contact.quoteForm.selectProduct);
   const reading = suggestions.map(item => <Link key={item.slug} href={localizedPath(locale, "/blog/" + item.slug)}>{item.title}</Link>);
   if (post.factoryEditorialDate && locale !== "en" && (locale === "zh" || locale === "ru" || locale === "ar")) {
     const captions = {
@@ -231,7 +232,7 @@ function BlogInternalLinks({ post, locale, suggestions }: { post: BlogPost; loca
     return <aside className="mt-12 flex flex-wrap gap-5 border-t border-white/10 pt-8 text-accent">
       <Link href={localizedPath(locale, "/blog")}>{captions[0]}</Link>
       <Link href={localizedPath(locale, blogProductPath(product))}>{captions[1]}</Link>
-      <Link href={localizedPath(locale, `/contact?product=${product}&article=${encodeURIComponent(post.slug)}#quote-form`)}>{captions[2]}</Link>
+      <Link href={localizedPath(locale, blogQuotePath(post.slug, product))}>{captions[2]}</Link>
       {reading}
     </aside>;
   }
@@ -245,7 +246,7 @@ function BlogInternalLinks({ post, locale, suggestions }: { post: BlogPost; loca
     return <aside className="mt-12 flex flex-wrap gap-5 border-t border-white/10 pt-8 text-accent">
       <Link href={localizedPath(locale, "/blog")}>{library}</Link>
       <Link href={localizedPath(locale, blogProductPath(product))}>{productLabel}</Link>
-      <Link href={localizedPath(locale, `/contact?product=${product}&article=${encodeURIComponent(post.slug)}#quote-form`)}>{request}</Link>
+      <Link href={localizedPath(locale, blogQuotePath(post.slug, product))}>{request}</Link>
       {reading}
     </aside>;
   }
@@ -256,7 +257,7 @@ function BlogInternalLinks({ post, locale, suggestions }: { post: BlogPost; loca
         <div className="mt-4 flex flex-wrap gap-4 text-sm font-semibold text-accent">
           {reading}
           <Link href="/ru/blog">Все статьи о закупках</Link>
-          <Link href={`/ru/contact?product=${product}&article=${encodeURIComponent(post.slug)}#quote-form`}>Запросить образцы и расчёт</Link>
+          <Link href={localizedPath("ru", blogQuotePath(post.slug, product))}>Запросить образцы и расчёт</Link>
           <Link href="/ru/wall-panels">Стеновые панели</Link>
           <Link href="/ru/lvt-flooring">Плитка LVT</Link>
           <Link href="/ru/spc-flooring/specs">Характеристики SPC</Link>
@@ -342,7 +343,7 @@ export function BlogPostContent({ post, suggestions = [] }: { post: BlogPost; su
           </p>
           {post.productCategory && (
             <span className="mt-4 inline-flex rounded border border-accent/30 bg-accent/10 px-3 py-1 text-xs font-semibold uppercase tracking-wide text-accent">
-              {blogPrimaryProduct(post) === "wall-panels" ? dict.nav.wallPanels : blogPrimaryProduct(post) === "lvt-flooring" ? "LVT / LVP" : dict.nav.spcFlooring}
+              {productInterestLabel(blogPrimaryProduct(post), locale, dict.contact.quoteForm.products, dict.contact.quoteForm.selectProduct)}
             </span>
           )}
         </FadeIn>
@@ -389,10 +390,10 @@ export function BlogPostContent({ post, suggestions = [] }: { post: BlogPost; su
           </div>
           <nav data-article-procurement aria-label={dict.common.products} className="mt-10 grid gap-3">
             {blogBuyerProducts(post).map(product => {
-              const label = product === "spc-flooring" ? dict.nav.spcFlooring : product === "wall-panels" ? dict.nav.wallPanels : "LVT / LVP";
+              const label = productInterestLabel(product, locale, dict.contact.quoteForm.products, dict.contact.quoteForm.selectProduct);
               return <div key={product} className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-white/10 p-4">
                 <Link href={localizedPath(locale, blogProductPath(product))} className="font-semibold text-white hover:text-accent">{label}</Link>
-                <Link href={localizedPath(locale, `/contact?product=${product}&article=${encodeURIComponent(post.slug)}#quote-form`)} className="font-semibold text-accent hover:underline">{dict.common.requestQuote} · {label}</Link>
+                <Link href={localizedPath(locale, blogQuotePath(post.slug, product))} className="font-semibold text-accent hover:underline">{dict.common.requestQuote} · {label}</Link>
               </div>;
             })}
           </nav>

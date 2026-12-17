@@ -2,6 +2,7 @@
 import assert from "node:assert/strict";
 import {readFile,readdir,writeFile} from "node:fs/promises";
 import {isBlogQueueEntryPublishable,beijingToday} from "../src/content/blog/publishing.ts";
+import {PRODUCT_INTERESTS} from "../src/lib/inquiries/types.ts";
 const path="content/blog/blogQueue.en.json";
 const queue=JSON.parse(await readFile(path,"utf8"));
 const imageReview=JSON.parse(await readFile("content/blog/revisions/image-review.json","utf8"));
@@ -17,6 +18,8 @@ for(const r of revisions){
   const reviewedImage=imageReview.assets[imageReview.articles[r.slug]];
   assert.ok(reviewedImage,r.slug+" requires a deliberate reviewed image assignment");
   assert.ok(r.intent?.length>=15,r.slug+" missing distinct intent");
+  assert.ok(r.targetKeyword&&/SPC|LVT|LVP|flooring|wall panel|ceiling|WPC|PVC/i.test(r.targetKeyword),r.slug+": product-specific target query required");
+  assert.ok(r.products?.length&&r.products.every(p=>PRODUCT_INTERESTS.includes(p)),r.slug+": explicit valid product associations required");
   for(const key of ["answer","method","stop","request"])assert.ok(r[key]?.length>=60,r.slug+" missing substantive "+key);
   assert.ok(r.checks?.length>=3,r.slug+" lacks buyer worksheet");
   const title=r.title??entry.title;
@@ -25,7 +28,7 @@ for(const r of revisions){
     "| --- | --- | --- |",...r.checks.map(row=>"| "+row.join(" | ")+" |"),
     "",r.stop,"## Evidence to request from the factory",r.request].join("\n\n").replace(/\n\n(?=\|)/g,"\n");
   assert.ok(body.length>=1000,r.slug+": insufficient authored answer, not padded");
-  Object.assign(entry,{title,metaTitle:title+" | ESHSIRE",metaDescription:r.summary??r.answer.split(/(?<=\.)\s+/)[0],
+  Object.assign(entry,{title,targetKeyword:r.targetKeyword,inquiryProducts:r.products,metaTitle:title+" | ESHSIRE",metaDescription:r.summary??r.answer.split(/(?<=\.)\s+/)[0],
     excerpt:r.summary??r.answer.split(/(?<=\.)\s+/)[0],body,
     featuredImage:{src:reviewedImage.src,alt:reviewedImage.alt,caption:reviewedImage.caption},inlineImages:[],
     faq:r.faqQuestion&&r.faqAnswer?[{question:r.faqQuestion,answer:r.faqAnswer}]:[],

@@ -13,6 +13,10 @@ export const PRODUCT_INTERESTS = [
   "spc-flooring",
   "lvt-flooring",
   "wall-panels",
+  "wpc-wall-panels",
+  "bamboo-wood-fiber-wall-panels",
+  "carbon-crystal-wall-panels",
+  "pvc-ceiling",
   "uv-panels",
   "accessories",
   "mixed-container",
@@ -20,6 +24,10 @@ export const PRODUCT_INTERESTS = [
 ] as const;
 
 export type ProductInterest = (typeof PRODUCT_INTERESTS)[number];
+
+export function parseProductInterest(value: unknown): ProductInterest | undefined {
+  return typeof value === "string" ? PRODUCT_INTERESTS.find(product => product === value) : undefined;
+}
 
 export type InquiryLeadPayload = {
   name: string;

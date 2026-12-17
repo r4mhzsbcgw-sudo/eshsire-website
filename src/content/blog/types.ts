@@ -33,6 +33,7 @@ export type BlogQueueEntry = {
   metaTitle: string;
   metaDescription: string;
   targetKeyword: string;
+  inquiryProducts?: import("../../lib/inquiries/types").ProductInterest[];
   secondaryKeywords: string[];
   publishDate: string;
   publishGroupDate?: string;
@@ -78,6 +79,7 @@ export type BlogPost = {
   language?: string;
   author?: string;
   productCategory?: string;
+  inquiryProducts?: import("../../lib/inquiries/types").ProductInterest[];
   targetKeyword?: string;
   imageAlt?: string;
   internalLinks?: string[];

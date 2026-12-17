@@ -49,3 +49,11 @@ export function blogProductPath(product: BlogBuyerProduct | undefined): string {
 export function blogQuotePath(slug: string, product?: BlogBuyerProduct): string {
   return `/contact?${product ? `product=${product}&` : ""}article=${encodeURIComponent(slug)}#quote-form`;
 }
+
+/** Reading affinity is broader than an inquiry interest; never use this to preselect the form. */
+export function blogReadingFamily(product: BlogBuyerProduct): string {
+  if (["wpc-wall-panels", "bamboo-wood-fiber-wall-panels", "carbon-crystal-wall-panels", "uv-panels", "pvc-ceiling"].includes(product)) return "wall-panels";
+  if (product === "lvt-flooring") return "flooring";
+  if (product === "spc-flooring") return "flooring";
+  return product;
+}

@@ -7238,9 +7238,9 @@
       "locale": "en",
       "title": "SPC Flooring Certifications and Test Reports Importers Should Request",
       "slug": "spc-flooring-certifications-test-reports-importers",
-      "metaTitle": "SPC Flooring Certifications and Test Reports Importers Should Request",
-      "metaDescription": "For each requested certificate record the report number, tested product, issue date, issuing body and covered construction.",
-      "targetKeyword": "SPC flooring certifications",
+      "metaTitle": "SPC Flooring Certifications and Test Reports Importers Should Request | ESHSIRE",
+      "metaDescription": "A certificate and a test report are not interchangeable purchasing records.",
+      "targetKeyword": "SPC flooring certificate and test report verification",
       "secondaryKeywords": [
         "SPC flooring",
         "China manufacturer",
@@ -7251,7 +7251,7 @@
       "status": "scheduled",
       "approvedForPublish": true,
       "isPlaceholder": false,
-      "excerpt": "For each requested certificate record the report number, tested product, issue date, issuing body and covered construction. Flag any mismatch in thickness or backing for written review by the buyer's technical team.",
+      "excerpt": "A certificate and a test report are not interchangeable purchasing records.",
       "category": "SPC Flooring",
       "tags": [
         "SPC Flooring",
@@ -7262,16 +7262,19 @@
         "SPC Flooring"
       ],
       "internalLinks": [
+        "/spc-flooring/specs",
+        "/certifications",
+        "/contact?product=spc-flooring#quote-form",
         "/en/spc-flooring",
         "/en/spc-flooring/specs",
         "/en/spc-flooring-for-distributors",
         "/en/contact"
       ],
-      "body": "For each requested certificate record the report number, tested product, issue date, issuing body and covered construction. Flag any mismatch in thickness or backing for written review by the buyer's technical team.\n\n## Read the classification scope\n\nAsk the project reviewer which classification and supporting documents are accepted. Compare the tested backing, substrate and fixing arrangement with the proposed floor. A report for a different assembly needs technical review.\n\n## Identify the emissions measurement\n\nA formaldehyde result answers a narrower question than a list of volatile compounds. Check test age, units and sample construction. Get the full report page that identifies the backing and surface treatment.\n\n## Read a VOC report beyond the cover\n\nLocate the product identifier, sample date, test period, measured substances and units. Compare the tested construction with the proposed backing and coating. Ask the reviewer to identify missing evidence before sample approval.\n\n## Compare the tested floor build\n\nRead the specimen description alongside the proposed schedule. A change from an unbacked product to an attached pad deserves review even if the face is identical. Obtain confirmation for that exact variant.",
+      "body": "A certificate and a test report are not interchangeable purchasing records. Start with the claim or requirement the buyer needs to verify, then identify the document that actually addresses it. A result on a named specimen does not automatically cover every thickness, finish, backing or brand under which flooring is sold.\n\n## Check whether a certificate and a report answer the same purchasing question\n\nBuild a cross-reference from the offered model to the document identifier, issuing organisation, specimen description and scope. Keep separate rows for each required property and ask the responsible reviewer to reconcile any differences in the construction. Record whether a document is current for its stated purpose rather than treating an old catalogue logo as evidence. Do not fill a missing row with a document for a different property simply because it names the same supplier.\n| Procurement checkpoint | Record to obtain | Decision before ordering |\n| --- | --- | --- |\n| Buyer requirement | Property and intended use recorded | Identify what must actually be demonstrated |\n| Document scope | Issuer, identifier and specimen linked to the model | Keep unmatched construction changes open |\n| Release decision | Reviewer response and permitted wording | Avoid a broader customer claim than the evidence supports |\n\n\n\nDo not rewrite a laboratory observation as a certification statement. If the model or scope cannot be reconciled, retain the requirement as unresolved; neither a photograph nor a supplier declaration of similar appearance closes it.\n\n## Evidence to request from the factory\n\nAsk ESHSIRE which identified documents can be provided for the specific quoted model and intended use. Send the requirement matrix so missing evidence is visible before sampling or order approval. Keep the actual documents and review decision with the final specification.",
       "faq": [],
       "cta": {
-        "title": "Request SPC samples and pricing",
-        "text": "Include your preferred construction, area and destination.",
+        "title": "Request the model-specific details",
+        "text": "Share the selected model, intended use and delivery destination.",
         "href": "/en/contact"
       },
       "publishGroupDate": "2026-10-15",
@@ -7282,33 +7285,29 @@
       "imageTopic": "flooring-factory",
       "applicationScenario": "wholesale flooring supply",
       "featuredImage": {
-        "src": "/images/content-library/video-frames/flooring-09-25.webp",
-        "alt": "SPC flooring product view from a local product video",
-        "caption": "Product video frame showing product details."
+        "src": "/images/content-library/spc-flooring/spc-flooring-spc-img-0008-fa3f70c0.webp",
+        "alt": "Wood-look flooring plank faces and visible edges arranged as samples",
+        "caption": "Existing SPC product-library sample image. It does not establish a measurement, test result or batch identity."
       },
-      "inlineImages": [
-        {
-          "src": "/images/content-library/video-frames/flooring-08-50.webp",
-          "alt": "SPC flooring factory view from a local product video",
-          "caption": "Product video frame showing factory details.",
-          "position": "after-introduction"
-        },
-        {
-          "src": "/images/content-library/video-frames/flooring-10-25.webp",
-          "alt": "SPC flooring product view from a local product video",
-          "caption": "Product video frame showing product details.",
-          "position": "before-final-recommendation"
-        }
-      ]
+      "inlineImages": [],
+      "inquiryProducts": [
+        "spc-flooring"
+      ],
+      "editorialRevision": {
+        "issue": 25,
+        "record": "spc-flooring-certifications-test-reports-importers",
+        "review": "awaiting-final-acceptance",
+        "method": "separately-authored-answer-and-worksheet"
+      }
     },
     {
       "dayNumber": 114,
       "locale": "en",
       "title": "Choosing an SPC Flooring Manufacturer in China for Repeat Orders",
       "slug": "choose-spc-flooring-manufacturer-china-repeat-orders",
-      "metaTitle": "Choosing an SPC Flooring Manufacturer in China for Repeat Orders",
-      "metaDescription": "Ask for a continuous walkthrough from a labelled production batch to its QC station and packed pallet.",
-      "targetKeyword": "SPC flooring manufacturer China",
+      "metaTitle": "Choosing an SPC Flooring Manufacturer in China for Repeat Orders | ESHSIRE",
+      "metaDescription": "A repeat order starts with the original model and packing records, not just the name of the colour.",
+      "targetKeyword": "SPC flooring manufacturer repeat order change verification",
       "secondaryKeywords": [
         "SPC flooring",
         "China manufacturer",
@@ -7319,7 +7318,7 @@
       "status": "scheduled",
       "approvedForPublish": true,
       "isPlaceholder": false,
-      "excerpt": "Ask for a continuous walkthrough from a labelled production batch to its QC station and packed pallet. Compare visible codes with the sample record. Follow up with an independent inspection when required.",
+      "excerpt": "A repeat order starts with the original model and packing records, not just the name of the colour.",
       "category": "SPC Flooring",
       "tags": [
         "SPC Flooring",
@@ -7330,16 +7329,19 @@
         "SPC Flooring"
       ],
       "internalLinks": [
+        "/spc-flooring-for-distributors",
+        "/spc-flooring/specs",
+        "/contact?product=spc-flooring#quote-form",
         "/en/spc-flooring",
         "/en/spc-flooring/specs",
         "/en/spc-flooring-for-distributors",
         "/en/contact"
       ],
-      "body": "Ask for a continuous walkthrough from a labelled production batch to its QC station and packed pallet. Compare visible codes with the sample record. Follow up with an independent inspection when required.\n\n## Audit a change of model\n\nAsk the production team to demonstrate how obsolete labels and leftover film are removed between orders. Follow a current carton through packing and compare it with the relevant signed work instruction.\n\n## Follow one production change\n\nTrack the point where the last board of one decor gives way to the first board of another. Ask where offcuts are separated, when labels change and who checks the first packed carton.\n\n## Ask for an exception history\n\nRequest one anonymised example of a failed inspection and how the factory isolated, corrected and rechecked the lot. Look for dates and closure evidence rather than a general quality promise.\n\n## Track production by quantity\n\nRequest separate counts for boards made, inspected and packed. If 900 m² are made but only 600 m² packed, ask what holds the remaining 300 m² and whether the sailing is affected.",
+      "body": "A repeat order starts with the original model and packing records, not just the name of the colour. Ask the manufacturer to confirm whether it can offer the same construction or must propose a change. A retained floor sample and an old quotation serve different purposes and should both be identified.\n\n## Verify what can be repeated when the original supplier specification is no longer current\n\nRetrieve the first order's product schedule, retained sample and receiving record. Compare them with the new quotation before placing the repeat order. Where a component or finish has changed, determine whether new material will meet old material within one installation, or whether the new batch can be allocated to a separate area. Have the installer review a practical transition or joint if the old and new products must meet. Keep a confirmed alternative under its own reference.\n| Procurement checkpoint | Record to obtain | Decision before ordering |\n| --- | --- | --- |\n| Repeat baseline | Original scheduled specification and retained sample | Do not use a catalogue name as the only identifier |\n| Change impact | Old/new joint or visible transition requirements | Test the seam that actually matters to the buyer |\n| Stock separation | Receiving plan for distinguishable versions | Do not mix revised cartons into old stock without review |\n\n\n\nDo not guarantee a colour match, connection compatibility or unchanged availability across orders. If the proposed repeat alters the finish or profile, a separate installation area may be an option only after the responsible reviewer accepts it.\n\n## Evidence to request from the factory\n\nSend ESHSIRE the original order reference and describe where the new material will be installed. Ask for written confirmation of the offered construction and a new identified sample where differences matter. Confirm the accepted repeat or alternative before ordering packing or planning the shipment.",
       "faq": [],
       "cta": {
-        "title": "Request SPC samples and pricing",
-        "text": "Include your preferred construction, area and destination.",
+        "title": "Request the model-specific details",
+        "text": "Share the selected model, intended use and delivery destination.",
         "href": "/en/contact"
       },
       "publishGroupDate": "2026-10-16",
@@ -7350,33 +7352,29 @@
       "imageTopic": "flooring-product",
       "applicationScenario": "wholesale flooring supply",
       "featuredImage": {
-        "src": "/images/content-library/spc-flooring/spc-flooring-1784366093-7faf6709.webp",
-        "alt": "Real SPC flooring specs material and product detail",
-        "caption": "SPC flooring specs imagery from local product material."
+        "src": "/images/content-library/spc-flooring/spc-flooring-1784365386-164b5409.webp",
+        "alt": "Several light and dark wood-look flooring plank samples",
+        "caption": "Physical decor examples from the existing SPC product library; final decor approval requires identified samples."
       },
-      "inlineImages": [
-        {
-          "src": "/images/content-library/spc-flooring/spc-flooring-1784366149-a77c88a2.webp",
-          "alt": "Real SPC flooring specs material and product detail",
-          "caption": "SPC flooring specs imagery from local product material.",
-          "position": "after-introduction"
-        },
-        {
-          "src": "/images/content-library/spc-flooring/spc-flooring-spc-img-0001-cfa4054a.webp",
-          "alt": "Real SPC flooring product material and product detail",
-          "caption": "SPC flooring product imagery from local product material.",
-          "position": "before-final-recommendation"
-        }
-      ]
+      "inlineImages": [],
+      "inquiryProducts": [
+        "spc-flooring"
+      ],
+      "editorialRevision": {
+        "issue": 25,
+        "record": "choose-spc-flooring-manufacturer-china-repeat-orders",
+        "review": "awaiting-final-acceptance",
+        "method": "separately-authored-answer-and-worksheet"
+      }
     },
     {
       "dayNumber": 115,
       "locale": "en",
       "title": "How to Build a Balanced SPC Flooring Collection for Wholesale Customers",
       "slug": "spc-flooring-collection-wholesale-customers",
-      "metaTitle": "How to Build a Balanced SPC Flooring Collection for Wholesale Customers",
-      "metaDescription": "Lay the proposed collection in rows by tone and columns by construction.",
-      "targetKeyword": "SPC flooring collection",
+      "metaTitle": "How to Build a Balanced SPC Flooring Collection for Wholesale Customers | ESHSIRE",
+      "metaDescription": "A wholesale SPC collection can start from a small group of distinct selling roles rather than the largest available colour chart.",
+      "targetKeyword": "SPC flooring wholesale collection channel assortment",
       "secondaryKeywords": [
         "SPC flooring collection",
         "SPC flooring supplier China",
@@ -7387,7 +7385,7 @@
       "status": "scheduled",
       "approvedForPublish": true,
       "isPlaceholder": false,
-      "excerpt": "Lay the proposed collection in rows by tone and columns by construction. Two adjacent cells with the same customer and selling price may compete for the same shelf. Retain the clearer distinction.",
+      "excerpt": "A wholesale SPC collection can start from a small group of distinct selling roles rather than the largest available colour chart.",
       "category": "SPC Flooring",
       "tags": [
         "SPC Flooring",
@@ -7398,16 +7396,19 @@
         "SPC Flooring"
       ],
       "internalLinks": [
+        "/spc-flooring",
+        "/spc-flooring-for-distributors",
+        "/contact?product=spc-flooring#quote-form",
         "/en/spc-flooring",
         "/en/spc-flooring/specs",
         "/en/spc-flooring-for-distributors",
         "/en/contact"
       ],
-      "body": "Lay the proposed collection in rows by tone and columns by construction. Two adjacent cells with the same customer and selling price may compete for the same shelf. Retain the clearer distinction.\n\n## Measure demand beyond sample requests\n\nFor each colour record samples issued, quotations and paid orders by month. A striking dark decor may lead enquiries but lose at specification. Use completed sales and return rates to decide stock depth.\n\n## Count sellable variants\n\nFour colours across two thicknesses and two pad options create sixteen SKUs. Estimate demand for each combination before commissioning packaging. Move rarely requested combinations to a project list.\n\n## Distinguish oak undertones\n\nPlace the light oak against a neutral white card and the specified cabinetry. A honey cast that disappears in a warm photograph can be obvious beside beige joinery. Approve several grain faces together.\n\n## Design samples for resellers\n\nMark the back of each board with the order code and the corresponding showroom position. Include a removable edge pair so a dealer can demonstrate the joint without dismantling the display.",
+      "body": "A wholesale SPC collection can start from a small group of distinct selling roles rather than the largest available colour chart. Decide which finishes will be stocked, which will be used for showroom comparison and which will only be quoted when a project requests them.\n\n## Give each proposed wholesale decor a job before adding it to the collection\n\nGroup actual customer questions by appearance, use and budget, then identify candidates with physical samples. Compare the candidates side by side, recording where two similar decors serve the same customer rather than different needs. Seek confirmed construction and ordering conditions separately from appearance feedback. Keep the stock decision reversible: a decor can remain a labelled sample without being described as available inventory.\n| Procurement checkpoint | Record to obtain | Decision before ordering |\n| --- | --- | --- |\n| Sales role | Specific customer decision each decor supports | Do not count similar colours as independent market demand |\n| Sample review | Physical reference and current model proposal | Show the appearance a buyer can actually examine |\n| Commitment level | Stock, display or project enquiry decision | Match purchasing exposure to the evidence |\n\n\n\nDo not publish a universal best-seller list or promise a decor is in stock. A proposed collection is not an availability guarantee for every wear layer, format or backing. Confirm the applicable combinations and reordering conditions for each chosen line.\n\n## Evidence to request from the factory\n\nSend ESHSIRE the collection roles and available enquiry history, asking for an identified proposal and sample for each selected role. Record the proposed packing and order conditions separately; commit quantities only after the buyer decides which lines warrant an inventory position.",
       "faq": [],
       "cta": {
-        "title": "Request SPC samples and pricing",
-        "text": "Include your preferred construction, area and destination.",
+        "title": "Request the model-specific details",
+        "text": "Share the selected model, intended use and delivery destination.",
         "href": "/en/contact"
       },
       "publishGroupDate": "2026-10-17",
@@ -7418,24 +7419,20 @@
       "imageTopic": "flooring-product",
       "applicationScenario": "wholesale flooring supply",
       "featuredImage": {
-        "src": "/images/content-library/spc-flooring/spc-flooring-spc-img-0002-eb5384f9.webp",
-        "alt": "Real SPC flooring specs material and product detail",
-        "caption": "SPC flooring specs imagery from local product material."
+        "src": "/images/content-library/spc-flooring/spc-flooring-1784365386-164b5409.webp",
+        "alt": "Several light and dark wood-look flooring plank samples",
+        "caption": "Physical decor examples from the existing SPC product library; final decor approval requires identified samples."
       },
-      "inlineImages": [
-        {
-          "src": "/images/content-library/spc-flooring/spc-flooring-spc-img-0003-45880da4.webp",
-          "alt": "Real SPC flooring specs material and product detail",
-          "caption": "SPC flooring specs imagery from local product material.",
-          "position": "after-introduction"
-        },
-        {
-          "src": "/images/content-library/spc-flooring/spc-flooring-spc-img-0004-9fe36363.webp",
-          "alt": "Real SPC flooring product material and product detail",
-          "caption": "SPC flooring product imagery from local product material.",
-          "position": "before-final-recommendation"
-        }
-      ]
+      "inlineImages": [],
+      "inquiryProducts": [
+        "spc-flooring"
+      ],
+      "editorialRevision": {
+        "issue": 25,
+        "record": "spc-flooring-collection-wholesale-customers",
+        "review": "awaiting-final-acceptance",
+        "method": "separately-authored-answer-and-worksheet"
+      }
     },
     {
       "dayNumber": 116,

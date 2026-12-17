@@ -1,0 +1,76 @@
+// Rendered checks for separately authored revisions. This is not semantic/indexing approval.
+import assert from 'node:assert/strict';
+import {readFile,readdir,mkdir,writeFile} from 'node:fs/promises';
+import {spawn,execFileSync} from 'node:child_process';
+import {isBlogQueueEntryPublishable,beijingToday} from '../src/content/blog/publishing.ts';
+const {chromium}=await import(process.env.PLAYWRIGHT_MODULE??'playwright');
+const sha=execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim();
+const queue=JSON.parse(await readFile('content/blog/blogQueue.en.json','utf8')).entries;
+const ru=JSON.parse(await readFile('content/blog/russian-daily.json','utf8'));
+const records=[];
+for(const file of (await readdir('content/blog/revisions')).filter(n=>/^en-.*\.json$/.test(n)))records.push(...JSON.parse(await readFile('content/blog/revisions/'+file,'utf8')));
+const source=new Map(queue.map(p=>[p.slug,p]));
+const jobs=records.filter(r=>isBlogQueueEntryPublishable(source.get(r.slug),beijingToday())).map(r=>({locale:'en',slug:r.slug,answer:r.answer,caption:source.get(r.slug).featuredImage.caption}));
+for(const r of JSON.parse(await readFile('content/blog/revisions/ru-paragraphs.json','utf8'))){
+  const p=ru.find(p=>p.slot===r.slot);
+  jobs.push({locale:'ru',slug:p.slug,answer:r.paragraphs[0],caption:p.heroCaption});
+}
+const base='http://127.0.0.1:3199',dir='artifacts/editorial-browser-qa';
+await mkdir(dir,{recursive:true});
+const server=spawn(process.execPath,['node_modules/next/dist/bin/next','start','-H','127.0.0.1','-p','3199'],{stdio:'ignore',env:{...process.env,VERCEL_ENV:'development',RU_LEAD_ENTRY_APPROVED:'0',RU_ANALYTICS_APPROVED:'0'}});
+let browser;const results=[],problems=[],linkResults=new Map();
+const checkLink=path=>{
+  const url=new URL(path,base);url.hash='';
+  if(url.origin!==base||!/^\/(en|ru)(\/|$)/.test(url.pathname))return;
+  if(!linkResults.has(url.href))linkResults.set(url.href,(async()=>{
+    const r=await fetch(url,{signal:AbortSignal.timeout(30000),redirect:'manual'});
+    assert.equal(r.status,200,'Internal destination '+url.pathname+': '+r.status);
+    return {url:url.href,status:r.status};
+  })());
+  return linkResults.get(url.href);
+};
+try{
+  let ready=false;
+  for(let i=0;i<80&&!ready;i++){try{ready=(await fetch(base+'/en')).ok}catch{}if(!ready)await new Promise(r=>setTimeout(r,250))}
+  assert.ok(ready,'Isolated local production server unavailable');
+  browser=await chromium.launch({channel:process.env.PLAYWRIGHT_CHANNEL??(process.platform==='win32'?'msedge':undefined)});
+  await Promise.all([[1440,900],[1366,768],[768,1024],[390,844]].map(async([width,height])=>{
+    const ctx=await browser.newContext({viewport:{width,height},reducedMotion:'reduce'});
+    await ctx.route(/^https?:\/\//,r=>new URL(r.request().url()).origin===base?r.continue():r.abort());
+    const page=await ctx.newPage();page.setDefaultTimeout(15000);
+    const errors=[];page.on('pageerror',e=>errors.push(e.message));
+    for(const job of jobs){
+      const path='/'+job.locale+'/blog/'+job.slug;
+      const row={sha,language:job.locale,width,height,actualTestUrl:base+path,productionUrl:'https://www.eshsire.com'+path,environment:'LOCAL_PRODUCTION_BUILD_NOT_VERCEL',semanticAcceptance:'PENDING_FINAL_REVIEW'};
+      try{
+        errors.length=0;
+        const r=await page.goto(base+path,{waitUntil:'networkidle'});assert.equal(r.status(),200);
+        assert.equal(await page.locator('h1').count(),1);
+        assert.equal(await page.locator('link[rel=canonical]').getAttribute('href'),'https://www.eshsire.com'+path);
+        const body=await page.locator('article').innerText();assert.ok(body.includes(job.answer),job.slug+': authored answer not rendered');
+        const caption=page.locator('[data-editorial-image-caption]');assert.equal(await caption.innerText(),job.caption);
+        const hero=page.locator('article img').first();await hero.scrollIntoViewIfNeeded();
+        await hero.evaluate(img=>img.decode());
+        assert.ok(await hero.evaluate(img=>img.naturalWidth>0&&img.complete));
+        assert.ok((await hero.getAttribute('alt'))?.trim());
+        assert.ok(await page.locator('article table').count());
+        const links=await page.locator('article a[href]').evaluateAll(a=>a.map(x=>x.getAttribute('href')));
+        assert.ok(links.some(l=>l?.includes('/'+job.locale+'/contact?')&&l.includes('article='+job.slug)),job.slug+': attributed local quote link missing');
+        for(const href of new Set(links))if(href?.startsWith('/'))await checkLink(href);
+        assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'Document horizontal overflow');
+        assert.deepEqual(errors,[]);
+        await page.evaluate(()=>scrollTo(0,0));
+        row.screenshot=job.locale+'-'+job.slug+'-'+width+'.png';
+        await page.screenshot({path:dir+'/'+row.screenshot,fullPage:true});row.status='PASS';
+      }catch(e){row.status='FAIL';row.error=e.message;problems.push(row)}
+      results.push(row);
+    }
+    await ctx.close();
+  }));
+}finally{
+  await browser?.close();server.kill();
+  const links=await Promise.allSettled([...linkResults.values()]);
+  await writeFile(dir+'/results.json',JSON.stringify({sha,scope:'Revised currently public articles only; not all-site editorial acceptance',articles:jobs.length,results,links,problems},null,2));
+}
+console.log(JSON.stringify({sha,articles:jobs.length,checks:results.length,failures:problems.length,directory:dir}));
+if(problems.length)process.exitCode=1;

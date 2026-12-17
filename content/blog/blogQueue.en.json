@@ -12737,11 +12737,11 @@
     {
       "dayNumber": 196,
       "locale": "en",
-      "title": "Wall Panel Carton Labels and Packaging Details for Importers",
+      "title": "Wall Panel Carton Labels: Identify What Belongs to Each Installation Zone",
       "slug": "wall-panel-carton-labels-packaging-details",
-      "metaTitle": "Wall Panel Carton Labels and Packaging Details for Importers",
-      "metaDescription": "Mark decor, length, profile section, quantity and room or floor destination on an exposed end.",
-      "targetKeyword": "wall panel carton labels",
+      "metaTitle": "Wall Panel Carton Labels: Identify What Belongs to Each Installation Zone | ESHSIRE",
+      "metaDescription": "A receiving label needs to identify a physical package, its contents and the place it serves.",
+      "targetKeyword": "wall panel carton labels zone identification",
       "secondaryKeywords": [
         "wall panel carton labels",
         "wall panel supplier China",
@@ -12752,7 +12752,7 @@
       "status": "scheduled",
       "approvedForPublish": true,
       "isPlaceholder": false,
-      "excerpt": "Mark decor, length, profile section, quantity and room or floor destination on an exposed end. Keep the batch field readable after wrapping and use a separate marking for replacement stock.",
+      "excerpt": "A receiving label needs to identify a physical package, its contents and the place it serves.",
       "category": "Wall Panels",
       "tags": [
         "Wall Panels",
@@ -12763,16 +12763,18 @@
         "Wall Panels"
       ],
       "internalLinks": [
+        "/wall-panels",
+        "/contact?product=wall-panels#quote-form",
         "/en/wall-panels",
         "/en/wall-panel-supplier-china",
         "/en/accessories",
         "/en/contact"
       ],
-      "body": "Mark decor, length, profile section, quantity and room or floor destination on an exposed end. Keep the batch field readable after wrapping and use a separate marking for replacement stock.\n\n## Make a panel carton identifiable\n\nPrint actual length, useful width, decor and edge type on the exposed side. Include an orientation mark for directional surfaces and a separate reference for matching trims supplied in another box.\n\n## Protect long edges during transit\n\nAsk how face sheets, corner protectors and support points work together. Photograph a protected end and the underside of a complete bundle. Check that straps do not indent a decorative rib.\n\n## Track panel output by length\n\nRequest counts by profile and finished length. A total in square metres can hide a shortage of the longest pieces. Compare remaining lengths with the elevations due for installation first.\n\n## Document transit damage at receipt\n\nPhotograph the unopened load, restraint points and crushed ends before removing protection. Record affected bundle numbers and quantities. Follow the carrier's reporting process and keep the damaged packaging available.",
+      "body": "A receiving label needs to identify a physical package, its contents and the place it serves. A finish name alone cannot distinguish panel sections, accessory packages or phases of the same project. Plan what the warehouse should read without opening the pack.\n\n## Keep wall panels and profiles traceable after cartons are separated\n\nUse the confirmed wall schedule to assign separate codes to panel and trim packages. Include quantity and unit as verified for each package, and choose a marking location visible in the expected transport arrangement. Test whether the receiver can find a single zone's set from the packing list. Record how an unreadable carton will be isolated and identified without guessing from its appearance.\n| Procurement checkpoint | Record to obtain | Decision before ordering |\n| --- | --- | --- |\n| Contents | Panel or trim code with unit | Keep unlike pieces separate |\n| Zone | Packing list matched to package | Locate the correct set unopened |\n| Exception | Unreadable label handling | Trace instead of guessing |\n\n\n\nA branded print proof does not prove that the packed parts match. Do not copy one carton count onto all lengths or mark a batch that has not been assigned.\n\n## Evidence to request from the factory\n\nAsk ESHSIRE to reconcile the label proposal with the selected panel and profile lines. Review an example package with receiving and confirm which identification should be checked before dispatch.",
       "faq": [],
       "cta": {
-        "title": "Request panel samples and pricing",
-        "text": "Include your wall dimensions, finish reference and delivery city.",
+        "title": "Request the model-specific details",
+        "text": "Share the selected model, intended use and delivery destination.",
         "href": "/en/contact"
       },
       "publishGroupDate": "2026-11-26",
@@ -12783,33 +12785,29 @@
       "imageTopic": "wall-packaging",
       "applicationScenario": "interior wall project supply",
       "featuredImage": {
-        "src": "/images/content-library/factory-process/factory-process-05-factory-00bf4033.webp",
-        "alt": "Production and factory process view",
-        "caption": "Local factory process material."
+        "src": "/images/home/factory/carton-staging.webp",
+        "alt": "Bundled packages arranged in a warehouse staging area",
+        "caption": "Existing warehouse reference; order-specific identity, quantities and release status need separate confirmation."
       },
-      "inlineImages": [
-        {
-          "src": "/images/content-library/wall-panels/wall-panels-1784365198-db95352e.webp",
-          "alt": "Real wall panel packaging material and profile detail",
-          "caption": "Wall-panel packaging imagery from local product material.",
-          "position": "after-introduction"
-        },
-        {
-          "src": "/images/content-library/wall-panels/wall-panels-1784365225-145af4c0.webp",
-          "alt": "Real wall panel packaging material and profile detail",
-          "caption": "Wall-panel packaging imagery from local product material.",
-          "position": "before-final-recommendation"
-        }
-      ]
+      "inlineImages": [],
+      "inquiryProducts": [
+        "wall-panels"
+      ],
+      "editorialRevision": {
+        "issue": 25,
+        "record": "wall-panel-carton-labels-packaging-details",
+        "review": "awaiting-final-acceptance",
+        "method": "separately-authored-answer-and-worksheet"
+      }
     },
     {
       "dayNumber": 197,
       "locale": "en",
-      "title": "SPC Flooring Installation Accessory Questions for Importers",
+      "title": "SPC Flooring Accessories: Select Profiles by Transition, Not Decor Name",
       "slug": "spc-flooring-installation-accessories-importer-guide",
-      "metaTitle": "SPC Flooring Installation Accessory Questions for Importers",
-      "metaDescription": "Measure both finished heights at each doorway.",
-      "targetKeyword": "SPC flooring installation accessories",
+      "metaTitle": "SPC Flooring Accessories: Select Profiles by Transition, Not Decor Name | ESHSIRE",
+      "metaDescription": "A floor transition does a defined job: joining heights, finishing an exposed edge or meeting another surface.",
+      "targetKeyword": "SPC flooring installation accessory transition selection",
       "secondaryKeywords": [
         "SPC flooring installation accessories",
         "SPC flooring supplier China",
@@ -12820,7 +12818,7 @@
       "status": "scheduled",
       "approvedForPublish": true,
       "isPlaceholder": false,
-      "excerpt": "Measure both finished heights at each doorway. Send a section to the profile supplier showing the gap and available fixing area. A level joint and a step down require different geometries.",
+      "excerpt": "A floor transition does a defined job: joining heights, finishing an exposed edge or meeting another surface.",
       "category": "SPC Flooring",
       "tags": [
         "SPC Flooring",
@@ -12831,16 +12829,18 @@
         "SPC Flooring"
       ],
       "internalLinks": [
+        "/accessories",
+        "/contact?product=accessories#quote-form",
         "/en/spc-flooring",
         "/en/spc-flooring/specs",
         "/en/spc-flooring-for-distributors",
         "/en/contact"
       ],
-      "body": "Measure both finished heights at each doorway. Send a section to the profile supplier showing the gap and available fixing area. A level joint and a step down require different geometries.\n\n## Survey apartment doors\n\nMeasure the tightest door swing and the highest existing threshold in every unit type. Show the finished build on a section drawing before repeating quantities across apartments.\n\n## Resolve the base detail\n\nDraw the wall face, floor edge and skirting in section. Confirm the profile covers the designed floor movement space without pinning the floating floor. Test the return where it meets the door casing.\n\n## Catch mismatched units\n\nRead the order aloud using pieces, cartons, square metres and linear metres. A skirting quantity copied from floor area can leave a project short even if the numerical totals look familiar.\n\n## Follow the housekeeping cart\n\nTest the corridor threshold, lift lobby and tightest turn with the actual cart under an agreed trial load. Look for movement at joints and record wheel type along with the result.",
+      "body": "A floor transition does a defined job: joining heights, finishing an exposed edge or meeting another surface. Choose the section and application for the actual junction before selecting its finish. A visually matching profile may not fit the designed assembly.\n\n## Specify the floor junction before ordering a matching accessory\n\nDraw the proposed floor build-up and adjacent surfaces, including doors and fixed furniture. Ask the installer which junction detail is appropriate and whether the proposed profile accommodates it. Trial an identified piece with the selected plank; keep the fixing instructions and measurement basis with the example. Create a length schedule by profile rather than ordering a percentage of floor area.\n| Procurement checkpoint | Record to obtain | Decision before ordering |\n| --- | --- | --- |\n| Function | Junction and floor levels | Choose the correct profile |\n| Fit | Assembled sample | Check actual engagement |\n| Quantity | Length and cut plan | Do not use a floor-area percentage |\n\n\n\nDo not assume skirting, ramps and end profiles can be interchanged, or that an accessory resolves an unsuitable substrate. Confirm actual compatibility and any movement requirements.\n\n## Evidence to request from the factory\n\nSend ESHSIRE the marked junctions and selected assembly, requesting a profile reference and sample for each unresolved detail. Confirm order units after installation review.",
       "faq": [],
       "cta": {
-        "title": "Request SPC samples and pricing",
-        "text": "Include your preferred construction, area and destination.",
+        "title": "Request the model-specific details",
+        "text": "Share the selected model, intended use and delivery destination.",
         "href": "/en/contact"
       },
       "publishGroupDate": "2026-11-27",
@@ -12851,33 +12851,29 @@
       "imageTopic": "flooring-product",
       "applicationScenario": "wholesale flooring supply",
       "featuredImage": {
-        "src": "/images/content-library/spc-flooring/spc-flooring-spc-img-0013-7b82cc9b.webp",
-        "alt": "Real SPC flooring product material and product detail",
-        "caption": "SPC flooring product imagery from local product material."
+        "src": "/images/cases/scenario-wall-panel-accessories.jpg",
+        "alt": "White finishing profile samples showing straight and curved sections",
+        "caption": "Existing profile-sample image; it does not establish composition, dimensions, model identity or compatibility with a particular panel. Approve the actual panel/profile assembly separately."
       },
-      "inlineImages": [
-        {
-          "src": "/images/content-library/spc-flooring/spc-flooring-spc-img-0014-fe7ae975.webp",
-          "alt": "Real SPC flooring specs material and product detail",
-          "caption": "SPC flooring specs imagery from local product material.",
-          "position": "after-introduction"
-        },
-        {
-          "src": "/images/content-library/spc-flooring/spc-flooring-spc-img-0015-0e1e727c.webp",
-          "alt": "Real SPC flooring specs material and product detail",
-          "caption": "SPC flooring specs imagery from local product material.",
-          "position": "before-final-recommendation"
-        }
-      ]
+      "inlineImages": [],
+      "inquiryProducts": [
+        "accessories"
+      ],
+      "editorialRevision": {
+        "issue": 25,
+        "record": "spc-flooring-installation-accessories-importer-guide",
+        "review": "awaiting-final-acceptance",
+        "method": "separately-authored-answer-and-worksheet"
+      }
     },
     {
       "dayNumber": 198,
       "locale": "en",
-      "title": "Wall Panel Damage During Shipping: How to Reduce Risk",
+      "title": "Reduce Wall Panel Transit Damage by Tracking Contact Points",
       "slug": "wall-panel-shipping-damage-reduce-risk",
-      "metaTitle": "Wall Panel Damage During Shipping: How to Reduce Risk",
-      "metaDescription": "Photograph the unopened load, restraint points and crushed ends before removing protection.",
-      "targetKeyword": "wall panel shipping damage",
+      "metaTitle": "Reduce Wall Panel Transit Damage by Tracking Contact Points | ESHSIRE",
+      "metaDescription": "Long wall-panel packages may be damaged at their ends or where separate packages contact the decorative face.",
+      "targetKeyword": "wall panel shipping damage prevention edge protection",
       "secondaryKeywords": [
         "wall panel shipping damage",
         "wall panel supplier China",
@@ -12888,7 +12884,7 @@
       "status": "scheduled",
       "approvedForPublish": true,
       "isPlaceholder": false,
-      "excerpt": "Photograph the unopened load, restraint points and crushed ends before removing protection. Record affected bundle numbers and quantities. Follow the carrier's reporting process and keep the damaged packaging available.",
+      "excerpt": "Long wall-panel packages may be damaged at their ends or where separate packages contact the decorative face.",
       "category": "Wall Panels",
       "tags": [
         "Wall Panels",
@@ -12899,16 +12895,18 @@
         "Wall Panels"
       ],
       "internalLinks": [
+        "/wall-panels",
+        "/contact?product=wall-panels#quote-form",
         "/en/wall-panels",
         "/en/wall-panel-supplier-china",
         "/en/accessories",
         "/en/contact"
       ],
-      "body": "Photograph the unopened load, restraint points and crushed ends before removing protection. Record affected bundle numbers and quantities. Follow the carrier's reporting process and keep the damaged packaging available.\n\n## Protect long edges during transit\n\nAsk how face sheets, corner protectors and support points work together. Photograph a protected end and the underside of a complete bundle. Check that straps do not indent a decorative rib.\n\n## Plan the bundle stack\n\nDivide usable height by protected bundle height only after obtaining the allowed stacking limit. Check access for lifting equipment and the unloading order. Leave room to remove supports without damaging the face.\n\n## Identify bundles without opening them\n\nMark decor, length, profile section, quantity and room or floor destination on an exposed end. Keep the batch field readable after wrapping and use a separate marking for replacement stock.\n\n## Check the first and last bundle\n\nCompare face colour, section dimensions and protective wrapping across the run. Assemble two edges from separate bundles. Photograph both labels in the inspection record before returning samples to the pack.",
+      "body": "Long wall-panel packages may be damaged at their ends or where separate packages contact the decorative face. Describe the real packing, handling and receiving assumptions before choosing extra protection. A generic stronger-carton claim is not an agreed solution.\n\n## Check how edges and faces will be protected at actual transfer points\n\nList loading, transfer, unloading and on-site storage separately. Ask how the panel ends are supported, how finished faces are kept from rubbing, and how loose profiles are secured in or outside the package. Review the proposal with responsible logistics staff against the actual lengths and masses. At receipt, record package condition and identity before disputed parts are unpacked or moved.\n| Procurement checkpoint | Record to obtain | Decision before ordering |\n| --- | --- | --- |\n| Vulnerability | Edge/face contact map | Protect actual likely contact points |\n| Handling | Real package and unloading data | Evaluate transfer constraints |\n| Receipt | Identified condition record | Keep packaging damage distinct from product damage |\n\n\n\nDo not publish a safe stack height or guarantee damage-free shipping from a reference photo. Changes to bundle dimensions or support require another handling assessment.\n\n## Evidence to request from the factory\n\nAsk ESHSIRE to specify the packaging and check points for the selected sections. Agree what information will accompany the shipment and how a packaging exception will be recorded during handover.",
       "faq": [],
       "cta": {
-        "title": "Request panel samples and pricing",
-        "text": "Include your wall dimensions, finish reference and delivery city.",
+        "title": "Request the model-specific details",
+        "text": "Share the selected model, intended use and delivery destination.",
         "href": "/en/contact"
       },
       "publishGroupDate": "2026-11-27",
@@ -12919,33 +12917,29 @@
       "imageTopic": "wall-packaging",
       "applicationScenario": "interior wall project supply",
       "featuredImage": {
-        "src": "/images/content-library/wall-panels/wall-panels-1784365254-0872e459.webp",
-        "alt": "Real wall panel packaging material and profile detail",
-        "caption": "Wall-panel packaging imagery from local product material."
+        "src": "/images/home/factory/carton-staging.webp",
+        "alt": "Bundled packages arranged in a warehouse staging area",
+        "caption": "Existing warehouse reference; order-specific identity, quantities and release status need separate confirmation."
       },
-      "inlineImages": [
-        {
-          "src": "/images/content-library/factory-process/factory-process-05-factory-8170cff5.webp",
-          "alt": "Production and factory process view",
-          "caption": "Local factory process material.",
-          "position": "after-introduction"
-        },
-        {
-          "src": "/images/content-library/wall-panels/wall-panels-1784364737-976961c9.webp",
-          "alt": "Real wall panel packaging material and profile detail",
-          "caption": "Wall-panel packaging imagery from local product material.",
-          "position": "before-final-recommendation"
-        }
-      ]
+      "inlineImages": [],
+      "inquiryProducts": [
+        "wall-panels"
+      ],
+      "editorialRevision": {
+        "issue": 25,
+        "record": "wall-panel-shipping-damage-reduce-risk",
+        "review": "awaiting-final-acceptance",
+        "method": "separately-authored-answer-and-worksheet"
+      }
     },
     {
       "dayNumber": 199,
       "locale": "en",
-      "title": "SPC Underlayment With Attached IXPE: Can You Add a Second Pad?",
+      "title": "SPC Underlayment by Market: Start With the Building, Not Geography",
       "slug": "spc-flooring-underlayment-choices-markets",
-      "metaTitle": "SPC Underlayment With Attached IXPE: Can You Add a Second Pad?",
-      "metaDescription": "Buying SPC click flooring in bulk? Check the attached IXPE pad, total plank thickness and lock compatibility before approving samples or an additional underlay.",
-      "targetKeyword": "SPC flooring underlayment",
+      "metaTitle": "SPC Underlayment by Market: Start With the Building, Not Geography | ESHSIRE",
+      "metaDescription": "A destination market does not specify an SPC underlayment.",
+      "targetKeyword": "SPC underlayment choice substrate and local project",
       "secondaryKeywords": [
         "SPC flooring underlayment",
         "SPC flooring supplier China",
@@ -12956,7 +12950,7 @@
       "status": "scheduled",
       "approvedForPublish": true,
       "isPlaceholder": false,
-      "excerpt": "Check whether the SPC plank already has bonded IXPE. Extra cushioning can increase movement under a click joint. Use an additional layer only if the manufacturer approves the complete assembly in writing.",
+      "excerpt": "A destination market does not specify an SPC underlayment.",
       "category": "SPC Flooring",
       "tags": [
         "SPC Flooring",
@@ -12967,16 +12961,18 @@
         "SPC Flooring"
       ],
       "internalLinks": [
+        "/spc-flooring/specs",
+        "/contact?product=spc-flooring#quote-form",
         "/en/spc-flooring",
         "/en/spc-flooring/specs",
         "/en/spc-flooring-for-distributors",
         "/en/contact"
       ],
-      "body": "When ordering wholesale SPC click flooring, ask the factory to confirm the plank construction and attached IXPE backing for the exact model. Check whether the SPC plank already has bonded IXPE. Extra cushioning can increase movement under a click joint. Use an additional layer only if the manufacturer approves the complete assembly in writing.\n\n## Specify the reverse face\n\nPhotograph the back of the proposed plank and its edge. Record whether the pad is factory attached, its material and thickness. Ask whether any additional layer is permitted over the intended substrate.\n\n## Measure the backing separately\n\nA board sold as 5 + 1 mm occupies 6 mm when the first number describes the finished plank without its pad. Check the label against the cut section before allowing for door clearance.\n\n## Diagnose a joint that will not close\n\nStop forcing the board. Check for debris, crushed lips, incorrect assembly angle and incompatible profile codes. Try an unused pair on a verified flat surface and record which edge fails.\n\n## Test the short end separately\n\nAssemble two rows with staggered ends from different cartons. Photograph a long edge and an end joint at the same angle. A tight long edge can conceal an end that opens when the next row goes in.",
+      "body": "A destination market does not specify an SPC underlayment. Start with the actual substrate, finished-height requirements, applicable model instructions and any evidence requested for the building. An attached pad proposed for one order does not automatically suit another.\n\n## Separate the local project's required assembly from assumed regional preferences\n\nMake a comparison sheet for the selected model with or without its confirmed attached layer. Include only separate layers permitted by the applicable instructions. Have the installer review the complete build-up at a threshold and the responsible reviewer identify the acoustic or moisture information needed. Record actual room and substrate conditions, not assumptions about every building in a country.\n| Procurement checkpoint | Record to obtain | Decision before ordering |\n| --- | --- | --- |\n| Project input | Substrate, height and use | Avoid geography-only selection |\n| Assembly | Permitted layers and sample identity | Do not double up pads without approval |\n| Evidence | Requested property and matching documents | Limit conclusions to the stated scope |\n\n\n\nDo not infer pad composition, acoustic performance or permission to install an extra layer from a photograph. Similar-looking boards can have different requirements.\n\n## Evidence to request from the factory\n\nAsk ESHSIRE for an identified model and available backing information for the actual assembly. Ask reviewers to list any unverified requirements before issuing a customer-facing specification.",
       "faq": [],
       "cta": {
-        "title": "Request SPC samples and pricing",
-        "text": "Include your preferred construction, area and destination.",
+        "title": "Request the model-specific details",
+        "text": "Share the selected model, intended use and delivery destination.",
         "href": "/en/contact"
       },
       "publishGroupDate": "2026-11-28",
@@ -12987,33 +12983,29 @@
       "imageTopic": "flooring-product",
       "applicationScenario": "wholesale flooring supply",
       "featuredImage": {
-        "src": "/images/content-library/spc-flooring/spc-flooring-spc-img-0018-74442733.webp",
-        "alt": "Real SPC flooring specs material and product detail",
-        "caption": "SPC flooring specs imagery from local product material."
+        "src": "/images/content-library/spc-flooring/spc-flooring-spc-img-0008-fa3f70c0.webp",
+        "alt": "Wood-look flooring plank faces and visible edges arranged as samples",
+        "caption": "Existing SPC product-library sample image. It does not establish a measurement, test result or batch identity."
       },
-      "inlineImages": [
-        {
-          "src": "/images/content-library/spc-flooring/spc-flooring-spc-img-0019-de1757e0.webp",
-          "alt": "Real SPC flooring product material and product detail",
-          "caption": "SPC flooring product imagery from local product material.",
-          "position": "after-introduction"
-        },
-        {
-          "src": "/images/content-library/spc-flooring/spc-flooring-spc-img-0022-03ce6ad0.webp",
-          "alt": "Real SPC flooring product material and product detail",
-          "caption": "SPC flooring product imagery from local product material.",
-          "position": "before-final-recommendation"
-        }
-      ]
+      "inlineImages": [],
+      "inquiryProducts": [
+        "spc-flooring"
+      ],
+      "editorialRevision": {
+        "issue": 25,
+        "record": "spc-flooring-underlayment-choices-markets",
+        "review": "awaiting-final-acceptance",
+        "method": "separately-authored-answer-and-worksheet"
+      }
     },
     {
       "dayNumber": 200,
       "locale": "en",
-      "title": "Wall Panel Installation Complaints: How to Prevent Them Before Ordering",
+      "title": "Prevent Wall Panel Installation Complaints With a Handover Checklist",
       "slug": "wall-panel-installation-complaints-prevention",
-      "metaTitle": "Wall Panel Installation Complaints: How to Prevent Them Before Ordering",
-      "metaDescription": "Map whether a panel lifted at the corner, released across the centre or opened along a joint.",
-      "targetKeyword": "wall panel installation complaints",
+      "metaTitle": "Prevent Wall Panel Installation Complaints With a Handover Checklist | ESHSIRE",
+      "metaDescription": "Many finish complaints are harder to investigate when the installer receives panel boxes without the chosen pattern direction, trim or approved background details.",
+      "targetKeyword": "wall panel installation complaint prevention handover",
       "secondaryKeywords": [
         "wall panel installation complaints",
         "wall panel supplier China",
@@ -13024,7 +13016,7 @@
       "status": "scheduled",
       "approvedForPublish": true,
       "isPlaceholder": false,
-      "excerpt": "Map whether a panel lifted at the corner, released across the centre or opened along a joint. Photograph the substrate and fixing pattern during inspection. Keep adhesive batch details where relevant.",
+      "excerpt": "Many finish complaints are harder to investigate when the installer receives panel boxes without the chosen pattern direction, trim or approved background details.",
       "category": "Wall Panels",
       "tags": [
         "Wall Panels",
@@ -13035,16 +13027,18 @@
         "Wall Panels"
       ],
       "internalLinks": [
+        "/wall-panels",
+        "/contact?product=wall-panels#quote-form",
         "/en/wall-panels",
         "/en/wall-panel-supplier-china",
         "/en/accessories",
         "/en/contact"
       ],
-      "body": "Map whether a panel lifted at the corner, released across the centre or opened along a joint. Photograph the substrate and fixing pattern during inspection. Keep adhesive batch details where relevant.\n\n## Set out the support grid\n\nMark backing locations and unsupported joints on the elevation. Ask the manufacturer for approved support centres and compatible fixings. Reconcile the grid with panel modules before purchasing battens.\n\n## Count clips from fixing points\n\nUse the approved support layout and count panel intersections requiring clips. Separate starters, field clips and end restraints. Confirm pack sizes and include the correct fastener for the specified substrate.\n\n## Judge a seam from the room entrance\n\nInstall three panels under side light. Compare a flush joint, a bevel or a deliberate reveal where available. Measure the repeated shadow line and photograph the join from normal viewing distance.\n\n## Check the source of dampness\n\nIdentify whether moisture comes from cleaning, condensation or the wall itself. Have the underlying condition assessed before covering it. Request the permitted substrate condition for the proposed fixing system.",
+      "body": "Many finish complaints are harder to investigate when the installer receives panel boxes without the chosen pattern direction, trim or approved background details. Prepare a handover pack that records what was approved and who decides if site conditions differ.\n\n## Give the installer the accepted details and a way to stop on discrepancies\n\nPass the accepted model, section, profiles, layout and installation information to the installer under one revision. Mark exceptional junctions and the proposed sequence. Before work, compare delivered sample packages and check the first representative detail. If it differs from approval, record the location, components and observed issue before agreeing a correction. Preserve the initial observation in the handover record.\n| Procurement checkpoint | Record to obtain | Decision before ordering |\n| --- | --- | --- |\n| Handover | One agreed revision | Eliminate conflicting details |\n| First detail | Identified mock-up and conditions | Catch discrepancy before repeating |\n| Escalation | Owner and required decision | Resolve before continuing |\n\n\n\nDo not assign responsibility from an image or direct the installer to improvise a fixing that conflicts with the model information. Leave unresolved site or component decisions open.\n\n## Evidence to request from the factory\n\nAsk ESHSIRE to confirm the selected model and compatible parts and link those references to packing. Have the installation team confirm the released site details independently.",
       "faq": [],
       "cta": {
-        "title": "Request panel samples and pricing",
-        "text": "Include your wall dimensions, finish reference and delivery city.",
+        "title": "Request the model-specific details",
+        "text": "Share the selected model, intended use and delivery destination.",
         "href": "/en/contact"
       },
       "publishGroupDate": "2026-11-28",
@@ -13055,33 +13049,29 @@
       "imageTopic": "wall-installation",
       "applicationScenario": "interior wall project supply",
       "featuredImage": {
-        "src": "/images/content-library/wall-panels/wall-panels-178436494-1a8fda71.webp",
-        "alt": "Real wall panel product material and profile detail",
-        "caption": "Wall-panel product imagery from local product material."
+        "src": "/images/cases/scenario-wall-panel-accessories.jpg",
+        "alt": "White finishing profile samples showing straight and curved sections",
+        "caption": "Existing profile-sample image; it does not establish composition, dimensions, model identity or compatibility with a particular panel. Approve the actual panel/profile assembly separately."
       },
-      "inlineImages": [
-        {
-          "src": "/images/content-library/wall-panels/wall-panels-1784364943-f88e54d2.webp",
-          "alt": "Real wall panel product material and profile detail",
-          "caption": "Wall-panel product imagery from local product material.",
-          "position": "after-introduction"
-        },
-        {
-          "src": "/images/content-library/wall-panels/wall-panels-1784365088-75a38b85.webp",
-          "alt": "Real wall panel product material and profile detail",
-          "caption": "Wall-panel product imagery from local product material.",
-          "position": "before-final-recommendation"
-        }
-      ]
+      "inlineImages": [],
+      "inquiryProducts": [
+        "wall-panels"
+      ],
+      "editorialRevision": {
+        "issue": 25,
+        "record": "wall-panel-installation-complaints-prevention",
+        "review": "awaiting-final-acceptance",
+        "method": "separately-authored-answer-and-worksheet"
+      }
     },
     {
       "dayNumber": 201,
       "locale": "en",
-      "title": "SPC Flooring Wear Resistance Claims: What Buyers Should Verify",
+      "title": "Verify SPC Wear-Resistance Claims Before Publishing Them",
       "slug": "spc-flooring-wear-resistance-claims-verify",
-      "metaTitle": "SPC Flooring Wear Resistance Claims: What Buyers Should Verify",
-      "metaDescription": "A surface can retain its clear layer and still show grit scratches.",
-      "targetKeyword": "SPC flooring wear resistance",
+      "metaTitle": "Verify SPC Wear-Resistance Claims Before Publishing Them | ESHSIRE",
+      "metaDescription": "A wear-resistance claim needs a defined property, applicable method and identified model.",
+      "targetKeyword": "SPC flooring wear resistance claim test evidence",
       "secondaryKeywords": [
         "SPC flooring wear resistance",
         "SPC flooring supplier China",
@@ -13092,7 +13082,7 @@
       "status": "scheduled",
       "approvedForPublish": true,
       "isPlaceholder": false,
-      "excerpt": "A surface can retain its clear layer and still show grit scratches. Ask which test supports the claimed performance and compare the cleaning routine in the intended area with the test conditions.",
+      "excerpt": "A wear-resistance claim needs a defined property, applicable method and identified model.",
       "category": "SPC Flooring",
       "tags": [
         "SPC Flooring",
@@ -13103,16 +13093,18 @@
         "SPC Flooring"
       ],
       "internalLinks": [
+        "/spc-flooring/specs",
+        "/contact?product=spc-flooring#quote-form",
         "/en/spc-flooring",
         "/en/spc-flooring/specs",
         "/en/spc-flooring-for-distributors",
         "/en/contact"
       ],
-      "body": "A surface can retain its clear layer and still show grit scratches. Ask which test supports the claimed performance and compare the cleaning routine in the intended area with the test conditions.\n\n## The layer above the print\n\nA 0.5 mm wear layer gives 0.2 mm more material above the print than a 0.3 mm version. Keep a 0.2 mm option separate in the comparison. None of these numbers describes scratch resistance on its own.\n\n## Keep the wear specification traceable\n\nWrite 0.30 mm or 0.50 mm in the order with an agreed verification method. A description such as heavy duty cannot resolve a dispute about which clear layer was supplied.\n\n## Compare gloss under grazing light\n\nSet two boards beside the window with the grain facing the same way. Inspect reflections from standing height and then from the aisle. Ask for the finish reference used on the chosen master.\n\n## Inspect after normal school use\n\nRecord chair feet, grit at entrances and marks after routine cleaning. Take comparable photos before use and after one teaching cycle. Have the caretaker identify where protection is hardest to maintain.",
+      "body": "A wear-resistance claim needs a defined property, applicable method and identified model. The declared wear-layer thickness is not by itself a test result, scratch guarantee or service-life estimate. Ask what the claim is intended to tell the buyer.\n\n## Check the measured property instead of inferring performance from layer thickness\n\nWrite the proposed wording next to the actual method and outcome in the supporting document. Confirm that the tested specimen matches the offered construction and finish. Ask the responsible reviewer to check the limits and the intended use. If a demonstration is used, describe what it shows and keep it separate from a reported performance result. Record any mismatch rather than rounding it into agreement.\n| Procurement checkpoint | Record to obtain | Decision before ordering |\n| --- | --- | --- |\n| Claim | Specific property and intended use | Do not conflate wear and scratching |\n| Document | Method and tested model | Check the scope |\n| Publication | Reviewed wording | Leave unsupported promises out |\n\n\n\nDo not turn an informal mark on a sample into a formal result or use another model's documentation. Remove broad marketing wording when supporting evidence is missing.\n\n## Evidence to request from the factory\n\nGive ESHSIRE the identified model and requested evidence and ask which materials are applicable. Retain the verified wording and note who approved it before using it in a distributor listing.",
       "faq": [],
       "cta": {
-        "title": "Request SPC samples and pricing",
-        "text": "Include your preferred construction, area and destination.",
+        "title": "Request the model-specific details",
+        "text": "Share the selected model, intended use and delivery destination.",
         "href": "/en/contact"
       },
       "publishGroupDate": "2026-11-29",
@@ -13123,33 +13115,29 @@
       "imageTopic": "flooring-factory",
       "applicationScenario": "wholesale flooring supply",
       "featuredImage": {
-        "src": "/images/content-library/video-frames/flooring-10-25.webp",
-        "alt": "SPC flooring product view from a local product video",
-        "caption": "Product video frame showing product details."
+        "src": "/images/content-library/spc-flooring/spc-flooring-spc-img-0008-fa3f70c0.webp",
+        "alt": "Wood-look flooring plank faces and visible edges arranged as samples",
+        "caption": "Existing SPC product-library sample image. It does not establish a measurement, test result or batch identity."
       },
-      "inlineImages": [
-        {
-          "src": "/images/content-library/video-frames/flooring-11-50.webp",
-          "alt": "SPC flooring factory view from a local product video",
-          "caption": "Product video frame showing factory details.",
-          "position": "after-introduction"
-        },
-        {
-          "src": "/images/content-library/video-frames/flooring-12-50.webp",
-          "alt": "SPC flooring factory view from a local product video",
-          "caption": "Product video frame showing factory details.",
-          "position": "before-final-recommendation"
-        }
-      ]
+      "inlineImages": [],
+      "inquiryProducts": [
+        "spc-flooring"
+      ],
+      "editorialRevision": {
+        "issue": 25,
+        "record": "spc-flooring-wear-resistance-claims-verify",
+        "review": "awaiting-final-acceptance",
+        "method": "separately-authored-answer-and-worksheet"
+      }
     },
     {
       "dayNumber": 202,
       "locale": "en",
-      "title": "Wall Panel Supplier Red Flags Importers Should Not Ignore",
+      "title": "Wall Panel Supplier Red Flags: Follow Up on Section and Packing Inconsistencies",
       "slug": "wall-panel-supplier-red-flags-importers",
-      "metaTitle": "Wall Panel Supplier Red Flags Importers Should Not Ignore",
-      "metaDescription": "If the offer gives only a colour and nominal width, request the cut section and installed coverage.",
-      "targetKeyword": "wall panel supplier red flags",
+      "metaTitle": "Wall Panel Supplier Red Flags: Follow Up on Section and Packing Inconsistencies | ESHSIRE",
+      "metaDescription": "A wall-panel sourcing warning should describe a specific inconsistency, not a belief about a supplier.",
+      "targetKeyword": "wall panel supplier red flags model packing mismatch",
       "secondaryKeywords": [
         "wall panel supplier red flags",
         "wall panel supplier China",
@@ -13160,7 +13148,7 @@
       "status": "scheduled",
       "approvedForPublish": true,
       "isPlaceholder": false,
-      "excerpt": "If the offer gives only a colour and nominal width, request the cut section and installed coverage. A supplier unable to identify a matching trim leaves a measurable gap in the project scope.",
+      "excerpt": "A wall-panel sourcing warning should describe a specific inconsistency, not a belief about a supplier.",
       "category": "Wall Panels",
       "tags": [
         "Wall Panels",
@@ -13171,16 +13159,18 @@
         "Wall Panels"
       ],
       "internalLinks": [
+        "/wall-panels",
+        "/contact?product=wall-panels#quote-form",
         "/en/wall-panels",
         "/en/wall-panel-supplier-china",
         "/en/accessories",
         "/en/contact"
       ],
-      "body": "If the offer gives only a colour and nominal width, request the cut section and installed coverage. A supplier unable to identify a matching trim leaves a measurable gap in the project scope.\n\n## Request a wall system\n\nAsk the supplier to assemble a flat joint, internal corner and exposed end from the quoted series. Record profile codes and panel depth so the accessory order follows the approved mock-up.\n\n## Specify the complete wall quotation\n\nSend elevations with dimensions, openings, corner count and finish references. Request separate prices for panels, profiles, clips and protective packing, including the units used for each line.\n\n## Normalise two wall offers\n\nConvert both proposals to the same room drawing. List net coverage, pieces charged, uncut profile lengths and rejected offcuts. Ask each supplier to show where the first joint starts.\n\n## Check accessory fit against true depth\n\nMeasure the panel at the body and the joint separately. A nominal 8 mm panel may need a different channel where the finish returns around the edge. Test the trim before buying full lengths.",
+      "body": "A wall-panel sourcing warning should describe a specific inconsistency, not a belief about a supplier. A face sample that cannot be linked to a quoted section or a packing list using different units is a reason to investigate before committing.\n\n## Tell a clarifiable omission from an unresolved buying risk\n\nCompare the sample mark, section, quotation and accessory schedule. Ask for written clarification when terms change or two proposed models share a decor name. A discrepancy becomes important if it prevents the buyer identifying the product, planning the fit or receiving the agreed quantity. Record responses and whether a new sample or quote is needed; leave essential open fields visible.\n| Procurement checkpoint | Record to obtain | Decision before ordering |\n| --- | --- | --- |\n| Identity | Quoted model and labelled section | Find what can actually be compared |\n| Consistency | Units and accessory schedule | Resolve conflicting versions |\n| Decision | Open issue and owner | Hold decisions that lack material information |\n\n\n\nDo not publish accusations about an unverified supplier or rank companies from a single price or image. An unresolved concern is a procurement hold, not proof of wrongdoing.\n\n## Evidence to request from the factory\n\nAsk ESHSIRE for a consolidated offer identifying the panel, compatible trim and packing basis. Preserve the revised answers and seek an independent commercial check where the contracting arrangements require it.",
       "faq": [],
       "cta": {
-        "title": "Request panel samples and pricing",
-        "text": "Include your wall dimensions, finish reference and delivery city.",
+        "title": "Request the model-specific details",
+        "text": "Share the selected model, intended use and delivery destination.",
         "href": "/en/contact"
       },
       "publishGroupDate": "2026-11-29",
@@ -13191,33 +13181,29 @@
       "imageTopic": "wall-product",
       "applicationScenario": "interior wall project supply",
       "featuredImage": {
-        "src": "/images/content-library/video-frames/wall-11-25.webp",
-        "alt": "Wall panel application view from a local product video",
-        "caption": "Product video frame showing application details."
+        "src": "/images/products/wall-panels/cards/wpc-wall-panels.png",
+        "alt": "Interior wall-panel presentation with an inset showing hollow panel sections",
+        "caption": "Existing wall-panel presentation. Identify the quoted model separately; the image does not establish composition or test performance."
       },
-      "inlineImages": [
-        {
-          "src": "/images/content-library/video-frames/wall-13-25.webp",
-          "alt": "Wall panel application view from a local product video",
-          "caption": "Product video frame showing application details.",
-          "position": "after-introduction"
-        },
-        {
-          "src": "/images/content-library/video-frames/wall-13-50.webp",
-          "alt": "Wall panel application view from a local product video",
-          "caption": "Product video frame showing application details.",
-          "position": "before-final-recommendation"
-        }
-      ]
+      "inlineImages": [],
+      "inquiryProducts": [
+        "wall-panels"
+      ],
+      "editorialRevision": {
+        "issue": 25,
+        "record": "wall-panel-supplier-red-flags-importers",
+        "review": "awaiting-final-acceptance",
+        "method": "separately-authored-answer-and-worksheet"
+      }
     },
     {
       "dayNumber": 203,
       "locale": "en",
-      "title": "SPC Flooring Slip Resistance Questions for Commercial Buyers",
+      "title": "SPC Slip Resistance for Commercial Buyers: Define the Actual Conditions",
       "slug": "spc-flooring-slip-resistance-commercial-buyers",
-      "metaTitle": "SPC Flooring Slip Resistance Questions for Commercial Buyers",
-      "metaDescription": "Request the method, tested finish and surface condition with any slip result.",
-      "targetKeyword": "SPC flooring slip resistance",
+      "metaTitle": "SPC Slip Resistance for Commercial Buyers: Define the Actual Conditions | ESHSIRE",
+      "metaDescription": "Slip-related project requirements should be defined by the responsible reviewer for the actual area.",
+      "targetKeyword": "SPC flooring commercial slip resistance evidence",
       "secondaryKeywords": [
         "SPC flooring slip resistance",
         "SPC flooring supplier China",
@@ -13228,7 +13214,7 @@
       "status": "scheduled",
       "approvedForPublish": true,
       "isPlaceholder": false,
-      "excerpt": "Request the method, tested finish and surface condition with any slip result. A value measured dry on one texture does not describe a wet entrance on a different finish. Have the project reviewer confirm the requirement.",
+      "excerpt": "Slip-related project requirements should be defined by the responsible reviewer for the actual area.",
       "category": "SPC Flooring",
       "tags": [
         "SPC Flooring",
@@ -13239,16 +13225,18 @@
         "SPC Flooring"
       ],
       "internalLinks": [
+        "/spc-flooring/specs",
+        "/contact?product=spc-flooring#quote-form",
         "/en/spc-flooring",
         "/en/spc-flooring/specs",
         "/en/spc-flooring-for-distributors",
         "/en/contact"
       ],
-      "body": "Request the method, tested finish and surface condition with any slip result. A value measured dry on one texture does not describe a wet entrance on a different finish. Have the project reviewer confirm the requirement.\n\n## Compare gloss under grazing light\n\nSet two boards beside the window with the grain facing the same way. Inspect reflections from standing height and then from the aisle. Ask for the finish reference used on the chosen master.\n\n## Follow the housekeeping cart\n\nTest the corridor threshold, lift lobby and tightest turn with the actual cart under an agreed trial load. Look for movement at joints and record wheel type along with the result.\n\n## Review a clinic cleaning protocol\n\nGive the flooring supplier the cleaning products, concentration, contact time and frequency used by the facility. Ask for written compatibility and confirm whether the proposed joint detail suits the designated room.\n\n## Plan a school trial area\n\nUse an entrance, classroom and corridor as separate test zones. Record chair movement, tracked grit and the cleaner used by the facilities team, then collect feedback after a normal teaching week.",
+      "body": "Slip-related project requirements should be defined by the responsible reviewer for the actual area. A textured surface, dry showroom feeling or generic commercial label cannot decide suitability for a wet or contaminated location.\n\n## Match the documentation to the area and conditions of use\n\nIdentify entrances, circulation areas and any separately exposed zones. Ask which evidence and conditions matter, then check the document's method, test surface and model identity. Review the operator's maintenance routine separately and record areas outside the scope. Use any on-site visual assessment only for observations it can support, such as the position of a transition or mat.\n| Procurement checkpoint | Record to obtain | Decision before ordering |\n| --- | --- | --- |\n| Location | Actual exposure and routine | Define the area to be assessed |\n| Evidence | Identified specimen and conditions | Check scope against the requirement |\n| Operation | Reviewed cleaning and transitions | Keep routine decisions distinct from test results |\n\n\n\nDo not claim a specific class or a non-slip product from catalogue texture. If conditions or finish differ from the evidence, do not generalise the result.\n\n## Evidence to request from the factory\n\nAsk ESHSIRE for the proposed model and relevant supporting information, and send the defined project requirements. Leave any unconfirmed criterion open for the responsible reviewer rather than marketing a blanket approval.",
       "faq": [],
       "cta": {
-        "title": "Request SPC samples and pricing",
-        "text": "Include your preferred construction, area and destination.",
+        "title": "Request the model-specific details",
+        "text": "Share the selected model, intended use and delivery destination.",
         "href": "/en/contact"
       },
       "publishGroupDate": "2026-11-30",
@@ -13259,33 +13247,29 @@
       "imageTopic": "flooring-application",
       "applicationScenario": "commercial",
       "featuredImage": {
-        "src": "/images/content-library/spc-flooring/spc-flooring-spc-img-0020-305a7e0b.webp",
-        "alt": "Real SPC flooring application material and product detail",
-        "caption": "SPC flooring application imagery from local product material."
+        "src": "/images/content-library/spc-flooring/spc-flooring-spc-img-0008-fa3f70c0.webp",
+        "alt": "Wood-look flooring plank faces and visible edges arranged as samples",
+        "caption": "Existing SPC product-library sample image. It does not establish a measurement, test result or batch identity."
       },
-      "inlineImages": [
-        {
-          "src": "/images/content-library/spc-flooring/spc-flooring-1784365878-3de20f5d.webp",
-          "alt": "Real SPC flooring application material and product detail",
-          "caption": "SPC flooring application imagery from local product material.",
-          "position": "after-introduction"
-        },
-        {
-          "src": "/images/content-library/spc-flooring/spc-flooring-1784365886-febac5c5.webp",
-          "alt": "Real SPC flooring application material and product detail",
-          "caption": "SPC flooring application imagery from local product material.",
-          "position": "before-final-recommendation"
-        }
-      ]
+      "inlineImages": [],
+      "inquiryProducts": [
+        "spc-flooring"
+      ],
+      "editorialRevision": {
+        "issue": 25,
+        "record": "spc-flooring-slip-resistance-commercial-buyers",
+        "review": "awaiting-final-acceptance",
+        "method": "separately-authored-answer-and-worksheet"
+      }
     },
     {
       "dayNumber": 204,
       "locale": "en",
-      "title": "How to Source Wall Panels for Real Estate Renovation Projects",
+      "title": "Sourcing Wall Panels Across Renovation Units Without Treating Them as Identical",
       "slug": "source-wall-panels-real-estate-renovation",
-      "metaTitle": "How to Source Wall Panels for Real Estate Renovation Projects",
-      "metaDescription": "Survey access windows, lift dimensions and resident routes before choosing a panel length.",
-      "targetKeyword": "wall panels real estate renovation",
+      "metaTitle": "Sourcing Wall Panels Across Renovation Units Without Treating Them as Identical | ESHSIRE",
+      "metaDescription": "A renovation portfolio may contain nominally identical apartments with different wall conditions and service locations.",
+      "targetKeyword": "wall panel sourcing real estate renovation units",
       "secondaryKeywords": [
         "wall panels real estate renovation",
         "wall panel supplier China",
@@ -13296,7 +13280,7 @@
       "status": "scheduled",
       "approvedForPublish": true,
       "isPlaceholder": false,
-      "excerpt": "Survey access windows, lift dimensions and resident routes before choosing a panel length. Identify one place to cut and one to store protected stock. Complete a trial unit before booking the next floor.",
+      "excerpt": "A renovation portfolio may contain nominally identical apartments with different wall conditions and service locations.",
       "category": "Wall Panels",
       "tags": [
         "Wall Panels",
@@ -13307,16 +13291,18 @@
         "Wall Panels"
       ],
       "internalLinks": [
+        "/wall-panels",
+        "/contact?product=wall-panels#quote-form",
         "/en/wall-panels",
         "/en/wall-panel-supplier-china",
         "/en/accessories",
         "/en/contact"
       ],
-      "body": "Survey access windows, lift dimensions and resident routes before choosing a panel length. Identify one place to cut and one to store protected stock. Complete a trial unit before booking the next floor.\n\n## Minimise apartment offcuts\n\nCompare mirrored apartment plans. A left-hand offcut may not fit the opposite wall if the tongue or print direction reverses. Label reusable pieces by orientation as well as length.\n\n## Sequence a short renovation\n\nCut and label a sample bay off site. Time the preparation, fixing, cure and cleanup stages separately. If a substrate repair is necessary, include its drying requirement in the promised reopening date.\n\n## Measure the protected bundle\n\nA 2.9 m panel can require more than 2.9 m of clear length once end blocks and wrapping are fitted. Obtain the packed dimensions and unloading method before accepting the proposed orientation.\n\n## Prepare a maintenance test\n\nTrial the approved cleaner on a spare piece. Check colour, sheen and residue after drying, especially inside grooves. Give the facilities team a labelled offcut for evaluating future cleaning products.",
+      "body": "A renovation portfolio may contain nominally identical apartments with different wall conditions and service locations. Define which panel and trim packages can repeat and which need measured exceptions before asking the supplier to price all units together.\n\n## Separate repeat unit layouts from exceptional walls\n\nSurvey representative and exceptional spaces separately. Check openings, wet-area boundaries, substrate and accessible junctions. Group genuine repeat layouts into a standard bill of materials, with clear release checks for each unit. Include separately identified packs for outliers and keep spare material under its approved finish and profile references. Do not assume old coverings may remain without installer review.\n| Procurement checkpoint | Record to obtain | Decision before ordering |\n| --- | --- | --- |\n| Survey | Standard and exception layouts | Do not generalise one measured room |\n| Schedule | Profile and panel quantities by group | Keep deviations identifiable |\n| Handover | Unit-level release and reserve | Prevent misplaced packs |\n\n\n\nDo not multiply the mock-up quantity indiscriminately or promise a universal fitting time. An unidentified change to one unit can invalidate the cutting and trim schedule.\n\n## Evidence to request from the factory\n\nProvide ESHSIRE with a standard schedule and the exceptions rather than one combined quantity. Confirm samples and compatible profiles before allocating finished packages by unit.",
       "faq": [],
       "cta": {
-        "title": "Request panel samples and pricing",
-        "text": "Include your wall dimensions, finish reference and delivery city.",
+        "title": "Request the model-specific details",
+        "text": "Share the selected model, intended use and delivery destination.",
         "href": "/en/contact"
       },
       "publishGroupDate": "2026-11-30",
@@ -13327,33 +13313,29 @@
       "imageTopic": "wall-application",
       "applicationScenario": "renovation",
       "featuredImage": {
-        "src": "/images/content-library/video-frames/wall-13-75.webp",
-        "alt": "Wall panel application view from a local product video",
-        "caption": "Product video frame showing application details."
+        "src": "/images/products/wall-panel-series/02-wall-panel-warm-wood-interior.webp",
+        "alt": "Decorative wood-look wall presentation with an inset panel sample",
+        "caption": "Existing supplier product presentation; the interior is illustrative, not an independently verified customer project or evidence of a material/performance classification."
       },
-      "inlineImages": [
-        {
-          "src": "/images/content-library/wall-panels/wall-panels-1784364785-ce7b6bbd.webp",
-          "alt": "Real wall panel application material and profile detail",
-          "caption": "Wall-panel application imagery from local product material.",
-          "position": "after-introduction"
-        },
-        {
-          "src": "/images/content-library/video-frames/wall-10-50.webp",
-          "alt": "Wall panel application view from a local product video",
-          "caption": "Product video frame showing application details.",
-          "position": "before-final-recommendation"
-        }
-      ]
+      "inlineImages": [],
+      "inquiryProducts": [
+        "wall-panels"
+      ],
+      "editorialRevision": {
+        "issue": 25,
+        "record": "source-wall-panels-real-estate-renovation",
+        "review": "awaiting-final-acceptance",
+        "method": "separately-authored-answer-and-worksheet"
+      }
     },
     {
       "dayNumber": 205,
       "locale": "en",
-      "title": "SPC Flooring Fire Performance: How to Discuss Requirements Correctly",
+      "title": "SPC Fire Performance: Prepare the Project Requirement Before Shortlisting",
       "slug": "spc-flooring-fire-performance-requirements",
-      "metaTitle": "SPC Flooring Fire Performance: How to Discuss Requirements Correctly",
-      "metaDescription": "Read the specimen description alongside the proposed schedule.",
-      "targetKeyword": "SPC flooring fire performance",
+      "metaTitle": "SPC Fire Performance: Prepare the Project Requirement Before Shortlisting | ESHSIRE",
+      "metaDescription": "A fire-performance enquiry should start with the requirement specified for the intended part of the building.",
+      "targetKeyword": "SPC flooring fire performance project requirements",
       "secondaryKeywords": [
         "SPC flooring fire performance",
         "SPC flooring supplier China",
@@ -13364,7 +13346,7 @@
       "status": "scheduled",
       "approvedForPublish": true,
       "isPlaceholder": false,
-      "excerpt": "Read the specimen description alongside the proposed schedule. A change from an unbacked product to an attached pad deserves review even if the face is identical. Obtain confirmation for that exact variant.",
+      "excerpt": "A fire-performance enquiry should start with the requirement specified for the intended part of the building.",
       "category": "SPC Flooring",
       "tags": [
         "SPC Flooring",
@@ -13375,16 +13357,18 @@
         "SPC Flooring"
       ],
       "internalLinks": [
+        "/spc-flooring/specs",
+        "/contact?product=spc-flooring#quote-form",
         "/en/spc-flooring",
         "/en/spc-flooring/specs",
         "/en/spc-flooring-for-distributors",
         "/en/contact"
       ],
-      "body": "Read the specimen description alongside the proposed schedule. A change from an unbacked product to an attached pad deserves review even if the face is identical. Obtain confirmation for that exact variant.\n\n## Read the classification scope\n\nAsk the project reviewer which classification and supporting documents are accepted. Compare the tested backing, substrate and fixing arrangement with the proposed floor. A report for a different assembly needs technical review.\n\n## Measure the backing separately\n\nA board sold as 5 + 1 mm occupies 6 mm when the first number describes the finished plank without its pad. Check the label against the cut section before allowing for door clearance.\n\n## Build a document register\n\nFor each requested certificate record the report number, tested product, issue date, issuing body and covered construction. Flag any mismatch in thickness or backing for written review by the buyer's technical team.\n\n## Commercial traffic on a 6 mm board\n\nTrace the route of the heaviest trolley through the proposed space. A thicker board may change door and ramp details, while the rolling load still needs its own suitability check.",
+      "body": "A fire-performance enquiry should start with the requirement specified for the intended part of the building. Ask the responsible reviewer what kind of evidence and assembly description will be accepted. A product nickname or test mark from an unrelated application is not the requirement.\n\n## Define the project criterion before requesting a product document\n\nRecord the room or circulation purpose and the proposed assembly so the reviewer can define what is relevant. Ask for the document associated with the quoted model. Compare the stated specimen and installation limitations with the planned construction, and keep any variation open. Record which reviewer will make the final project decision before using the result in a quotation.\n| Procurement checkpoint | Record to obtain | Decision before ordering |\n| --- | --- | --- |\n| Requirement | Reviewer-defined application | Do not rely on a generic label |\n| Construction | Actual model and installation | Check document applicability |\n| Disposition | Recorded open and confirmed items | Do not sell an unapproved classification |\n\n\n\nDo not assert a specific rating or promise a route is approved without applicable evidence and review. Changing backing or installation can make the original comparison unsuitable.\n\n## Evidence to request from the factory\n\nSend ESHSIRE the requirement wording and selected model reference. Ask which available documentation actually applies, and ensure unconfirmed items stay out of the final project claim.",
       "faq": [],
       "cta": {
-        "title": "Request SPC samples and pricing",
-        "text": "Include your preferred construction, area and destination.",
+        "title": "Request the model-specific details",
+        "text": "Share the selected model, intended use and delivery destination.",
         "href": "/en/contact"
       },
       "publishGroupDate": "2026-12-01",
@@ -13395,33 +13379,29 @@
       "imageTopic": "flooring-product",
       "applicationScenario": "wholesale flooring supply",
       "featuredImage": {
-        "src": "/images/content-library/spc-flooring/spc-flooring-spc-img-0023-e6d7a89c.webp",
-        "alt": "Real SPC flooring specs material and product detail",
-        "caption": "SPC flooring specs imagery from local product material."
+        "src": "/images/content-library/spc-flooring/spc-flooring-spc-img-0008-fa3f70c0.webp",
+        "alt": "Wood-look flooring plank faces and visible edges arranged as samples",
+        "caption": "Existing SPC product-library sample image. It does not establish a measurement, test result or batch identity."
       },
-      "inlineImages": [
-        {
-          "src": "/images/content-library/spc-flooring/spc-flooring-spc-img-0025-c6bac95c.webp",
-          "alt": "Real SPC flooring specs material and product detail",
-          "caption": "SPC flooring specs imagery from local product material.",
-          "position": "after-introduction"
-        },
-        {
-          "src": "/images/content-library/spc-flooring/spc-flooring-spc-img-0029-15958940.webp",
-          "alt": "Real SPC flooring product material and product detail",
-          "caption": "SPC flooring product imagery from local product material.",
-          "position": "before-final-recommendation"
-        }
-      ]
+      "inlineImages": [],
+      "inquiryProducts": [
+        "spc-flooring"
+      ],
+      "editorialRevision": {
+        "issue": 25,
+        "record": "spc-flooring-fire-performance-requirements",
+        "review": "awaiting-final-acceptance",
+        "method": "separately-authored-answer-and-worksheet"
+      }
     },
     {
       "dayNumber": 206,
       "locale": "en",
-      "title": "How Contractors Should Prepare a Wall Panel Inquiry",
+      "title": "Prepare a Wall Panel Enquiry With Drawings an Installer Can Check",
       "slug": "contractors-prepare-wall-panel-inquiry",
-      "metaTitle": "How Contractors Should Prepare a Wall Panel Inquiry",
-      "metaDescription": "Send a straight-on photograph, one measured elevation and details of openings.",
-      "targetKeyword": "wall panel inquiry",
+      "metaTitle": "Prepare a Wall Panel Enquiry With Drawings an Installer Can Check | ESHSIRE",
+      "metaDescription": "A wall-panel factory can help identify supply options when the contractor provides the intended finish, basic layout and visible interfaces.",
+      "targetKeyword": "wall panel contractor enquiry drawing and trim list",
       "secondaryKeywords": [
         "wall panel inquiry",
         "wall panel supplier China",
@@ -13432,7 +13412,7 @@
       "status": "scheduled",
       "approvedForPublish": true,
       "isPlaceholder": false,
-      "excerpt": "Send a straight-on photograph, one measured elevation and details of openings. Note which sides remain visible after furniture installation. Ask for a numbered panel plan that matches the quotation.",
+      "excerpt": "A wall-panel factory can help identify supply options when the contractor provides the intended finish, basic layout and visible interfaces.",
       "category": "Wall Panels",
       "tags": [
         "Wall Panels",
@@ -13443,16 +13423,18 @@
         "Wall Panels"
       ],
       "internalLinks": [
+        "/wall-panels",
+        "/contact?product=wall-panels#quote-form",
         "/en/wall-panels",
         "/en/wall-panel-supplier-china",
         "/en/accessories",
         "/en/contact"
       ],
-      "body": "Send a straight-on photograph, one measured elevation and details of openings. Note which sides remain visible after furniture installation. Ask for a numbered panel plan that matches the quotation.\n\n## Quote the wall from a drawing\n\nGive finished height, usable wall length and a numbered list of openings. Identify surfaces requiring continuous grain. Ask the factory to mark joint positions before finalising the panel count.\n\n## Specify the complete wall quotation\n\nSend elevations with dimensions, openings, corner count and finish references. Request separate prices for panels, profiles, clips and protective packing, including the units used for each line.\n\n## Order by usable width\n\nA 3.6 m uninterrupted wall takes six runs at 600 mm effective cover or nine at 400 mm. Check whether the tongue is included in the nominal width before counting pieces.\n\n## Send a sample cutting list\n\nSpecify one face piece, one untrimmed edge pair and a matching profile. For deep grooves ask for a cross-section with a scale so the installer can check the return at a door.",
+      "body": "A wall-panel factory can help identify supply options when the contractor provides the intended finish, basic layout and visible interfaces. A photograph is useful context but does not tell the supplier the coverage, profile, installation responsibilities or actual opening dimensions.\n\n## Send a usable enquiry rather than one undimensioned photograph\n\nMark wall lengths, heights, openings, orientation and access points on the elevation. Write whether measurements are provisional or verified. List the requested decor, any selected sample and separate profile functions for corners and ends. Ask the installer to resolve site-specific questions before confirming quantities. If the proposed delivery is phased, show how packs will be allocated by zone.\n| Procurement checkpoint | Record to obtain | Decision before ordering |\n| --- | --- | --- |\n| Drawing | Dimensioned elevations | Establish the real coverage basis |\n| Selection | Physical finish and actual section | Keep design and model linked |\n| Supply | Packing allocation and open details | Make estimates visibly provisional |\n\n\n\nDo not ask a supplier to confirm structural support, hidden background condition or complete installation from a photo. An estimate is not permission to order against uncertain dimensions.\n\n## Evidence to request from the factory\n\nSend ESHSIRE the annotated enquiry and request identified model options with working widths, matching parts and packing. Use the returned information to reconcile a final checked quantity sheet.",
       "faq": [],
       "cta": {
-        "title": "Request panel samples and pricing",
-        "text": "Include your wall dimensions, finish reference and delivery city.",
+        "title": "Request the model-specific details",
+        "text": "Share the selected model, intended use and delivery destination.",
         "href": "/en/contact"
       },
       "publishGroupDate": "2026-12-01",
@@ -13463,33 +13445,29 @@
       "imageTopic": "wall-product",
       "applicationScenario": "interior wall project supply",
       "featuredImage": {
-        "src": "/images/content-library/wall-panels/wall-panels-1784365106-4a1effbd.webp",
-        "alt": "Real wall panel product material and profile detail",
-        "caption": "Wall-panel product imagery from local product material."
+        "src": "/images/cases/scenario-wall-panel-accessories.jpg",
+        "alt": "White finishing profile samples showing straight and curved sections",
+        "caption": "Existing profile-sample image; it does not establish composition, dimensions, model identity or compatibility with a particular panel. Approve the actual panel/profile assembly separately."
       },
-      "inlineImages": [
-        {
-          "src": "/images/content-library/wall-panels/wall-panels-1784364374-8e7869af.webp",
-          "alt": "Real wall panel product material and profile detail",
-          "caption": "Wall-panel product imagery from local product material.",
-          "position": "after-introduction"
-        },
-        {
-          "src": "/images/content-library/wall-panels/wall-panels-1784365160-4f671650.webp",
-          "alt": "Real wall panel product material and profile detail",
-          "caption": "Wall-panel product imagery from local product material.",
-          "position": "before-final-recommendation"
-        }
-      ]
+      "inlineImages": [],
+      "inquiryProducts": [
+        "wall-panels"
+      ],
+      "editorialRevision": {
+        "issue": 25,
+        "record": "contractors-prepare-wall-panel-inquiry",
+        "review": "awaiting-final-acceptance",
+        "method": "separately-authored-answer-and-worksheet"
+      }
     },
     {
       "dayNumber": 207,
       "locale": "en",
-      "title": "SPC Flooring VOC and Indoor Air Questions for Importers",
+      "title": "SPC and Indoor Air: Check Which Evidence the Project Actually Requests",
       "slug": "spc-flooring-voc-indoor-air-importers",
-      "metaTitle": "SPC Flooring VOC and Indoor Air Questions for Importers",
-      "metaDescription": "Locate the product identifier, sample date, test period, measured substances and units.",
-      "targetKeyword": "SPC flooring VOC",
+      "metaTitle": "SPC and Indoor Air: Check Which Evidence the Project Actually Requests | ESHSIRE",
+      "metaDescription": "Indoor-air procurement begins with the question posed by the responsible project reviewer.",
+      "targetKeyword": "SPC flooring VOC indoor air model evidence",
       "secondaryKeywords": [
         "SPC flooring VOC",
         "SPC flooring supplier China",
@@ -13500,7 +13478,7 @@
       "status": "scheduled",
       "approvedForPublish": true,
       "isPlaceholder": false,
-      "excerpt": "Locate the product identifier, sample date, test period, measured substances and units. Compare the tested construction with the proposed backing and coating. Ask the reviewer to identify missing evidence before sample approval.",
+      "excerpt": "Indoor-air procurement begins with the question posed by the responsible project reviewer.",
       "category": "SPC Flooring",
       "tags": [
         "SPC Flooring",
@@ -13511,16 +13489,18 @@
         "SPC Flooring"
       ],
       "internalLinks": [
+        "/spc-flooring/specs",
+        "/contact?product=spc-flooring#quote-form",
         "/en/spc-flooring",
         "/en/spc-flooring/specs",
         "/en/spc-flooring-for-distributors",
         "/en/contact"
       ],
-      "body": "Locate the product identifier, sample date, test period, measured substances and units. Compare the tested construction with the proposed backing and coating. Ask the reviewer to identify missing evidence before sample approval.\n\n## Build a document register\n\nFor each requested certificate record the report number, tested product, issue date, issuing body and covered construction. Flag any mismatch in thickness or backing for written review by the buyer's technical team.\n\n## Document a material claim\n\nIf virgin feedstock is required, name the component and the evidence expected for the purchased batch. Colour on a cut edge cannot establish material origin. Request traceable declarations and a process for substitutions.\n\n## Review a clinic cleaning protocol\n\nGive the flooring supplier the cleaning products, concentration, contact time and frequency used by the facility. Ask for written compatibility and confirm whether the proposed joint detail suits the designated room.\n\n## Compare the tested floor build\n\nRead the specimen description alongside the proposed schedule. A change from an unbacked product to an attached pad deserves review even if the face is identical. Obtain confirmation for that exact variant.",
+      "body": "Indoor-air procurement begins with the question posed by the responsible project reviewer. Ask which reported emissions information is needed and for which construction. A material description, absence claim and emissions test are not interchangeable forms of evidence.\n\n## Separate a project emissions requirement from product marketing language\n\nIdentify the offered model and its declared build-up. Request the relevant document and compare the sampled construction, method, reported quantities and scope. Keep other components of the intended room installation separate rather than assigning their effects to the flooring document. If the method or specimen differs from what the project asks for, record the gap and have it evaluated.\n| Procurement checkpoint | Record to obtain | Decision before ordering |\n| --- | --- | --- |\n| Question | Requested property and assembly | Distinguish claims from test requirements |\n| Record | Actual specimen and result scope | Reject an unrelated report |\n| Release | Reviewer's assessed wording | Keep unconfirmed claims unpublished |\n\n\n\nDo not infer zero emissions from a general specification or promise an indoor-air outcome without appropriate evidence. A physical swatch or a room photograph cannot provide that verification.\n\n## Evidence to request from the factory\n\nAsk ESHSIRE for available model-specific information against the documented requirements. Keep the reviewer's conclusion with the product approval and reassess material changes before reusing a previous statement.",
       "faq": [],
       "cta": {
-        "title": "Request SPC samples and pricing",
-        "text": "Include your preferred construction, area and destination.",
+        "title": "Request the model-specific details",
+        "text": "Share the selected model, intended use and delivery destination.",
         "href": "/en/contact"
       },
       "publishGroupDate": "2026-12-02",
@@ -13531,33 +13511,29 @@
       "imageTopic": "flooring-product",
       "applicationScenario": "wholesale flooring supply",
       "featuredImage": {
-        "src": "/images/content-library/spc-flooring/spc-flooring-spc-img-0030-a90933fb.webp",
-        "alt": "Real SPC flooring specs material and product detail",
-        "caption": "SPC flooring specs imagery from local product material."
+        "src": "/images/content-library/spc-flooring/spc-flooring-spc-img-0008-fa3f70c0.webp",
+        "alt": "Wood-look flooring plank faces and visible edges arranged as samples",
+        "caption": "Existing SPC product-library sample image. It does not establish a measurement, test result or batch identity."
       },
-      "inlineImages": [
-        {
-          "src": "/images/content-library/spc-flooring/spc-flooring-04-stock-211e96fe.webp",
-          "alt": "Real SPC flooring product material and product detail",
-          "caption": "SPC flooring product imagery from local product material.",
-          "position": "after-introduction"
-        },
-        {
-          "src": "/images/content-library/spc-flooring/spc-flooring-1784365386-164b5409.webp",
-          "alt": "Real SPC flooring specs material and product detail",
-          "caption": "SPC flooring specs imagery from local product material.",
-          "position": "before-final-recommendation"
-        }
-      ]
+      "inlineImages": [],
+      "inquiryProducts": [
+        "spc-flooring"
+      ],
+      "editorialRevision": {
+        "issue": 25,
+        "record": "spc-flooring-voc-indoor-air-importers",
+        "review": "awaiting-final-acceptance",
+        "method": "separately-authored-answer-and-worksheet"
+      }
     },
     {
       "dayNumber": 208,
       "locale": "en",
-      "title": "Wall Panels for Commercial Interior Designers and Contractors",
+      "title": "Specify Commercial Wall Panels With Separate Design and Installation Approvals",
       "slug": "wall-panels-commercial-interior-designers-contractors",
-      "metaTitle": "Wall Panels for Commercial Interior Designers and Contractors",
-      "metaDescription": "Show the high-contact strip, feature zone and service access separately on the drawing.",
-      "targetKeyword": "wall panels commercial interiors",
+      "metaTitle": "Specify Commercial Wall Panels With Separate Design and Installation Approvals | ESHSIRE",
+      "metaDescription": "A wall finish can be attractive to the designer and still need a different junction or support arrangement for the contractor.",
+      "targetKeyword": "commercial wall panel design contractor specification",
       "secondaryKeywords": [
         "wall panels commercial interiors",
         "wall panel supplier China",
@@ -13568,7 +13544,7 @@
       "status": "scheduled",
       "approvedForPublish": true,
       "isPlaceholder": false,
-      "excerpt": "Show the high-contact strip, feature zone and service access separately on the drawing. Select the finish for viewing distance and cleaning frequency in each zone. Price replacement sections alongside initial supply.",
+      "excerpt": "A wall finish can be attractive to the designer and still need a different junction or support arrangement for the contractor.",
       "category": "Wall Panels",
       "tags": [
         "Wall Panels",
@@ -13579,16 +13555,18 @@
         "Wall Panels"
       ],
       "internalLinks": [
+        "/wall-panels",
+        "/contact?product=wall-panels#quote-form",
         "/en/wall-panels",
         "/en/wall-panel-supplier-china",
         "/en/accessories",
         "/en/contact"
       ],
-      "body": "Show the high-contact strip, feature zone and service access separately on the drawing. Select the finish for viewing distance and cleaning frequency in each zone. Price replacement sections alongside initial supply.\n\n## Survey impact zones\n\nMap trolley routes, queue barriers and vulnerable outer corners. Ask the operator which sections need replaceable protection. Include a spare profile and panel in the maintenance handover.\n\n## Specify replaceable public wall zones\n\nSeparate a high-contact lower band from the feature surface above it. Estimate replacement time for a single damaged bay and identify which parts can be removed without disturbing adjacent sheets.\n\n## Keep office services accessible\n\nOverlay data outlets and removable access zones on the panel grid. Ask facilities staff which sections they need to reach after handover. Arrange joints so routine access does not damage the next bay.\n\n## Check what sits behind the panel\n\nRequest a section of the tested wall showing backing, air space, support and decorative surface. Where a project adds insulation, have the amended assembly reviewed before quoting a classification.",
+      "body": "A wall finish can be attractive to the designer and still need a different junction or support arrangement for the contractor. Identify the decision owner for the visual mock-up, the installation detail and the evidence required by the project. Do not merge them into one vague approval.\n\n## Keep appearance, buildability and technical review on separate tracks\n\nLay out the key views, transitions and service access points. Have the designer compare physical finishes and the installer check profiles and site constraints. Reconcile both against the selected model and keep technical requirements with the appropriate reviewer. Record which parts can be ordered, which need updated details and what approval is required if the supplier proposes an alternative.\n| Procurement checkpoint | Record to obtain | Decision before ordering |\n| --- | --- | --- |\n| Appearance | Physical mock-up and viewing conditions | Resolve design intent |\n| Buildability | Installation and junction responsibilities | Check selected compatible parts |\n| Evidence | Model scope and reviewer | Keep approvals separate |\n\n\n\nA successful appearance review is not an approval for loads, cleaning or other project criteria. Do not relabel an illustrative interior as a completed project.\n\n## Evidence to request from the factory\n\nAsk ESHSIRE for an identified assembly and matching sample parts for the reviewed design. Maintain separate approval records and reconcile them before confirming profiles, packing and quantities.",
       "faq": [],
       "cta": {
-        "title": "Request panel samples and pricing",
-        "text": "Include your wall dimensions, finish reference and delivery city.",
+        "title": "Request the model-specific details",
+        "text": "Share the selected model, intended use and delivery destination.",
         "href": "/en/contact"
       },
       "publishGroupDate": "2026-12-02",
@@ -13599,33 +13577,29 @@
       "imageTopic": "wall-application",
       "applicationScenario": "commercial",
       "featuredImage": {
-        "src": "/images/content-library/video-frames/wall-04-75.webp",
-        "alt": "Wall panel application view from a local product video",
-        "caption": "Product video frame showing application details."
+        "src": "/images/products/wall-panel-series/02-wall-panel-warm-wood-interior.webp",
+        "alt": "Decorative wood-look wall presentation with an inset panel sample",
+        "caption": "Existing supplier product presentation; the interior is illustrative, not an independently verified customer project or evidence of a material/performance classification."
       },
-      "inlineImages": [
-        {
-          "src": "/images/content-library/video-frames/wall-13-25.webp",
-          "alt": "Wall panel application view from a local product video",
-          "caption": "Product video frame showing application details.",
-          "position": "after-introduction"
-        },
-        {
-          "src": "/images/content-library/video-frames/wall-00-50.webp",
-          "alt": "Wall panel application view from a local product video",
-          "caption": "Product video frame showing application details.",
-          "position": "before-final-recommendation"
-        }
-      ]
+      "inlineImages": [],
+      "inquiryProducts": [
+        "wall-panels"
+      ],
+      "editorialRevision": {
+        "issue": 25,
+        "record": "wall-panels-commercial-interior-designers-contractors",
+        "review": "awaiting-final-acceptance",
+        "method": "separately-authored-answer-and-worksheet"
+      }
     },
     {
       "dayNumber": 209,
       "locale": "en",
-      "title": "SPC Flooring Sample Boards for Sales Teams and Dealers",
+      "title": "Build SPC Sample Boards That Sales Teams Can Quote From",
       "slug": "spc-flooring-sample-boards-sales-teams",
-      "metaTitle": "SPC Flooring Sample Boards for Sales Teams and Dealers",
-      "metaDescription": "Show a broad face, cut section and working joint.",
-      "targetKeyword": "SPC flooring sample boards",
+      "metaTitle": "Build SPC Sample Boards That Sales Teams Can Quote From | ESHSIRE",
+      "metaDescription": "A sales sample board should show customers meaningful differences and let staff identify the model in a current quote.",
+      "targetKeyword": "SPC flooring sample boards sales team model labelling",
       "secondaryKeywords": [
         "SPC flooring sample boards",
         "SPC flooring supplier China",
@@ -13636,7 +13610,7 @@
       "status": "scheduled",
       "approvedForPublish": true,
       "isPlaceholder": false,
-      "excerpt": "Show a broad face, cut section and working joint. Print the decor code and total build directly beside each piece. Leave a slot for a replaceable label if availability changes.",
+      "excerpt": "A sales sample board should show customers meaningful differences and let staff identify the model in a current quote.",
       "category": "SPC Flooring",
       "tags": [
         "SPC Flooring",
@@ -13647,16 +13621,18 @@
         "SPC Flooring"
       ],
       "internalLinks": [
+        "/spc-flooring/specs",
+        "/contact?product=spc-flooring#quote-form",
         "/en/spc-flooring",
         "/en/spc-flooring/specs",
         "/en/spc-flooring-for-distributors",
         "/en/contact"
       ],
-      "body": "Show a broad face, cut section and working joint. Print the decor code and total build directly beside each piece. Leave a slot for a replaceable label if availability changes.\n\n## Design samples for resellers\n\nMark the back of each board with the order code and the corresponding showroom position. Include a removable edge pair so a dealer can demonstrate the joint without dismantling the display.\n\n## Approve the colour reference\n\nKeep a signed physical master away from direct sunlight. Photograph new samples beside it in one frame with a neutral reference. Identify which differences in grain and shade the buyer will accept.\n\n## Give the catalogue a buying path\n\nPut stocked colours first, then special orders with lead-time guidance. Print a short code beside each image and carry that code through the enquiry form, physical sample and quotation.\n\n## Send a texture comparison video\n\nFilm the same printed knot with a fixed camera while moving a light across it. Include a wider view linking the close-up to the full board. Label standard and registered samples separately.\n\n## Pack samples for a decision\n\nAssign one question to each sample code. Ask the factory to photograph the labelled pieces before sealing the parcel and send the same list to the person who will evaluate them.",
+      "body": "A sales sample board should show customers meaningful differences and let staff identify the model in a current quote. Avoid putting a familiar decor name beside a cross-section from a different construction without explaining the difference.\n\n## Make the physical display lead to the correct quote and not a stale configuration\n\nAttach a front-facing sample, code and purpose for each position. Use removable or separate examples for joint and backing discussions and identify their exact construction. Keep a private cross-reference for current ordering status, model changes and the location of an approved larger sample. Recheck the display after a change to film, edge or mounted labels.\n| Procurement checkpoint | Record to obtain | Decision before ordering |\n| --- | --- | --- |\n| Display | Identified physical sample and purpose | Explain what each position shows |\n| Quote | Current model and revision | Avoid quoting a discontinued construction |\n| Maintenance | Repeatable update process | Remove ambiguous display information |\n\n\n\nDo not claim the board confirms test performance, current warehouse stock or every possible assembly. Mark display-only material where the product cannot be quoted without confirmation.\n\n## Evidence to request from the factory\n\nAsk ESHSIRE to identify each sample and its associated proposed build-up. Have sales staff use the confirmed code and updated order details when moving from the board to a quotation.",
       "faq": [],
       "cta": {
-        "title": "Request SPC samples and pricing",
-        "text": "Include your preferred construction, area and destination.",
+        "title": "Request the model-specific details",
+        "text": "Share the selected model, intended use and delivery destination.",
         "href": "/en/contact"
       },
       "publishGroupDate": "2026-12-03",
@@ -13667,33 +13643,29 @@
       "imageTopic": "flooring-product",
       "applicationScenario": "wholesale flooring supply",
       "featuredImage": {
-        "src": "/images/content-library/spc-flooring/spc-flooring-1784365396-09a3d114.webp",
-        "alt": "Real SPC flooring specs material and product detail",
-        "caption": "SPC flooring specs imagery from local product material."
+        "src": "/images/content-library/spc-flooring/spc-flooring-1784365386-164b5409.webp",
+        "alt": "Several light and dark wood-look flooring plank samples",
+        "caption": "Physical decor examples from the existing SPC product library; final decor approval requires identified samples."
       },
-      "inlineImages": [
-        {
-          "src": "/images/content-library/spc-flooring/spc-flooring-1784365403-e56b267b.webp",
-          "alt": "Real SPC flooring product material and product detail",
-          "caption": "SPC flooring product imagery from local product material.",
-          "position": "after-introduction"
-        },
-        {
-          "src": "/images/content-library/spc-flooring/spc-flooring-1784365434-79d565b6.webp",
-          "alt": "Real SPC flooring specs material and product detail",
-          "caption": "SPC flooring specs imagery from local product material.",
-          "position": "before-final-recommendation"
-        }
-      ]
+      "inlineImages": [],
+      "inquiryProducts": [
+        "spc-flooring"
+      ],
+      "editorialRevision": {
+        "issue": 25,
+        "record": "spc-flooring-sample-boards-sales-teams",
+        "review": "awaiting-final-acceptance",
+        "method": "separately-authored-answer-and-worksheet"
+      }
     },
     {
       "dayNumber": 210,
       "locale": "en",
-      "title": "UV Marble Panels for Feature Walls and Commercial Spaces",
+      "title": "UV Marble-Look Feature Walls: Resolve Vein Direction and Surface Glare",
       "slug": "uv-marble-panels-feature-walls-commercial-spaces",
-      "metaTitle": "UV Marble Panels for Feature Walls and Commercial Spaces",
-      "metaDescription": "Place two sheets below a linear light.",
-      "targetKeyword": "UV marble panels",
+      "metaTitle": "UV Marble-Look Feature Walls: Resolve Vein Direction and Surface Glare | ESHSIRE",
+      "metaDescription": "A marble-look feature wall is a decorative visual decision, not a natural stone specification.",
+      "targetKeyword": "UV marble look wall panels commercial feature layout",
       "secondaryKeywords": [
         "UV marble panels",
         "wall panel supplier China",
@@ -13704,7 +13676,7 @@
       "status": "scheduled",
       "approvedForPublish": true,
       "isPlaceholder": false,
-      "excerpt": "Place two sheets below a linear light. Check whether the reflected line bends at the joint or reveals substrate variation. Approve the vein direction and gloss together on the mounted sample.",
+      "excerpt": "A marble-look feature wall is a decorative visual decision, not a natural stone specification.",
       "category": "Wall Panels",
       "tags": [
         "Wall Panels",
@@ -13715,16 +13687,18 @@
         "Wall Panels"
       ],
       "internalLinks": [
+        "/wall-panels",
+        "/contact?product=uv-panels#quote-form",
         "/en/wall-panels",
         "/en/wall-panel-supplier-china",
         "/en/accessories",
         "/en/contact"
       ],
-      "body": "Place two sheets below a linear light. Check whether the reflected line bends at the joint or reveals substrate variation. Approve the vein direction and gloss together on the mounted sample.\n\n## Plan the vein sequence\n\nPhotograph adjacent marble faces laid out in installation order. Mark the top edge and number each sheet. A rotated panel can reverse the flow through a reception feature wall.\n\n## Match stone scale to the elevation\n\nA small sample may show only the quiet centre of a bold stone design. Request the complete face and mark the actual cut lines around the doorway before committing to the print.\n\n## Test a textured finish\n\nUse side lighting to reveal relief and the approved cleaning method on an offcut. Examine recessed areas once dry. A deep linen effect may show shadows and collect dust differently from a smooth face.\n\n## Trial the adhesive system\n\nRecord the substrate, primer, adhesive and rear finish on one mock-up. Follow the adhesive supplier's cure time before evaluating it. Obtain compatibility confirmation for the intended humidity and temperature.",
+      "body": "A marble-look feature wall is a decorative visual decision, not a natural stone specification. View the proposed pattern at the actual wall scale. A thumbnail can conceal repeated veins, glare and the edge treatment at a highly visible return.\n\n## Select the view and joint layout before approving a marble-look finish\n\nUse a plan of the main sightline and a photograph of the lighting conditions as context. Review several identified physical samples for direction and repetition, then place a proposed profile beside the face. Check how a long joint or cut affects the pattern at a door or corner. Record requirements for cleaning and any project evidence independently of the visual decision.\n| Procurement checkpoint | Record to obtain | Decision before ordering |\n| --- | --- | --- |\n| Pattern | Several faces and orientation | Review noticeable repeated features |\n| Junction | Sample profile in the main view | Check cut and return effects |\n| Evidence | Separate appearance and project criteria | Do not infer material from print |\n\n\n\nDo not claim seamless matching, stone content or universal performance from the decorative image. If a project requires a specific treatment or physical property, confirm it for the actual model.\n\n## Evidence to request from the factory\n\nGive ESHSIRE the elevation and expected finish effect. Request an identified sample, section and suitable profiles, then confirm layout and accepted showing conditions before purchase.",
       "faq": [],
       "cta": {
-        "title": "Request panel samples and pricing",
-        "text": "Include your wall dimensions, finish reference and delivery city.",
+        "title": "Request the model-specific details",
+        "text": "Share the selected model, intended use and delivery destination.",
         "href": "/en/contact"
       },
       "publishGroupDate": "2026-12-03",
@@ -13735,33 +13709,29 @@
       "imageTopic": "wall-colors",
       "applicationScenario": "commercial",
       "featuredImage": {
-        "src": "/images/content-library/video-frames/wall-02-75.webp",
-        "alt": "Wall panel product view from a local product video",
-        "caption": "Product video frame showing product details."
+        "src": "/images/products/wall-panels/line-uv.jpg",
+        "alt": "Display of decorative wall-panel finishes including marble-look designs",
+        "caption": "Existing decorative-panel display. The pictured finishes do not establish material composition, a current SKU, stone content or a performance rating; confirm the quoted model and physical sample separately."
       },
-      "inlineImages": [
-        {
-          "src": "/images/content-library/wall-panels/wall-panels-1784365172-5f0d2db3.webp",
-          "alt": "Real wall panel product material and profile detail",
-          "caption": "Wall-panel product imagery from local product material.",
-          "position": "after-introduction"
-        },
-        {
-          "src": "/images/content-library/video-frames/wall-01-25.webp",
-          "alt": "Wall panel product view from a local product video",
-          "caption": "Product video frame showing product details.",
-          "position": "before-final-recommendation"
-        }
-      ]
+      "inlineImages": [],
+      "inquiryProducts": [
+        "uv-panels"
+      ],
+      "editorialRevision": {
+        "issue": 25,
+        "record": "uv-marble-panels-feature-walls-commercial-spaces",
+        "review": "awaiting-final-acceptance",
+        "method": "separately-authored-answer-and-worksheet"
+      }
     },
     {
       "dayNumber": 211,
       "locale": "en",
-      "title": "How to Plan SPC Flooring Repeat Orders Without Stock Pressure",
+      "title": "Plan SPC Repeat Orders Without Buying to an Unverified Forecast",
       "slug": "plan-spc-flooring-repeat-orders-stock-pressure",
-      "metaTitle": "How to Plan SPC Flooring Repeat Orders Without Stock Pressure",
-      "metaDescription": "At 80 m² weekly sales and six weeks of replenishment, expected demand is 480 m².",
-      "targetKeyword": "SPC flooring repeat orders",
+      "metaTitle": "Plan SPC Repeat Orders Without Buying to an Unverified Forecast | ESHSIRE",
+      "metaDescription": "A repeat order should separate confirmed demand, stock still available and incoming goods not yet received.",
+      "targetKeyword": "SPC flooring repeat order stock planning distributor",
       "secondaryKeywords": [
         "SPC flooring repeat orders",
         "SPC flooring supplier China",
@@ -13772,7 +13742,7 @@
       "status": "scheduled",
       "approvedForPublish": true,
       "isPlaceholder": false,
-      "excerpt": "At 80 m² weekly sales and six weeks of replenishment, expected demand is 480 m². Add a separately justified buffer and subtract confirmed inbound stock before deciding how many full cartons to order.",
+      "excerpt": "A repeat order should separate confirmed demand, stock still available and incoming goods not yet received.",
       "category": "SPC Flooring",
       "tags": [
         "SPC Flooring",
@@ -13783,16 +13753,18 @@
         "SPC Flooring"
       ],
       "internalLinks": [
+        "/spc-flooring/specs",
+        "/contact?product=spc-flooring#quote-form",
         "/en/spc-flooring",
         "/en/spc-flooring/specs",
         "/en/spc-flooring-for-distributors",
         "/en/contact"
       ],
-      "body": "At 80 m² weekly sales and six weeks of replenishment, expected demand is 480 m². Add a separately justified buffer and subtract confirmed inbound stock before deciding how many full cartons to order.\n\n## Calculate available stock by colour\n\nA dealer holding 350 m² of oak with 120 m² committed has only 230 m² free to sell. At 50 m² per week that is 4.6 weeks of cover. Compare the figure with actual replenishment time for oak, separately from slower grey designs.\n\n## Keep a reorder history\n\nRecord actual days from approval to dispatch by model. Compare the last three runs and identify whether delays began with film, carton artwork or booking. Review the longest stage before increasing stock.\n\n## Check colour across pallets\n\nPull a sample from the start, middle and end of the lot. Assemble them together before distributing cartons across rooms. Record the batch allocation where adjoining rooms share an open doorway.\n\n## Divide a container by whole pallets\n\nFor a hypothetical 20-pallet order, a 50/30/20 sales mix suggests ten, six and four pallets. Check minimum runs and reserve needs before promising that split to the warehouse.",
+      "body": "A repeat order should separate confirmed demand, stock still available and incoming goods not yet received. Avoid buying the same historical quantity because the aggregate catalogue looks unchanged. The decision is about identified models and actual sales or committed projects.\n\n## Translate real depletion into a proposed replenishment schedule\n\nTrack usable stock by model, decor and batch, separating held goods and repair reserves. Add confirmed customer commitments and supplier-confirmed pending quantities with their status. Estimate which lines are likely to run short and review proposed changes with purchasing. If the earlier model cannot be repeated, treat an alternative as a distinct offer rather than combining it with the stock figure.\n| Procurement checkpoint | Record to obtain | Decision before ordering |\n| --- | --- | --- |\n| Usable inventory | Batch-level count excluding holds | Avoid counting repair stock as available |\n| Demand | Committed and tentative quantities separated | Make the forecast explicit |\n| Reorder | Confirmed model and timing | Do not assume prior terms |\n\n\n\nDo not publish guaranteed availability or predict a fixed replenishment date without confirmation. The pictured stock is not evidence of a live count.\n\n## Evidence to request from the factory\n\nAsk ESHSIRE for current quoteable configurations and the order-specific timing and packing. Share the required receiving window and ask which alternatives would need new samples or revised buyer approval.",
       "faq": [],
       "cta": {
-        "title": "Request SPC samples and pricing",
-        "text": "Include your preferred construction, area and destination.",
+        "title": "Request the model-specific details",
+        "text": "Share the selected model, intended use and delivery destination.",
         "href": "/en/contact"
       },
       "publishGroupDate": "2026-12-04",
@@ -13803,33 +13775,29 @@
       "imageTopic": "flooring-product",
       "applicationScenario": "wholesale flooring supply",
       "featuredImage": {
-        "src": "/images/content-library/spc-flooring/spc-flooring-1784365710-7ba76b93.webp",
-        "alt": "Real SPC flooring specs material and product detail",
-        "caption": "SPC flooring specs imagery from local product material."
+        "src": "/images/content-library/spc-flooring/spc-flooring-spc-img-0001-cfa4054a.webp",
+        "alt": "Three wood-look planks standing in front of stacked flooring boards",
+        "caption": "Existing product-library image; the pictured stacks do not establish current inventory or availability."
       },
-      "inlineImages": [
-        {
-          "src": "/images/content-library/spc-flooring/spc-flooring-1784365838-4d7119ea.webp",
-          "alt": "Real SPC flooring specs material and product detail",
-          "caption": "SPC flooring specs imagery from local product material.",
-          "position": "after-introduction"
-        },
-        {
-          "src": "/images/content-library/spc-flooring/spc-flooring-1784365904-bf8f20a2.webp",
-          "alt": "Real SPC flooring specs material and product detail",
-          "caption": "SPC flooring specs imagery from local product material.",
-          "position": "before-final-recommendation"
-        }
-      ]
+      "inlineImages": [],
+      "inquiryProducts": [
+        "spc-flooring"
+      ],
+      "editorialRevision": {
+        "issue": 25,
+        "record": "plan-spc-flooring-repeat-orders-stock-pressure",
+        "review": "awaiting-final-acceptance",
+        "method": "separately-authored-answer-and-worksheet"
+      }
     },
     {
       "dayNumber": 212,
       "locale": "en",
-      "title": "Wood-Look Wall Panels for Warm Interior Design Projects",
+      "title": "Wood-Look Wall Panels for Warm Interiors: Choose Grain Scale and Undertone",
       "slug": "wood-look-wall-panels-warm-interiors",
-      "metaTitle": "Wood-Look Wall Panels for Warm Interior Design Projects",
-      "metaDescription": "Lay out several wood faces and mark prominent knots.",
-      "targetKeyword": "wood grain wall panel sample approval",
+      "metaTitle": "Wood-Look Wall Panels for Warm Interiors: Choose Grain Scale and Undertone | ESHSIRE",
+      "metaDescription": "A warm wood-like appearance depends on lighting and surrounding materials, not simply a colour name.",
+      "targetKeyword": "wood look wall panels warm interior grain and undertone",
       "secondaryKeywords": [
         "wood look wall panels",
         "wall panel supplier China",
@@ -13840,7 +13808,7 @@
       "status": "scheduled",
       "approvedForPublish": true,
       "isPlaceholder": false,
-      "excerpt": "Lay out several wood faces and mark prominent knots. Move repeated details away from neighbouring joints, keeping the agreed top edge. Photograph the final elevation with a number against each piece.",
+      "excerpt": "A warm wood-like appearance depends on lighting and surrounding materials, not simply a colour name.",
       "category": "Wall Panels",
       "tags": [
         "Wall Panels",
@@ -13851,16 +13819,18 @@
         "Wall Panels"
       ],
       "internalLinks": [
+        "/wall-panels",
+        "/contact?product=wall-panels#quote-form",
         "/en/wall-panels",
         "/en/wall-panel-supplier-china",
         "/en/accessories",
         "/en/contact"
       ],
-      "body": "Lay out several wood faces and mark prominent knots. Move repeated details away from neighbouring joints, keeping the agreed top edge. Photograph the final elevation with a number against each piece.\n\n## Control grain direction\n\nStand several panels vertically at viewing distance. Repeating knots can form a visible stripe across the room. Approve a rotation plan only if the joint profile works in both directions.\n\n## Read the wall vertically\n\nStand the full sample against the proposed wall at midday and after dark. Label the chosen face and orientation. Flat samples on a desk reflect ceiling lights differently from an installed wall.\n\n## Approve a floor-to-wall palette\n\nPut the selected skirting between a horizontal floor and vertical wall sample. Check how the two grain directions meet at the doorway. Photograph the approved combination with all three codes visible.\n\n## Judge a seam from the room entrance\n\nInstall three panels under side light. Compare a flush joint, a bevel or a deliberate reveal where available. Measure the repeated shadow line and photograph the join from normal viewing distance.\n\n## Use a window and a lamp for sample approval\n\nArrange three full panels beside the proposed floor and door finish. Photograph the same corner in daylight and with the room lamps on, keeping the viewing position fixed. Mark the upper edge and sequence on the backs. If a dark streak repeats at eye height, ask how many different print positions can be packed together and record the approved sequence.",
+      "body": "A warm wood-like appearance depends on lighting and surrounding materials, not simply a colour name. Compare grain scale and undertone with the other surfaces in the room. Keep decorative selection separate from the panel's composition and applicable installation instructions.\n\n## Compare a vertical finish with the actual room palette\n\nArrange shortlisted physical samples vertically beside actual floor, textile or paint references, and review them under the intended light. Ask whether a large panel displays more variation than the small piece. Check how grain direction meets the trim and what an end cut will expose. Record whether a design needs visual continuity or deliberate contrast at adjoining surfaces.\n| Procurement checkpoint | Record to obtain | Decision before ordering |\n| --- | --- | --- |\n| Palette | Physical samples and lighting | Check actual undertone |\n| Scale | Representative finish extent | Review grain beyond one swatch |\n| Detail | Grain direction and matching profile | Resolve the visible edge |\n\n\n\nDo not infer timber content, matching future batches or a particular performance from a wood-like appearance. An illustrative interior only provides design context.\n\n## Evidence to request from the factory\n\nAsk ESHSIRE for identified finish samples and the proposed compatible profiles. Agree the installed direction and accepted sample reference and keep them with the quotation for the selected wall system.",
       "faq": [],
       "cta": {
-        "title": "Request panel samples and pricing",
-        "text": "Include your wall dimensions, finish reference and delivery city.",
+        "title": "Request the model-specific details",
+        "text": "Share the selected model, intended use and delivery destination.",
         "href": "/en/contact"
       },
       "publishGroupDate": "2026-12-04",
@@ -13871,33 +13841,29 @@
       "imageTopic": "wall-colors",
       "applicationScenario": "project",
       "featuredImage": {
-        "src": "/images/content-library/wall-panels/wall-panels-1784364602-0fe702ee.webp",
-        "alt": "Real wall panel product material and profile detail",
-        "caption": "Wall-panel product imagery from local product material."
+        "src": "/images/products/wall-panel-series/02-wall-panel-warm-wood-interior.webp",
+        "alt": "Decorative wood-look wall presentation with an inset panel sample",
+        "caption": "Existing supplier product presentation; the interior is illustrative, not an independently verified customer project or evidence of a material/performance classification."
       },
-      "inlineImages": [
-        {
-          "src": "/images/content-library/video-frames/wall-05-75.webp",
-          "alt": "Wall panel product view from a local product video",
-          "caption": "Product video frame showing product details.",
-          "position": "after-introduction"
-        },
-        {
-          "src": "/images/content-library/wall-panels/wall-panels-1784364614-b40903fc.webp",
-          "alt": "Real wall panel product material and profile detail",
-          "caption": "Wall-panel product imagery from local product material.",
-          "position": "before-final-recommendation"
-        }
-      ]
+      "inlineImages": [],
+      "inquiryProducts": [
+        "wall-panels"
+      ],
+      "editorialRevision": {
+        "issue": 25,
+        "record": "wood-look-wall-panels-warm-interiors",
+        "review": "awaiting-final-acceptance",
+        "method": "separately-authored-answer-and-worksheet"
+      }
     },
     {
       "dayNumber": 213,
       "locale": "en",
-      "title": "SPC Flooring for Developers: Bulk Supply and Project Coordination",
+      "title": "Bulk SPC Supply for Developers: Release Quantities by Verified Building Phase",
       "slug": "spc-flooring-developers-bulk-supply",
-      "metaTitle": "SPC Flooring for Developers: Bulk Supply and Project Coordination",
-      "metaDescription": "For a phased development, group connected rooms within one lot wherever possible.",
-      "targetKeyword": "SPC flooring developers",
+      "metaTitle": "Bulk SPC Supply for Developers: Release Quantities by Verified Building Phase | ESHSIRE",
+      "metaDescription": "A developer's bulk flooring order needs a phase-level release plan, not one quantity for every building.",
+      "targetKeyword": "SPC flooring property developer bulk supply phases",
       "secondaryKeywords": [
         "SPC flooring developers",
         "SPC flooring supplier China",
@@ -13908,7 +13874,7 @@
       "status": "scheduled",
       "approvedForPublish": true,
       "isPlaceholder": false,
-      "excerpt": "For a phased development, group connected rooms within one lot wherever possible. Release quantities by approved unit type and record who owns spare stock after each block is handed over.",
+      "excerpt": "A developer's bulk flooring order needs a phase-level release plan, not one quantity for every building.",
       "category": "SPC Flooring",
       "tags": [
         "SPC Flooring",
@@ -13919,16 +13885,18 @@
         "SPC Flooring"
       ],
       "internalLinks": [
+        "/spc-flooring/specs",
+        "/contact?product=spc-flooring#quote-form",
         "/en/spc-flooring",
         "/en/spc-flooring/specs",
         "/en/spc-flooring-for-distributors",
         "/en/contact"
       ],
-      "body": "For a phased development, group connected rooms within one lot wherever possible. Release quantities by approved unit type and record who owns spare stock after each block is handed over.\n\n## Build a room schedule\n\nGive each room a floor code, wall elevation, trim list and delivery sequence. Totals by product support ordering while totals by room help the installer spot missing items before dispatch.\n\n## Survey apartment doors\n\nMeasure the tightest door swing and the highest existing threshold in every unit type. Show the finished build on a section drawing before repeating quantities across apartments.\n\n## Separate readiness from arrival\n\nPut film availability, sample sign-off, production, inspection, booking cutoff and sailing on separate dates. A factory readiness date cannot tell an installer when the last pallet will clear the destination warehouse.\n\n## Select the transition by section\n\nMeasure both finished heights at each doorway. Send a section to the profile supplier showing the gap and available fixing area. A level joint and a step down require different geometries.",
+      "body": "A developer's bulk flooring order needs a phase-level release plan, not one quantity for every building. A typical sample room does not establish readiness, floor levels or required material in every unit. Tie each release to a verified layout and current model approval.\n\n## Decide which floors are ready for procurement and which remain provisional\n\nBuild schedules with measured units, transition requirements and approved design references. Separate standard layouts from exceptions, then recalculate whole packs by phase. Review storage and receiving capacity together with site readiness. Allocate held stock and agreed reserve explicitly so progress in one phase does not consume material required for another. Track revisions after design changes.\n| Procurement checkpoint | Record to obtain | Decision before ordering |\n| --- | --- | --- |\n| Phase | Measured layouts and approval status | Separate ready and provisional quantities |\n| Pack | Confirmed units and allocations | Roll up actual cartons |\n| Receiving | Phase-ready delivery plan | Do not assume all areas can accept stock |\n\n\n\nDo not quote a fixed availability or dispatch timetable before the order is confirmed. A sample-approved model cannot cover another installation condition without checking it.\n\n## Evidence to request from the factory\n\nAsk ESHSIRE for model and packing details against the approved phases. Confirm which lines are released, identify delivery dependencies and align the reviewed packing marks with the project distribution list.",
       "faq": [],
       "cta": {
-        "title": "Request SPC samples and pricing",
-        "text": "Include your preferred construction, area and destination.",
+        "title": "Request the model-specific details",
+        "text": "Share the selected model, intended use and delivery destination.",
         "href": "/en/contact"
       },
       "publishGroupDate": "2026-12-05",
@@ -13939,33 +13907,29 @@
       "imageTopic": "flooring-application",
       "applicationScenario": "project",
       "featuredImage": {
-        "src": "/images/content-library/spc-flooring/spc-flooring-1784366154-a2f77d40.webp",
-        "alt": "Real SPC flooring application material and product detail",
-        "caption": "SPC flooring application imagery from local product material."
+        "src": "/images/content-library/spc-flooring/spc-flooring-spc-img-0026-2bbf77d7.webp",
+        "alt": "Printed SPC flooring cartons stacked on a pallet",
+        "caption": "Existing SPC carton reference, not the confirmed artwork, piece count or packing specification of a new order."
       },
-      "inlineImages": [
-        {
-          "src": "/images/content-library/spc-flooring/spc-flooring-1784366164-85213774.webp",
-          "alt": "Real SPC flooring application material and product detail",
-          "caption": "SPC flooring application imagery from local product material.",
-          "position": "after-introduction"
-        },
-        {
-          "src": "/images/content-library/spc-flooring/spc-flooring-spc-img-0020-305a7e0b.webp",
-          "alt": "Real SPC flooring application material and product detail",
-          "caption": "SPC flooring application imagery from local product material.",
-          "position": "before-final-recommendation"
-        }
-      ]
+      "inlineImages": [],
+      "inquiryProducts": [
+        "spc-flooring"
+      ],
+      "editorialRevision": {
+        "issue": 25,
+        "record": "spc-flooring-developers-bulk-supply",
+        "review": "awaiting-final-acceptance",
+        "method": "separately-authored-answer-and-worksheet"
+      }
     },
     {
       "dayNumber": 214,
       "locale": "en",
-      "title": "Stone-Look Wall Panels for Modern Commercial Interiors",
+      "title": "Stone-Look Wall Panels: Review Pattern Repeat at Commercial Scale",
       "slug": "stone-look-wall-panels-modern-commercial-interiors",
-      "metaTitle": "Stone-Look Wall Panels for Modern Commercial Interiors",
-      "metaDescription": "A small sample may show only the quiet centre of a bold stone design.",
-      "targetKeyword": "stone look wall panels",
+      "metaTitle": "Stone-Look Wall Panels: Review Pattern Repeat at Commercial Scale | ESHSIRE",
+      "metaDescription": "A convincing stone-like wall layout depends on pattern repetition, interruptions and visible edge treatment.",
+      "targetKeyword": "stone look wall panels commercial pattern repeat",
       "secondaryKeywords": [
         "stone look wall panels",
         "wall panel supplier China",
@@ -13976,7 +13940,7 @@
       "status": "scheduled",
       "approvedForPublish": true,
       "isPlaceholder": false,
-      "excerpt": "A small sample may show only the quiet centre of a bold stone design. Request the complete face and mark the actual cut lines around the doorway before committing to the print.",
+      "excerpt": "A convincing stone-like wall layout depends on pattern repetition, interruptions and visible edge treatment.",
       "category": "Wall Panels",
       "tags": [
         "Wall Panels",
@@ -13987,16 +13951,18 @@
         "Wall Panels"
       ],
       "internalLinks": [
+        "/wall-panels",
+        "/contact?product=wall-panels#quote-form",
         "/en/wall-panels",
         "/en/wall-panel-supplier-china",
         "/en/accessories",
         "/en/contact"
       ],
-      "body": "A small sample may show only the quiet centre of a bold stone design. Request the complete face and mark the actual cut lines around the doorway before committing to the print.\n\n## Plan the vein sequence\n\nPhotograph adjacent marble faces laid out in installation order. Mark the top edge and number each sheet. A rotated panel can reverse the flow through a reception feature wall.\n\n## Separate internal and external corners\n\nMeasure actual corner angles on site. An outer corner exposed to trolleys needs a different evaluation from a sheltered internal junction. Approve a sample return with the exact panel thickness.\n\n## Choose length from actual height\n\nA 2,800 mm wall leaves 100 mm before allowances on a 2,900 mm blank. Check ceiling variation, profile insertion depth and trimming allowance before choosing between 2,800, 2,900 and 3,000 mm stock.\n\n## Read the wall vertically\n\nStand the full sample against the proposed wall at midday and after dark. Label the chosen face and orientation. Flat samples on a desk reflect ceiling lights differently from an installed wall.",
+      "body": "A convincing stone-like wall layout depends on pattern repetition, interruptions and visible edge treatment. The face does not prove stone content or equivalent properties. Use a full intended view and multiple samples before selecting the visual system.\n\n## Check how an apparent stone pattern behaves across an actual elevation\n\nMap reception views, openings and exposed returns. Compare how repeated marks or large motifs will be interrupted by joints. Look at samples in the actual orientation under ordinary and side light, and distinguish printed contrast from the tone change introduced by a profile. Ask the installer to test the appropriate termination while the designer reviews pattern continuity.\n| Procurement checkpoint | Record to obtain | Decision before ordering |\n| --- | --- | --- |\n| Scale | Multiple faces and viewing route | Find obvious repeated marks |\n| Transition | Identified profile and exposed cut | Resolve the edge treatment |\n| Project scope | Separate requirement and finish records | Do not equate appearance with performance |\n\n\n\nDo not assume a seamless connection or commit to a named stone from a catalogue photo. Treat maintenance, fire or other needed evidence as separate model-specific questions.\n\n## Evidence to request from the factory\n\nProvide ESHSIRE with the visual layout and proposed product description. Request labelled options and profile samples, then record which pattern and junction were accepted before preparing quantities.",
       "faq": [],
       "cta": {
-        "title": "Request panel samples and pricing",
-        "text": "Include your wall dimensions, finish reference and delivery city.",
+        "title": "Request the model-specific details",
+        "text": "Share the selected model, intended use and delivery destination.",
         "href": "/en/contact"
       },
       "publishGroupDate": "2026-12-05",
@@ -14007,33 +13973,29 @@
       "imageTopic": "wall-application",
       "applicationScenario": "commercial",
       "featuredImage": {
-        "src": "/images/content-library/video-frames/wall-09-25.webp",
-        "alt": "Wall panel application view from a local product video",
-        "caption": "Product video frame showing application details."
+        "src": "/images/products/wall-panels/line-uv.jpg",
+        "alt": "Display of decorative wall-panel finishes including marble-look designs",
+        "caption": "Existing decorative-panel display. The pictured finishes do not establish material composition, a current SKU, stone content or a performance rating; confirm the quoted model and physical sample separately."
       },
-      "inlineImages": [
-        {
-          "src": "/images/content-library/video-frames/wall-04-75.webp",
-          "alt": "Wall panel application view from a local product video",
-          "caption": "Product video frame showing application details.",
-          "position": "after-introduction"
-        },
-        {
-          "src": "/images/content-library/video-frames/wall-07-75.webp",
-          "alt": "Wall panel application view from a local product video",
-          "caption": "Product video frame showing application details.",
-          "position": "before-final-recommendation"
-        }
-      ]
+      "inlineImages": [],
+      "inquiryProducts": [
+        "wall-panels"
+      ],
+      "editorialRevision": {
+        "issue": 25,
+        "record": "stone-look-wall-panels-modern-commercial-interiors",
+        "review": "awaiting-final-acceptance",
+        "method": "separately-authored-answer-and-worksheet"
+      }
     },
     {
       "dayNumber": 215,
       "locale": "en",
-      "title": "SPC Flooring for Contractors: Site Requirements and Supplier Support",
+      "title": "SPC Site Requirements: Give the Contractor a Pre-Installation Release Record",
       "slug": "spc-flooring-contractors-site-requirements",
-      "metaTitle": "SPC Flooring for Contractors: Site Requirements and Supplier Support",
-      "metaDescription": "Agree who accepts the prepared substrate, who stores cartons and who supplies finishing profiles.",
-      "targetKeyword": "SPC flooring contractors",
+      "metaTitle": "SPC Site Requirements: Give the Contractor a Pre-Installation Release Record | ESHSIRE",
+      "metaDescription": "The right SPC material can still be delivered before a site is ready to use it.",
+      "targetKeyword": "SPC flooring contractor site readiness release",
       "secondaryKeywords": [
         "SPC flooring contractors",
         "SPC flooring supplier China",
@@ -14044,7 +14006,7 @@
       "status": "scheduled",
       "approvedForPublish": true,
       "isPlaceholder": false,
-      "excerpt": "Agree who accepts the prepared substrate, who stores cartons and who supplies finishing profiles. Put the handover point on the programme so missing preparation is visible before the laying crew arrives.",
+      "excerpt": "The right SPC material can still be delivered before a site is ready to use it.",
       "category": "SPC Flooring",
       "tags": [
         "SPC Flooring",
@@ -14055,16 +14017,18 @@
         "SPC Flooring"
       ],
       "internalLinks": [
+        "/spc-flooring/specs",
+        "/contact?product=spc-flooring#quote-form",
         "/en/spc-flooring",
         "/en/spc-flooring/specs",
         "/en/spc-flooring-for-distributors",
         "/en/contact"
       ],
-      "body": "Agree who accepts the prepared substrate, who stores cartons and who supplies finishing profiles. Put the handover point on the programme so missing preparation is visible before the laying crew arrives.\n\n## Quote by installation phase\n\nSeparate a contractor's first occupied zone from later phases. Include matching trims and spare boards for each handover. A single bulk total can hide a missing component that prevents opening a room.\n\n## Ask for a floor survey\n\nObtain a marked plan of high spots, cracks, moisture readings and changes of substrate. Have the installer compare results with the selected floor system's requirements before ordering preparation materials.\n\n## Define the shipment release\n\nSet the inspection date when finished stock is available and corrections are still possible. Reserve time for a second check. Record the release decision against specific pallet numbers.\n\n## Preserve a claim record\n\nBefore removing affected material, document room location, batch label and a wide view of the floor. Add close-ups with a scale and a count of affected pieces. Retain unused samples for comparison.",
+      "body": "The right SPC material can still be delivered before a site is ready to use it. Set a route for the contractor to confirm the actual substrate, transitions and available conditions for installation. Record incomplete areas rather than treating delivery as site approval.\n\n## Confirm the rooms and floor assemblies that are actually ready\n\nSurvey relevant spaces and note their current background, floor levels, access and remaining works. Review the selected model's installation information with the responsible installer. Identify any assessment or preparation required, who confirms it and what is checked again if conditions change. Keep the package allocation tied to the released rooms and review thresholds independently.\n| Procurement checkpoint | Record to obtain | Decision before ordering |\n| --- | --- | --- |\n| Survey | Actual site and floor levels | Determine open prework |\n| Release owner | Applicable instructions and review | Keep project readiness separate from supplier quote |\n| Allocation | Approved rooms and identified packs | Avoid delivery to unreleased areas |\n\n\n\nDo not invent a universal flatness, moisture or conditioning requirement for every model. Leave any unapproved site condition as an explicit hold rather than testing a new assumption during installation.\n\n## Evidence to request from the factory\n\nSend ESHSIRE the desired assembly and confirmed room schedules for model information and packing. Keep the installation release with the local team, and do not turn a quote into an assurance of site readiness.",
       "faq": [],
       "cta": {
-        "title": "Request SPC samples and pricing",
-        "text": "Include your preferred construction, area and destination.",
+        "title": "Request the model-specific details",
+        "text": "Share the selected model, intended use and delivery destination.",
         "href": "/en/contact"
       },
       "publishGroupDate": "2026-12-06",
@@ -14075,24 +14039,20 @@
       "imageTopic": "flooring-product",
       "applicationScenario": "wholesale flooring supply",
       "featuredImage": {
-        "src": "/images/content-library/spc-flooring/spc-flooring-1784365914-f30b00a9.webp",
-        "alt": "Real SPC flooring specs material and product detail",
-        "caption": "SPC flooring specs imagery from local product material."
+        "src": "/images/content-library/spc-flooring/spc-flooring-spc-img-0008-fa3f70c0.webp",
+        "alt": "Wood-look flooring plank faces and visible edges arranged as samples",
+        "caption": "Existing SPC product-library sample image. It does not establish a measurement, test result or batch identity."
       },
-      "inlineImages": [
-        {
-          "src": "/images/content-library/spc-flooring/spc-flooring-1784365920-40d92db6.webp",
-          "alt": "Real SPC flooring specs material and product detail",
-          "caption": "SPC flooring specs imagery from local product material.",
-          "position": "after-introduction"
-        },
-        {
-          "src": "/images/content-library/spc-flooring/spc-flooring-1784365924-d62e7862.webp",
-          "alt": "Real SPC flooring product material and product detail",
-          "caption": "SPC flooring product imagery from local product material.",
-          "position": "before-final-recommendation"
-        }
-      ]
+      "inlineImages": [],
+      "inquiryProducts": [
+        "spc-flooring"
+      ],
+      "editorialRevision": {
+        "issue": 25,
+        "record": "spc-flooring-contractors-site-requirements",
+        "review": "awaiting-final-acceptance",
+        "method": "separately-authored-answer-and-worksheet"
+      }
     },
     {
       "dayNumber": 216,

@@ -38,4 +38,4 @@ const report={date:today,rule:"normalized non-heading paragraphs >=90 characters
 const dir=process.argv.slice(2).find(arg=>!arg.startsWith("--"))??"artifacts/editorial-25";
 await mkdir(dir,{recursive:true});await writeFile(dir+"/paragraph-reuse.json",JSON.stringify(report,null,2));
 console.log(JSON.stringify(Object.fromEntries(Object.entries(report).filter(([,v])=>typeof v==="object").map(([k,v])=>[k,{articles:v.articles,affected:v.affected,groups:v.sharedGroups}]))));
-if(process.argv.includes("--strict")&&(report.englishAll.affected||report.russianAll.affected))process.exitCode=1;
+if(process.argv.includes("--strict")&&[report.englishAll,report.russianAll,report.factoryEditions,report.buyerEditions].some(scope=>scope.affected))process.exitCode=1;

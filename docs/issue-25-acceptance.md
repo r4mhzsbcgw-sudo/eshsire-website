@@ -1,5 +1,13 @@
 # Issue #25 unified acceptance record — 2026-12-17 (Asia/Shanghai)
 
+## Retest after the inquiry classification changes — not release-ready
+
+- Previous commit `89e384a` failed blog discovery because UV marble had no other public article with its exact inquiry category. The fix separates recommendation affinity (e.g. UV and the broader wall-panel family) from the precise quote interest. It searches only currently visible, same-language articles and never uses the reading family to preselect an inquiry.
+- At exact `34cfeaa303c4a056e28a19eb40885597f214ed47`, local build/lint/typecheck and discovery passed (473 sitemap entries, 1,398 language associations). The previous UV regression was reproduced in CI and the corrected local route showed a UV inquiry plus related reading. [Browser, sitemap and acquisition CI passed](https://github.com/r4mhzsbcgw-sudo/eshsire-website/actions/runs/50024865680/job/154207349144); [PostgreSQL 16 CI passed](https://github.com/r4mhzsbcgw-sudo/eshsire-website/actions/runs/50024865722). Isolated local browser/API/receiver evidence at that SHA contains 308 completed synthetic checks and receipts; no real email or cross-instance exactly-once claim.
+- The same SHA's [editorial gate failed](https://github.com/r4mhzsbcgw-sudo/eshsire-website/actions/runs/50024865680/job/154207349911). The screenshot job does not overrule it.
+- In this continuation, the English queue reached 113 authored guides, with independent questions for document scope, revised-model reorder acceptance and decor assortment decisions. Two further Russian guides now cover hotel pilot acceptance and shipment-release QC. The Russian source renderer and length/checklist checks passed with 5 authored revisions and unchanged protected release metadata. At this snapshot **151 English and 25 Russian entries remain without authored revisions**; the exact-paragraph diagnostic still finds **150 English and 25 Russian entries**. The cross-language quality/imagery review is not complete. The technical results above belong to the preceding code and English-content SHA, not the subsequent Russian-content commit.
+- Production and PR #22 were not changed; historical URLs, schedule and freeze remain. No real customer or statistical events were sent.
+
 ## Current editorial continuation — NOT READY FOR FINAL ACCEPTANCE
 
 Implementation under test: `03b8894dbf8505fcc042592d5f1b52c52b8727fc`, branch `codex/acquisition-25`, existing Draft PR #26. The historical evidence below is retained with its original SHA; it must not be treated as validation of newer changes.

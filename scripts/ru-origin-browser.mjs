@@ -4,9 +4,11 @@ import {execFileSync} from "node:child_process";
 const {chromium}=await import(process.env.PLAYWRIGHT_MODULE??"playwright");
 const base=new URL(process.argv[2]??"https://localhost:3443");
 const certificate=process.argv[3];
-const dir="artifacts/ru-origin";
+const publicQA=base.hostname==="ru-test.eshsire.com";
+const dir=publicQA?"artifacts/ru-public-qa":"artifacts/ru-origin";
 await mkdir(dir,{recursive:true});
-const browser=await chromium.launch({channel:process.env.PLAYWRIGHT_CHANNEL});
+const browser=await chromium.launch({channel:process.env.PLAYWRIGHT_CHANNEL,
+  ...(process.env.RU_QA_DIRECT==="1"?{args:["--no-proxy-server"]}:{})});
 const result=[];
 try{
   for(const width of [1440,390]){
@@ -41,5 +43,5 @@ try{
     await context.close();
   }
 }finally{await browser.close()}
-await writeFile(dir+"/results.json",JSON.stringify({sha:execFileSync("git",["rev-parse","HEAD"],{encoding:"utf8"}).trim(),source:"local-compose-caddy-TLS",result},null,2));
+await writeFile(dir+"/results.json",JSON.stringify({sha:process.env.RU_DEPLOYED_SHA??execFileSync("git",["rev-parse","HEAD"],{encoding:"utf8"}).trim(),source:publicQA?"public-qa-HTTPS":"local-compose-caddy-TLS",result},null,2));
 console.log("RU origin: browser navigation, decoded images, scripts/styles and sales fallback passed");

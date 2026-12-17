@@ -114,6 +114,7 @@ function queueEntryToBlogPost(entry: BlogQueueEntry): BlogPost {
     ctaType: ctaTitle,
     status: entry.status,
     readMinutes: Math.max(1, Math.ceil(wordCount / 200)),
+    heroCaption: entry.editorialRevision ? entry.featuredImage?.caption : undefined,
     heroImage: "",
     ogImage: "",
     blocks,

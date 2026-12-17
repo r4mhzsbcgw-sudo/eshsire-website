@@ -355,6 +355,7 @@ export function BlogPostContent({ post, suggestions = [] }: { post: BlogPost; su
           </div>
         )}
 
+        {!post.hideTopHero && post.heroCaption && <p data-editorial-image-caption className="mt-3 text-xs leading-relaxed text-industrial-light">{post.heroCaption}</p>}
         {toc.length > 0 && (
           <nav className="mt-8 rounded-xl border border-white/10 bg-white/5 p-5" aria-label={contentsLabel}>
             <h2 className="text-sm font-bold uppercase tracking-wider text-white">{contentsLabel}</h2>

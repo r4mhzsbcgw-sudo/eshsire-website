@@ -30,7 +30,7 @@ const report={date:today,rule:"normalized non-heading paragraphs >=90 characters
   englishPublished:measure(queue.filter(p=>isBlogQueueEntryPublishable(p,today)).map(p=>({slug:p.slug,paragraphs:markdown(p.body)}))),
   englishAll:measure(queue.map(p=>({slug:p.slug,paragraphs:markdown(p.body)}))),
   russianAll:measure(ru.map(p=>({slug:p.slug,paragraphs:blocks(p.blocks)})))};
-const dir=process.argv[2]??"artifacts/editorial-25";
+const dir=process.argv.slice(2).find(arg=>!arg.startsWith("--"))??"artifacts/editorial-25";
 await mkdir(dir,{recursive:true});await writeFile(dir+"/paragraph-reuse.json",JSON.stringify(report,null,2));
 console.log(JSON.stringify(Object.fromEntries(Object.entries(report).filter(([,v])=>typeof v==="object").map(([k,v])=>[k,{articles:v.articles,affected:v.affected,groups:v.sharedGroups}]))));
 if(process.argv.includes("--strict")&&(report.englishAll.affected||report.russianAll.affected))process.exitCode=1;

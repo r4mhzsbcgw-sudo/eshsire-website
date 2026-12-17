@@ -53,6 +53,7 @@ export type BlogQueueEntry = {
   faq: Array<{ question: string; answer: string }>;
   cta: { label?: string; title?: string; text?: string; href: string };
   isPlaceholder: boolean;
+  editorialRevision?: { issue: number; record?: string; review: string; method: string };
   featuredImage?: { src: string; alt: string; caption: string };
   inlineImages?: Array<{
     src: string;
@@ -91,6 +92,7 @@ export type BlogPost = {
   applicationScenario?: string;
   readMinutes: number;
   heroImage: string;
+  heroCaption?: string;
   ogImage: string;
   hideTopHero?: boolean;
   slot?: ArticleSlot;

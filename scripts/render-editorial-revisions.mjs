@@ -29,6 +29,7 @@ for(const r of revisions){
     excerpt:r.summary??r.answer.split(/(?<=\.)\s+/)[0],body,
     featuredImage:{src:reviewedImage.src,alt:reviewedImage.alt,caption:reviewedImage.caption},inlineImages:[],
     faq:[{question:r.faqQuestion??title,answer:r.faqAnswer??r.answer}],
+    cta:{...entry.cta,title:"Request the model-specific details",text:"Share the selected model, intended use and delivery destination."},
     internalLinks:[...new Set([...(r.links??[]),...(entry.internalLinks??[]).map(l=>typeof l==="string"?l:l.href)])].filter(href=>{
       const target=bySlug.get(href.replace(/^\/blog\//,""));
       return !target||isBlogQueueEntryPublishable(target,beijingToday());

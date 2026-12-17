@@ -9,7 +9,7 @@ const images=JSON.parse(await readFile("content/blog/revisions/image-review.json
 const baseline=JSON.parse(await readFile("docs/issue-25-content/baseline-7461e32/paragraph-reuse.json","utf8"));
 const norm=s=>s.toLowerCase().replace(/\s+/g," ").trim();
 const shared=new Set(baseline.russianAll.groups.map(g=>g.paragraph));
-const metadata=p=>{const {blocks,heroImage,imageAlt,...rest}=p;delete rest.editorialRevision;return rest};
+const metadata=p=>{const {blocks,heroImage,imageAlt,heroCaption,...rest}=p;delete rest.editorialRevision;return rest};
 for(const record of records){
   const source=original.find(p=>p.slot===record.slot);assert.ok(source);
   assert.ok(record.paragraphs.length>=4);
@@ -24,6 +24,7 @@ for(const record of records){
   if(record.image){
     assert.ok(images.assets[record.image]&&record.imageAlt,"Missing reviewed Russian image");
     changed.heroImage=images.assets[record.image].src;changed.imageAlt=record.imageAlt;
+    changed.heroCaption=record.imageAlt;
   }
   assert.deepEqual(metadata(changed),metadata(source));
   current[current.findIndex(p=>p.slot===record.slot)]=changed;

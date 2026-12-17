@@ -13,6 +13,7 @@ type DailyDraft = {
   title: string;
   description: string;
   heroImage: string;
+  heroCaption?: string;
   imageAlt: string;
   readMinutes: number;
   blocks: BlogBlock[];
@@ -44,6 +45,7 @@ export async function getRussianDailyPosts(): Promise<BlogPost[]> {
       metaTitle: draft.title + " | ESHSIRE",
       description: draft.description,
       heroImage: draft.heroImage,
+      heroCaption: draft.heroCaption,
       ogImage: draft.heroImage,
       imageAlt: draft.imageAlt,
       readMinutes: draft.readMinutes,

@@ -19,7 +19,7 @@ const receiver=createServer(async(req,res)=>{
 receiver.listen(0,'127.0.0.1');await once(receiver,'listening');
 const safeEnv=Object.fromEntries(Object.entries(process.env).filter(([k])=>/^(PATH|SYSTEMROOT|WINDIR|TEMP|TMP|USERPROFILE|HOME)$/i.test(k)));
 const app=spawn(process.execPath,['node_modules/next/dist/bin/next','start','-H','127.0.0.1','-p','3193'],{stdio:'ignore',env:{...safeEnv,VERCEL_ENV:'development',RU_ANALYTICS_APPROVED:'0',RU_LEAD_ENTRY_APPROVED:'0',INQUIRY_WEBHOOK_URL:'http://127.0.0.1:'+receiver.address().port}});
-let browser;
+let browser,completed=false;
 try{
   let ready=false;for(let i=0;i<80&&!ready;i++){try{ready=(await fetch(base+'/en')).ok}catch{}if(!ready)await new Promise(r=>setTimeout(r,250))}assert.ok(ready);
   browser=await chromium.launch({channel:process.env.PLAYWRIGHT_CHANNEL??(process.platform==='win32'?'msedge':undefined)});
@@ -87,9 +87,17 @@ try{
     const response=page.waitForResponse(r=>r.url()===base+'/api/inquiries');await form.locator('button[type=submit]').click();assert.equal((await response).status(),200);assert.equal(received.at(-1).sourcePage,'contact-page');
     checks.push({article,untrustedSourceRejected:true,sourcePage:received.at(-1).sourcePage,status:'PASS'});
   }
+  const duplicatePayload=received.at(-1),beforeDuplicate=received.length;
+  const duplicate=await fetch(base+'/api/inquiries',{method:'POST',headers:{'content-type':'application/json','x-forwarded-for':'198.20.0.1'},body:JSON.stringify(duplicatePayload)});
+  const duplicateResult=await duplicate.json();assert.equal(duplicate.status,200);assert.equal(duplicateResult.duplicate,true);assert.equal(received.length,beforeDuplicate);
+  for(const productInterest of ['unsupported','', ['pvc-ceiling','oem']]){
+    const before=received.length;const rejected=await fetch(base+'/api/inquiries',{method:'POST',headers:{'content-type':'application/json','x-forwarded-for':'198.20.0.2'},body:JSON.stringify({...duplicatePayload,productInterest})});
+    assert.equal(rejected.status,400);assert.equal(received.length,before);
+  }
   await context.close();
+  assert.equal(checks.length,308);completed=true;
   console.log(JSON.stringify({sha,checks:checks.length,received:received.length,realEmailSent:false,crossInstanceExactlyOnce:'NOT_PROVEN'}));
 }finally{
   await browser?.close();app.kill();receiver.close();await once(receiver,'close');
-  await mkdir('artifacts/product-interest-qa',{recursive:true});await writeFile('artifacts/product-interest-qa/results.json',JSON.stringify({sha,environment:'ISOLATED_BROWSER_NEXT_API_HTTP_RECEIVER',checks,receivedCount:received.length,realEmailSent:false},null,2));
+  await mkdir('artifacts/product-interest-qa',{recursive:true});await writeFile('artifacts/product-interest-qa/results.json',JSON.stringify({sha,completed,expectedChecks:308,environment:'ISOLATED_BROWSER_NEXT_API_HTTP_RECEIVER',checks,receivedCount:received.length,realEmailSent:false},null,2));
 }

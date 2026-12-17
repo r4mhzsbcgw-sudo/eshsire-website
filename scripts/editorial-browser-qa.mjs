@@ -10,7 +10,7 @@ const ru=JSON.parse(await readFile('content/blog/russian-daily.json','utf8'));
 const records=[];
 for(const file of (await readdir('content/blog/revisions')).filter(n=>/^en-.*\.json$/.test(n)))records.push(...JSON.parse(await readFile('content/blog/revisions/'+file,'utf8')));
 const source=new Map(queue.map(p=>[p.slug,p]));
-const jobs=records.filter(r=>isBlogQueueEntryPublishable(source.get(r.slug),beijingToday())).map(r=>({locale:'en',slug:r.slug,answer:r.answer,caption:source.get(r.slug).featuredImage.caption,hero:source.get(r.slug).featuredImage.src,alt:source.get(r.slug).featuredImage.alt}));
+const jobs=records.filter(r=>isBlogQueueEntryPublishable(source.get(r.slug),beijingToday())).map(r=>({locale:'en',slug:r.slug,answer:r.answer,caption:source.get(r.slug).featuredImage.caption,hero:source.get(r.slug).featuredImage.src,alt:source.get(r.slug).featuredImage.alt,figure:r.evidenceFigure}));
 for(const r of JSON.parse(await readFile('content/blog/revisions/ru-paragraphs.json','utf8'))){
   const p=ru.find(p=>p.slot===r.slot);
   jobs.push({locale:'ru',slug:p.slug,answer:r.paragraphs[0],caption:p.heroCaption,hero:p.heroImage,alt:p.imageAlt});
@@ -57,6 +57,10 @@ try{
         assert.equal(row.loadedHero,job.hero,'Actual rendered image differs from the individually reviewed assignment');
         assert.equal(await hero.getAttribute('alt'),job.alt);
         if(job.locale==='en')assert.equal(await page.locator('article img').count(),1,'Do not silently inject unreviewed body images');
+        if(job.figure){
+          const figure=page.locator('[data-editorial-evidence-diagram]');assert.equal(await figure.count(),1);
+          for(const text of [job.figure.title,job.figure.caption,...job.figure.steps.flatMap(s=>[s.label,s.detail])])assert.ok((await figure.innerText()).includes(text));
+        }
         assert.ok(await page.locator('article table').count());
         const links=await page.locator('article a[href]').evaluateAll(a=>a.map(x=>x.getAttribute('href')));
         assert.ok(links.some(l=>l?.includes('/'+job.locale+'/contact?')&&l.includes('article='+job.slug)),job.slug+': attributed local quote link missing');

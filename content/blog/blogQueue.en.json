@@ -1240,8 +1240,8 @@
       "locale": "en",
       "title": "SPC Flooring Container Loading Guide for Importers",
       "slug": "spc-flooring-container-loading-guide",
-      "metaTitle": "SPC Flooring Container Loading Guide for Importers",
-      "metaDescription": "A load plan needs the weight of boards, cartons, pallets and protective material.",
+      "metaTitle": "SPC Flooring Container Loading Guide for Importers | ESHSIRE",
+      "metaDescription": "Plan SPC loading from the offered carton and pallet data, not from a generic square-metres-per-container claim.",
       "targetKeyword": "container loading",
       "secondaryKeywords": [
         "logistics & import cost",
@@ -1253,7 +1253,7 @@
       "status": "scheduled",
       "approvedForPublish": true,
       "isPlaceholder": false,
-      "excerpt": "A load plan needs the weight of boards, cartons, pallets and protective material. Ask for the gross weight of a complete production pallet and a separate figure for a partial one before booking equipment.",
+      "excerpt": "Plan SPC loading from the offered carton and pallet data, not from a generic square-metres-per-container claim.",
       "category": "Logistics & Import Cost",
       "tags": [
         "Logistics & Import Cost",
@@ -1265,17 +1265,35 @@
         "SPC Flooring"
       ],
       "internalLinks": [
+        "/spc-flooring-container-loading",
         "/en/spc-flooring",
         "/en/spc-flooring/specs",
         "/en/spc-flooring-for-distributors",
         "/en/contact"
       ],
-      "body": "A load plan needs the weight of boards, cartons, pallets and protective material. Ask for the gross weight of a complete production pallet and a separate figure for a partial one before booking equipment.\n\n## Test a 20GP plan\n\nWith an illustrative 25,000 kg cargo allowance and 1,180 kg gross per pallet, weight permits 21 full pallets. Physical fit and handling space may reduce that number. Obtain both checks in writing.\n\n## Review the bottom carton\n\nInspect pallet deck gaps, overhang and band locations. Request a side view after wrapping and a close-up where the bottom carton meets the deck. A neat top sheet can hide unsupported corners.\n\n## Allow for packaging mass\n\nAn illustrative 2,000 m² at 11 kg per m² accounts for 22 tonnes before pallets and other packing. Ask for the weighed gross total and compare it against the confirmed route allowance.\n\n## Palletised or floor loaded\n\nCompare the extra cartons gained from loose loading with destination labour, unloading time and handling losses. Ask the warehouse how many people and what equipment will be available on delivery day.",
-      "faq": [],
+      "body": "Plan SPC loading from the offered carton and pallet data, not from a generic square-metres-per-container claim. The feasible load depends on mass, usable dimensions, packaging, handling and the equipment and route limits confirmed for that shipment.\n\n## Build a load plan from actual packed units\n\nStart with the order by article and decor, convert it to whole cartons, then group cartons into the agreed handling units. Give the carrier or loading planner actual gross mass and external dimensions. Have the responsible team check the equipment and route constraints, unloading method and restraint plan. Reconcile the proposed floor area with the carton count after those constraints, not before them.\n| Procurement checkpoint | Record to obtain | Decision before ordering |\n| --- | --- | --- |\n| Product quantity | Cartons by article and area per carton | Recompute square metres from the agreed unit basis |\n| Handling units | Packed pallet dimensions and gross mass | Use actual packaging, including protection |\n| Shipment constraint | Carrier-approved equipment and route limits | Release only a feasible loading plan |\n\n\n\nDo not calculate the order simply by dividing nominal container volume by plank volume. That omits packaging, access and mass restrictions. A full-looking container photograph is not a safe-load calculation.\n\n## Evidence to request from the factory\n\nAsk ESHSIRE for the proposed packing matrix and a load-plan reference for the selected order. Confirm who approves loading and who reports changes. Before dispatch, request the actual carton/pallet reconciliation and contextual loading photos, rather than assuming the preliminary estimate was achieved.",
+      "faq": [
+        {
+          "question": "SPC Flooring Container Loading Guide for Importers",
+          "answer": "Plan SPC loading from the offered carton and pallet data, not from a generic square-metres-per-container claim. The feasible load depends on mass, usable dimensions, packaging, handling and the equipment and route limits confirmed for that shipment."
+        }
+      ],
       "cta": {
         "title": "Request SPC samples and pricing",
         "text": "Include your preferred construction, area and destination.",
         "href": "/en/contact"
+      },
+      "featuredImage": {
+        "src": "/images/home/factory/container-loading.webp",
+        "alt": "Cartons stacked inside an open shipping container",
+        "caption": "Existing loading reference showing cartons in a container; not proof of a particular order's load quantity or safe-load approval."
+      },
+      "inlineImages": [],
+      "editorialRevision": {
+        "issue": 25,
+        "record": "spc-flooring-container-loading-guide",
+        "review": "awaiting-final-acceptance",
+        "method": "separately-authored-answer-and-worksheet"
       }
     },
     {
@@ -1283,8 +1301,8 @@
       "locale": "en",
       "title": "Why SPC Flooring Usually Ships Better in 20GP Containers",
       "slug": "spc-flooring-20gp-container-loading",
-      "metaTitle": "Why SPC Flooring Usually Ships Better in 20GP Containers",
-      "metaDescription": "With an illustrative 25,000 kg cargo allowance and 1,180 kg gross per pallet, weight permits 21 full pallets.",
+      "metaTitle": "Why SPC Flooring Usually Ships Better in 20GP Containers | ESHSIRE",
+      "metaDescription": "The name 20GP does not determine a fixed SPC floor area.",
       "targetKeyword": "20GP container loading",
       "secondaryKeywords": [
         "logistics & import cost",
@@ -1296,7 +1314,7 @@
       "status": "scheduled",
       "approvedForPublish": true,
       "isPlaceholder": false,
-      "excerpt": "With an illustrative 25,000 kg cargo allowance and 1,180 kg gross per pallet, weight permits 21 full pallets. Physical fit and handling space may reduce that number. Obtain both checks in writing.",
+      "excerpt": "The name 20GP does not determine a fixed SPC floor area.",
       "category": "Logistics & Import Cost",
       "tags": [
         "Logistics & Import Cost",
@@ -1308,17 +1326,36 @@
         "SPC Flooring"
       ],
       "internalLinks": [
+        "/spc-flooring-container-loading",
+        "/blog/spc-flooring-container-weight-planning",
         "/en/spc-flooring",
         "/en/spc-flooring/specs",
         "/en/spc-flooring-for-distributors",
         "/en/contact"
       ],
-      "body": "With an illustrative 25,000 kg cargo allowance and 1,180 kg gross per pallet, weight permits 21 full pallets. Physical fit and handling space may reduce that number. Obtain both checks in writing.\n\n## Allow for packaging mass\n\nAn illustrative 2,000 m² at 11 kg per m² accounts for 22 tonnes before pallets and other packing. Ask for the weighed gross total and compare it against the confirmed route allowance.\n\n## Estimate square metres from two limits\n\nMultiply the number of pallet positions by cartons per pallet and coverage per carton. Separately divide permitted cargo weight by packed weight per square metre. Use the lower limit and round down to whole packs.\n\n## Palletised or floor loaded\n\nCompare the extra cartons gained from loose loading with destination labour, unloading time and handling losses. Ask the warehouse how many people and what equipment will be available on delivery day.\n\n## Reconcile the packing list\n\nIf 48 cartons form a pallet and each carton holds 2.2448 m², the pallet carries 107.7504 m². Keep full precision until the invoice total. Check that spare cartons appear on their own line.",
-      "faq": [],
+      "body": "The name 20GP does not determine a fixed SPC floor area. A dense flooring order may meet an applicable mass constraint before filling the space. Use the actual container/equipment information and route limits rather than publishing a universal loading number.\n\n## Test whether a 20GP shipment is mass-limited or space-limited\n\nRequest the confirmed carton mass and coverage for each line. Calculate the gross shipment mass including pallets, corner protection and other packing. Compare it with the carrier's allowable shipment basis, and separately check the handling-unit arrangement. If either result is unacceptable, reduce or redesign the load with the responsible planner; do not assume unused air space permits extra dense material.\n| Procurement checkpoint | Record to obtain | Decision before ordering |\n| --- | --- | --- |\n| Gross shipment mass | Carton quantities plus all packing mass | Check the applicable equipment/route restriction |\n| Physical arrangement | External packed-unit dimensions | Keep the plan compatible with loading and unloading |\n| Area statement | Whole cartons multiplied by confirmed coverage | Do not promise the same area for other constructions |\n\n\n\nDo not use an internet payload figure or another customer's container as an approval for this route. Added pad, board thickness and pallet construction can change the mass and volume relationship.\n\n## Evidence to request from the factory\n\nAsk ESHSIRE for a 20GP-specific proposal based on the selected articles, identifying whether mass or arrangement sets the current estimate. Pass it to your carrier for confirmation and keep the final packing list with the agreed plan. This is equipment selection, not a claim of standard factory loading capacity.",
+      "faq": [
+        {
+          "question": "Why SPC Flooring Usually Ships Better in 20GP Containers",
+          "answer": "The name 20GP does not determine a fixed SPC floor area. A dense flooring order may meet an applicable mass constraint before filling the space. Use the actual container/equipment information and route limits rather than publishing a universal loading number."
+        }
+      ],
       "cta": {
         "title": "Request SPC samples and pricing",
         "text": "Include your preferred construction, area and destination.",
         "href": "/en/contact"
+      },
+      "featuredImage": {
+        "src": "/images/home/factory/container-loading.webp",
+        "alt": "Cartons stacked inside an open shipping container",
+        "caption": "Existing loading reference showing cartons in a container; not proof of a particular order's load quantity or safe-load approval."
+      },
+      "inlineImages": [],
+      "editorialRevision": {
+        "issue": 25,
+        "record": "spc-flooring-20gp-container-loading",
+        "review": "awaiting-final-acceptance",
+        "method": "separately-authored-answer-and-worksheet"
       }
     },
     {
@@ -1326,8 +1363,8 @@
       "locale": "en",
       "title": "40HQ Mixed Container Strategy: SPC Flooring, Wall Panels and Accessories",
       "slug": "40hq-mixed-container-spc-wall-panels-accessories",
-      "metaTitle": "40HQ Mixed Container Strategy: SPC Flooring, Wall Panels and Accessories",
-      "metaDescription": "Draw the longest protected wall pack first.",
+      "metaTitle": "40HQ Mixed Container Strategy: SPC Flooring, Wall Panels and Accessories | ESHSIRE",
+      "metaDescription": "A mixed 40HQ order needs more than a total cubic-volume figure.",
       "targetKeyword": "mixed container strategy",
       "secondaryKeywords": [
         "logistics & import cost",
@@ -1339,7 +1376,7 @@
       "status": "scheduled",
       "approvedForPublish": true,
       "isPlaceholder": false,
-      "excerpt": "Draw the longest protected wall pack first. A floor pallet positioned across the door can prevent removal of long bundles at the first stop. Label each destination on the loading sketch.",
+      "excerpt": "A mixed 40HQ order needs more than a total cubic-volume figure.",
       "category": "Logistics & Import Cost",
       "tags": [
         "Logistics & Import Cost",
@@ -1353,17 +1390,36 @@
         "Wall Panels"
       ],
       "internalLinks": [
+        "/mixed-container-spc-flooring-wall-panels",
+        "/accessories",
         "/en/spc-flooring",
         "/en/spc-flooring/specs",
         "/en/spc-flooring-for-distributors",
         "/en/contact"
       ],
-      "body": "Draw the longest protected wall pack first. A floor pallet positioned across the door can prevent removal of long bundles at the first stop. Label each destination on the loading sketch.\n\n## Allocate weight and length separately\n\nUse flooring pallets to calculate the remaining cargo allowance, then draw protected wall packs into the remaining footprint. Reject a layout that fits by volume but leaves no handling access.\n\n## Measure the protected bundle\n\nA 2.9 m panel can require more than 2.9 m of clear length once end blocks and wrapping are fitted. Obtain the packed dimensions and unloading method before accepting the proposed orientation.\n\n## Model the displaced cargo\n\nCompare a flooring-only plan with one containing panels and trims. State exactly how many floor cartons are displaced and whether the remaining floor stock still covers the installation phase.\n\n## Keep panel packs supported\n\nDo not assume a long wall pack can bridge separate pallets of flooring. Have the loading team draw the bearing points, separation and restraint for each cargo type before confirming space.",
-      "faq": [],
+      "body": "A mixed 40HQ order needs more than a total cubic-volume figure. Flooring, long wall-panel packages and small accessories have different mass, support and handling requirements. Their position and unloading sequence must be designed together by the responsible loading team.\n\n## Coordinate dense flooring and long panel packages in a 40HQ proposal\n\nPrepare a manifest with separate package groups for floor cartons, panel bundles, trims and loose accessories. Record the receiving warehouse's handling method before selecting pallet or bundle forms. Ask the planner to address support, separation, restraint and access, then check that adding a small accessory line does not create an unprotected space or an unidentified package inside the load.\n| Procurement checkpoint | Record to obtain | Decision before ordering |\n| --- | --- | --- |\n| Dense floor group | Carton/pallet mass and quantity | Keep within the approved load distribution |\n| Long panel group | Protected external dimensions and support requirement | Avoid an unsupported or inaccessible bundle |\n| Accessory group | Clearly labelled, countable packages | Find and reconcile every small line at unloading |\n\n\n\nDo not assume lighter wall packages can be placed on any available surface or use their nominal dimensions as packed dimensions. The photograph of a previous mixed container is a reference, not an approved arrangement for a new order.\n\n## Evidence to request from the factory\n\nSend ESHSIRE one combined product schedule and the required unloading sequence. Request the proposed package grouping and final reconciliation by line. The mixed-container procurement page handles quotation scope; this guide explains the practical coordination questions to resolve before loading.",
+      "faq": [
+        {
+          "question": "40HQ Mixed Container Strategy: SPC Flooring, Wall Panels and Accessories",
+          "answer": "A mixed 40HQ order needs more than a total cubic-volume figure. Flooring, long wall-panel packages and small accessories have different mass, support and handling requirements. Their position and unloading sequence must be designed together by the responsible loading team."
+        }
+      ],
       "cta": {
         "title": "Request SPC samples and pricing",
         "text": "Include your preferred construction, area and destination.",
         "href": "/en/contact"
+      },
+      "featuredImage": {
+        "src": "/images/home/factory/container-loading.webp",
+        "alt": "Cartons stacked inside an open shipping container",
+        "caption": "Existing loading reference showing cartons in a container; not proof of a particular order's load quantity or safe-load approval."
+      },
+      "inlineImages": [],
+      "editorialRevision": {
+        "issue": 25,
+        "record": "40hq-mixed-container-spc-wall-panels-accessories",
+        "review": "awaiting-final-acceptance",
+        "method": "separately-authored-answer-and-worksheet"
       }
     },
     {
@@ -1371,8 +1427,8 @@
       "locale": "en",
       "title": "How to Reduce Shipping Cost When Importing SPC Flooring from China",
       "slug": "reduce-shipping-cost-importing-spc-flooring",
-      "metaTitle": "How to Reduce Shipping Cost When Importing SPC Flooring from China",
-      "metaDescription": "A shipment costing USD 2,400 to move works out at USD 1.20 per m² on 2,000 m².",
+      "metaTitle": "How to Reduce Shipping Cost When Importing SPC Flooring from China | ESHSIRE",
+      "metaDescription": "A lower freight quotation is not necessarily a lower delivered cost.",
       "targetKeyword": "reduce shipping cost",
       "secondaryKeywords": [
         "logistics & import cost",
@@ -1384,7 +1440,7 @@
       "status": "scheduled",
       "approvedForPublish": true,
       "isPlaceholder": false,
-      "excerpt": "A shipment costing USD 2,400 to move works out at USD 1.20 per m² on 2,000 m². If damage leaves 1,920 m² saleable, the same freight becomes USD 1.25 per saleable metre squared.",
+      "excerpt": "A lower freight quotation is not necessarily a lower delivered cost.",
       "category": "Logistics & Import Cost",
       "tags": [
         "Logistics & Import Cost",
@@ -1396,17 +1452,36 @@
         "SPC Flooring"
       ],
       "internalLinks": [
+        "/spc-flooring-container-loading",
+        "/blog/calculate-spc-flooring-import-cost",
         "/en/spc-flooring",
         "/en/spc-flooring/specs",
         "/en/spc-flooring-for-distributors",
         "/en/contact"
       ],
-      "body": "A shipment costing USD 2,400 to move works out at USD 1.20 per m² on 2,000 m². If damage leaves 1,920 m² saleable, the same freight becomes USD 1.25 per saleable metre squared.\n\n## Build a landed cost worksheet\n\nUse separate rows for goods, packing, origin costs, freight, destination fees and local delivery. Let the broker supply applicable charges. Check currencies and divide the total by usable area after verified losses.\n\n## Read damage patterns in the pallet\n\nCrushed lower cartons suggest a different handling issue from punctures at fork height. Photograph the entire pallet before opening, mark affected layers and compare the pattern with loading photographs.\n\n## Start with gross pallet weight\n\nA load plan needs the weight of boards, cartons, pallets and protective material. Ask for the gross weight of a complete production pallet and a separate figure for a partial one before booking equipment.\n\n## Reconcile the packing list\n\nIf 48 cartons form a pallet and each carton holds 2.2448 m², the pallet carries 107.7504 m². Keep full precision until the invoice total. Check that spare cartons appear on their own line.",
-      "faq": [],
+      "body": "A lower freight quotation is not necessarily a lower delivered cost. Compare the same cargo, route, handover points and service scope first. Savings should come from a better supported shipment plan, not from silently removing protection or shifting charges to the receiving side.\n\n## Compare logistics savings without deleting necessary protection or services\n\nAsk each carrier to quote the same packed-unit matrix and identify inclusions, exclusions and validity dates. Separate avoidable commercial choices from mandatory handling and route charges. Test alternative shipment sizes or packaging with the receiving warehouse, counting any additional unloading, storage or damage exposure. Keep the base calculation intact so that each proposed saving has a visible offset.\n| Procurement checkpoint | Record to obtain | Decision before ordering |\n| --- | --- | --- |\n| Freight scope | Named origin/destination points and exclusions | Compare equivalent services |\n| Packing change | Protection, handling and receiving consequences | Do not save on freight by creating an unpriced risk |\n| Order consolidation | Storage and cash-flow effect of a larger shipment | Check total cost rather than freight per square metre alone |\n\n\n\nDo not promise a percentage shipping saving without current comparable quotations and an identified cargo. A quotation's expiry and route assumptions matter; this article does not publish a freight rate.\n\n## Evidence to request from the factory\n\nAsk ESHSIRE to provide consistent carton and pallet information for the options you want your forwarder to price. Confirm any packing adjustment against the model and receiving conditions before acceptance. Preserve the resulting cost comparison with the order, including charges paid outside the supplier invoice.",
+      "faq": [
+        {
+          "question": "How to Reduce Shipping Cost When Importing SPC Flooring from China",
+          "answer": "A lower freight quotation is not necessarily a lower delivered cost. Compare the same cargo, route, handover points and service scope first. Savings should come from a better supported shipment plan, not from silently removing protection or shifting charges to the receiving side."
+        }
+      ],
       "cta": {
         "title": "Request SPC samples and pricing",
         "text": "Include your preferred construction, area and destination.",
         "href": "/en/contact"
+      },
+      "featuredImage": {
+        "src": "/images/home/factory/carton-staging.webp",
+        "alt": "Bundled packages arranged in a warehouse staging area",
+        "caption": "Existing warehouse reference; order-specific identity, quantities and release status need separate confirmation."
+      },
+      "inlineImages": [],
+      "editorialRevision": {
+        "issue": 25,
+        "record": "reduce-shipping-cost-importing-spc-flooring",
+        "review": "awaiting-final-acceptance",
+        "method": "separately-authored-answer-and-worksheet"
       }
     },
     {
@@ -1414,8 +1489,8 @@
       "locale": "en",
       "title": "EXW, FOB, CIF and DDP for SPC Flooring Buyers",
       "slug": "spc-flooring-incoterms-exw-fob-cif-ddp",
-      "metaTitle": "EXW, FOB, CIF and DDP for SPC Flooring Buyers",
-      "metaDescription": "An EXW amount, an FOB offer and a delivered quotation leave different items in the buyer's budget.",
+      "metaTitle": "EXW, FOB, CIF and DDP for SPC Flooring Buyers | ESHSIRE",
+      "metaDescription": "A delivery-term abbreviation without a named place and agreed version leaves a quotation difficult to compare.",
       "targetKeyword": "incoterms",
       "secondaryKeywords": [
         "logistics & import cost",
@@ -1427,7 +1502,7 @@
       "status": "scheduled",
       "approvedForPublish": true,
       "isPlaceholder": false,
-      "excerpt": "An EXW amount, an FOB offer and a delivered quotation leave different items in the buyer's budget. Ask the forwarder to mark the exact pickup or delivery point and every excluded charge on one cost sheet.",
+      "excerpt": "A delivery-term abbreviation without a named place and agreed version leaves a quotation difficult to compare.",
       "category": "Logistics & Import Cost",
       "tags": [
         "Logistics & Import Cost",
@@ -1439,17 +1514,36 @@
         "SPC Flooring"
       ],
       "internalLinks": [
+        "/contact?product=spc-flooring#quote-form",
+        "/blog/calculate-spc-flooring-import-cost",
         "/en/spc-flooring",
         "/en/spc-flooring/specs",
         "/en/spc-flooring-for-distributors",
         "/en/contact"
       ],
-      "body": "An EXW amount, an FOB offer and a delivered quotation leave different items in the buyer's budget. Ask the forwarder to mark the exact pickup or delivery point and every excluded charge on one cost sheet.\n\n## Freeze comparable variables\n\nCreate columns for thickness definition, wear layer, embossing, backing, quantity and named shipping point. Mark unknown cells as open. A blank can otherwise be mistaken for an included item.\n\n## Reconcile shipping documents\n\nCompare invoice, packing list and booking line by line for consignee, model, cartons, weights and named destination. Have the broker confirm the applicable classification before the documentation cutoff.\n\n## Count the units you can sell\n\nA shipment costing USD 2,400 to move works out at USD 1.20 per m² on 2,000 m². If damage leaves 1,920 m² saleable, the same freight becomes USD 1.25 per saleable metre squared.\n\n## Find the last safe decision date\n\nWork backwards from vessel cutoff through transport, inspection and packing. Put a date beside each outstanding approval. Escalate the first task with no remaining buffer to the named owner.",
-      "faq": [],
+      "body": "A delivery-term abbreviation without a named place and agreed version leaves a quotation difficult to compare. Incoterms rules allocate specified responsibilities, costs and risks; they do not replace the complete sales contract, product specification or an agreed payment and claims process.\n\n## Make the named delivery term usable in a flooring quotation\n\nFor each offer, record the term, its named port/place and the stated version. Ask the contracting parties and logistics adviser to clarify the relevant transport, handling, insurance and clearance responsibilities using the actual transaction. Keep assumptions about destination services and local charges visible. Compare an alternative term by moving each affected cost and responsibility, rather than comparing only the invoice totals.\n| Procurement checkpoint | Record to obtain | Decision before ordering |\n| --- | --- | --- |\n| Named basis | Term, place/port and rule version | Resolve an incomplete abbreviation |\n| Service allocation | Written inclusion/exclusion list from responsible parties | Avoid double-counting or omitting a charge |\n| Contract remainder | Payment, product acceptance and discrepancy provisions | Do not expect the delivery term to settle unrelated issues |\n\n\n\nDo not treat a broad DDP or CIF label as proof that every destination obligation has been resolved. Have the responsible advisers review the specific transaction; this page is a quotation worksheet, not legal or customs advice.\n\n## Evidence to request from the factory\n\nAsk ESHSIRE to state the offered delivery basis clearly with the selected product and packed quantities. Send your requested alternative on the same basis for comparison. Consult the ICC's official Incoterms material and your logistics adviser before accepting responsibilities you cannot perform.",
+      "faq": [
+        {
+          "question": "EXW, FOB, CIF and DDP for SPC Flooring Buyers",
+          "answer": "A delivery-term abbreviation without a named place and agreed version leaves a quotation difficult to compare. Incoterms rules allocate specified responsibilities, costs and risks; they do not replace the complete sales contract, product specification or an agreed payment and claims process."
+        }
+      ],
       "cta": {
         "title": "Request SPC samples and pricing",
         "text": "Include your preferred construction, area and destination.",
         "href": "/en/contact"
+      },
+      "featuredImage": {
+        "src": "/images/home/factory/container-loading.webp",
+        "alt": "Cartons stacked inside an open shipping container",
+        "caption": "Existing loading reference showing cartons in a container; not proof of a particular order's load quantity or safe-load approval."
+      },
+      "inlineImages": [],
+      "editorialRevision": {
+        "issue": 25,
+        "record": "spc-flooring-incoterms-exw-fob-cif-ddp",
+        "review": "awaiting-final-acceptance",
+        "method": "separately-authored-answer-and-worksheet"
       }
     },
     {
@@ -1457,8 +1551,8 @@
       "locale": "en",
       "title": "How to Calculate SPC Flooring Import Cost Before Ordering",
       "slug": "calculate-spc-flooring-import-cost",
-      "metaTitle": "How to Calculate SPC Flooring Import Cost Before Ordering",
-      "metaDescription": "Use separate rows for goods, packing, origin costs, freight, destination fees and local delivery.",
+      "metaTitle": "How to Calculate SPC Flooring Import Cost Before Ordering | ESHSIRE",
+      "metaDescription": "Calculate import cost using a defined denominator and a transparent list of included charges.",
       "targetKeyword": "import cost calculation",
       "secondaryKeywords": [
         "logistics & import cost",
@@ -1470,7 +1564,7 @@
       "status": "scheduled",
       "approvedForPublish": true,
       "isPlaceholder": false,
-      "excerpt": "Use separate rows for goods, packing, origin costs, freight, destination fees and local delivery. Let the broker supply applicable charges. Check currencies and divide the total by usable area after verified losses.",
+      "excerpt": "Calculate import cost using a defined denominator and a transparent list of included charges.",
       "category": "Logistics & Import Cost",
       "tags": [
         "Logistics & Import Cost",
@@ -1482,17 +1576,36 @@
         "SPC Flooring"
       ],
       "internalLinks": [
+        "/spc-flooring-container-loading",
+        "/blog/spc-flooring-quotation-sheet-fields",
         "/en/spc-flooring",
         "/en/spc-flooring/specs",
         "/en/spc-flooring-for-distributors",
         "/en/contact"
       ],
-      "body": "Use separate rows for goods, packing, origin costs, freight, destination fees and local delivery. Let the broker supply applicable charges. Check currencies and divide the total by usable area after verified losses.\n\n## Count the units you can sell\n\nA shipment costing USD 2,400 to move works out at USD 1.20 per m² on 2,000 m². If damage leaves 1,920 m² saleable, the same freight becomes USD 1.25 per saleable metre squared.\n\n## Name the place beside the term\n\nAn EXW amount, an FOB offer and a delivered quotation leave different items in the buyer's budget. Ask the forwarder to mark the exact pickup or delivery point and every excluded charge on one cost sheet.\n\n## Reconcile the packing list\n\nIf 48 cartons form a pallet and each carton holds 2.2448 m², the pallet carries 107.7504 m². Keep full precision until the invoice total. Check that spare cartons appear on their own line.\n\n## Freeze comparable variables\n\nCreate columns for thickness definition, wear layer, embossing, backing, quantity and named shipping point. Mark unknown cells as open. A blank can otherwise be mistaken for an included item.\n\n## Allow for packaging mass\n\nAn illustrative 2,000 m² at 11 kg per m² accounts for 22 tonnes before pallets and other packing. Ask for the weighed gross total and compare it against the confirmed route allowance.",
-      "faq": [],
+      "body": "Calculate import cost using a defined denominator and a transparent list of included charges. Product price, transport, destination handling and other applicable costs may be paid to different parties. A low invoice price cannot be compared fairly with a broader delivered quotation without reconciliation.\n\n## Build a traceable delivered-cost ledger per saleable square metre\n\nCreate a ledger showing each cost, currency, payer, quotation date and whether it is estimated or confirmed. Convert currencies using an identified planning basis. Divide the relevant total by the declared saleable floor area, keeping project waste or repair reserves separate from ordered coverage. Ask your authorised adviser to confirm applicable taxes, duties and regulatory costs for the shipment rather than importing a generic rate.\n| Procurement checkpoint | Record to obtain | Decision before ordering |\n| --- | --- | --- |\n| Numerator | Product, packing and route-specific cost lines | Identify omitted and double-counted charges |\n| Denominator | Declared saleable square metres | Do not confuse container area with project installed area |\n| Uncertainty | Quotation validity and estimated cost flags | Keep a visible sensitivity range for unresolved amounts |\n\n\n\nDo not use a hypothetical customs rate or freight charge as a current supplier quotation. A cost example should be labelled illustrative, and tax treatment must be checked for the actual importer and destination.\n\n## Evidence to request from the factory\n\nAsk ESHSIRE for the selected model's quoted scope, coverage and packing figures, then reconcile these with your forwarder's and adviser's charges. Keep the final cost sheet as a procurement decision record; this differs from the quotation-fields article, which defines the information the factory needs to price the product.",
+      "faq": [
+        {
+          "question": "How to Calculate SPC Flooring Import Cost Before Ordering",
+          "answer": "Calculate import cost using a defined denominator and a transparent list of included charges. Product price, transport, destination handling and other applicable costs may be paid to different parties. A low invoice price cannot be compared fairly with a broader delivered quotation without reconciliation."
+        }
+      ],
       "cta": {
         "title": "Request SPC samples and pricing",
         "text": "Include your preferred construction, area and destination.",
         "href": "/en/contact"
+      },
+      "featuredImage": {
+        "src": "/images/content-library/spc-flooring/spc-flooring-spc-img-0026-2bbf77d7.webp",
+        "alt": "Printed SPC flooring cartons stacked on a pallet",
+        "caption": "Existing SPC carton reference, not the confirmed artwork, piece count or packing specification of a new order."
+      },
+      "inlineImages": [],
+      "editorialRevision": {
+        "issue": 25,
+        "record": "calculate-spc-flooring-import-cost",
+        "review": "awaiting-final-acceptance",
+        "method": "separately-authored-answer-and-worksheet"
       }
     },
     {
@@ -1500,8 +1613,8 @@
       "locale": "en",
       "title": "SPC Flooring Packing Guide: Cartons, Pallets and Private Labels",
       "slug": "spc-flooring-packing-guide",
-      "metaTitle": "SPC Flooring Packing Guide: Cartons, Pallets and Private Labels",
-      "metaDescription": "If 48 cartons form a pallet and each carton holds 2.2448 m², the pallet carries 107.7504 m².",
+      "metaTitle": "SPC Flooring Packing Guide: Cartons, Pallets and Private Labels | ESHSIRE",
+      "metaDescription": "Packing approval should identify what is inside each carton, how it is protected and how the receiver can recognise it.",
       "targetKeyword": "packing guide",
       "secondaryKeywords": [
         "logistics & import cost",
@@ -1513,7 +1626,7 @@
       "status": "scheduled",
       "approvedForPublish": true,
       "isPlaceholder": false,
-      "excerpt": "If 48 cartons form a pallet and each carton holds 2.2448 m², the pallet carries 107.7504 m². Keep full precision until the invoice total. Check that spare cartons appear on their own line.",
+      "excerpt": "Packing approval should identify what is inside each carton, how it is protected and how the receiver can recognise it.",
       "category": "Logistics & Import Cost",
       "tags": [
         "Logistics & Import Cost",
@@ -1525,17 +1638,36 @@
         "SPC Flooring"
       ],
       "internalLinks": [
+        "/oem-service",
+        "/blog/spc-flooring-pallet-packing-guide",
         "/en/spc-flooring",
         "/en/spc-flooring/specs",
         "/en/spc-flooring-for-distributors",
         "/en/contact"
       ],
-      "body": "If 48 cartons form a pallet and each carton holds 2.2448 m², the pallet carries 107.7504 m². Keep full precision until the invoice total. Check that spare cartons appear on their own line.\n\n## Convert format to carton coverage\n\nA 1220 × 184 mm plank covers 0.22448 m². At 151 mm width the same length covers 0.18422 m². Ten pieces therefore give different coverage even when the cartons look similar.\n\n## Review the bottom carton\n\nInspect pallet deck gaps, overhang and band locations. Request a side view after wrapping and a close-up where the bottom carton meets the deck. A neat top sheet can hide unsupported corners.\n\n## Read damage patterns in the pallet\n\nCrushed lower cartons suggest a different handling issue from punctures at fork height. Photograph the entire pallet before opening, mark affected layers and compare the pattern with loading photographs.\n\n## Estimate square metres from two limits\n\nMultiply the number of pallet positions by cartons per pallet and coverage per carton. Separately divide permitted cargo weight by packed weight per square metre. Use the lower limit and round down to whole packs.",
-      "faq": [],
+      "body": "Packing approval should identify what is inside each carton, how it is protected and how the receiver can recognise it. Carton appearance alone does not define protection. Treat the product pack, pallet arrangement and container loading as separate but connected approvals.\n\n## Specify how the flooring product is protected and identified inside its carton\n\nReview a representative packed unit for the proposed plank format. Record the piece count, coverage, internal separation or support where applicable, closure and label position. Ask the receiver to simulate opening and re-closing a carton used for sales or partial distribution. Confirm how an opened package can keep its article and batch identity, rather than depending solely on an outer pallet label.\n| Procurement checkpoint | Record to obtain | Decision before ordering |\n| --- | --- | --- |\n| Contents | Piece count and construction/decor identifier | Reconcile the carton with the specification |\n| Protection | Agreed packing configuration and handling trial | Evaluate the complete pack rather than box print |\n| Identification | Readable article and batch information | Keep traceability after the pallet is split |\n\n\n\nDo not assume a certain carton material or protection feature is standard across every size and model. Ask for confirmation of the offered configuration; do not promise damage-free transport on the basis of a packing photograph.\n\n## Evidence to request from the factory\n\nAsk ESHSIRE for the proposed packing description and a sample or contextual photographs of that configuration. Approve any OEM artwork separately from the physical protection. Link the accepted pack to the order revision and refer pallet-specific questions to the pallet-packing guide.",
+      "faq": [
+        {
+          "question": "SPC Flooring Packing Guide: Cartons, Pallets and Private Labels",
+          "answer": "Packing approval should identify what is inside each carton, how it is protected and how the receiver can recognise it. Carton appearance alone does not define protection. Treat the product pack, pallet arrangement and container loading as separate but connected approvals."
+        }
+      ],
       "cta": {
         "title": "Request SPC samples and pricing",
         "text": "Include your preferred construction, area and destination.",
         "href": "/en/contact"
+      },
+      "featuredImage": {
+        "src": "/images/content-library/spc-flooring/spc-flooring-spc-img-0026-2bbf77d7.webp",
+        "alt": "Printed SPC flooring cartons stacked on a pallet",
+        "caption": "Existing SPC carton reference, not the confirmed artwork, piece count or packing specification of a new order."
+      },
+      "inlineImages": [],
+      "editorialRevision": {
+        "issue": 25,
+        "record": "spc-flooring-packing-guide",
+        "review": "awaiting-final-acceptance",
+        "method": "separately-authored-answer-and-worksheet"
       }
     },
     {
@@ -1543,8 +1675,8 @@
       "locale": "en",
       "title": "How Many Square Meters of SPC Flooring Fit in a Container?",
       "slug": "spc-flooring-container-square-meters",
-      "metaTitle": "How Many Square Meters of SPC Flooring Fit in a Container?",
-      "metaDescription": "Multiply the number of pallet positions by cartons per pallet and coverage per carton.",
+      "metaTitle": "How Many Square Meters of SPC Flooring Fit in a Container? | ESHSIRE",
+      "metaDescription": "Square metres per container is an output of the confirmed product and load plan, not an independent specification.",
       "targetKeyword": "container square meters",
       "secondaryKeywords": [
         "logistics & import cost",
@@ -1556,7 +1688,7 @@
       "status": "scheduled",
       "approvedForPublish": true,
       "isPlaceholder": false,
-      "excerpt": "Multiply the number of pallet positions by cartons per pallet and coverage per carton. Separately divide permitted cargo weight by packed weight per square metre. Use the lower limit and round down to whole packs.",
+      "excerpt": "Square metres per container is an output of the confirmed product and load plan, not an independent specification.",
       "category": "Logistics & Import Cost",
       "tags": [
         "Logistics & Import Cost",
@@ -1568,17 +1700,35 @@
         "SPC Flooring"
       ],
       "internalLinks": [
+        "/spc-flooring-container-loading",
         "/en/spc-flooring",
         "/en/spc-flooring/specs",
         "/en/spc-flooring-for-distributors",
         "/en/contact"
       ],
-      "body": "Multiply the number of pallet positions by cartons per pallet and coverage per carton. Separately divide permitted cargo weight by packed weight per square metre. Use the lower limit and round down to whole packs.\n\n## Test a 20GP plan\n\nWith an illustrative 25,000 kg cargo allowance and 1,180 kg gross per pallet, weight permits 21 full pallets. Physical fit and handling space may reduce that number. Obtain both checks in writing.\n\n## Convert format to carton coverage\n\nA 1220 × 184 mm plank covers 0.22448 m². At 151 mm width the same length covers 0.18422 m². Ten pieces therefore give different coverage even when the cartons look similar.\n\n## Rebuild a proposed load from cartons\n\nFor 18 pallets of 48 cartons plus 12 loose cartons, the total is 876 cartons. At 2.2448 m² each, the order covers 1,966.4448 m². Treat that as a packing calculation only. Verify cargo mass and physical access before accepting it as a shipment commitment.\n\n## Palletised or floor loaded\n\nCompare the extra cartons gained from loose loading with destination labour, unloading time and handling losses. Ask the warehouse how many people and what equipment will be available on delivery day.",
-      "faq": [],
+      "body": "Square metres per container is an output of the confirmed product and load plan, not an independent specification. Different constructions and packing units can change the feasible area. Ask for the carton arithmetic and the limiting constraint behind any quoted container-area estimate.\n\n## Explain why floor area per container changes between quotations\n\nFor a single line, calculate area as whole cartons multiplied by the confirmed area per carton. For a mixed order, calculate each line separately and add them only after the load plan is feasible. Compare the resulting gross mass and arrangement with the approved shipment constraints. Keep planned, physically loaded and received area as separate fields when checking the final shipment.\n| Procurement checkpoint | Record to obtain | Decision before ordering |\n| --- | --- | --- |\n| Carton calculation | Whole carton count and area basis | Reproduce the quoted area without rounding hidden pieces |\n| Constraint | Mass, arrangement or another approved limit | Understand why a different model changes the estimate |\n| Final quantity | Actual packing list after loading | Do not invoice a preliminary estimate as an achieved load |\n\n\n\nA larger nominal container volume does not establish a proportional increase in dense flooring quantity. Avoid quoting a fixed square-metre figure for every thickness or mixing net product volume with packed cargo volume.\n\n## Evidence to request from the factory\n\nAsk ESHSIRE to show the carton/pallet calculation for your selected articles and identify which figures are estimates. Have the carrier confirm the applicable constraints. Before payment or dispatch reconciliation, replace the estimate with the agreed actual quantities and record any short-loaded lines.",
+      "faq": [
+        {
+          "question": "How Many Square Meters of SPC Flooring Fit in a Container?",
+          "answer": "Square metres per container is an output of the confirmed product and load plan, not an independent specification. Different constructions and packing units can change the feasible area. Ask for the carton arithmetic and the limiting constraint behind any quoted container-area estimate."
+        }
+      ],
       "cta": {
         "title": "Request SPC samples and pricing",
         "text": "Include your preferred construction, area and destination.",
         "href": "/en/contact"
+      },
+      "featuredImage": {
+        "src": "/images/content-library/spc-flooring/spc-flooring-spc-img-0026-2bbf77d7.webp",
+        "alt": "Printed SPC flooring cartons stacked on a pallet",
+        "caption": "Existing SPC carton reference, not the confirmed artwork, piece count or packing specification of a new order."
+      },
+      "inlineImages": [],
+      "editorialRevision": {
+        "issue": 25,
+        "record": "spc-flooring-container-square-meters",
+        "review": "awaiting-final-acceptance",
+        "method": "separately-authored-answer-and-worksheet"
       }
     },
     {
@@ -1586,8 +1736,8 @@
       "locale": "en",
       "title": "SPC Flooring Delivery Time: Production, Inspection and Shipping",
       "slug": "spc-flooring-delivery-time-guide",
-      "metaTitle": "SPC Flooring Delivery Time: Production, Inspection and Shipping",
-      "metaDescription": "Put film availability, sample sign-off, production, inspection, booking cutoff and sailing on separate dates.",
+      "metaTitle": "SPC Flooring Delivery Time: Production, Inspection and Shipping | ESHSIRE",
+      "metaDescription": "Delivery time needs a start event and an end event.",
       "targetKeyword": "delivery time",
       "secondaryKeywords": [
         "logistics & import cost",
@@ -1599,7 +1749,7 @@
       "status": "scheduled",
       "approvedForPublish": true,
       "isPlaceholder": false,
-      "excerpt": "Put film availability, sample sign-off, production, inspection, booking cutoff and sailing on separate dates. A factory readiness date cannot tell an installer when the last pallet will clear the destination warehouse.",
+      "excerpt": "Delivery time needs a start event and an end event.",
       "category": "Logistics & Import Cost",
       "tags": [
         "Logistics & Import Cost",
@@ -1611,17 +1761,36 @@
         "SPC Flooring"
       ],
       "internalLinks": [
+        "/contact?product=spc-flooring#quote-form",
+        "/blog/spc-flooring-production-lead-time",
         "/en/spc-flooring",
         "/en/spc-flooring/specs",
         "/en/spc-flooring-for-distributors",
         "/en/contact"
       ],
-      "body": "Put film availability, sample sign-off, production, inspection, booking cutoff and sailing on separate dates. A factory readiness date cannot tell an installer when the last pallet will clear the destination warehouse.\n\n## Find the last safe decision date\n\nWork backwards from vessel cutoff through transport, inspection and packing. Put a date beside each outstanding approval. Escalate the first task with no remaining buffer to the named owner.\n\n## Track production by quantity\n\nRequest separate counts for boards made, inspected and packed. If 900 m² are made but only 600 m² packed, ask what holds the remaining 300 m² and whether the sailing is affected.\n\n## Request dated milestones\n\nA useful update identifies the order, units finished, units packed and outstanding decision. Ask for a photo of the production label beside the current batch and the date of the next check.\n\n## Set the reorder point\n\nAt 80 m² weekly sales and six weeks of replenishment, expected demand is 480 m². Add a separately justified buffer and subtract confirmed inbound stock before deciding how many full cartons to order.",
-      "faq": [],
+      "body": "Delivery time needs a start event and an end event. Sample preparation, bulk production, shipment booking and transport are different clocks. A buyer should not interpret a factory production estimate as the date goods will be available in its warehouse.\n\n## Separate sample preparation, production readiness and shipment transit\n\nBuild a milestone schedule starting with the information needed to confirm the order: selected construction, decor, quantities, artwork where relevant and commercial approval. Add sample approval and production release as explicit events. Request a forecast for packing and inspection readiness, then ask the carrier to estimate the transport leg separately. Record which unresolved input can move each milestone.\n| Procurement checkpoint | Record to obtain | Decision before ordering |\n| --- | --- | --- |\n| Sample stage | Confirmed sample brief and dispatch estimate | Keep sample receipt separate from bulk approval |\n| Production stage | Confirmed order inputs and planned readiness | Identify the clock's agreed starting event |\n| Transport stage | Booking and route-specific estimate | Do not advertise a transit estimate as a factory guarantee |\n\n\n\nDo not promise a universal delivery date or a 24-hour response. Samples usually take 7–15 days and bulk production usually 20–30 days as reference planning ranges; the specific lead time is subject to order confirmation and does not include an assumed international transit period.\n\n## Evidence to request from the factory\n\nAsk ESHSIRE for a dated milestone proposal with named open items and the basis of each estimate. When an input changes, request an updated forecast rather than relying on the original email. Use the production-lead-time article for controlling the factory portion after the order is released.",
+      "faq": [
+        {
+          "question": "SPC Flooring Delivery Time: Production, Inspection and Shipping",
+          "answer": "Delivery time needs a start event and an end event. Sample preparation, bulk production, shipment booking and transport are different clocks. A buyer should not interpret a factory production estimate as the date goods will be available in its warehouse."
+        }
+      ],
       "cta": {
         "title": "Request SPC samples and pricing",
         "text": "Include your preferred construction, area and destination.",
         "href": "/en/contact"
+      },
+      "featuredImage": {
+        "src": "/images/home/factory/carton-staging.webp",
+        "alt": "Bundled packages arranged in a warehouse staging area",
+        "caption": "Existing warehouse reference; order-specific identity, quantities and release status need separate confirmation."
+      },
+      "inlineImages": [],
+      "editorialRevision": {
+        "issue": 25,
+        "record": "spc-flooring-delivery-time-guide",
+        "review": "awaiting-final-acceptance",
+        "method": "separately-authored-answer-and-worksheet"
       }
     },
     {
@@ -1629,8 +1798,8 @@
       "locale": "en",
       "title": "How to Plan Trial Orders Before Buying Full Containers of SPC Flooring",
       "slug": "spc-flooring-trial-order-guide",
-      "metaTitle": "How to Plan Trial Orders Before Buying Full Containers of SPC Flooring",
-      "metaDescription": "Set targets for installation feedback, dealer sell-through and replacement stock before the first shipment.",
+      "metaTitle": "How to Plan Trial Orders Before Buying Full Containers of SPC Flooring | ESHSIRE",
+      "metaDescription": "A trial order should test a defined sourcing or sales assumption, not merely be a smaller container.",
       "targetKeyword": "trial orders",
       "secondaryKeywords": [
         "logistics & import cost",
@@ -1642,7 +1811,7 @@
       "status": "scheduled",
       "approvedForPublish": true,
       "isPlaceholder": false,
-      "excerpt": "Set targets for installation feedback, dealer sell-through and replacement stock before the first shipment. Reserve one labelled carton for comparison with the reorder. Decide how long the pilot will run.",
+      "excerpt": "A trial order should test a defined sourcing or sales assumption, not merely be a smaller container.",
       "category": "Logistics & Import Cost",
       "tags": [
         "Logistics & Import Cost",
@@ -1654,17 +1823,36 @@
         "SPC Flooring"
       ],
       "internalLinks": [
+        "/spc-flooring-for-distributors",
+        "/blog/wholesale-spc-flooring-moq-trial-order-planning",
         "/en/spc-flooring",
         "/en/spc-flooring/specs",
         "/en/spc-flooring-for-distributors",
         "/en/contact"
       ],
-      "body": "Set targets for installation feedback, dealer sell-through and replacement stock before the first shipment. Reserve one labelled carton for comparison with the reorder. Decide how long the pilot will run.\n\n## Size the first container by demand\n\nEstimate eight weeks of sales by colour, subtract committed project stock and reserve a small repair quantity. If the mix falls below a run minimum, reduce the number of finishes before increasing every order.\n\n## Choose the sample by the question\n\nA small chip answers a colour question. To evaluate a repeating pattern, request several faces. For a joint trial, ask for adjoining pieces with the original factory edges intact and specify which edges must meet.\n\n## Design samples for resellers\n\nMark the back of each board with the order code and the corresponding showroom position. Include a removable edge pair so a dealer can demonstrate the joint without dismantling the display.\n\n## Set the reorder point\n\nAt 80 m² weekly sales and six weeks of replenishment, expected demand is 480 m². Add a separately justified buffer and subtract confirmed inbound stock before deciding how many full cartons to order.",
-      "faq": [],
+      "body": "A trial order should test a defined sourcing or sales assumption, not merely be a smaller container. Decide whether the trial is intended to validate a decor range, receiving process, dealer response or project installation. The result should guide a later order decision.\n\n## Design a first order to answer a commercial learning question\n\nChoose a limited set of confirmed articles and state what evidence would justify repeating each one. Agree who records receiving discrepancies, installation feedback and actual customer enquiries. Keep demonstration pieces and saleable cartons identifiable. After the trial, separate product observations from launch execution: an unprepared display or missing local information may explain poor sales without proving that the floor itself is unsuitable.\n| Procurement checkpoint | Record to obtain | Decision before ordering |\n| --- | --- | --- |\n| Trial question | A measurable buying or operating assumption | Avoid an assortment with no evaluation purpose |\n| Order feasibility | Confirmed minimums and packed quantities | Do not assume every small mix can be produced |\n| Review point | Named reviewer and evidence for repeat/adjust/stop | Make the next order conditional on the trial result |\n\n\n\nDo not advertise available stock, exclusivity or a guaranteed replenishment date without confirmation. A sample approval is necessary for a defined order but is not a forecast that every chosen decor will sell.\n\n## Evidence to request from the factory\n\nSend ESHSIRE the trial objective, candidate articles and quantity split. Request feasible alternatives where minimums or packaging constrain the plan. Retain the trial's sample and receipt references so that a repeat quote can describe what must remain unchanged and what the buyer wants to improve.",
+      "faq": [
+        {
+          "question": "How to Plan Trial Orders Before Buying Full Containers of SPC Flooring",
+          "answer": "A trial order should test a defined sourcing or sales assumption, not merely be a smaller container. Decide whether the trial is intended to validate a decor range, receiving process, dealer response or project installation. The result should guide a later order decision."
+        }
+      ],
       "cta": {
         "title": "Request SPC samples and pricing",
         "text": "Include your preferred construction, area and destination.",
         "href": "/en/contact"
+      },
+      "featuredImage": {
+        "src": "/images/content-library/spc-flooring/spc-flooring-spc-img-0001-cfa4054a.webp",
+        "alt": "Three wood-look planks standing in front of stacked flooring boards",
+        "caption": "Existing product-library image; the pictured stacks do not establish current inventory or availability."
+      },
+      "inlineImages": [],
+      "editorialRevision": {
+        "issue": 25,
+        "record": "spc-flooring-trial-order-guide",
+        "review": "awaiting-final-acceptance",
+        "method": "separately-authored-answer-and-worksheet"
       }
     },
     {
@@ -1672,8 +1860,8 @@
       "locale": "en",
       "title": "SPC Flooring OEM Guide for Flooring Brands",
       "slug": "spc-flooring-oem-guide",
-      "metaTitle": "SPC Flooring OEM Guide for Flooring Brands",
-      "metaDescription": "Give the factory one approved file containing decor codes, build, carton artwork, pallet marks and a revision date.",
+      "metaTitle": "SPC Flooring OEM Guide for Flooring Brands | ESHSIRE",
+      "metaDescription": "An OEM brief should define the product and the allowed changes before artwork is discussed.",
       "targetKeyword": "OEM guide",
       "secondaryKeywords": [
         "oem & distributor",
@@ -1685,7 +1873,7 @@
       "status": "scheduled",
       "approvedForPublish": true,
       "isPlaceholder": false,
-      "excerpt": "Give the factory one approved file containing decor codes, build, carton artwork, pallet marks and a revision date. Record who may release changes when design and purchasing teams send conflicting versions.",
+      "excerpt": "An OEM brief should define the product and the allowed changes before artwork is discussed.",
       "category": "OEM & Distributor",
       "tags": [
         "OEM & Distributor",
@@ -1697,17 +1885,36 @@
         "SPC Flooring"
       ],
       "internalLinks": [
+        "/oem-service",
+        "/spc-flooring/specs",
         "/en/spc-flooring",
         "/en/spc-flooring/specs",
         "/en/spc-flooring-for-distributors",
         "/en/contact"
       ],
-      "body": "Give the factory one approved file containing decor codes, build, carton artwork, pallet marks and a revision date. Record who may release changes when design and purchasing teams send conflicting versions.\n\n## Release an artwork version\n\nPrint the production file at actual size and scan the SKU. Confirm language, plank count and lot space. Record where the variable date will be printed so it stays legible after wrapping.\n\n## Check the printed carton at full size\n\nFold a printed proof around the actual stack. A barcode that reads on a flat PDF may land on a fold. Scan it from the exposed end of a wrapped pallet.\n\n## Make one end label useful\n\nInclude model, decor, dimensions, pack quantity, area and traceable lot. Place the most useful identifier on the face visible from the aisle. Scan a label through the actual pallet wrap.\n\n## Request dated milestones\n\nA useful update identifies the order, units finished, units packed and outstanding decision. Ask for a photo of the production label beside the current batch and the date of the next check.",
-      "faq": [],
+      "body": "An OEM brief should define the product and the allowed changes before artwork is discussed. A brand name on a carton does not authorise an unapproved change to the board, backing or finish. Treat construction control and packaging control as separate approvals.\n\n## Define what the manufacturer may change in an OEM order\n\nMark every requirement as fixed, selectable from a confirmed option or still requiring a quotation. Issue a revision-controlled construction sheet and nominate who can accept a substitution. Review the proposed carton only after the product identity is settled, so the label cannot describe an earlier configuration. When a change is proposed, ask which sample, documents and production instructions must be updated.\n| Procurement checkpoint | Record to obtain | Decision before ordering |\n| --- | --- | --- |\n| Fixed construction | Approved article and component definition | No substitution without the agreed change route |\n| Selectable options | Confirmed options for that specific model | Do not advertise arbitrary combinations |\n| Order release | Product and artwork revisions signed off together | Remove conflicting draft instructions |\n\n\n\nDo not promise universal customisation or imply that adding a logo creates a new certified product. Performance and documents must still apply to the actual supplied construction.\n\n## Evidence to request from the factory\n\nGive ESHSIRE a change-controlled OEM brief and request confirmation of feasible options and open decisions. Agree which approved sample governs production and how packing/QC records will identify it. This guide governs manufacturing changes; the private-label guide addresses the buyer's brand and information responsibilities.",
+      "faq": [
+        {
+          "question": "SPC Flooring OEM Guide for Flooring Brands",
+          "answer": "An OEM brief should define the product and the allowed changes before artwork is discussed. A brand name on a carton does not authorise an unapproved change to the board, backing or finish. Treat construction control and packaging control as separate approvals."
+        }
+      ],
       "cta": {
         "title": "Request SPC samples and pricing",
         "text": "Include your preferred construction, area and destination.",
         "href": "/en/contact"
+      },
+      "featuredImage": {
+        "src": "/images/content-library/spc-flooring/spc-flooring-spc-img-0026-2bbf77d7.webp",
+        "alt": "Printed SPC flooring cartons stacked on a pallet",
+        "caption": "Existing SPC carton reference, not the confirmed artwork, piece count or packing specification of a new order."
+      },
+      "inlineImages": [],
+      "editorialRevision": {
+        "issue": 25,
+        "record": "spc-flooring-oem-guide",
+        "review": "awaiting-final-acceptance",
+        "method": "separately-authored-answer-and-worksheet"
       }
     },
     {
@@ -1715,8 +1922,8 @@
       "locale": "en",
       "title": "Private Label SPC Flooring: Packaging, Colors and MOQ",
       "slug": "private-label-spc-flooring-guide",
-      "metaTitle": "Private Label SPC Flooring: Packaging, Colors and MOQ",
-      "metaDescription": "Map a private retail name to the exact factory decor and profile revision in a restricted master sheet.",
+      "metaTitle": "Private Label SPC Flooring: Packaging, Colors and MOQ | ESHSIRE",
+      "metaDescription": "Private labelling needs a buyer-approved information system, not just a new logo.",
       "targetKeyword": "private label SPC flooring",
       "secondaryKeywords": [
         "oem & distributor",
@@ -1728,7 +1935,7 @@
       "status": "scheduled",
       "approvedForPublish": true,
       "isPlaceholder": false,
-      "excerpt": "Map a private retail name to the exact factory decor and profile revision in a restricted master sheet. Retain the mapping after a brand refresh so a dealer can source a replacement years later.",
+      "excerpt": "Private labelling needs a buyer-approved information system, not just a new logo.",
       "category": "OEM & Distributor",
       "tags": [
         "OEM & Distributor",
@@ -1740,17 +1947,36 @@
         "SPC Flooring"
       ],
       "internalLinks": [
+        "/oem-service",
+        "/certifications",
         "/en/spc-flooring",
         "/en/spc-flooring/specs",
         "/en/spc-flooring-for-distributors",
         "/en/contact"
       ],
-      "body": "Map a private retail name to the exact factory decor and profile revision in a restricted master sheet. Retain the mapping after a brand refresh so a dealer can source a replacement years later.\n\n## Define the OEM release file\n\nGive the factory one approved file containing decor codes, build, carton artwork, pallet marks and a revision date. Record who may release changes when design and purchasing teams send conflicting versions.\n\n## Count sellable variants\n\nFour colours across two thicknesses and two pad options create sixteen SKUs. Estimate demand for each combination before commissioning packaging. Move rarely requested combinations to a project list.\n\n## Connect a lot to an installed room\n\nKeep the pallet and carton code beside each room number during distribution. Save photographs before packaging is discarded. This narrows the affected area when a replacement request arrives months later.\n\n## Preserve a claim record\n\nBefore removing affected material, document room location, batch label and a wide view of the floor. Add close-ups with a scale and a count of affected pieces. Retain unused samples for comparison.",
-      "faq": [],
+      "body": "Private labelling needs a buyer-approved information system, not just a new logo. Decide who owns the brand artwork, article names, installation information and model-specific claims. The manufacturer should receive one approved version rather than conflicting files from several departments.\n\n## Assign ownership of the customer-facing information on a private-label range\n\nMake a content register for the carton, sample card, catalogue and care/installation materials. Link each item to an article and language revision. Have the authorised reviewer clear product and destination claims before printing. Check that dealer-facing names still map to the factory's traceable reference, so a renamed collection can be reordered or investigated without losing identity.\n| Procurement checkpoint | Record to obtain | Decision before ordering |\n| --- | --- | --- |\n| Brand files | Authorised artwork and usage instructions | Confirm who may approve print changes |\n| Public claims | Reviewed wording and supporting model scope | Remove unsupported certification or warranty statements |\n| Article cross-reference | Buyer name matched to factory/order reference | Preserve traceability after renaming |\n\n\n\nDo not copy a competitor's specification, technology mark or installation leaflet into the private-label pack. The responsibility for approving customer-facing information must be explicit.\n\n## Evidence to request from the factory\n\nAsk ESHSIRE which artwork formats and packing references are needed for review. Supply the approved language and model mapping, then request a proof tied to that revision. Keep the approved proof with the product sample so subsequent print runs do not revive superseded claims.",
+      "faq": [
+        {
+          "question": "Private Label SPC Flooring: Packaging, Colors and MOQ",
+          "answer": "Private labelling needs a buyer-approved information system, not just a new logo. Decide who owns the brand artwork, article names, installation information and model-specific claims. The manufacturer should receive one approved version rather than conflicting files from several departments."
+        }
+      ],
       "cta": {
         "title": "Request SPC samples and pricing",
         "text": "Include your preferred construction, area and destination.",
         "href": "/en/contact"
+      },
+      "featuredImage": {
+        "src": "/images/content-library/spc-flooring/spc-flooring-spc-img-0026-2bbf77d7.webp",
+        "alt": "Printed SPC flooring cartons stacked on a pallet",
+        "caption": "Existing SPC carton reference, not the confirmed artwork, piece count or packing specification of a new order."
+      },
+      "inlineImages": [],
+      "editorialRevision": {
+        "issue": 25,
+        "record": "private-label-spc-flooring-guide",
+        "review": "awaiting-final-acceptance",
+        "method": "separately-authored-answer-and-worksheet"
       }
     },
     {
@@ -1758,8 +1984,8 @@
       "locale": "en",
       "title": "How Flooring Distributors Can Build a Product Line with SPC Flooring",
       "slug": "build-spc-flooring-product-line",
-      "metaTitle": "How Flooring Distributors Can Build a Product Line with SPC Flooring",
-      "metaDescription": "Divide the range into immediate stock, display-only colours and project specials.",
+      "metaTitle": "How Flooring Distributors Can Build a Product Line with SPC Flooring | ESHSIRE",
+      "metaDescription": "A distributor product line is useful when customers can distinguish the choices by a confirmed need.",
       "targetKeyword": "product line building",
       "secondaryKeywords": [
         "oem & distributor",
@@ -1771,7 +1997,7 @@
       "status": "scheduled",
       "approvedForPublish": true,
       "isPlaceholder": false,
-      "excerpt": "Divide the range into immediate stock, display-only colours and project specials. Require a reason for two nearly identical oaks to occupy separate warehouse positions. Test an addition against sales of its closest neighbour.",
+      "excerpt": "A distributor product line is useful when customers can distinguish the choices by a confirmed need.",
       "category": "OEM & Distributor",
       "tags": [
         "OEM & Distributor",
@@ -1783,17 +2009,36 @@
         "SPC Flooring"
       ],
       "internalLinks": [
+        "/spc-flooring-for-distributors",
+        "/spc-flooring/specs",
         "/en/spc-flooring",
         "/en/spc-flooring/specs",
         "/en/spc-flooring-for-distributors",
         "/en/contact"
       ],
-      "body": "Divide the range into immediate stock, display-only colours and project specials. Require a reason for two nearly identical oaks to occupy separate warehouse positions. Test an addition against sales of its closest neighbour.\n\n## Count sellable variants\n\nFour colours across two thicknesses and two pad options create sixteen SKUs. Estimate demand for each combination before commissioning packaging. Move rarely requested combinations to a project list.\n\n## Measure demand beyond sample requests\n\nFor each colour record samples issued, quotations and paid orders by month. A striking dark decor may lead enquiries but lose at specification. Use completed sales and return rates to decide stock depth.\n\n## Remove overlapping options\n\nLay the proposed collection in rows by tone and columns by construction. Two adjacent cells with the same customer and selling price may compete for the same shelf. Retain the clearer distinction.\n\n## Calculate available stock by colour\n\nA dealer holding 350 m² of oak with 120 m² committed has only 230 m² free to sell. At 50 m² per week that is 4.6 weeks of cover. Compare the figure with actual replenishment time for oak, separately from slower grey designs.",
-      "faq": [],
+      "body": "A distributor product line is useful when customers can distinguish the choices by a confirmed need. Multiple names attached to effectively the same construction can split stock and confuse quotations. Define the role of each line before increasing the number of decors.\n\n## Give each flooring line a distinct job in the offer\n\nCreate a range matrix using customer tasks such as a required finished height, an approved surface specification or an established project detail. Put each proposed article in a cell and identify overlaps. Remove an unnecessary duplicate from the proposed assortment only after considering existing demand and commitments; do not delete an established web page merely because two products look similar.\n| Procurement checkpoint | Record to obtain | Decision before ordering |\n| --- | --- | --- |\n| Role | The customer requirement served by the line | Avoid a range differentiated only by a name |\n| Technical boundary | Confirmed construction and installation assumptions | Keep the specification understandable to sales staff |\n| Commercial commitment | Article-level demand and feasible order quantities | Plan stock from evidence rather than catalogue size |\n\n\n\nDo not turn thickness into an invented good/better/best performance scale. Where evidence does not support the distinction, present it as an option awaiting confirmation rather than a superior grade.\n\n## Evidence to request from the factory\n\nAsk ESHSIRE to quote the proposed range matrix with confirmed model differences, samples and feasible quantity splits. Review which entries can share a display story and which require separate technical information. Keep the result as a controlled assortment decision for dealers and repeat orders.",
+      "faq": [
+        {
+          "question": "How Flooring Distributors Can Build a Product Line with SPC Flooring",
+          "answer": "A distributor product line is useful when customers can distinguish the choices by a confirmed need. Multiple names attached to effectively the same construction can split stock and confuse quotations. Define the role of each line before increasing the number of decors."
+        }
+      ],
       "cta": {
         "title": "Request SPC samples and pricing",
         "text": "Include your preferred construction, area and destination.",
         "href": "/en/contact"
+      },
+      "featuredImage": {
+        "src": "/images/content-library/spc-flooring/spc-flooring-1784365386-164b5409.webp",
+        "alt": "Several light and dark wood-look flooring plank samples",
+        "caption": "Physical decor examples from the existing SPC product library; final decor approval requires identified samples."
+      },
+      "inlineImages": [],
+      "editorialRevision": {
+        "issue": 25,
+        "record": "build-spc-flooring-product-line",
+        "review": "awaiting-final-acceptance",
+        "method": "separately-authored-answer-and-worksheet"
       }
     },
     {
@@ -1801,8 +2046,8 @@
       "locale": "en",
       "title": "SPC Flooring Catalog Strategy for New Distributors",
       "slug": "spc-flooring-catalog-strategy-distributors",
-      "metaTitle": "SPC Flooring Catalog Strategy for New Distributors",
-      "metaDescription": "Put stocked colours first, then special orders with lead-time guidance.",
+      "metaTitle": "SPC Flooring Catalog Strategy for New Distributors | ESHSIRE",
+      "metaDescription": "A supplier catalogue can contain more options than a distributor can responsibly hold or promise.",
       "targetKeyword": "catalog strategy",
       "secondaryKeywords": [
         "oem & distributor",
@@ -1814,7 +2059,7 @@
       "status": "scheduled",
       "approvedForPublish": true,
       "isPlaceholder": false,
-      "excerpt": "Put stocked colours first, then special orders with lead-time guidance. Print a short code beside each image and carry that code through the enquiry form, physical sample and quotation.",
+      "excerpt": "A supplier catalogue can contain more options than a distributor can responsibly hold or promise.",
       "category": "OEM & Distributor",
       "tags": [
         "OEM & Distributor",
@@ -1826,26 +2071,45 @@
         "SPC Flooring"
       ],
       "internalLinks": [
+        "/spc-flooring-for-distributors",
+        "/contact?product=spc-flooring#quote-form",
         "/en/spc-flooring",
         "/en/spc-flooring/specs",
         "/en/spc-flooring-for-distributors",
         "/en/contact"
       ],
-      "body": "Put stocked colours first, then special orders with lead-time guidance. Print a short code beside each image and carry that code through the enquiry form, physical sample and quotation.\n\n## Control digital sample photos\n\nPhotograph a full plank and detail crop in the same session. Include a neutral target and sample code in the reference frame. Keep the unedited file to resolve later colour questions.\n\n## Request a working SPC catalogue\n\nSpecify market, stocked sizes and installation format. Ask for a dated file linking each sellable design to a sample code and a flag for made-to-order finishes.\n\n## Own the product cross-reference\n\nMap a private retail name to the exact factory decor and profile revision in a restricted master sheet. Retain the mapping after a brand refresh so a dealer can source a replacement years later.\n\n## Design samples for resellers\n\nMark the back of each board with the order code and the corresponding showroom position. Include a removable edge pair so a dealer can demonstrate the joint without dismantling the display.",
-      "faq": [],
+      "body": "A supplier catalogue can contain more options than a distributor can responsibly hold or promise. Mark stocked, sample-led and enquiry-only entries separately. A catalogue photograph is not evidence that a particular decor is currently available for immediate shipment.\n\n## Separate catalogue availability from the distributor's stocked range\n\nGive every catalogue entry an article reference, confirmed construction and a commercial status. Ask the sales team to record which entries receive serious enquiries and which cause specification confusion. Publish only confirmed combinations and identify when a buyer must request availability or an updated quote. Review old files so that a discontinued proof or unconfirmed option cannot continue circulating as an active promise.\n| Procurement checkpoint | Record to obtain | Decision before ordering |\n| --- | --- | --- |\n| Entry identity | Article, construction and decor reference | Prevent similar photos from merging different products |\n| Availability wording | Dated confirmation or enquiry-only status | Do not infer stock from a catalogue |\n| Version control | Current file date and withdrawal process | Retire outdated public copies without removing valid URLs |\n\n\n\nDo not claim hundreds of available colours or a fixed dispatch time merely because a source catalogue contains many images. Keep demand evidence distinct from the number of pages.\n\n## Evidence to request from the factory\n\nAsk ESHSIRE for the catalogue information applicable to the models being considered and identify any options requiring a separate confirmation. Build your dealer document from those confirmed entries. Use the product-line guide for assortment architecture and this page for maintaining a truthful catalogue.",
+      "faq": [
+        {
+          "question": "SPC Flooring Catalog Strategy for New Distributors",
+          "answer": "A supplier catalogue can contain more options than a distributor can responsibly hold or promise. Mark stocked, sample-led and enquiry-only entries separately. A catalogue photograph is not evidence that a particular decor is currently available for immediate shipment."
+        }
+      ],
       "cta": {
         "title": "Request SPC samples and pricing",
         "text": "Include your preferred construction, area and destination.",
         "href": "/en/contact"
+      },
+      "featuredImage": {
+        "src": "/images/content-library/spc-flooring/spc-flooring-1784365386-164b5409.webp",
+        "alt": "Several light and dark wood-look flooring plank samples",
+        "caption": "Physical decor examples from the existing SPC product library; final decor approval requires identified samples."
+      },
+      "inlineImages": [],
+      "editorialRevision": {
+        "issue": 25,
+        "record": "spc-flooring-catalog-strategy-distributors",
+        "review": "awaiting-final-acceptance",
+        "method": "separately-authored-answer-and-worksheet"
       }
     },
     {
       "dayNumber": 37,
       "locale": "en",
-      "title": "How to Choose Best-Selling SPC Flooring Colors for Your Market",
+      "title": "How to Validate Demand for SPC Flooring Colours in Your Market",
       "slug": "best-selling-spc-flooring-colors-market",
-      "metaTitle": "How to Choose Best-Selling SPC Flooring Colors for Your Market",
-      "metaDescription": "For each colour record samples issued, quotations and paid orders by month.",
+      "metaTitle": "How to Validate Demand for SPC Flooring Colours in Your Market | ESHSIRE",
+      "metaDescription": "There is no verified universal best-selling SPC colour list for every country and sales channel.",
       "targetKeyword": "best selling colors",
       "secondaryKeywords": [
         "oem & distributor",
@@ -1857,7 +2121,7 @@
       "status": "scheduled",
       "approvedForPublish": true,
       "isPlaceholder": false,
-      "excerpt": "For each colour record samples issued, quotations and paid orders by month. A striking dark decor may lead enquiries but lose at specification. Use completed sales and return rates to decide stock depth.",
+      "excerpt": "There is no verified universal best-selling SPC colour list for every country and sales channel.",
       "category": "OEM & Distributor",
       "tags": [
         "OEM & Distributor",
@@ -1869,17 +2133,36 @@
         "SPC Flooring"
       ],
       "internalLinks": [
+        "/spc-flooring-for-distributors",
+        "/blog/spc-flooring-color-selection-guide",
         "/en/spc-flooring",
         "/en/spc-flooring/specs",
         "/en/spc-flooring-for-distributors",
         "/en/contact"
       ],
-      "body": "For each colour record samples issued, quotations and paid orders by month. A striking dark decor may lead enquiries but lose at specification. Use completed sales and return rates to decide stock depth.\n\n## Choose colours under local light\n\nPut a warm oak, a neutral oak and a cooler shade against the customer's actual wall finish. Move them from the shop window to an interior aisle. Record which shade changes rank under artificial light.\n\n## Divide a container by whole pallets\n\nFor a hypothetical 20-pallet order, a 50/30/20 sales mix suggests ten, six and four pallets. Check minimum runs and reserve needs before promising that split to the warehouse.\n\n## Set a role for each product\n\nDivide the range into immediate stock, display-only colours and project specials. Require a reason for two nearly identical oaks to occupy separate warehouse positions. Test an addition against sales of its closest neighbour.\n\n## Distinguish oak undertones\n\nPlace the light oak against a neutral white card and the specified cabinetry. A honey cast that disappears in a warm photograph can be obvious beside beige joinery. Approve several grain faces together.",
-      "faq": [],
+      "body": "There is no verified universal best-selling SPC colour list for every country and sales channel. A useful colour decision starts with local enquiry and sales evidence. Treat a supplier's suggestion as a hypothesis to test, not a published market ranking.\n\n## Test a colour-demand hypothesis before buying the stock\n\nCollect recent buyer requests with the sales area, channel and required construction, excluding duplicates and casual sample browsing. Compare enquiries with actual orders and lost-order reasons. Show a consistent sample shortlist to the intended dealers, recording preferences before changing the price or specification. A large one-off project should be identifiable rather than silently dominating a supposed retail trend.\n| Procurement checkpoint | Record to obtain | Decision before ordering |\n| --- | --- | --- |\n| Demand source | Dated enquiries and completed orders | Separate interest from paid demand |\n| Comparable offer | Same construction and sample presentation | Avoid attributing a price/specification effect to colour |\n| Stock action | Article-level trial quantity and review point | Increase a commitment only when evidence supports it |\n\n\n\nDo not invent regional preferences, top-seller percentages or factory sales figures. A popular-looking showroom image cannot validate an inventory commitment.\n\n## Evidence to request from the factory\n\nAsk ESHSIRE for identified decor samples matching the constructions your customers request. Share the intended channel and the results of your local test, then discuss feasible trial quantities. Keep aesthetic sample approval separate from the commercial decision about how much to stock.",
+      "faq": [
+        {
+          "question": "How to Validate Demand for SPC Flooring Colours in Your Market",
+          "answer": "There is no verified universal best-selling SPC colour list for every country and sales channel. A useful colour decision starts with local enquiry and sales evidence. Treat a supplier's suggestion as a hypothesis to test, not a published market ranking."
+        }
+      ],
       "cta": {
         "title": "Request SPC samples and pricing",
         "text": "Include your preferred construction, area and destination.",
         "href": "/en/contact"
+      },
+      "featuredImage": {
+        "src": "/images/content-library/spc-flooring/spc-flooring-1784365386-164b5409.webp",
+        "alt": "Several light and dark wood-look flooring plank samples",
+        "caption": "Physical decor examples from the existing SPC product library; final decor approval requires identified samples."
+      },
+      "inlineImages": [],
+      "editorialRevision": {
+        "issue": 25,
+        "record": "best-selling-spc-flooring-colors-market",
+        "review": "awaiting-final-acceptance",
+        "method": "separately-authored-answer-and-worksheet"
       }
     },
     {
@@ -1887,8 +2170,8 @@
       "locale": "en",
       "title": "SPC Flooring Warranty Guide for Wholesale and Project Orders",
       "slug": "spc-flooring-warranty-guide",
-      "metaTitle": "SPC Flooring Warranty Guide for Wholesale and Project Orders",
-      "metaDescription": "Obtain the warranty for the intended use and country.",
+      "metaTitle": "SPC Flooring Warranty Guide for Wholesale and Project Orders | ESHSIRE",
+      "metaDescription": "A flooring warranty is a defined contractual promise, not an inference from thickness, material description or a test report.",
       "targetKeyword": "warranty guide",
       "secondaryKeywords": [
         "oem & distributor",
@@ -1900,7 +2183,7 @@
       "status": "scheduled",
       "approvedForPublish": true,
       "isPlaceholder": false,
-      "excerpt": "Obtain the warranty for the intended use and country. Highlight exclusions, evidence requirements and the remedy offered. Confirm separately whether replacement material, transport and labour are included.",
+      "excerpt": "A flooring warranty is a defined contractual promise, not an inference from thickness, material description or a test report.",
       "category": "OEM & Distributor",
       "tags": [
         "OEM & Distributor",
@@ -1912,17 +2195,36 @@
         "SPC Flooring"
       ],
       "internalLinks": [
+        "/contact?product=spc-flooring#quote-form",
+        "/blog/handle-after-sales-claims-spc-flooring-orders",
         "/en/spc-flooring",
         "/en/spc-flooring/specs",
         "/en/spc-flooring-for-distributors",
         "/en/contact"
       ],
-      "body": "Obtain the warranty for the intended use and country. Highlight exclusions, evidence requirements and the remedy offered. Confirm separately whether replacement material, transport and labour are included.\n\n## Explain warranty scope at retail\n\nWrite one line for residential use and another for commercial use, quoting only the confirmed terms for that model. Keep the exclusions and claim contact beside the display sample.\n\n## Preserve a claim record\n\nBefore removing affected material, document room location, batch label and a wide view of the floor. Add close-ups with a scale and a count of affected pieces. Retain unused samples for comparison.\n\n## Separate wear from scratching\n\nA surface can retain its clear layer and still show grit scratches. Ask which test supports the claimed performance and compare the cleaning routine in the intended area with the test conditions.\n\n## Commercial traffic on a 6 mm board\n\nTrace the route of the heaviest trolley through the proposed space. A thicker board may change door and ramp details, while the rolling load still needs its own suitability check.",
-      "faq": [],
+      "body": "A flooring warranty is a defined contractual promise, not an inference from thickness, material description or a test report. Obtain the applicable written terms for the exact model and seller before offering a warranty to downstream customers.\n\n## Establish the written promise before preparing a retail warranty\n\nExtract the covered product, permitted use, start event, duration if stated, exclusions, required evidence and proposed remedy from the actual terms. Have the responsible commercial/legal reviewer reconcile the supplier's promise with the distributor's customer-facing document. Record any difference in obligations instead of assuming the manufacturer automatically funds every retail commitment.\n| Procurement checkpoint | Record to obtain | Decision before ordering |\n| --- | --- | --- |\n| Coverage | Exact article and use conditions in written terms | Do not extend a residential promise to another application |\n| Claim procedure | Notice route, records and assessment steps | Make the required evidence obtainable |\n| Remedy | What the responsible party actually undertakes | Do not add labour, freight or replacement promises without agreement |\n\n\n\nDo not advertise a lifetime warranty or a universal year count without verified terms. A laboratory result is not a warranty, and an example claims process is not a contractual remedy.\n\n## Evidence to request from the factory\n\nAsk ESHSIRE for the terms proposed for the selected order and list the downstream obligations you want reviewed. Retain the confirmed version beside the specification and sample. The after-sales guide explains evidence collection after a complaint; this guide concerns the promise made before sale.",
+      "faq": [
+        {
+          "question": "SPC Flooring Warranty Guide for Wholesale and Project Orders",
+          "answer": "A flooring warranty is a defined contractual promise, not an inference from thickness, material description or a test report. Obtain the applicable written terms for the exact model and seller before offering a warranty to downstream customers."
+        }
+      ],
       "cta": {
         "title": "Request SPC samples and pricing",
         "text": "Include your preferred construction, area and destination.",
         "href": "/en/contact"
+      },
+      "featuredImage": {
+        "src": "/images/content-library/spc-flooring/spc-flooring-spc-img-0008-fa3f70c0.webp",
+        "alt": "Wood-look flooring plank faces and visible edges arranged as samples",
+        "caption": "Existing SPC product-library sample image. It does not establish a measurement, test result or batch identity."
+      },
+      "inlineImages": [],
+      "editorialRevision": {
+        "issue": 25,
+        "record": "spc-flooring-warranty-guide",
+        "review": "awaiting-final-acceptance",
+        "method": "separately-authored-answer-and-worksheet"
       }
     },
     {
@@ -1930,8 +2232,8 @@
       "locale": "en",
       "title": "How to Start an SPC Flooring Business with a Reliable Manufacturer",
       "slug": "start-spc-flooring-business-manufacturer",
-      "metaTitle": "How to Start an SPC Flooring Business with a Reliable Manufacturer",
-      "metaDescription": "Choose one installer or showroom group and price a realistic room package including trims and delivery.",
+      "metaTitle": "How to Start an SPC Flooring Business with a Reliable Manufacturer | ESHSIRE",
+      "metaDescription": "Starting a flooring business requires a defined customer channel, receiving plan and support capability before a large assortment is purchased.",
       "targetKeyword": "start flooring business",
       "secondaryKeywords": [
         "oem & distributor",
@@ -1943,7 +2245,7 @@
       "status": "scheduled",
       "approvedForPublish": true,
       "isPlaceholder": false,
-      "excerpt": "Choose one installer or showroom group and price a realistic room package including trims and delivery. Track the cash tied up between the factory deposit and the dealer's final payment.",
+      "excerpt": "Starting a flooring business requires a defined customer channel, receiving plan and support capability before a large assortment is purchased.",
       "category": "OEM & Distributor",
       "tags": [
         "OEM & Distributor",
@@ -1955,17 +2257,36 @@
         "SPC Flooring"
       ],
       "internalLinks": [
+        "/spc-flooring-for-distributors",
+        "/blog/spc-flooring-trial-order-guide",
         "/en/spc-flooring",
         "/en/spc-flooring/specs",
         "/en/spc-flooring-for-distributors",
         "/en/contact"
       ],
-      "body": "Choose one installer or showroom group and price a realistic room package including trims and delivery. Track the cash tied up between the factory deposit and the dealer's final payment.\n\n## Give the trial a pass criterion\n\nSet targets for installation feedback, dealer sell-through and replacement stock before the first shipment. Reserve one labelled carton for comparison with the reorder. Decide how long the pilot will run.\n\n## Set a role for each product\n\nDivide the range into immediate stock, display-only colours and project specials. Require a reason for two nearly identical oaks to occupy separate warehouse positions. Test an addition against sales of its closest neighbour.\n\n## Build a landed cost worksheet\n\nUse separate rows for goods, packing, origin costs, freight, destination fees and local delivery. Let the broker supply applicable charges. Check currencies and divide the total by usable area after verified losses.\n\n## Define a distributor territory\n\nWrite down the channel, territory, target volumes and review date. Clarify how online enquiries and existing project accounts are handled before either party invests in a local showroom.",
-      "faq": [],
+      "body": "Starting a flooring business requires a defined customer channel, receiving plan and support capability before a large assortment is purchased. Factory contact is one part of that preparation. It does not by itself establish local demand, product approval or a profitable margin.\n\n## Prepare a viable first sourcing brief without speculative stock promises\n\nWrite a launch brief covering intended buyers, confirmed product needs, sample evaluation, storage, installation information and the person handling complaints. Cost a feasible trial rather than a theoretical full catalogue. Identify which local requirements need an authorised reviewer. Use the first order to test the receiving and sales process, with a recorded decision about whether to repeat or adjust the range.\n| Procurement checkpoint | Record to obtain | Decision before ordering |\n| --- | --- | --- |\n| Buyer channel | Actual customer problem and specification needs | Avoid buying solely because a product appears inexpensive |\n| Operating plan | Receiving, storage and technical-information responsibilities | Know how the product will be supported after arrival |\n| Trial budget | Confirmed scope and unresolved cost assumptions | Do not treat a provisional margin as guaranteed profit |\n\n\n\nDo not claim instant inventory, exclusive territory or assured sales. A business plan must separate what the supplier confirms from what the local operator must establish.\n\n## Evidence to request from the factory\n\nSend ESHSIRE the intended channel and a limited construction/decor brief. Request samples, feasible order quantities and the information needed for a proper quote. Confirm the order-specific lead time only after the inputs are settled, rather than building the launch date around an unconfirmed factory estimate.",
+      "faq": [
+        {
+          "question": "How to Start an SPC Flooring Business with a Reliable Manufacturer",
+          "answer": "Starting a flooring business requires a defined customer channel, receiving plan and support capability before a large assortment is purchased. Factory contact is one part of that preparation. It does not by itself establish local demand, product approval or a profitable margin."
+        }
+      ],
       "cta": {
         "title": "Request SPC samples and pricing",
         "text": "Include your preferred construction, area and destination.",
         "href": "/en/contact"
+      },
+      "featuredImage": {
+        "src": "/images/content-library/spc-flooring/spc-flooring-spc-img-0001-cfa4054a.webp",
+        "alt": "Three wood-look planks standing in front of stacked flooring boards",
+        "caption": "Existing product-library image; the pictured stacks do not establish current inventory or availability."
+      },
+      "inlineImages": [],
+      "editorialRevision": {
+        "issue": 25,
+        "record": "start-spc-flooring-business-manufacturer",
+        "review": "awaiting-final-acceptance",
+        "method": "separately-authored-answer-and-worksheet"
       }
     },
     {
@@ -1973,8 +2294,8 @@
       "locale": "en",
       "title": "SPC Flooring Distributor Program: What Buyers Should Expect",
       "slug": "spc-flooring-distributor-program-guide",
-      "metaTitle": "SPC Flooring Distributor Program: What Buyers Should Expect",
-      "metaDescription": "Write down the channel, territory, target volumes and review date.",
+      "metaTitle": "SPC Flooring Distributor Program: What Buyers Should Expect | ESHSIRE",
+      "metaDescription": "A distributor programme needs explicit obligations on both sides.",
       "targetKeyword": "distributor program",
       "secondaryKeywords": [
         "oem & distributor",
@@ -1986,7 +2307,7 @@
       "status": "scheduled",
       "approvedForPublish": true,
       "isPlaceholder": false,
-      "excerpt": "Write down the channel, territory, target volumes and review date. Clarify how online enquiries and existing project accounts are handled before either party invests in a local showroom.",
+      "excerpt": "A distributor programme needs explicit obligations on both sides.",
       "category": "OEM & Distributor",
       "tags": [
         "OEM & Distributor",
@@ -1998,17 +2319,36 @@
         "SPC Flooring"
       ],
       "internalLinks": [
+        "/spc-flooring-for-distributors",
+        "/oem-service",
         "/en/spc-flooring",
         "/en/spc-flooring/specs",
         "/en/spc-flooring-for-distributors",
         "/en/contact"
       ],
-      "body": "Write down the channel, territory, target volumes and review date. Clarify how online enquiries and existing project accounts are handled before either party invests in a local showroom.\n\n## Build a support register\n\nList the files dealers need for launch, installation and after-sales work. Give each file an owner, language and revision date. Ask a new salesperson to find a specific test report without help.\n\n## Start a small private label\n\nBegin with one carton design and variable end labels where the supplier permits. Confirm which minimum applies to the printed run and who holds unused boxes after a decor is withdrawn.\n\n## Give the catalogue a buying path\n\nPut stocked colours first, then special orders with lead-time guidance. Print a short code beside each image and carry that code through the enquiry form, physical sample and quotation.\n\n## Give resellers a room price\n\nFor a 21 m² room using 2.2448 m² cartons, ten cartons provide 22.448 m² before allowing for the layout. Quote the carton total, trim and delivery separately. A reseller who promises exactly 21 m² at the shelf rate can absorb the rounding difference unintentionally.",
-      "faq": [],
+      "body": "A distributor programme needs explicit obligations on both sides. Product selection, forecast communication, information updates and complaint handling matter more than a programme label. Do not assume territorial exclusivity, guaranteed stock or a fixed replenishment schedule.\n\n## Define recurring supply and support obligations in a distributor arrangement\n\nCreate an operating agreement checklist distinguishing commercial commitments from routine support requests. Identify who maintains the article list, confirms forecast changes and alerts dealers to specification or artwork revisions. Review what information is actually available between orders. Any proposed exclusivity, credit or reserve commitment needs its own confirmed terms rather than an inference from a supplier relationship.\n| Procurement checkpoint | Record to obtain | Decision before ordering |\n| --- | --- | --- |\n| Assortment control | Current articles and approved revisions | Keep dealer promises aligned with the supplied product |\n| Forecast exchange | Named contacts and update format | Separate a forecast from a confirmed purchase |\n| Support boundary | Sample, document and claims responsibilities | Do not imply services that have not been agreed |\n\n\n\nA distributor enquiry is not an authorisation to advertise exclusive rights. Avoid publishing performance guarantees or recurring availability that the programme documents do not support.\n\n## Evidence to request from the factory\n\nAsk ESHSIRE to confirm which support and coordination items can be agreed for your proposed channel and order pattern. Put open commercial terms in a separate decision list. Review the programme using actual repeat-order experience, not just the initial quotation.",
+      "faq": [
+        {
+          "question": "SPC Flooring Distributor Program: What Buyers Should Expect",
+          "answer": "A distributor programme needs explicit obligations on both sides. Product selection, forecast communication, information updates and complaint handling matter more than a programme label. Do not assume territorial exclusivity, guaranteed stock or a fixed replenishment schedule."
+        }
+      ],
       "cta": {
         "title": "Request SPC samples and pricing",
         "text": "Include your preferred construction, area and destination.",
         "href": "/en/contact"
+      },
+      "featuredImage": {
+        "src": "/images/content-library/spc-flooring/spc-flooring-spc-img-0001-cfa4054a.webp",
+        "alt": "Three wood-look planks standing in front of stacked flooring boards",
+        "caption": "Existing product-library image; the pictured stacks do not establish current inventory or availability."
+      },
+      "inlineImages": [],
+      "editorialRevision": {
+        "issue": 25,
+        "record": "spc-flooring-distributor-program-guide",
+        "review": "awaiting-final-acceptance",
+        "method": "separately-authored-answer-and-worksheet"
       }
     },
     {
@@ -2016,8 +2356,8 @@
       "locale": "en",
       "title": "OEM Packaging for SPC Flooring: Carton Design and Brand Support",
       "slug": "spc-flooring-oem-packaging-guide",
-      "metaTitle": "OEM Packaging for SPC Flooring: Carton Design and Brand Support",
-      "metaDescription": "Fold a printed proof around the actual stack.",
+      "metaTitle": "OEM Packaging for SPC Flooring: Carton Design and Brand Support | ESHSIRE",
+      "metaDescription": "OEM packaging combines information approval with physical protection.",
       "targetKeyword": "OEM packaging",
       "secondaryKeywords": [
         "oem & distributor",
@@ -2029,7 +2369,7 @@
       "status": "scheduled",
       "approvedForPublish": true,
       "isPlaceholder": false,
-      "excerpt": "Fold a printed proof around the actual stack. A barcode that reads on a flat PDF may land on a fold. Scan it from the exposed end of a wrapped pallet.",
+      "excerpt": "OEM packaging combines information approval with physical protection.",
       "category": "OEM & Distributor",
       "tags": [
         "OEM & Distributor",
@@ -2041,17 +2381,36 @@
         "SPC Flooring"
       ],
       "internalLinks": [
+        "/oem-service",
+        "/blog/spc-flooring-packing-guide",
         "/en/spc-flooring",
         "/en/spc-flooring/specs",
         "/en/spc-flooring-for-distributors",
         "/en/contact"
       ],
-      "body": "Fold a printed proof around the actual stack. A barcode that reads on a flat PDF may land on a fold. Scan it from the exposed end of a wrapped pallet.\n\n## Release an artwork version\n\nPrint the production file at actual size and scan the SKU. Confirm language, plank count and lot space. Record where the variable date will be printed so it stays legible after wrapping.\n\n## Define the OEM release file\n\nGive the factory one approved file containing decor codes, build, carton artwork, pallet marks and a revision date. Record who may release changes when design and purchasing teams send conflicting versions.\n\n## Own the product cross-reference\n\nMap a private retail name to the exact factory decor and profile revision in a restricted master sheet. Retain the mapping after a brand refresh so a dealer can source a replacement years later.\n\n## Review the bottom carton\n\nInspect pallet deck gaps, overhang and band locations. Request a side view after wrapping and a close-up where the bottom carton meets the deck. A neat top sheet can hide unsupported corners.",
-      "faq": [],
+      "body": "OEM packaging combines information approval with physical protection. An attractive printed proof does not establish that the carton fits the flooring or protects the edges. Conversely, a sound pack can still carry an incorrect article code or unsupported claim.\n\n## Approve the printed carton and physical pack as two separate deliverables\n\nReview a print proof for the selected model, checking every language, article reference and supplied quantity field. Separately check a representative packed unit for the agreed piece count, dimensions and handling configuration. Reconcile the proof with the actual pack before release. Keep one approved artwork revision available to the buyer, factory and receiving warehouse.\n| Procurement checkpoint | Record to obtain | Decision before ordering |\n| --- | --- | --- |\n| Print proof | Approved text, artwork and article mapping | Resolve every superseded file |\n| Physical pack | Representative filled carton and protection description | Do not approve from an empty box alone |\n| Release match | Proof revision matched to the packed product | Check that the final label describes the contents |\n\n\n\nDo not add certification marks, proprietary technology names or broad environmental claims merely to improve the carton design. Each statement needs the applicable evidence and authorisation.\n\n## Evidence to request from the factory\n\nSend ESHSIRE the controlled artwork and request a packing/proof review for the quoted construction. Agree how pre-shipment photos will show the final print and product identity. This page covers carton approval; the private-label guide controls the wider brand information system.",
+      "faq": [
+        {
+          "question": "OEM Packaging for SPC Flooring: Carton Design and Brand Support",
+          "answer": "OEM packaging combines information approval with physical protection. An attractive printed proof does not establish that the carton fits the flooring or protects the edges. Conversely, a sound pack can still carry an incorrect article code or unsupported claim."
+        }
+      ],
       "cta": {
         "title": "Request SPC samples and pricing",
         "text": "Include your preferred construction, area and destination.",
         "href": "/en/contact"
+      },
+      "featuredImage": {
+        "src": "/images/content-library/spc-flooring/spc-flooring-spc-img-0026-2bbf77d7.webp",
+        "alt": "Printed SPC flooring cartons stacked on a pallet",
+        "caption": "Existing SPC carton reference, not the confirmed artwork, piece count or packing specification of a new order."
+      },
+      "inlineImages": [],
+      "editorialRevision": {
+        "issue": 25,
+        "record": "spc-flooring-oem-packaging-guide",
+        "review": "awaiting-final-acceptance",
+        "method": "separately-authored-answer-and-worksheet"
       }
     },
     {
@@ -2059,8 +2418,8 @@
       "locale": "en",
       "title": "How Eshsire Supports Long-Term SPC Flooring Distributors",
       "slug": "long-term-spc-flooring-distributor-support",
-      "metaTitle": "How Eshsire Supports Long-Term SPC Flooring Distributors",
-      "metaDescription": "List the files dealers need for launch, installation and after-sales work.",
+      "metaTitle": "How Eshsire Supports Long-Term SPC Flooring Distributors | ESHSIRE",
+      "metaDescription": "Long-term support should be assessed through useful, traceable results: current product information, identifiable samples, clear change notices and a workable enquiry route.",
       "targetKeyword": "distributor support",
       "secondaryKeywords": [
         "oem & distributor",
@@ -2072,7 +2431,7 @@
       "status": "scheduled",
       "approvedForPublish": true,
       "isPlaceholder": false,
-      "excerpt": "List the files dealers need for launch, installation and after-sales work. Give each file an owner, language and revision date. Ask a new salesperson to find a specific test report without help.",
+      "excerpt": "Long-term support should be assessed through useful, traceable results: current product information, identifiable samples, clear change notices and a workable enquiry route.",
       "category": "OEM & Distributor",
       "tags": [
         "OEM & Distributor",
@@ -2084,17 +2443,36 @@
         "SPC Flooring"
       ],
       "internalLinks": [
+        "/spc-flooring-for-distributors",
+        "/contact?product=spc-flooring#quote-form",
         "/en/spc-flooring",
         "/en/spc-flooring/specs",
         "/en/spc-flooring-for-distributors",
         "/en/contact"
       ],
-      "body": "List the files dealers need for launch, installation and after-sales work. Give each file an owner, language and revision date. Ask a new salesperson to find a specific test report without help.\n\n## Define a distributor territory\n\nWrite down the channel, territory, target volumes and review date. Clarify how online enquiries and existing project accounts are handled before either party invests in a local showroom.\n\n## Preserve a claim record\n\nBefore removing affected material, document room location, batch label and a wide view of the floor. Add close-ups with a scale and a count of affected pieces. Retain unused samples for comparison.\n\n## Build a document register\n\nFor each requested certificate record the report number, tested product, issue date, issuing body and covered construction. Flag any mismatch in thickness or backing for written review by the buyer's technical team.\n\n## Measure time to a usable answer\n\nStart the clock when a dealer sends a complete drawing. Record acknowledgement, technical clarification and revised quotation as separate milestones. A fast greeting adds little if the installer waits three days for the section drawing that determines the threshold.",
-      "faq": [],
+      "body": "Long-term support should be assessed through useful, traceable results: current product information, identifiable samples, clear change notices and a workable enquiry route. A fast greeting or a generic catalogue resend is not evidence that a distributor's recurring needs have been resolved.\n\n## Measure supplier support by resolved operating needs between orders\n\nMaintain a support register with the issue, affected article, required output, responsible contact and current status. Separate urgent order decisions from general training requests. After each shipment, review where incorrect files, unclear labels or missing technical information created extra work. Use those observations to agree improvements for the next order rather than relying on a vague promise of better service.\n| Procurement checkpoint | Record to obtain | Decision before ordering |\n| --- | --- | --- |\n| Information update | Current specification and artwork references | Remove obsolete dealer-facing instructions |\n| Open question | Named owner and an actionable requested answer | Distinguish acknowledgement from resolution |\n| Repeat-order learning | Recorded receiving or support problems | Carry agreed corrections into the next order |\n\n\n\nDo not promise a universal reply time, local stock or a service level that has not been confirmed. Evaluate response usefulness as well as speed.\n\n## Evidence to request from the factory\n\nAsk ESHSIRE to review your article-specific support register and confirm the next action for each item. Request model-linked sample or QC information where needed. A China factory-direct relationship becomes easier to manage when both parties can see the actual outputs and unresolved decisions.",
+      "faq": [
+        {
+          "question": "How Eshsire Supports Long-Term SPC Flooring Distributors",
+          "answer": "Long-term support should be assessed through useful, traceable results: current product information, identifiable samples, clear change notices and a workable enquiry route. A fast greeting or a generic catalogue resend is not evidence that a distributor's recurring needs have been resolved."
+        }
+      ],
       "cta": {
         "title": "Request SPC samples and pricing",
         "text": "Include your preferred construction, area and destination.",
         "href": "/en/contact"
+      },
+      "featuredImage": {
+        "src": "/images/home/factory/carton-staging.webp",
+        "alt": "Bundled packages arranged in a warehouse staging area",
+        "caption": "Existing warehouse reference; order-specific identity, quantities and release status need separate confirmation."
+      },
+      "inlineImages": [],
+      "editorialRevision": {
+        "issue": 25,
+        "record": "long-term-spc-flooring-distributor-support",
+        "review": "awaiting-final-acceptance",
+        "method": "separately-authored-answer-and-worksheet"
       }
     },
     {

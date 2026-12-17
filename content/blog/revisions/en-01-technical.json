@@ -1,6 +1,7 @@
 [
   {
     "slug":"spc-flooring-wear-layer-guide",
+    "evidenceFigure":{"title":"Which layer does the declared number describe?","caption":"Conceptual buying diagram, not a model cross-section, scale drawing or measurement. Confirm the actual layer arrangement and compatible options for the offered model.","steps":[{"label":"Protective surface / wear layer","detail":"Identify the declared wear layer separately from total board thickness; request the model's supporting specification."},{"label":"Decorative face","detail":"Approve the identified decor and finish using a physical sample. The photograph alone does not identify the wear layer."},{"label":"SPC board","detail":"Record the supplier's board-thickness definition rather than calculating it from an unverified catalogue combination."},{"label":"Backing, if included","detail":"Ask whether an attached pad is included in the total height. Do not assume every thickness accepts every backing."}]},
     "targetKeyword":"SPC flooring wear layer options", "products":["spc-flooring"],
     "intent":"Read the protective layer separately from board height",
     "answer":"The wear layer is the transparent material above the printed design, not the full SPC board and not the attached pad. Nominal 0.2, 0.3 and 0.5 mm figures describe different declared layer thicknesses, not service-life years. A thicker layer does not by itself prove scratch resistance, slip performance or a longer contractual warranty.",
@@ -45,6 +46,7 @@
   },
   {
     "slug":"spc-flooring-click-system-guide",
+    "evidenceFigure":{"title":"A traceable click-joint sample review","caption":"Illustrative inspection sequence, not a factory test result or proof of a lock licence. The model's installation instructions govern the assembly.","steps":[{"label":"Identify the pair","detail":"Keep the sample code and proposed lock/profile reference with both full-length boards."},{"label":"Assemble as instructed","detail":"Use the specified sequence on an appropriate surface; stop rather than forcing an unexpected profile."},{"label":"Describe the joint","detail":"Record where an opening, lip or damaged edge is observed, without assigning a cause from one photograph."},{"label":"Close the question","detail":"Resolve the observed issue and retain the accepted sample/reference before treating the connection as approved."}]},
     "targetKeyword":"SPC flooring click lock sample inspection", "products":["spc-flooring"],
     "intent":"Understand the joint assembly before selecting a click floor",
     "answer":"A click joint is a matched edge system, not merely a product description. Buyers need the model's assembly sequence, compatible mating edges and installation restrictions. A photograph of the profile alone does not prove the joint's performance or establish permission to use a named licensed technology.",

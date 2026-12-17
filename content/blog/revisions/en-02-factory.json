@@ -45,6 +45,7 @@
   },
   {
     "slug":"spc-flooring-core-density-guide",
+    "evidenceFigure":{"title":"What a density comparison actually requires","caption":"Generic measurement logic. No specimen, measured density, tolerance or performance result is supplied by this diagram.","steps":[{"label":"Defined specimen","detail":"Identify the material portion being evaluated; do not mix a whole assembly with an isolated-core comparison."},{"label":"Agreed measurement","detail":"Record the applicable method, specimen mass and volume with their units and conditions."},{"label":"Consistent calculation","detail":"Density is mass divided by volume. A different inclusion of layers changes the basis of comparison."},{"label":"Separate product decision","detail":"Do not convert a density number alone into a conclusion about lock performance, emissions or project suitability."}]},
     "targetKeyword":"SPC flooring core density evidence", "products":["spc-flooring"],
     "intent":"Read density alongside construction, dimensions and the test basis",
     "answer":"Core density cannot be judged reliably by lifting two cartons or comparing a loose plank by hand. Size, backing and packaging change mass. If density matters to the purchase specification, request its definition, sample preparation and measuring method for the particular core.",
@@ -67,6 +68,7 @@
   },
   {
     "slug":"spc-flooring-stability-test-guide",
+    "evidenceFigure":{"title":"Read a stability result with its test conditions","caption":"Evidence-review diagram only, not an ESHSIRE laboratory procedure or a reported test result. The applicable method and model limits require confirmation.","steps":[{"label":"Model and specimen","detail":"Match the tested construction and sample identity to the proposed order."},{"label":"Conditioning and baseline","detail":"Find the stated preparation conditions and original measurements in the applicable method/report."},{"label":"Exposure and remeasurement","detail":"Check what treatment was applied and what was measured afterwards; do not invent a temperature or duration."},{"label":"Applicable acceptance","detail":"Have the responsible reviewer assess the result against the project's requirement and the report's scope."}]},
     "targetKeyword":"SPC flooring dimensional stability test evidence", "products":["spc-flooring"],
     "intent":"Check that a stability result represents the offered construction and conditions",
     "answer":"A dimensional-stability result is meaningful only with the specimen, conditioning, exposure and measurement method. A small change observed in one trial cannot be converted into a universal claim for different backing, thicknesses or climates. Define the purchase question before comparing reports.",
@@ -78,6 +80,7 @@
   },
   {
     "slug":"spc-flooring-fire-rating-certification-guide",
+    "evidenceFigure":{"title":"Four links needed before using a fire-classification claim","caption":"Document-applicability workflow, not a certificate, classification or regulatory approval. No fire rating for any ESHSIRE model is inferred.","steps":[{"label":"Required use","detail":"Ask the project reviewer to identify the requirement for the particular location and assembly."},{"label":"Identified model","detail":"Match construction, surface/backing and sample identifiers to the product offered."},{"label":"Report scope","detail":"Review the issuer, method, classification and any installation/assembly restrictions in the actual document."},{"label":"Project decision","detail":"Record the reviewer's acceptance or unresolved questions; a logo or another model's report does not close them."}]},
     "targetKeyword":"SPC flooring fire classification report review", "products":["spc-flooring"],
     "intent":"Decide whether fire-performance evidence applies to the project assembly",
     "answer":"A generic 'fire-rated SPC' statement is not enough for a project decision. The relevant document must identify the product and the tested or assessed assembly. The required classification and acceptable evidence depend on the destination and project; the buyer's responsible reviewer must establish them.",
@@ -89,6 +92,7 @@
   },
   {
     "slug":"spc-flooring-voc-formaldehyde-testing",
+    "evidenceFigure":{"title":"Connect an emissions document to a quoted SPC model","caption":"Illustrative report-checking flow, not a laboratory report or a claim that any emission threshold has been met.","steps":[{"label":"Requested evidence","detail":"Identify the project's requested emission information without substituting an unrelated material claim."},{"label":"Sample identity","detail":"Reconcile the tested model, construction and specimen description with the quotation."},{"label":"Method and scope","detail":"Find the actual method, conditions, measured items and scope in the issuer's document."},{"label":"Applicable conclusion","detail":"Ask the authorised reviewer whether the document answers the requirement. Leave missing or unmatched evidence unconfirmed."}]},
     "targetKeyword":"SPC flooring VOC emission report verification", "products":["spc-flooring"],
     "intent":"Read an emissions result without converting it into a zero-emissions claim",
     "answer":"An emissions report needs to be read by product identity, test method, conditioning and the substances actually measured. 'No smell' and 'zero formaldehyde' are not interchangeable with a documented result. Do not treat a general low-emissions programme as certification of every model sold by a supplier.",

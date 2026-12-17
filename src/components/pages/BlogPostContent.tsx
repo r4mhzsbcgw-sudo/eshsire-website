@@ -56,6 +56,16 @@ function BlogBlockView({
   locale: Locale;
 }) {
   switch (block.type) {
+    case "process-diagram":
+      return <figure className="mt-8 rounded-xl border border-accent/30 bg-white/5 p-5" data-editorial-evidence-diagram>
+        <h3 className="text-lg font-semibold text-white">{block.title}</h3>
+        <ol className="mt-4 grid gap-3 sm:grid-cols-2">
+          {block.steps.map((step,index)=><li key={step.label} className="rounded-lg border border-white/10 p-4">
+            <span className="text-xs font-semibold text-accent" aria-hidden>{index+1} →</span>
+            <p className="mt-1 font-semibold text-white">{step.label}</p><p className="mt-2 text-sm leading-relaxed text-industrial-light">{step.detail}</p>
+          </li>)}
+        </ol><figcaption className="mt-4 text-xs leading-relaxed text-industrial-light">{block.caption}</figcaption>
+      </figure>;
     case "p":
       return <p className="mt-4 text-base leading-relaxed text-industrial-light">{block.text}</p>;
     case "rich-p":
@@ -156,7 +166,7 @@ function ArticleCta({
             {labels.requestPriceList}
           </Link>
           <a
-            href={getSalesEmailUrl(`${product === "wall-panels" ? "Wall panels" : product === "lvt-flooring" ? "LVT / LVP" : "SPC flooring"} container quotation`)}
+            href={getSalesEmailUrl(`${productInterestLabel(product, locale, dict.contact.quoteForm.products, dict.contact.quoteForm.selectProduct)} quotation`)}
             className="inline-block border border-white/20 px-6 py-3 text-sm font-semibold text-white hover:border-accent hover:text-accent"
           >
             {labels.containerQuotation}

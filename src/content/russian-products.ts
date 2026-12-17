@@ -1,4 +1,6 @@
-export type RussianProduct = "spc-flooring" | "lvt-flooring" | "wall-panels" | "accessories" | "oem" | "mixed-container";
+import type { ProductInterest } from "@/lib/inquiries/types";
+import type { InquirySourcePage } from "@/lib/inquiries/source-pages";
+export type RussianProduct = ProductInterest;
 import lvt from "../../services/ru-leads/lvt-options.json";
 
 export type RussianPage = {
@@ -13,8 +15,13 @@ export type RussianPage = {
   faq?: [string, string][];
 };
 
-export const ruQuote = (product?: RussianProduct, intent?: "samples" | "price") =>
-  "/ru/contact" + (product ? "?product=" + product + (intent ? "&intent=" + intent : "") : "") + "#quote-form";
+export const ruQuote = (product?: RussianProduct, intent?: "samples" | "price", from?: InquirySourcePage) => {
+  const query = new URLSearchParams();
+  if(product) query.set("product", product);
+  if(intent) query.set("intent", intent);
+  if(from) query.set("from", from);
+  return "/ru/contact" + (query.size ? "?" + query.toString() : "") + "#quote-form";
+};
 
 const production = { src: "/images/home/factory/01-production.jpg", alt: "Производственная линия ESHSIRE" };
 const quality = { src: "/images/home/factory/quality-process.webp", alt: "Проверка продукции на заводе ESHSIRE" };

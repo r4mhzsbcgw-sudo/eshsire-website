@@ -35,7 +35,7 @@ try{
       const label=await select.locator('option:checked').innerText();assert.ok(label.trim());assert.notEqual(label,product);
       for(const [key,value] of Object.entries({name:'Synthetic '+sequence,country:'QA',email:'category-'+sequence+'@example.invalid',message:'[TEST] isolated category '+sequence}))await form.locator('[name='+key+']').fill(value);
       await form.locator('[name=customerType]').selectOption('distributor');
-      const deliveredProduct=product==='pvc-ceiling'?'accessories':product;
+      const deliveredProduct=product==='wall-panels'&&locale==='en'?'accessories':product;
       if(deliveredProduct!==product)await select.selectOption(deliveredProduct);
       const before=received.length;
       const response=page.waitForResponse(r=>r.url()===base+'/api/inquiries');await form.locator('button[type=submit]').click();
@@ -43,16 +43,28 @@ try{
       assert.equal(received.length,before+1);assert.equal(received.at(-1).productInterest,deliveredProduct);assert.equal(received.at(-1).sourcePage,'contact-page');assert.equal(received.at(-1).locale,locale);
       checks.push({locale,product,deliveredProduct,label,actualUrl:page.url(),sourcePage:'contact-page',status:'PASS'});
     }
+    for(const [from,product] of [['wall-panels','pvc-ceiling'],['wall-panels','wpc-wall-panels'],['wall-panels','bamboo-wood-fiber-wall-panels'],['wall-panels','carbon-crystal-wall-panels'],['accessories','accessories'],['oem-service','oem'],['lvt-flooring','lvt-flooring'],['spc-flooring','spc-flooring']]){
+      sequence++;await context.setExtraHTTPHeaders({'x-forwarded-for':'198.18.'+Math.floor(sequence/250)+'.'+(sequence%250+1)});
+      await page.goto(base+'/'+locale+'/'+from);
+      const link=await page.locator('main a[href*="/contact?product='+product+'&"][href*="from='+from+'"]').first().getAttribute('href');assert.ok(link,locale+' '+from+' '+product+' missing source-aware CTA');
+      await page.goto(base+link);const form=page.locator('form[data-inquiry-form]');assert.equal(await form.locator('[name=productInterest]').inputValue(),product);
+      for(const [key,value] of Object.entries({name:'Synthetic source '+sequence,country:'QA',email:'source-'+sequence+'@example.invalid',message:'[TEST] product page source '+sequence}))await form.locator('[name='+key+']').fill(value);
+      await form.locator('[name=customerType]').selectOption('distributor');
+      const response=page.waitForResponse(r=>r.url()===base+'/api/inquiries');await form.locator('button[type=submit]').click();assert.equal((await response).status(),200);
+      assert.equal(received.at(-1).productInterest,product);assert.equal(received.at(-1).sourcePage,'/'+locale+'/'+from);
+      checks.push({locale,product,from,actualUrl:page.url(),sourcePage:received.at(-1).sourcePage,status:'PASS'});
+    }
     for(const query of ['', '?product=unsupported', '?product=pvc-ceiling&product=oem']){
       await page.goto(base+'/'+locale+'/contact'+query);assert.equal(await page.locator('[name=productInterest]').inputValue(),'');
     }
     await context.close();
+    console.log(JSON.stringify({locale,checks:checks.length,received:received.length}));
   }
   const context=await browser.newContext({viewport:{width:390,height:844},reducedMotion:'reduce'});
   await context.route(/^https?:\/\//,r=>new URL(r.request().url()).origin===base?r.continue():r.abort());
   const page=await context.newPage();
   for(const slug of ['pvc-ceiling-panels-wholesale-guide','wall-panels-for-ceiling-applications']){
-    sequence++;await context.setExtraHTTPHeaders({'x-forwarded-for':'198.19.0.'+sequence});
+    sequence++;await context.setExtraHTTPHeaders({'x-forwarded-for':'198.19.'+Math.floor(sequence/250)+'.'+(sequence%250+1)});
     await page.goto(base+'/en/blog/'+slug);
     const link=await page.locator('article a[href*="/contact?product=pvc-ceiling&article="]').first().getAttribute('href');assert.ok(link);
     await page.goto(base+link);const form=page.locator('form[data-inquiry-form]');assert.equal(await form.locator('[name=productInterest]').inputValue(),'pvc-ceiling');
@@ -68,7 +80,12 @@ try{
   const future='panel-samples-for-a-backlit-reception-wall';
   for(const article of ['not-a-public-article',future]){
     await page.goto(base+'/en/contact?product=pvc-ceiling&article='+article);
-    const html=await page.content();assert.ok(!html.includes('"sourcePage":"/en/blog/'+article+'"'));assert.equal(await page.locator('[name=productInterest]').inputValue(),'pvc-ceiling');
+    const form=page.locator('form[data-inquiry-form]');assert.equal(await form.locator('[name=productInterest]').inputValue(),'pvc-ceiling');
+    sequence++;await context.setExtraHTTPHeaders({'x-forwarded-for':'198.19.'+Math.floor(sequence/250)+'.'+(sequence%250+1)});
+    for(const [key,value] of Object.entries({name:'Synthetic invalid source '+sequence,country:'QA',email:'invalid-source-'+sequence+'@example.invalid',message:'[TEST] invalid article source '+sequence}))await form.locator('[name='+key+']').fill(value);
+    await form.locator('[name=customerType]').selectOption('distributor');
+    const response=page.waitForResponse(r=>r.url()===base+'/api/inquiries');await form.locator('button[type=submit]').click();assert.equal((await response).status(),200);assert.equal(received.at(-1).sourcePage,'contact-page');
+    checks.push({article,untrustedSourceRejected:true,sourcePage:received.at(-1).sourcePage,status:'PASS'});
   }
   await context.close();
   console.log(JSON.stringify({sha,checks:checks.length,received:received.length,realEmailSent:false,crossInstanceExactlyOnce:'NOT_PROVEN'}));

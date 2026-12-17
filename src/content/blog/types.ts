@@ -1,4 +1,5 @@
 export type BlogBlock =
+  | { type: "process-diagram"; title: string; caption: string; steps: Array<{label:string; detail:string}> }
   | { type: "p"; text: string }
   | { type: "rich-p"; segments: Array<string | { link: string; href: string }> }
   | { type: "h2"; text: string }
@@ -34,6 +35,7 @@ export type BlogQueueEntry = {
   metaDescription: string;
   targetKeyword: string;
   inquiryProducts?: import("../../lib/inquiries/types").ProductInterest[];
+  evidenceFigure?: {title:string; caption:string; steps:Array<{label:string; detail:string}>};
   secondaryKeywords: string[];
   publishDate: string;
   publishGroupDate?: string;

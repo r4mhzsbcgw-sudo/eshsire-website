@@ -76,7 +76,7 @@ export default async function LvtPage(props: { params: Promise<{ locale: string 
   const hero = lvtFlooringImages.hero;
   const mediaLocale = locale === "zh" || locale === "ru" ? locale : "en";
   const faqSchema = {"@context":"https://schema.org","@type":"FAQPage",inLanguage:locale,mainEntity:faq.map(([name,text])=>({"@type":"Question",name,acceptedAnswer:{"@type":"Answer",text}}))};
-  const quote = ru ? ruQuote("lvt-flooring","price") : localizedPath(locale,"/contact?product=lvt-flooring#quote-form");
+  const quote = ru ? ruQuote("lvt-flooring","price","lvt-flooring") : localizedPath(locale,"/contact?product=lvt-flooring&from=lvt-flooring#quote-form");
   const numbers = (values: string[]) => values.map(value => new Intl.NumberFormat(locale).format(Number(value))).join(" / ");
 
   return (
@@ -92,7 +92,7 @@ export default async function LvtPage(props: { params: Promise<{ locale: string 
               <p className="mt-5 max-w-2xl text-lg text-industrial-light">{description}</p>
               <div className="mt-7 flex flex-wrap gap-3">
                 <Button href={quote} variant="primary">{dict.common.requestQuote}</Button>
-                <Button href={ru ? ruQuote("lvt-flooring","samples") : quote} variant="outline">{dict.common.getSamples}</Button>
+                <Button href={ru ? ruQuote("lvt-flooring","samples","lvt-flooring") : quote} variant="outline">{dict.common.getSamples}</Button>
               </div>
             </div>
             {hero && <figure className="relative aspect-[4/3] overflow-hidden rounded-2xl border border-white/15">

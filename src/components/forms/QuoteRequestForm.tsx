@@ -106,6 +106,7 @@ export function QuoteRequestForm({
           language: locale,
           cta_location: compact ? "quote_form_compact" : "quote_form",
           product_interest: productInterest,
+          source_page: sourcePage,
           source_article: /^\/[a-z]{2}\/blog\/[a-z0-9-]+$/.test(sourcePage) ? sourcePage : undefined,
         });
       }

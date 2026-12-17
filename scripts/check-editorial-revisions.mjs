@@ -21,6 +21,7 @@ for(const p of queue.entries){
     assert.ok(p.internalLinks.length,p.slug+": missing product path");
     assert.deepEqual(p.inquiryProducts,r.products,p.slug+": product association differs from authored decision");
     assert.equal(p.targetKeyword,r.targetKeyword,p.slug+": target query differs from authored decision");
+    assert.deepEqual(p.evidenceFigure,r.evidenceFigure,p.slug+": technical figure differs from authored source");
     for(const item of p.faq)assert.ok(![r.answer,r.method,r.stop,r.request].includes(item.answer),p.slug+": FAQ must not repeat an existing body paragraph");
   }
   const market=/to-usa/.test(p.slug)?"USA":/to-spain/.test(p.slug)?"Spain":/to-colombia/.test(p.slug)?"Colombia":/to-europe/.test(p.slug)?"Europe; country to confirm":/to-africa/.test(p.slug)?"Africa; country to confirm":/middle-east/.test(p.slug)?"Middle East; country to confirm":"No country-specific claim; destination to confirm";

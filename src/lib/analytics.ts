@@ -1,3 +1,5 @@
+import { parseProductInterest } from "./inquiries/types";
+import { parseInquirySourcePage } from "./inquiries/source-pages";
 type AnalyticsParams = Record<string, string | number | boolean | undefined>;
 
 declare global {
@@ -27,6 +29,7 @@ export function trackEvent(
     cta_location: string;
     product_interest?: string;
     source_article?: string;
+    source_page?: string;
   }
 ) {
   if (typeof window === "undefined") return;
@@ -52,11 +55,15 @@ export function trackEvent(
     payload.page_location = window.location.origin + params.page_path;
     payload.page_referrer = window.location.origin;
   }
-  if (params.product_interest) {
-    payload.product_interest = params.product_interest;
+  const interest = parseProductInterest(params.product_interest);
+  if (interest) {
+    payload.product_interest = interest;
   }
   if (params.source_article && /^\/[a-z]{2}\/blog\/[a-z0-9-]+$/.test(params.source_article)) {
     payload.source_article = params.source_article;
+  }
+  if(params.source_page && /^\/[a-z]{2}\//.test(params.source_page) && parseInquirySourcePage(params.source_page.slice(4))) {
+    payload.source_page = params.source_page;
   }
 
   try {

@@ -74,6 +74,10 @@ function markdownBodyToBlocks(body: string): BlogBlock[] {
 
 function queueEntryToBlogPost(entry: BlogQueueEntry): BlogPost {
   const blocks = markdownBodyToBlocks(entry.body);
+  if(entry.evidenceFigure){
+    const at=blocks.findIndex(block=>block.type==="h2");
+    blocks.splice(at<0?1:at,0,{type:"process-diagram",...entry.evidenceFigure});
+  }
   const ctaTitle = entry.cta.title || entry.cta.label || "";
   const ctaText = entry.cta.text || ctaTitle;
   if (entry.faq.length) {

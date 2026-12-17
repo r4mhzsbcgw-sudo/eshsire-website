@@ -28,7 +28,7 @@ for(const r of revisions){
     "| --- | --- | --- |",...r.checks.map(row=>"| "+row.join(" | ")+" |"),
     "",r.stop,"## Evidence to request from the factory",r.request].join("\n\n").replace(/\n\n(?=\|)/g,"\n");
   assert.ok(body.length>=1000,r.slug+": insufficient authored answer, not padded");
-  Object.assign(entry,{title,targetKeyword:r.targetKeyword,inquiryProducts:r.products,metaTitle:title+" | ESHSIRE",metaDescription:r.summary??r.answer.split(/(?<=\.)\s+/)[0],
+  Object.assign(entry,{title,targetKeyword:r.targetKeyword,inquiryProducts:r.products,evidenceFigure:r.evidenceFigure,metaTitle:title+" | ESHSIRE",metaDescription:r.summary??r.answer.split(/(?<=\.)\s+/)[0],
     excerpt:r.summary??r.answer.split(/(?<=\.)\s+/)[0],body,
     featuredImage:{src:reviewedImage.src,alt:reviewedImage.alt,caption:reviewedImage.caption},inlineImages:[],
     faq:r.faqQuestion&&r.faqAnswer?[{question:r.faqQuestion,answer:r.faqAnswer}]:[],

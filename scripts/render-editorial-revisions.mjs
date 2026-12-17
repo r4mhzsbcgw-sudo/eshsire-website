@@ -30,7 +30,7 @@ for(const r of revisions){
     featuredImage:{src:reviewedImage.src,alt:reviewedImage.alt,caption:reviewedImage.caption},inlineImages:[],
     faq:[{question:r.faqQuestion??title,answer:r.faqAnswer??r.answer}],
     cta:{...entry.cta,title:"Request the model-specific details",text:"Share the selected model, intended use and delivery destination."},
-    internalLinks:[...new Set([...(r.links??[]),...(entry.internalLinks??[]).map(l=>typeof l==="string"?l:l.href)])].filter(href=>{
+    internalLinks:[...new Set([...(r.links??[]),...(entry.internalLinks??[]).map(l=>typeof l==="string"?l:l.href)].map(href=>href==="/spc-flooring-wholesale"?"/spc-flooring-for-distributors":href))].filter(href=>{
       const target=bySlug.get(href.replace(/^\/blog\//,""));
       return !target||isBlogQueueEntryPublishable(target,beijingToday());
     }),

@@ -1,4 +1,74 @@
-# Issue #25 integrated acceptance — 2026-12-16
+# Issue #25 unified acceptance record — 2026-12-17 (Asia/Shanghai)
+
+## Current editorial continuation — NOT READY FOR FINAL ACCEPTANCE
+
+Implementation under test: `03b8894dbf8505fcc042592d5f1b52c52b8727fc`, branch `codex/acquisition-25`, existing Draft PR #26. The historical evidence below is retained with its original SHA; it must not be treated as validation of newer changes.
+
+Read the complete [new paragraph audit](https://github.com/r4mhzsbcgw-sudo/eshsire-website/issues/25#issuecomment-7792362857), including the 232-public-article denominator, all 264 queue entries, Russian findings, image and editorial requirements. Its rule is now reproduced in `scripts/audit-editorial-independence.mjs`: normalize case/whitespace, compare non-heading paragraphs of at least 90 characters across distinct slugs. This is a review signal, not proof of plagiarism, a search-engine penalty or indexing status.
+
+### Actual changes, not a proposed plan
+
+- Separately authored **70 English guides**: technical choices (10), factory/evidence (10), logistics (10), OEM/channel decisions (10), wall-panel basics (10), project selection (10), first-order/ceiling decisions (10). Authored records are `content/blog/revisions/en-01-technical.json` through `en-07-first-order-and-ceilings.json`; actual rendered content is serialized into `content/blog/blogQueue.en.json`. Each has a distinct purchasing decision, procedure, usable checklist/table, stop condition and model-specific evidence request. No synonym replacement, fabricated test result, tariff, current stock or customer case was used.
+- **Three Russian daily articles** rewritten: price comparison, five sample checks and IXPE selection. Topic-specific paragraphs replace the shared baseline sections while retaining the original unique material and worksheets. Original URLs, titles and release fields are protected. `content/blog/revisions/ru-paragraphs.json` and `scripts/render-russian-editorial-revisions.mjs` preserve a reproducible authored source; the queue contains the actual new text. All 30 remain within the existing 650–900 Russian-word gate.
+- Reviewed existing imagery individually, recorded provenance and limitations in `content/blog/revisions/image-review.json`, and pinned each revised article's assignment. Marble-look uses a decorative finish display; ceiling articles use the existing ceiling-section presentation; profile articles use actual profile samples. No unrelated SPC/LVT substitution, new generated factory picture, stock quantity or model certification is inferred. Manufacturing/loading references are explicitly context, not evidence of a particular buyer's batch. Limitations are visible as hero captions.
+- **Rendered regression found and fixed a real image bug**: `getBlogImageAssignment()` rejected an explicit hero when the body-image list was empty and silently substituted its topic pool, including unrelated body images. It now respects an intentional empty list. The browser check verifies the loaded image URL and alt, not just file existence. Previous `c0d1495` screenshots exposed this bug even though the earlier weak browser assertions passed; those are NOT accepted image evidence.
+- Removed repeated opening-paragraph FAQ padding from revised entries. Future FAQs require separately authored question/answer fields; a source assertion rejects copying a body paragraph into the FAQ. Normalized/deduplicated related product links and supplied readable labels for the application/quote destinations. Revised links use the existing distributor route, not a nonexistent wholesale alias.
+- `scripts/check-editorial-revisions.mjs` produces all **264 EN + 30 RU** source review rows, including pending articles, question, page associations, image evidence, CTA and explicit pending rendered/semantic statuses. It asserts protected publication metadata against the committed baseline. No future article is linked as if public; the editorial hold is not removed.
+- Added a separate blocking `editorial-independence` CI job and per-article browser artifacts to the existing acceptance workflow. The strict content gate currently FAILS, correctly. Technical screenshot success must not override that failure.
+
+### Content acceptance is still incomplete
+
+| Scope | Baseline affected articles | Current affected articles | Result |
+| --- | ---: | ---: | --- |
+| English currently public queue, 232 | 231 | 161 | FAIL: remaining shared paragraphs |
+| English complete queue, 264 | 263 | 193 | FAIL: remaining shared paragraphs |
+| Russian complete daily queue, 30 | 30 | 27 | FAIL: remaining shared paragraphs |
+| Factory editorial, 120 language versions | independently rechecked | 0 | Exact long-paragraph rule only |
+| Buyer editions, 62 language versions | independently rechecked | 0 | Exact long-paragraph rule only |
+
+**194 English entries have not received an authored revision** (including an original entry without this exact-reuse finding); 27 Russian entries remain unrevised. This is unfinished internal editorial work, NOT an account/resource blocker. All other article versions, product/procurement pages and the revised guides still require final semantic/native-language, factual and image acceptance. No full-content, search-intent or all-image pass is claimed. Diagnostic short-body warnings are not an instruction to add filler or remove/noindex valid URLs. The per-URL HTML/SEO ledger and source ledger have separate statuses.
+
+### Current technical evidence
+
+- Build, ESLint and TypeScript on the current implementation: PASS locally and in the exact-SHA CI technical job. Runtime-only npm audit: zero known advisories in the database used by this run; not a guarantee against unknown vulnerabilities. Next emits the existing middleware-convention deprecation warning; migration is not claimed here.
+- Source serialization/publication protection: 70 English revisions checked; all 264 English and 30 Russian historical metadata retained. Russian length/checklist gate: PASS. Configured public-claims scan: no configured violations; not legal or model certification.
+- Exact `03b8894` [CI technical/screenshots job passed](https://github.com/r4mhzsbcgw-sudo/eshsire-website/actions/runs/49963139856/job/154003015901): 605 opened pages, 448 site screenshots at 1440/1366/768/390, 128 application routes, 843 HTTP targets, zero reported problems. Downloaded its artifact and independently read `results.json` to verify SHA and counts. [Full site screenshots and URL ledgers ZIP](https://github.com/r4mhzsbcgw-sudo/eshsire-website/actions/runs/49963139856/artifacts/17075481703).
+- Repeat local full run at the same SHA also passed with those counts. Current master ledger: **1,901 URLs**, **473 sitemap URLs**, **323 public articles**, **186 asset paths**, **831 internal-link targets**, no configured technical/asset/link errors. Discovery checked 1,398 language associations; Russian release check covered 45 sitemap pages, 190 language associations and 63 legacy redirects, LVT 200 and unchanged Yandex verification hash. The separate search-integration check reported zero broken/nonreciprocal language associations and zero missing alt. These checks do not certify native prose, image semantics, query demand or actual indexing.
+- Revised article browser test passed locally and in that CI job: **73 articles × four widths = 292 checks/screenshots**, zero failures, actual reviewed hero path/alt verified. [Per-article screenshots ZIP](https://github.com/r4mhzsbcgw-sudo/eshsire-website/actions/runs/49963139856/artifacts/17076250626). Local copy `artifacts/issue-25-editorial-03b8894.zip`, SHA256 `A7B39418E16D18747EE3E395BB686FBE4B8626AFD9F270817C407E0FF392F597`. Manual visual sampling rechecked the corrected marble-look mobile image/caption and the ceiling presentation on desktop. All screenshot origins are isolated local production builds, **not Vercel screenshots**; browser fixtures block third-party traffic. No claim of inspecting every screenshot manually.
+- The same workflow's [editorial-independence job FAILED](https://github.com/r4mhzsbcgw-sudo/eshsire-website/actions/runs/49963139856/job/154003016224), as it must while the above unresolved findings remain. Overall workflow is NOT green. [Download complete source/paragraph ledgers](https://github.com/r4mhzsbcgw-sudo/eshsire-website/actions/runs/49963139856/artifacts/17075425498). Passing the separate technical job does not satisfy the content gate.
+- Previous `c0d1495` technical run opened 605 pages/448 screenshots at 1440/1366/768/390, checked 128 application routes and 843 HTTP targets, plus 1,901-route master ledger/473 sitemap URLs/323 public articles. Zero HTTP/SEO/asset-link failures, but the visual image mismatch above invalidates its editorial image acceptance. It is explicitly superseded for the image fix.
+- Mock receiver: validation/honeypot, negative acknowledgement 503, retry, duplicate original receipt, changed-product preservation, source and reply-contact delivery passed; no real email. In-process/global cross-instance exactly-once is **NOT PROVEN**. PGlite isolated test passed; it is not PostgreSQL production testing.
+- Repeated current implementation consent/analytics fixture passed: no analytics/attribution before consent, contact/failure/duplicate/test each zero conversion, first confirmed receipt one GA4 generate_lead and one Metrica lead goal, revocation stops goals. Six EN/RU/AR desktop/mobile journeys passed source/product linkage, input retention, fallback contact and no-JS discovery. These are network-intercepted fixtures, not real account events or live notification receipts.
+- PostgreSQL 16 Docker CI at exact `03b8894`: [actual successful run](https://github.com/r4mhzsbcgw-sudo/eshsire-website/actions/runs/49963139894). Real PostgreSQL integration is distinct from local PGlite, and neither verifies the not-yet-approved Russian production infrastructure.
+- Protected Preview `https://eshsire-website-9xgn12nj9-eshsire.vercel.app`: **READY**, exact `03b8894`, Preview target only. Authenticated HTTP checked the revised marble-look page: 200, reviewed `line-uv.jpg` rendered, repeated FAQ absent, production canonical retained, `x-robots-tag: noindex, nofollow`. HTML robots remains index/follow; the overriding HTTP noindex header is present. No GA4/Metrica external script in that returned HTML. This is **not an online browser/network or online visual pass**. SSO protection was not disabled. Deployment inspection followed the deployment and protected-access skills, using existing authenticated Vercel access only.
+- Seven further protected HTTP checks (two revised RU articles, EN ceiling guide, RU LVT, RU contact, AR and DE home) each returned 200, correct lang/canonical and noindex header, with no external GA4/Metrica script in the returned HTML. Evidence: local `artifacts/editorial-25/protected-preview-http.json`. This still does not establish browser network behaviour or online visuals.
+- Existing publication inventory warns CRITICAL: 14 complete future English publishing days, next missing pair 2027-01-01. The older queue hold at 2026-12-15 remains in force; an inventory count is not permission to publish or remove that hold. No schedule or approval was changed.
+
+### Files and evidence
+
+Changed sources are the two queue JSON files, the authored records/image provenance under `content/blog/revisions/`, `src/content/blog/{types,queue,russian-daily,image-plan}.ts`, `src/components/pages/BlogPostContent.tsx`, the audit/render/source/browser scripts and `.github/workflows/sitewide-acceptance-qa.yml`. This report is the consolidated status; committed baseline paragraph evidence remains under `docs/issue-25-content/baseline-7461e32/`.
+
+Reproduce source checks:
+
+```sh
+node scripts/check-editorial-revisions.mjs
+node scripts/audit-editorial-independence.mjs --strict
+node scripts/check-russian-blog.mjs
+```
+
+The second command deliberately exits nonzero while shared paragraphs remain. `artifacts/editorial-25/` has full EN/RU source ledgers and normalized paragraph groups. `node scripts/editorial-browser-qa.mjs` produces revised public-article screenshots/results with actual URL, language, resolution and SHA, verifies loaded hero/alt, captions, authored paragraphs, tables, attributed same-language quote routes and internal destinations. `node scripts/sitewide-board-qa.mjs` produces the broader site/SEO ledger. No screenshot folder is relabelled as an online Preview run.
+
+### External gates, kept separate from unfinished internal work
+
+1. Authorized GSC/Yandex query/page/index exports or working read-only sessions: actual discovered/crawled/indexed/excluded states and keyword competition cannot be inferred from a sitemap or exact-paragraph test.
+2. Model-specific technical reports, installation documents and identifiable product/batch/production evidence for any stronger performance or manufacturing assertion. Existing photos do not certify a model. Do not invent absent data.
+3. Russian server approval and Russian network vantage for deployment/reachability; PR #22 is untouched.
+4. Approved real sales-receipt/notification and production analytics verification; existing simulations do not authorize real emails, customer records or statistics.
+5. Authorized protected Preview browser access for online visual inspection if the available browser/CLI session cannot authenticate; authenticated HTTP alone is insufficient.
+
+No main merge, Production deployment, production environment/DNS/database/account change or channel replacement was performed. The PR remains Draft. The issue must remain open: a successful technical build is not completion of the requested all-article remediation.
+
+## Historical acceptance evidence (prior implementation only)
 
 ## Candidate and safety
 

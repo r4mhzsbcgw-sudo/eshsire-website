@@ -1,0 +1,6 @@
+# Independent form and POST share this RU-hosted TLS origin.
+# Not enabled by site-only config. RU_LEAD_ORIGIN must match this host exactly.
+{$RU_INQUIRY_HOST} {
+    header X-Robots-Tag "noindex, nofollow"
+    reverse_proxy 127.0.0.1:3195
+}

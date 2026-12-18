@@ -7,6 +7,7 @@ import type { Locale } from "@/i18n/locales";
 interface LocaleContextValue {
   locale: Locale;
   dict: Dictionary;
+  russianMirror?: boolean;
 }
 
 const LocaleContext = createContext<LocaleContextValue | null>(null);
@@ -14,10 +15,11 @@ const LocaleContext = createContext<LocaleContextValue | null>(null);
 export function LocaleProvider({
   locale,
   dict,
+  russianMirror,
   children,
 }: LocaleContextValue & { children: ReactNode }) {
   return (
-    <LocaleContext.Provider value={{ locale, dict }}>
+    <LocaleContext.Provider value={{ locale, dict, russianMirror }}>
       {children}
     </LocaleContext.Provider>
   );

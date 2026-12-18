@@ -22,10 +22,18 @@ export function QuoteRequestForm({
   compact = false,
   product,
 }: QuoteRequestFormProps) {
-  const { locale, dict } = useLocale();
+  const { locale, dict, russianMirror } = useLocale();
   const pathname = usePathname();
   const f = dict.contact.quoteForm;
   const [status, setStatus] = useState<FormOutcome>("idle");
+
+  // Until the separately approved Russia-local intake is ready, do not solicit personal data.
+  if (russianMirror) return (
+    <section id={id} data-ru-intake-closed className="glass-card scroll-mt-28 p-6" aria-label="Приём заявок">
+      <h3 className="text-xl font-bold text-white">Приём заявок временно недоступен</h3>
+      <p className="mt-3 text-industrial-light">Онлайн-форма закрыта. Общие вопросы о продукции можно направить на <a className="text-accent underline" href={`mailto:${siteConfig.email}`}>{siteConfig.email}</a>.</p>
+    </section>
+  );
 
   async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();

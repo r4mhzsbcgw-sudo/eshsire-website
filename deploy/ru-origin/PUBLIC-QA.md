@@ -1,0 +1,9 @@
+# Isolated Moscow public QA
+
+The public QA edge is separate from the global website and the private intake QA stack. Its public hostname is `ru-test.eshsire.com`; its only upstream is the existing loopback web service on port 3300. Public requests never reach the intake service. API paths return 503 and other write methods return 405. The edge adds `X-Robots-Tag: noindex, nofollow`, disallows crawling in `robots.txt`, and does not publish a sitemap. These controls are not authentication: do not put private data on this site.
+
+Only start the edge when authoritative DNS points to the approved origin, no unintended AAAA record is present, and public TCP ports 80 and 443 are in scope. Leave direct access to the web upstream, intake and database closed. Do not reuse this edge for any production hostname or change the global site's DNS or runtime variables.
+
+From the directory containing `compose.public-qa.yml` and `Caddyfile.public-qa`, set `RU_STAGE_HOST=ru-test.eshsire.com` and `ESHSIRE_CADDY_IMAGE` to a verified Caddy image digest, then run `docker compose -p eshsire-public-qa -f compose.public-qa.yml up -d --no-build`. Keep the Caddy data volume for certificate renewal. Stop only this edge with `docker compose -p eshsire-public-qa -f compose.public-qa.yml stop`; if decommissioning, close the two QA ingress rules without touching SSH or the global site.
+
+Verify with `node scripts/ru-public-stage-smoke.mjs https://ru-test.eshsire.com`, without disabling TLS checks. The smoke test sends only empty requests to verify that writes are blocked before forwarding. For desktop and mobile image/layout checks, run `node scripts/ru-origin-browser.mjs https://ru-test.eshsire.com` and set `RU_DEPLOYED_SHA` to the application commit running on the origin. No test needs real contact details, mail or production analytics.

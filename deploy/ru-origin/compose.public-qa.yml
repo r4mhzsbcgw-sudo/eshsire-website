@@ -1,0 +1,20 @@
+# Opt-in only: after authoritative DNS points at this origin and ingress is approved.
+services:
+  public-qa-edge:
+    image: ${ESHSIRE_CADDY_IMAGE:?Set a verified Caddy image digest}
+    network_mode: host
+    restart: unless-stopped
+    environment:
+      RU_STAGE_HOST: ${RU_STAGE_HOST:?Set the dedicated staging hostname}
+    volumes:
+      - ./${RU_PUBLIC_CADDYFILE:-Caddyfile.public-qa}:/etc/caddy/Caddyfile:ro
+      - public-qa-certs:/data
+      - public-qa-config:/config
+    cap_drop: [ALL]
+    cap_add: [NET_BIND_SERVICE]
+    security_opt: [no-new-privileges:true]
+    read_only: true
+    tmpfs: [/tmp]
+volumes:
+  public-qa-certs:
+  public-qa-config:

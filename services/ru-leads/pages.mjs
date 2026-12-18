@@ -1,5 +1,6 @@
 import { statuses, thicknesses, layers } from "./core.mjs";
 import lvt from "./lvt-options.json" with { type: "json" };
+import { products, requestedProduct } from "./products.mjs";
 const layout=(title,body,script)=>`<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>${title} — ESHSIRE</title>
 <style>*{box-sizing:border-box}body{margin:0;color:#edf2fb;background:#131b29;font:16px/1.55 system-ui}main{margin:auto;max-width:920px;padding:clamp(16px,5vw,55px)}form,section{padding:clamp(16px,4vw,30px);background:#202c40;border:1px solid #526077;border-radius:12px}fieldset,legend,.grid,label,input,textarea,select{min-inline-size:0}select{width:100%}legend{overflow-wrap:anywhere}label{display:grid;gap:6px;margin:12px 0}input,textarea,select,button{max-width:100%;padding:10px;border:1px solid #91a1b6;border-radius:6px;font:inherit}button{background:#ffdd85;color:#18170f;font-weight:700;cursor:pointer}a{color:#ffdd85}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 16px}pre{white-space:pre-wrap;overflow-wrap:anywhere}#result{min-height:2em}[hidden]{display:none!important}@media(max-width:600px){.grid{grid-template-columns:1fr}}</style><main><p>ESHSIRE · B2B</p><h1>${title}</h1>${body}</main>${script?`<script src="${script}" defer></script>`:""}</html>`;
 const options=(items)=>items.map(([k,v])=>`<option value="${k}">${v}</option>`).join("");
@@ -7,7 +8,7 @@ const empty='<option value="">Не выбрано</option>';
 export const formPage=(cfg,product)=>layout("Запрос оптового предложения",cfg.intake ? `
   ${cfg.test?'<p>Тестовый режим. Используйте только вымышленные данные.</p>':""}
   <form method="post">
-    <div class="grid"><label>Продукт<select name="product"><option value="spc">SPC</option><option value="lvt" ${product==="lvt-flooring"||product==="lvt"?"selected":""}>LVT</option></select></label>
+    <div class="grid"><label>Продукт<select name="product" required>${empty}${products.map(([id,label])=>`<option value="${id}"${requestedProduct(product)===id?" selected":""}>${label}</option>`).join("")}</select></label>
     <label>Компания<input name="company" required maxlength="160"></label><label>Имя (необязательно)<input name="name" maxlength="100"></label>
     <label>Код страны (например, RU)<input name="country" minlength="2" maxlength="2" required></label><label>Место поставки<input name="destination" maxlength="100"></label>
     <label>Количество и единица измерения<input name="quantity" maxlength="100"></label>
@@ -51,7 +52,7 @@ form.addEventListener("submit",async event=>{
   finally {busy=false;button.disabled=false}
 });
 `;
-export const portalPage=layout("Управление заявками",`<section><form id="filters"><label>Продукт<select name="product">${empty}${options([["spc","SPC"],["lvt","LVT"]])}</select></label><label>Страна<input name="country" maxlength="80"></label><label>С даты (UTC)<input type="date" name="from"></label><button>Найти</button></form>
+export const portalPage=layout("Управление заявками",`<section><form id="filters"><label>Продукт<select name="product">${empty}${options(products)}</select></label><label>Страна<input name="country" maxlength="80"></label><label>С даты (UTC)<input type="date" name="from"></label><button>Найти</button></form>
 <p id="msg" role="status"></p><div id="list"></div><pre id="detail"></pre>
 <form id="edit" hidden><label>Состояние<select name="status">${options(statuses.map((x,i)=>[x,["Новая","Связались","Расчёт","Образцы","Переговоры","Выиграна","Закрыта"][i]]))}</select></label><label>Заметка<textarea name="note" maxlength="1500"></textarea></label><button>Сохранить</button></form></section>`,"/admin.js");
 export const portalScript=`

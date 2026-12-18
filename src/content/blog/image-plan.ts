@@ -123,7 +123,8 @@ function inferTopic(post: BlogPost, slot?: BlogPublishSlot): ImageTopic {
 }
 
 export function getBlogImageAssignment(post: BlogPost, day: number, slot?: BlogPublishSlot, imageTopic?: string, explicit?: BlogImageAssignment): BlogImageAssignment {
-  if (explicit?.featuredImage && explicit.inlineImages.length) return explicit;
+  // An empty inline list is intentional editorial input, not a missing assignment.
+  if (explicit?.featuredImage) return explicit;
   const topic = imageTopic && imageTopic in topicPools ? imageTopic as ImageTopic : inferTopic(post, slot);
   const pool = topicPools[topic];
   const start = imageTopic ? hash(`${post.slug}:${day}`) % pool.length : Math.max(0, day - 1) % pool.length;

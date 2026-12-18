@@ -4,6 +4,7 @@ import { BlogPostContent } from "@/components/pages/BlogPostContent";
 import { ArticleJsonLd, BreadcrumbJsonLd } from "@/components/seo/StructuredData";
 import { cache } from "react";
 import { getBlogPost, getBlogPosts } from "@/content/blog";
+import { blogBuyerProducts, blogReadingFamily } from "@/content/blog/buyer-products";
 import { factoryEditorialSlugs, hasPlannedFactoryEdition } from "@/content/blog/factory-editorial";
 import { isPublishedEnglishQueueSlug } from "@/content/blog/queue-redirects";
 import { getDictionary } from "@/i18n/get-dictionary";
@@ -76,14 +77,21 @@ export default async function BlogPostPage(
   }
   await getDictionary(locale);
   // Resolve links against the visible inventory on the server, never future posts.
-  const wall = (p: typeof post) => p?.publishSlot === "wall-panel" || p?.productCategory === "Wall Panels" || p?.slug.startsWith("wall-panel");
+  const products = blogBuyerProducts(post);
+  const families = products.map(blogReadingFamily);
+  const topicWords = new Set(slug.split("-").filter(word => word.length > 3 && !["flooring","panels","guide","buyers","orders","china"].includes(word)));
   const related = (await getBlogPosts(locale))
-    .filter(other => other.slug !== slug && wall(other) === wall(post))
-    .map(other => ({
-      title: other.title, slug: other.slug,
-      score: other.slug.split("-").filter(word => word.length > 3 && slug.split("-").includes(word)).length,
-    }))
-    .sort((a, b) => b.score - a.score)
+    .filter(other => other.slug !== slug)
+    .map(other => {
+      const choices = blogBuyerProducts(other);
+      const exact = choices.some(product => products.includes(product));
+      const family = choices.some(product => families.includes(blogReadingFamily(product)));
+      const sameTrack = Boolean(post.publishSlot && post.publishSlot === other.publishSlot);
+      const overlap = other.slug.split("-").filter(word => topicWords.has(word)).length;
+      return { title: other.title, slug: other.slug, score: (exact ? 12 : family ? 6 : sameTrack ? 2 : 0) + overlap };
+    })
+    .filter(other => other.score > 0)
+    .sort((a, b) => b.score - a.score || a.slug.localeCompare(b.slug))
     .slice(0, 2);
 
   return (

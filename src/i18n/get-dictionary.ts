@@ -1,4 +1,4 @@
-import { sharedNav } from "./navigation-labels";
+import { sharedNav, spcSpecificationLabels } from "./navigation-labels";
 import { localizeProducts } from "./localize-products";
 import buyerCopy from "./buyer-copy.json";
 import leadCopy from "./lead-copy.json";
@@ -19,6 +19,7 @@ function getBuilt(locale: Locale): Dictionary {
     const dict = buildLocaleDictionary(pack);
     const [accessories,blog,faq,certifications,resources] = sharedNav[locale];
     built[locale] = {...dict,
+      meta: {...dict.meta, pages: {...dict.meta.pages, spcSpecs:spcSpecificationLabels[locale]}},
       nav:{...dict.nav,accessories,blog,faq,certifications},
       common:{...dict.common,resources,requestQuote:dict.common.requestQuote===en.common.requestQuote?dict.common.getQuote:dict.common.requestQuote},
       home:{...dict.home,quoteSection:dict.home.quoteSection.title===en.home.quoteSection.title
@@ -83,6 +84,8 @@ for (const code of Object.keys(leadCopy) as (keyof typeof leadCopy)[]) {
     pageDesc: { ...dict.meta.pageDesc, contact: copy.formDesc.replace("{name}", "Jason") } };
   if (code !== "fr" && code !== "ar") continue;
   const fr = code === "fr";
+  dict.common = { ...dict.common, relatedPages: fr ? "Pages associées" : "صفحات ذات صلة" };
+  dict.meta = { ...dict.meta, pages: { ...dict.meta.pages, accessories: dict.nav.accessories } };
   const name = fr ? "Guides d’achat de sols SPC" : "أدلة شراء أرضيات SPC";
   const summary = fr ? "Comparez les épaisseurs, préparez le chargement et vérifiez les lots avant leur départ." : "قارن السماكات وخطط لتحميل الحاوية وافحص الدفعات قبل الشحن.";
   dict.meta = { ...dict.meta, pages: { ...dict.meta.pages, blog: name }, headings: { ...dict.meta.headings, blog: name },

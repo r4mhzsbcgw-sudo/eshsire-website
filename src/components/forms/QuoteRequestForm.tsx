@@ -1,11 +1,12 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { usePathname } from "next/navigation";
 import { useLocale } from "@/context/LocaleContext";
 import { siteConfig } from "@/lib/config";
 import { trackEvent } from "@/lib/analytics";
 import { CUSTOMER_TYPES, PRODUCT_INTERESTS } from "@/lib/inquiries/types";
+import { productInterestLabel } from "@/lib/inquiries/product-labels";
 
 type QuoteRequestFormProps = {
   sourcePage?: string;
@@ -26,6 +27,12 @@ export function QuoteRequestForm({
   const pathname = usePathname();
   const f = dict.contact.quoteForm;
   const [status, setStatus] = useState<FormOutcome>("idle");
+  const started = useRef(false);
+  const eventContext = {
+    page_path: pathname,
+    language: locale,
+    cta_location: compact ? "quote_form_compact" : "quote_form",
+  };
 
   async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -38,6 +45,7 @@ export function QuoteRequestForm({
     const whatsapp = String(data.get("whatsapp") ?? "").trim();
 
     if (!email && !whatsapp) {
+      trackEvent("lead_form_validation_error", eventContext);
       setStatus("validation_error");
       return;
     }
@@ -72,9 +80,10 @@ export function QuoteRequestForm({
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(payload),
       });
-      const json = (await res.json()) as { ok?: boolean; received?: boolean; duplicate?: boolean; userMessage?: string };
+      const json = (await res.json()) as { ok?: boolean; received?: boolean; duplicate?: boolean; test?: boolean; userMessage?: string };
 
       if (json.userMessage === "validation_error" || res.status === 400) {
+        trackEvent("lead_form_validation_error", eventContext);
         setStatus("validation_error");
         return;
       }
@@ -82,6 +91,7 @@ export function QuoteRequestForm({
       // An HTTP 200 alone also covers silently discarded honeypot submissions.
       const acknowledged = json.received === true || json.duplicate === true;
       if (!res.ok || json.ok !== true || json.userMessage !== "success" || !acknowledged) {
+        trackEvent("lead_form_delivery_failed", eventContext);
         // Browser autofill can populate a hidden website field. Allow a clean retry.
         const trap = form.elements.namedItem("website");
         if (trap instanceof HTMLInputElement) trap.value = "";
@@ -89,18 +99,22 @@ export function QuoteRequestForm({
         return;
       }
 
-      if (json.received === true) {
+      const markedTest=json.test===true || /^\s*\[TEST\]/i.test(String(payload.message??""));
+      if (json.received === true && json.duplicate !== true && !markedTest) {
         trackEvent("generate_lead", {
           page_path: pathname,
           language: locale,
           cta_location: compact ? "quote_form_compact" : "quote_form",
           product_interest: productInterest,
+          source_page: sourcePage,
+          source_article: /^\/[a-z]{2}\/blog\/[a-z0-9-]+$/.test(sourcePage) ? sourcePage : undefined,
         });
       }
 
       setStatus("success");
       form.reset();
     } catch {
+      trackEvent("lead_form_delivery_failed", eventContext);
       setStatus("delivery_failed");
     } finally {
       window.clearTimeout(timer);
@@ -129,7 +143,10 @@ export function QuoteRequestForm({
   }
 
   return (
-    <form data-inquiry-form method="post" action="/api/inquiries" id={id} onSubmit={handleSubmit} className={`relative scroll-mt-28 glass-card ${compact ? "p-5 md:p-6" : "p-6 md:p-8"}`}>
+    <form data-inquiry-form method="post" action="/api/inquiries" id={id} onSubmit={handleSubmit}
+      onFocus={() => { if (!started.current) { started.current = true; trackEvent("lead_form_start", eventContext); } }}
+      onInvalid={() => trackEvent("lead_form_validation_error", eventContext)}
+      className={`relative scroll-mt-28 glass-card ${compact ? "p-5 md:p-6" : "p-6 md:p-8"}`}>
       <noscript><a className="underline" href={`mailto:${siteConfig.email}`}>{f.contactEmail} · {siteConfig.email}</a></noscript>
       {!compact && (
         <>
@@ -140,12 +157,12 @@ export function QuoteRequestForm({
       )}
 
       <div className={`grid grid-cols-1 gap-4 sm:grid-cols-2 ${compact ? "mt-0" : "mt-6"}`}>
-        <input name="name" required placeholder={f.name} className={inputClass} autoComplete="name" />
-        <input name="company" placeholder={f.company} className={inputClass} autoComplete="organization" />
-        <input name="email" type="email" placeholder={f.email} className={inputClass} autoComplete="email" />
-        <input name="whatsapp" placeholder={f.whatsapp} className={inputClass} autoComplete="tel" />
-        <input name="country" required placeholder={f.country} className={inputClass} autoComplete="country-name" />
-        <select name="customerType" required className={selectClass} defaultValue="">
+        <label className="block space-y-1.5 text-sm text-industrial-light"><span className="block">{f.name}</span><input name="name" aria-label={f.name} required className={inputClass} autoComplete="name" /></label>
+        <label className="block space-y-1.5 text-sm text-industrial-light"><span className="block">{f.company}</span><input name="company" aria-label={f.company} className={inputClass} autoComplete="organization" /></label>
+        <label className="block space-y-1.5 text-sm text-industrial-light"><span className="block">{f.email}</span><input name="email" aria-label={f.email} type="email" className={inputClass} autoComplete="email" /></label>
+        <label className="block space-y-1.5 text-sm text-industrial-light"><span className="block">{f.whatsapp}</span><input name="whatsapp" aria-label={f.whatsapp} className={inputClass} autoComplete="tel" /></label>
+        <label className="block space-y-1.5 text-sm text-industrial-light"><span className="block">{f.country}</span><input name="country" aria-label={f.country} required className={inputClass} autoComplete="country-name" /></label>
+        <label className="block space-y-1.5 text-sm text-industrial-light"><span className="block">{f.selectCustomerType}</span><select name="customerType" aria-label={f.selectCustomerType} required className={selectClass} defaultValue="">
           <option value="" disabled className="bg-industrial-dark">
             {f.selectCustomerType}
           </option>
@@ -154,20 +171,24 @@ export function QuoteRequestForm({
               {f.customerTypes[key]}
             </option>
           ))}
-        </select>
-        <select name="productInterest" required className={selectClass} defaultValue={PRODUCT_INTERESTS.find(item => item === product) ?? ""}>
+        </select></label>
+        <label className="block space-y-1.5 text-sm text-industrial-light"><span className="block">{f.selectProduct}</span><select name="productInterest" aria-label={f.selectProduct} required className={selectClass} defaultValue={PRODUCT_INTERESTS.find(item => item === product) ?? ""}>
           <option value="" disabled className="bg-industrial-dark">
             {f.selectProduct}
           </option>
           {PRODUCT_INTERESTS.map((key) => (
             <option key={key} value={key} className="bg-industrial-dark">
-              {key === "lvt-flooring" ? "LVT / LVP" : f.products[key]}
+              {productInterestLabel(key, locale, f.products, f.selectProduct)}
             </option>
           ))}
-        </select>
-        <input name="quantity" placeholder={f.quantity} className={inputClass} />
-        <input name="targetPort" placeholder={f.targetPort} className={inputClass} />
-        <select name="oemNeeded" className={selectClass} defaultValue="">
+        </select></label>
+      </div>
+      <details className="mt-4 rounded-lg border border-white/10 p-4">
+        <summary className="cursor-pointer text-sm font-semibold text-industrial-light">{f.quantity} / {f.targetPort} / OEM</summary>
+        <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2">
+        <label className="block space-y-1.5 text-sm text-industrial-light"><span className="block">{f.quantity}</span><input name="quantity" aria-label={f.quantity} className={inputClass} /></label>
+        <label className="block space-y-1.5 text-sm text-industrial-light"><span className="block">{f.targetPort}</span><input name="targetPort" aria-label={f.targetPort} className={inputClass} /></label>
+        <label className="block space-y-1.5 text-sm text-industrial-light"><span className="block">{f.oemNeeded}</span><select name="oemNeeded" aria-label={f.oemNeeded} className={selectClass} defaultValue="">
           <option value="" className="bg-industrial-dark">
             {f.oemNeeded}
           </option>
@@ -180,17 +201,19 @@ export function QuoteRequestForm({
           <option value="unsure" className="bg-industrial-dark">
             {f.oemOptions.unsure}
           </option>
-        </select>
-        <input name="targetPrice" placeholder={f.targetPrice} className={inputClass} />
-      </div>
+        </select></label>
+        <label className="block space-y-1.5 text-sm text-industrial-light"><span className="block">{f.targetPrice}</span><input name="targetPrice" aria-label={f.targetPrice} className={inputClass} /></label>
+        </div>
+      </details>
       <p className="mt-3 text-xs text-industrial-mist">{f.contactHint}</p>
+      <label className="mt-4 block space-y-1.5 text-sm text-industrial-light"><span className="block">{f.messagePlaceholder}</span>
       <textarea
-        name="message"
+        name="message" aria-label={f.messagePlaceholder}
         required
         rows={compact ? 3 : 4}
-        placeholder={f.messagePlaceholder}
-        className={`${inputClass} mt-4`}
-      />
+       
+        className={inputClass}
+      /></label>
       <input
         type="text"
         name="website"

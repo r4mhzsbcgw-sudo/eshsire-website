@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import { productInterestLabel } from "@/lib/inquiries/product-labels";
 import Link from "next/link";
 import { FadeIn } from "@/components/motion/FadeIn";
 import { useLocale } from "@/context/LocaleContext";
@@ -9,6 +10,7 @@ import { localizedPath } from "@/i18n/navigation";
 import { getSalesEmailUrl, siteConfig } from "@/lib/config";
 import { getBlogProcurementLabels } from "@/content/blog/b2b-blocks";
 import type { BlogBlock, BlogPost } from "@/content/blog/types";
+import { blogBuyerProducts, blogPrimaryProduct, blogProductPath, blogQuotePath, type BlogBuyerProduct } from "@/content/blog/buyer-products";
 
 function resolveHref(locale: Locale, href: string) {
   if (href.startsWith("/#")) {
@@ -54,6 +56,16 @@ function BlogBlockView({
   locale: Locale;
 }) {
   switch (block.type) {
+    case "process-diagram":
+      return <figure className="mt-8 rounded-xl border border-accent/30 bg-white/5 p-5" data-editorial-evidence-diagram>
+        <h3 className="text-lg font-semibold text-white">{block.title}</h3>
+        <ol className="mt-4 grid gap-3 sm:grid-cols-2">
+          {block.steps.map((step,index)=><li key={step.label} className="rounded-lg border border-white/10 p-4">
+            <span className="text-xs font-semibold text-accent" aria-hidden>{index+1} →</span>
+            <p className="mt-1 font-semibold text-white">{step.label}</p><p className="mt-2 text-sm leading-relaxed text-industrial-light">{step.detail}</p>
+          </li>)}
+        </ol><figcaption className="mt-4 text-xs leading-relaxed text-industrial-light">{block.caption}</figcaption>
+      </figure>;
     case "p":
       return <p className="mt-4 text-base leading-relaxed text-industrial-light">{block.text}</p>;
     case "rich-p":
@@ -124,19 +136,21 @@ function BlogBlockView({
 }
 
 function ArticleCta({
+  slug,
   product,
   block,
   locale,
   dict,
 }: {
-  product: string;
+  slug: string;
+  product?: BlogBuyerProduct;
   block: Extract<BlogBlock, { type: "cta" }>;
   locale: Locale;
   dict: ReturnType<typeof useLocale>["dict"];
 }) {
   const title = block.title ?? dict.blog.ctaTitle;
   const text = block.text ?? dict.blog.ctaDesc;
-  const quoteHref = localizedPath(locale, `/contact?product=${product}#quote-form`);
+  const quoteHref = localizedPath(locale, blogQuotePath(slug, product));
 
   if (block.variant === "b2b-procurement") {
     const labels = getBlogProcurementLabels(locale);
@@ -152,7 +166,7 @@ function ArticleCta({
             {labels.requestPriceList}
           </Link>
           <a
-            href={getSalesEmailUrl("40HQ SPC flooring quotation")}
+            href={getSalesEmailUrl(`${productInterestLabel(product, locale, dict.contact.quoteForm.products, dict.contact.quoteForm.selectProduct)} quotation`)}
             className="inline-block border border-white/20 px-6 py-3 text-sm font-semibold text-white hover:border-accent hover:text-accent"
           >
             {labels.containerQuotation}
@@ -213,27 +227,11 @@ function ArticleCta({
   );
 }
 
-const relatedBlogLinks = [
-  {
-    slug: "spc-flooring-supplier-manufacturer-china",
-    label: "SPC flooring supplier selection",
-  },
-  {
-    slug: "choose-reliable-spc-flooring-supplier-china-2026",
-    label: "Choosing a reliable China supplier",
-  },
-  {
-    slug: "7-mistakes-importing-spc-flooring-from-china",
-    label: "Common importing mistakes",
-  },
-  {
-    slug: "load-40hq-container-spc-flooring-export",
-    label: "40HQ container loading guide",
-  },
-];
-
 type Suggestion = Pick<BlogPost, "slug" | "title">;
 function BlogInternalLinks({ post, locale, suggestions }: { post: BlogPost; locale: Locale; suggestions: Suggestion[] }) {
+  const { dict } = useLocale();
+  const product = blogPrimaryProduct(post);
+  const productLabel = productInterestLabel(product, locale, dict.contact.quoteForm.products, dict.contact.quoteForm.selectProduct);
   const reading = suggestions.map(item => <Link key={item.slug} href={localizedPath(locale, "/blog/" + item.slug)}>{item.title}</Link>);
   if (post.factoryEditorialDate && locale !== "en" && (locale === "zh" || locale === "ru" || locale === "ar")) {
     const captions = {
@@ -241,16 +239,15 @@ function BlogInternalLinks({ post, locale, suggestions }: { post: BlogPost; loca
       ru: ["Все статьи", "Продукция и информация о производстве", "Запросить образцы и цены"],
       ar: ["كل المقالات", "معلومات عن المنتجات والمصنع", "طلب العينات وعرض السعر"],
     }[locale];
-    const product = post.publishSlot === "wall-panel" ? "wall-panels" : post.productCategory === "LVT Flooring" ? "lvt-flooring" : "spc-flooring";
     return <aside className="mt-12 flex flex-wrap gap-5 border-t border-white/10 pt-8 text-accent">
       <Link href={localizedPath(locale, "/blog")}>{captions[0]}</Link>
-      <Link href={localizedPath(locale, post.internalLinks?.[0] ?? "/factory")}>{captions[1]}</Link>
-      <Link href={localizedPath(locale, `/contact?product=${product}#quote-form`)}>{captions[2]}</Link>
+      <Link href={localizedPath(locale, blogProductPath(product))}>{captions[1]}</Link>
+      <Link href={localizedPath(locale, blogQuotePath(post.slug, product))}>{captions[2]}</Link>
       {reading}
     </aside>;
   }
   if (locale === "zh" || locale === "es" || locale === "ar" || locale === "fr") {
-    const [library, specs, request] = {
+    const [library, , request] = {
       zh: ["全部采购指南", "查看 SPC 规格", "申请样品与报价"],
       es: ["Guías de compra", "Ficha de SPC", "Solicitar muestras y precios"],
       fr: ["Guides d’achat", "Caractéristiques du SPC", "Demander des échantillons et un devis"],
@@ -258,8 +255,8 @@ function BlogInternalLinks({ post, locale, suggestions }: { post: BlogPost; loca
     }[locale];
     return <aside className="mt-12 flex flex-wrap gap-5 border-t border-white/10 pt-8 text-accent">
       <Link href={localizedPath(locale, "/blog")}>{library}</Link>
-      <Link href={localizedPath(locale, "/spc-flooring/specs")}>{specs}</Link>
-      <Link href={localizedPath(locale, "/contact?product=spc-flooring#quote-form")}>{request}</Link>
+      <Link href={localizedPath(locale, blogProductPath(product))}>{productLabel}</Link>
+      <Link href={localizedPath(locale, blogQuotePath(post.slug, product))}>{request}</Link>
       {reading}
     </aside>;
   }
@@ -270,7 +267,7 @@ function BlogInternalLinks({ post, locale, suggestions }: { post: BlogPost; loca
         <div className="mt-4 flex flex-wrap gap-4 text-sm font-semibold text-accent">
           {reading}
           <Link href="/ru/blog">Все статьи о закупках</Link>
-          <Link href={post.slug.startsWith("wall-panel") ? "/ru/contact?product=wall-panels#quote-form" : "/ru/contact?product=spc-flooring#quote-form"}>Запросить образцы и расчёт</Link>
+          <Link href={localizedPath("ru", blogQuotePath(post.slug, product))}>Запросить образцы и расчёт</Link>
           <Link href="/ru/wall-panels">Стеновые панели</Link>
           <Link href="/ru/lvt-flooring">Плитка LVT</Link>
           <Link href="/ru/spc-flooring/specs">Характеристики SPC</Link>
@@ -291,12 +288,18 @@ function BlogInternalLinks({ post, locale, suggestions }: { post: BlogPost; loca
     "/oem-service": "Private label packaging", "/contact": "Request pricing and samples",
     "/factory": "Factory and quality checks", "/spc-flooring-container-loading": "Container loading",
     "/mixed-container-spc-flooring-wall-panels": "Combined shipments",
+    "/applications/hospitality-commercial-flooring": "Hotel and commercial flooring supply",
+    "/applications/interior-wall-panel-solutions": "Interior wall-panel project planning",
+    "/applications/office-retail-flooring-supply": "Office and retail flooring supply",
+    "/contact?product=wall-panels#quote-form": "Request wall-panel samples and a quote",
+    "/contact?product=pvc-ceiling#quote-form": "Discuss a PVC ceiling requirement",
+    "/contact#quote-form": "Request pricing and samples",
   };
-  const related = suggestions.length ? suggestions.map(item => ({ slug: item.slug, label: item.title })) : relatedBlogLinks.filter((item) => item.slug !== post.slug).slice(0, 2);
+  const related = suggestions.map(item => ({ slug: item.slug, label: item.title }));
   const productLinks = post.internalLinks?.length
-    ? post.internalLinks.map((href) => ({ href: href.replace(/^\/(en|zh|es)/, ""), label: labels[href.replace(/^\/(en|zh|es)/, "")] ?? href }))
+    ? [...new Set(post.internalLinks.map(href => href.replace(/^\/(en|zh|es|ru|fr|ar)(?=\/)/, "")))].map(href => ({href, label: labels[href] ?? href}))
     : [
-        { href: "/spc-flooring", label: "SPC flooring specifications and OEM options" },
+        { href: blogProductPath(product), label: productLabel },
         { href: "/about", label: "About the ESHSIRE factory" },
         { href: "/contact", label: "Contact ESHSIRE for samples and pricing" },
       ];
@@ -316,7 +319,7 @@ function BlogInternalLinks({ post, locale, suggestions }: { post: BlogPost; loca
         ))}
       </div>
 
-      <h2 className="mt-8 text-xl font-bold text-white">Related articles</h2>
+      {related.length > 0 && <h2 className="mt-8 text-xl font-bold text-white">Related articles</h2>}
       <div className="mt-4 grid gap-3 sm:grid-cols-2">
         {related.map((item) => (
           <Link
@@ -350,7 +353,7 @@ export function BlogPostContent({ post, suggestions = [] }: { post: BlogPost; su
           </p>
           {post.productCategory && (
             <span className="mt-4 inline-flex rounded border border-accent/30 bg-accent/10 px-3 py-1 text-xs font-semibold uppercase tracking-wide text-accent">
-              {post.productCategory}
+              {productInterestLabel(blogPrimaryProduct(post), locale, dict.contact.quoteForm.products, dict.contact.quoteForm.selectProduct)}
             </span>
           )}
         </FadeIn>
@@ -369,6 +372,7 @@ export function BlogPostContent({ post, suggestions = [] }: { post: BlogPost; su
           </div>
         )}
 
+        {!post.hideTopHero && post.heroCaption && <p data-editorial-image-caption className="mt-3 text-xs leading-relaxed text-industrial-light">{post.heroCaption}</p>}
         {toc.length > 0 && (
           <nav className="mt-8 rounded-xl border border-white/10 bg-white/5 p-5" aria-label={contentsLabel}>
             <h2 className="text-sm font-bold uppercase tracking-wider text-white">{contentsLabel}</h2>
@@ -386,7 +390,7 @@ export function BlogPostContent({ post, suggestions = [] }: { post: BlogPost; su
           {post.blocks.map((block, i) => {
             if (block.type === "h2") return <h2 key={i} id={`section-${i}`} className="mt-10 scroll-mt-32 text-2xl font-bold text-white md:text-3xl">{block.text}</h2>;
             if (block.type === "cta") {
-              return <ArticleCta product={post.publishSlot === "wall-panel" || post.productCategory === "Wall Panels" || post.slug.startsWith("wall-panel") ? "wall-panels" : post.productCategory === "LVT Flooring" ? "lvt-flooring" : "spc-flooring"} key={i} block={block} locale={locale} dict={dict} />;
+              return <ArticleCta slug={post.slug} product={blogPrimaryProduct(post)} key={i} block={block} locale={locale} dict={dict} />;
             }
             return <BlogBlockView key={i} block={block} locale={locale} />;
           })}
@@ -394,6 +398,15 @@ export function BlogPostContent({ post, suggestions = [] }: { post: BlogPost; su
             <a href={siteConfig.whatsappUrl} data-contact-location="blog" target="_blank" rel="noopener noreferrer">WhatsApp</a>
             <a href={getSalesEmailUrl()} data-contact-location="blog">{siteConfig.email}</a>
           </div>
+          <nav data-article-procurement aria-label={dict.common.products} className="mt-10 grid gap-3">
+            {blogBuyerProducts(post).map(product => {
+              const label = productInterestLabel(product, locale, dict.contact.quoteForm.products, dict.contact.quoteForm.selectProduct);
+              return <div key={product} className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-white/10 p-4">
+                <Link href={localizedPath(locale, blogProductPath(product))} className="font-semibold text-white hover:text-accent">{label}</Link>
+                <Link href={localizedPath(locale, blogQuotePath(post.slug, product))} className="font-semibold text-accent hover:underline">{dict.common.requestQuote} · {label}</Link>
+              </div>;
+            })}
+          </nav>
           <BlogInternalLinks post={post} locale={locale} suggestions={suggestions} />
         </div>
       </div>

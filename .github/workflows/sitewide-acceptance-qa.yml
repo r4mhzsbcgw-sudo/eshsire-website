@@ -9,10 +9,38 @@ permissions:
   contents: read
 
 jobs:
-  screenshots:
-    if: github.event.pull_request.head.repo.full_name == github.repository && (github.head_ref == 'codex/ru-growth-seo' || github.head_ref == 'codex/seo-integration-20261216')
+  editorial-independence:
+    if: github.event.pull_request.head.repo.full_name == github.repository && github.head_ref == 'codex/acquisition-25'
     runs-on: ubuntu-latest
-    timeout-minutes: 18
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '24'
+      - run: npm ci
+      - run: node scripts/check-editorial-revisions.mjs
+      - run: node scripts/audit-editorial-independence.mjs --strict
+      - name: Same-language cross-source and whole-text overlap gate
+        if: always()
+        run: node scripts/audit-content-corpus.mjs --strict
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: ${{ always() }}
+        with:
+          name: editorial-independence-ledger
+          path: |
+            artifacts/editorial-25/
+            artifacts/content-corpus/
+  screenshots:
+    env:
+      NEXT_PUBLIC_YANDEX_METRICA_ID: "123456789"
+    if: github.event.pull_request.head.repo.full_name == github.repository && (github.head_ref == 'codex/ru-growth-seo' || github.head_ref == 'codex/seo-integration-20261216' || github.head_ref == 'codex/search-recovery-23' || github.head_ref == 'codex/acquisition-25')
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
         with:
@@ -21,23 +49,65 @@ jobs:
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with:
           node-version: '24'
+          cache: npm
+      - name: Cache isolated QA browser
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: ${{ runner.os }}-playwright-1.62.1
       - run: npm ci
       - run: node scripts/public-claims-qa.mjs
       - run: npm run build
       - run: npm run lint
       - run: npm run typecheck
       - run: node scripts/check-preview-isolation.mjs
+      - run: node scripts/global-inquiry-fixture-qa.mjs
+      - run: node --test scripts/test-inquiry-guard.mjs
       - name: Install QA browser
         run: |
           npm install --ignore-scripts --no-save --package-lock=false playwright@1.62.1
           npx --no-install playwright install --with-deps chromium
       - name: Browser and sitemap QA (local build, synthetic fixture)
         run: node scripts/sitewide-board-qa.mjs
+      - name: Controlled lead goals and consent
+        run: node scripts/ru-analytics-qa.mjs
+        env:
+          PLAYWRIGHT_CHANNEL: chromium
+      - name: Revised article images, local links and four viewport regression
+        if: github.head_ref == 'codex/acquisition-25'
+        run: node scripts/editorial-browser-qa.mjs
+        env:
+          PLAYWRIGHT_CHANNEL: chromium
+      - name: Attributed buyer journeys (synthetic, no live mail)
+        run: node scripts/acquisition-browser-qa.mjs
+        env:
+          PLAYWRIGHT_CHANNEL: chromium
+      - name: All-language inquiry categories and isolated receipt mapping
+        if: github.head_ref == 'codex/acquisition-25'
+        run: node scripts/product-interest-qa.mjs
+        env:
+          PLAYWRIGHT_CHANNEL: chromium
       - name: Upload screenshots and index
         if: ${{ always() }}
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
           name: eshsire-acceptance-screenshots
           path: artifacts/sitewide-board-qa/
+          if-no-files-found: warn
+          retention-days: 30
+      - name: Upload per-article rendered evidence
+        if: always() && github.head_ref == 'codex/acquisition-25'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: editorial-browser-screenshots
+          path: artifacts/editorial-browser-qa/
+          if-no-files-found: warn
+          retention-days: 30
+      - name: Upload inquiry category evidence
+        if: always() && github.head_ref == 'codex/acquisition-25'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: product-interest-receipt-qa
+          path: artifacts/product-interest-qa/
           if-no-files-found: warn
           retention-days: 30

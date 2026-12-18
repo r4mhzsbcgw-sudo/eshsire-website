@@ -1,5 +1,14 @@
 import type { Locale } from "./locales";
 
+export const spcSpecificationLabels: Record<Locale, string> = {
+  en: "SPC Specifications", zh: "SPC 规格", es: "Especificaciones SPC",
+  fr: "Caractéristiques du SPC", ar: "مواصفات أرضيات SPC", ru: "Характеристики SPC",
+  de: "SPC-Spezifikationen", it: "Specifiche SPC", he: "מפרט SPC",
+  id: "Spesifikasi SPC", ja: "SPC 製品仕様", ko: "SPC 제품 사양",
+  pt: "Especificações SPC", th: "ข้อมูลจำเพาะ SPC", tr: "SPC Teknik Özellikleri",
+  vi: "Thông số kỹ thuật SPC",
+};
+
 // Complete the short shared UI keys not provided by a language pack.
 export const sharedNav = {
   de:["Zubehör","Fachartikel","Häufige Fragen","Produktunterlagen","Ressourcen","Sprache","Seitennavigation"],

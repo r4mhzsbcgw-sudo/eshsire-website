@@ -52,7 +52,7 @@ export function SpcFlooringContent() {
                 </li>
               ))}
             </ul>
-            <Button href={localizedPath(locale, "/contact")} variant="primary" className="mt-8">
+            <Button href={localizedPath(locale, "/contact?product=spc-flooring&from=spc-flooring#quote-form")} variant="primary" className="mt-8">
               {dict.common.requestCatalog}
             </Button>
             <Link href={localizedPath(locale, "/spc-flooring/specs")} className="mt-4 inline-block text-sm font-semibold text-accent hover:underline">
@@ -73,7 +73,7 @@ export function SpcFlooringContent() {
                 <Link href="/en/blog/spc-flooring-wear-layer-guide" className="font-semibold text-accent hover:underline">
                   SPC wear layer guide
                 </Link>
-                <Link href="/en/contact" className="font-semibold text-accent hover:underline">
+                <Link href="/en/contact?product=spc-flooring&from=spc-flooring#quote-form" className="font-semibold text-accent hover:underline">
                   Contact our SPC flooring factory
                 </Link>
                 <Link href="/en/oem-service" className="font-semibold text-accent hover:underline">

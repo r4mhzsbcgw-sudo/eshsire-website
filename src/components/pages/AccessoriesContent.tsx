@@ -32,7 +32,7 @@ export function AccessoriesContent() {
             ))}
           </div>
           <div className="mt-12 text-center">
-            <Button href={localizedPath(locale, "/contact")} variant="primary">
+            <Button href={localizedPath(locale, "/contact?product=accessories&from=accessories#quote-form")} variant="primary">
               {dict.common.requestCatalog}
             </Button>
           </div>

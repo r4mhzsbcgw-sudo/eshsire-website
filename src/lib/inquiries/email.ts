@@ -115,9 +115,7 @@ function confirmLocale(locale: string): keyof typeof CUSTOMER_CONFIRM {
 }
 
 function redactEmail(email: string): string {
-  const at = email.indexOf("@");
-  if (at <= 1) return "redacted";
-  return `${email[0]}***${email.slice(at)}`;
+  return email ? "redacted" : "none";
 }
 
 export function logCustomerEmailResult(
@@ -137,7 +135,7 @@ export function logCustomerEmailResult(
   }
 
   console.warn(
-    `[inquiries] customerEmailFailed id=${inquiryId} customerEmailAttempted=true customerEmailSent=false errorCode=${result.errorCode ?? "unknown"} error=${result.error.slice(0, 200)} to=${to} locale=${loc}`
+    `[inquiries] customerEmailFailed id=${inquiryId} customerEmailAttempted=true customerEmailSent=false errorCode=${result.errorCode ?? "unknown"} to=${to} locale=${loc}`
   );
 }
 
@@ -170,7 +168,7 @@ export async function sendAdminInquiryEmail(lead: StoredInquiryLead): Promise<Em
     return { ok: true, messageId: data?.id };
   } catch (err) {
     const message = err instanceof Error ? err.message : "unknown";
-    console.error(`[inquiries] admin email error: id=${lead.id} message=${message.slice(0, 120)}`);
+    console.error(`[inquiries] admin email error: id=${lead.id} code=provider_exception`);
     return { ok: false, error: message };
   }
 }

@@ -24,21 +24,24 @@ function isDevLocalStore(): boolean {
 }
 
 export async function processInquirySubmission(payload: InquiryLeadPayload): Promise<ProcessResult> {
-  const reservation = reserveInquirySubmission(payload.email, payload.whatsapp, payload.message);
+  const context = JSON.stringify([payload.productInterest,payload.quantity,payload.country,payload.company,payload.name,payload.targetPort,payload.oemNeeded,payload.targetPrice,payload.customerType,payload.locale,payload.sourcePage]);
+  const reservation = reserveInquirySubmission(payload.email, payload.whatsapp, payload.message, context);
   if (reservation.status === "duplicate") {
     console.warn("[inquiries] duplicate submission suppressed");
-    const lead = createLead(payload);
+    const lead = { ...createLead(payload), ...reservation.receipt };
     return { ok: true, lead, duplicate: true, adminEmail: false, webhook: false };
   }
   if (reservation.status === "pending") return { ok: false, reason: "delivery_failed" };
 
   let delivered = false;
+  let receipt: Pick<StoredInquiryLead, "id" | "createdAt" | "nextFollowUpDate"> | undefined;
   try {
     const result = await deliverInquiry(payload);
     delivered = result.ok;
+    if (result.ok) receipt = { id:result.lead.id, createdAt:result.lead.createdAt, nextFollowUpDate:result.lead.nextFollowUpDate };
     return result;
   } finally {
-    reservation.finish(delivered);
+    reservation.finish(delivered, receipt);
   }
 }
 

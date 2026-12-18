@@ -27,6 +27,13 @@ export function localizeProducts(d: Dictionary, code: keyof typeof products) {
   d.accessories = { ...d.accessories, heroSubtitle: trim, label, title: accessories, description: s.edge[1],
     items: Array.from({length: items.length / 2}, (_, i) => ({title: items[2*i], desc: items[2*i+1]})),
     faq: faq(s.edge,s.pack,s.route) };
+  if (code === "ar") {
+    d.accessories.items.push(
+      {title:"مواصفات طلب الملحقات بالجملة",desc:"أرسل رمز لون أرضية SPC أو LVT، وسماكة الأرضية بعد التركيب، وطول الوزرات بالمتر الطولي. حدّد عدد الزوايا الداخلية والخارجية وقطع النهايات لكل لون، وأرفق رسماً لقطاع الانتقال عند الأبواب."},
+      {title:"مطابقة العينة والعبوة قبل الشحن",desc:"جرّب قطعة تشطيب مع لوح الأرضية الفعلي للتأكد من الارتفاع وشكل الوصلة. اطلب عينة مرجعية لكل لون، ثم راجع عدد القطع في الصندوق وطول العبوة وخطة حماية الأطراف عند الشحن مع الأرضيات."}
+    );
+    d.accessories.faq.items.push({q:"هل يمكن طلب الوزرات والقطاعات مع شحنة الأرضيات؟",a:"يمكن دراسة التحميل المشترك حسب طول العبوة ووزنها وطريقة تثبيتها. أرسل قائمة الكميات والوجهة لتأكيد خطة التعبئة قبل الطلب."});
+  }
   d.oem = { ...d.oem, heroSubtitle: hint, servicesLabel: label, servicesTitle: oemService,
     services: [s.brand,s.spc,s.finish,s.pack,s.check,s.route].map(([title,desc]) => ({ title,desc })),
     processLabel: stages, processTitle: workflow, process, startProject: info[2] };

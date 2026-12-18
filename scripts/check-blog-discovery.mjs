@@ -1,6 +1,7 @@
 // Use the unprotected local production build. Only GET HTML, never send inquiries.
 import parser from "next/dist/compiled/node-html-parser/index.js";
 import assert from "node:assert/strict";
+import { readBlogArchives } from "./lib/blog-archives.mjs";
 const site = "https://www.eshsire.com";
 const base = new URL(process.argv[2] ?? "http://127.0.0.1:3000");
 assert.ok(["localhost","127.0.0.1"].includes(base.hostname));
@@ -55,7 +56,13 @@ await Promise.all(Array.from({length:4},async()=>{
 for(const lang of locales){
   const hub=site+"/"+lang+"/blog";
   assert.ok(totals[lang]>0,hub);
-  for(const url of urls.filter(u=>u.startsWith(hub+"/")))assert.ok(pages.get(hub).links.includes(new URL(url).pathname),url);
+  const archive=await readBlogArchives(lang,get);
+  for(const url of urls.filter(u=>u.startsWith(hub+"/")))assert.ok(archive.articles.has(new URL(url).pathname),url);
+  for(const [path,html] of archive.pages) {
+    const doc=parser.parse(html);
+    assert.ok(doc.querySelectorAll("main a[href]").filter(a=>a.getAttribute("href")?.startsWith("/"+lang+"/blog/")).length<=24,path);
+    assert.equal(doc.querySelector('link[rel="canonical"]')?.getAttribute("href"),site+path,path);
+  }
 }
 for(const [url,page] of pages)for(const [language,target] of page.alternates){
   assert.ok(pages.has(target),url+" -> "+target);

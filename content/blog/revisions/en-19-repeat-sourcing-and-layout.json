@@ -1,0 +1,682 @@
+[
+  {
+    "slug": "wall-panel-repeat-orders-color-spec-consistency",
+    "title": "Wall Panel Repeat Orders: Compare the Face and Profile Revision",
+    "targetKeyword": "wall panel repeat order colour section consistency",
+    "products": [
+      "wall-panels"
+    ],
+    "intent": "Check whether the original wall system can be repeated before choosing a new lot",
+    "answer": "A repeat order needs the accepted colour reference and the section and trim that actually went into the first wall. A similar face may not preserve the connection or dimensional basis. Decide whether the new goods must meet an installed wall or will be used in another area.",
+    "method": "Retrieve the earlier order and physical panel/trim pair, then ask for the current offered section and finish. Compare the actual joint and visible edge, particularly where new and old materials must meet. Confirm whether any component changes and record a revised configuration under its own identifier. Review where distinct groups can be allocated and keep their packing references separate.",
+    "stop": "Do not promise that all repeats match in shade or profile. A current catalogue finish does not establish compatibility with the older installation without the relevant review.",
+    "request": "Ask ESHSIRE to confirm the offered repeat references against the preserved sample and quote. Arrange new physical samples if any relevant attribute changes and keep the warehouse informed of the accepted version.",
+    "checks": [
+      [
+        "Baseline",
+        "Retained panel and trim pair",
+        "Reconcile earlier references"
+      ],
+      [
+        "Change",
+        "Current section, finish and sample",
+        "Review differences before ordering"
+      ],
+      [
+        "Allocation",
+        "Identifiable old/new groups",
+        "Do not mix by colour name"
+      ]
+    ],
+    "links": [
+      "/wall-panels",
+      "/contact?product=wall-panels#quote-form"
+    ]
+  },
+  {
+    "slug": "confirm-spc-flooring-loading-quantity",
+    "title": "Confirm SPC Loading Quantity From Order Lines and Package Data",
+    "targetKeyword": "SPC flooring loading quantity confirmation before order",
+    "products": [
+      "spc-flooring"
+    ],
+    "intent": "Reconcile the proposed load count to whole approved cartons",
+    "answer": "A loading estimate becomes useful for an SPC buyer when its cartons and package assumptions can be traced to the confirmed product lines. The container type and nominal square metres alone do not determine the amount that can safely be transported.",
+    "method": "Ask for the whole-carton quantities and declared coverage, gross mass and dimensions for each quoted model. Keep additional packing data separate where not included. Compare the confirmed assortment against the proposed placement list and ask the logistics reviewer to resolve constraints for the actual route. Reconcile any line changes before the order or booking is confirmed and retain a final count after loading.",
+    "stop": "Do not publish a standard floor area for a container or treat a theoretical fit as a safe loading approval. An unexpected packing change must be reflected in the new estimate.",
+    "request": "Send ESHSIRE the confirmed order lines and destination constraints, requesting a documented proposal with the assumptions visibly stated. Have the appointed logistics parties review it, then confirm the packing list.",
+    "checks": [
+      [
+        "Line data",
+        "Cartons and declared area per model",
+        "Reconcile commercial quantity"
+      ],
+      [
+        "Physical data",
+        "Gross mass and package geometry",
+        "Use actual packing"
+      ],
+      [
+        "Release",
+        "Reviewed proposal and final count",
+        "Distinguish estimate from actual shipment"
+      ]
+    ],
+    "links": [
+      "/spc-flooring/specs",
+      "/contact?product=spc-flooring#quote-form"
+    ]
+  },
+  {
+    "slug": "wall-panel-private-label-program-distributors",
+    "title": "Wall Panel Private Label: Define the System Before Designing the Catalogue",
+    "targetKeyword": "wall panel private label distributor model and packaging",
+    "products": [
+      "oem"
+    ],
+    "intent": "Build a branded offer around identifiable panels and compatible accessories",
+    "answer": "A wall-panel private label should start with a traceable product system that the distributor can actually explain, quote and support. The brand design comes after the selected panel, finish and proposed accessory scope, not before them.",
+    "method": "Agree the intended customer use and review a physical face/section pair and relevant trim. Determine what model information and documentation can be provided. Prepare the authorised brand and variable data for each packaging variant separately from the physical protection proposal. Keep customer instructions tied to the selected assembly and agree how a changed profile or finish would trigger another sample review.",
+    "stop": "Do not invent certification marks, perpetual availability, a fixed minimum or a technical guarantee as part of a brand package. An approved label does not establish the panel's performance or accessory fit.",
+    "request": "Ask ESHSIRE for the selected model's sample and packaging workflow. Approve the configuration and authorised artwork in separate records, then confirm quantities and order terms.",
+    "checks": [
+      [
+        "Product",
+        "Identified panel and trim system",
+        "Approve before branding"
+      ],
+      [
+        "Artwork",
+        "Authorised information and variable fields",
+        "Avoid unsupported claims"
+      ],
+      [
+        "Support",
+        "Change and model information process",
+        "Keep the branded range traceable"
+      ]
+    ],
+    "links": [
+      "/oem-service",
+      "/contact?product=oem#quote-form"
+    ]
+  },
+  {
+    "slug": "spc-flooring-stock-program-distributors",
+    "title": "SPC Stock Planning for Smaller Distributors: Set a Reorder Decision for Each Line",
+    "targetKeyword": "SPC flooring stock program small distributors reorder threshold",
+    "products": [
+      "spc-flooring"
+    ],
+    "intent": "Separate the distributor's inventory policy from confirmed factory availability",
+    "answer": "Smaller distributors can plan SPC replenishment by deciding what quantity they will keep and how they will trigger a new enquiry for each identified model. A stock programme should not assume the factory holds the same goods or that a repeat order arrives on a fixed day.",
+    "method": "Record usable stock, reserved repair material, actual sales and incoming orders by model and decor. Review when expected demand reaches the buyer's own minimum and ask which supplier conditions apply to a new order. Keep speculative demand separate from firm project commitments and use current confirmed packing units to turn the intended restock into a quotation. Recheck the accepted model or sample if a replacement is offered.",
+    "stop": "Do not publicise current inventory from a photograph or promise a fixed reorder time and quantity. An internal planning threshold is not a supplier commitment.",
+    "request": "Ask ESHSIRE for identified options, packing and current order-specific timing. Review the proposed restock against the distributor's actual receiving capacity and current customer needs.",
+    "checks": [
+      [
+        "Availability",
+        "Buyer-owned stock by model",
+        "Separate reserves and goods on hold"
+      ],
+      [
+        "Trigger",
+        "Demand and proposed restock policy",
+        "Keep estimates distinct"
+      ],
+      [
+        "Supply",
+        "Confirmed quote and packing",
+        "Check factory availability independently"
+      ]
+    ],
+    "links": [
+      "/spc-flooring/specs",
+      "/contact?product=spc-flooring#quote-form"
+    ]
+  },
+  {
+    "slug": "wall-panel-project-checklist-before-deposit",
+    "title": "Wall Panel Project Checklist: Resolve the Panel, Profile and Measurement Scope Before Deposit",
+    "targetKeyword": "wall panel project pre deposit order review",
+    "products": [
+      "wall-panels"
+    ],
+    "intent": "Make the technical release visible before commercial authorisation",
+    "answer": "A wall-panel project's purchasing review should show which layout, model and profile decisions are ready and which are still provisional. The buyer's authorised commercial reviewer needs to know what scope a proposed deposit refers to. Do not confuse a first estimate with release of the complete wall package.",
+    "method": "Reconcile the approved elevation, working-width schedule, physical sample and compatible trim references with the latest quotation. Mark unverified dimensions and any required new approval. Separate installation and project review responsibilities from factory supply. Identify the documents and actual event the authorised finance team needs before making a decision. If an order line changes, send a revised schedule rather than keeping the old total.",
+    "stop": "No payment percentage or contractual protection is prescribed. Do not approve payment instructions from a changed email alone; use the organisation's verified commercial process and authorised advisers.",
+    "request": "Ask ESHSIRE to return the identified order version and clearly stated unresolved items. Share the project release status with purchasing before a commercial approval is recorded.",
+    "checks": [
+      [
+        "Technical",
+        "Checked layout and accepted sample",
+        "Keep open details visible"
+      ],
+      [
+        "Scope",
+        "Panel, trim and packing schedules",
+        "Reconcile the actual order"
+      ],
+      [
+        "Commercial",
+        "Authorised milestone and documents",
+        "Do not treat a draft as released"
+      ]
+    ],
+    "links": [
+      "/wall-panels",
+      "/contact?product=wall-panels#quote-form"
+    ]
+  },
+  {
+    "slug": "sell-spc-flooring-against-ceramic-tile",
+    "title": "Comparing SPC and Ceramic Tile for Renovation Buyers",
+    "targetKeyword": "SPC flooring vs ceramic tile renovation comparison",
+    "products": [
+      "spc-flooring"
+    ],
+    "intent": "Compare the real renovation assemblies before making a sales recommendation",
+    "answer": "SPC and ceramic tile are different product systems. A renovation customer may care about the complete installed height, preparation and future repair detail, not simply price of a decorative surface. Make the proposed floor assemblies identifiable and compare them against the actual room.",
+    "method": "Ask the installer to review the substrate, transition and the work needed for each selected option. Present separate confirmed model information and applicable instructions; for tile, obtain the information from the relevant tile/system provider. Compare an identified sample and room-level material list, then separate any project-specific performance requirements from appearance or the customer's budget.",
+    "stop": "Do not claim SPC is universally cheaper, quicker, more durable or suitable for wet areas compared with ceramic tile. An illustrative renovation cannot substitute for site assessment and the selected systems' evidence.",
+    "request": "Ask ESHSIRE for a specific SPC option and its model instructions and sample. Let the buyer compare it with the separately reviewed tile proposal on the same intended scope.",
+    "checks": [
+      [
+        "Assembly",
+        "Actual site and selected products",
+        "Compare complete build-ups"
+      ],
+      [
+        "Budget",
+        "Quoted materials and required work",
+        "Do not compare face prices alone"
+      ],
+      [
+        "Use",
+        "Reviewed requirement and evidence",
+        "Avoid universal superiority claims"
+      ]
+    ],
+    "links": [
+      "/spc-flooring/specs",
+      "/contact?product=spc-flooring#quote-form"
+    ]
+  },
+  {
+    "slug": "ask-eshsire-clear-wall-panel-quotation",
+    "title": "Request a Clear ESHSIRE Wall Panel Quotation by Elevation",
+    "targetKeyword": "ESHSIRE wall panel quotation request by elevation",
+    "products": [
+      "wall-panels"
+    ],
+    "intent": "Supply enough drawing information for a traceable first wall-panel quote",
+    "answer": "Begin a quotation request with the actual room layout and intended finish. A model photograph or total square metre number does not tell ESHSIRE what working coverage, length or junctions to quote. Mark what is measured and what is only preliminary.",
+    "method": "Prepare a short enquiry with the proposed product category, intended use and finish reference, if known. Add wall elevations with openings, orientation and visible ends. List the required profile functions separately and ask for available compatible options. State the approximate quantity basis and destination. Request an identified sample and confirmation of working widths and packing before treating the offer as a complete order schedule.",
+    "stop": "Do not guess a model code or declare a technical property merely to fill the form. Leave unclear installation and project requirements to the appropriate review, and do not post private site or customer details in public URLs.",
+    "request": "Send these inputs through ESHSIRE's wall-panel enquiry or confirmed sales channel. Ask for model references, separate scope lines and open questions, then reconcile the response with the approved layout.",
+    "checks": [
+      [
+        "Layout",
+        "Measured or provisional elevation",
+        "Identify the quantity basis"
+      ],
+      [
+        "Product",
+        "Finish, section and matching trims",
+        "Request missing model details"
+      ],
+      [
+        "Commercial",
+        "Packing and destination scope",
+        "Request clear inclusions"
+      ]
+    ],
+    "links": [
+      "/wall-panels",
+      "/contact?product=wall-panels#quote-form"
+    ]
+  },
+  {
+    "slug": "spc-flooring-b2b-resellers-specification-margin",
+    "title": "SPC Reseller Offers: Connect Product Description and Gross Supply Costs",
+    "targetKeyword": "SPC flooring B2B reseller specification margin planning",
+    "products": [
+      "spc-flooring"
+    ],
+    "intent": "Use a model-specific offer rather than a margin estimated from an undefined product",
+    "answer": "A reseller's price analysis should be tied to the confirmed model, whole packing basis and included services that the customer will actually receive. An attractive headline margin can disappear if unpriced handling or site responsibilities are later added. Keep the price basis visible alongside the sales information.",
+    "method": "Choose one intended customer use and identify the selected construction and sample. Request the quote and separately log packaging, delivery or service costs and exclusions provided by the responsible parties. Compare the intended sale unit to the purchase unit and mark adjustable assumptions. Decide which information the reseller can substantiate, and which project questions must be referred for review.",
+    "stop": "Do not promise a target margin, guaranteed turnover or a fixed saving from buying directly. A sample or factory picture does not verify commercial viability or prove all technical sales claims.",
+    "request": "Ask ESHSIRE for model-specific details, current quotation units and the actual support scope. Have the reseller's responsible team assess its cost and selling assumptions against the confirmed offer.",
+    "checks": [
+      [
+        "Product",
+        "Verified model and approved description",
+        "Align the sold goods with the quote"
+      ],
+      [
+        "Cost",
+        "Actual units and included services",
+        "Avoid hidden scope assumptions"
+      ],
+      [
+        "Decision",
+        "Buyer-owned margin estimate",
+        "Do not infer guaranteed results"
+      ]
+    ],
+    "links": [
+      "/spc-flooring/specs",
+      "/contact?product=spc-flooring#quote-form"
+    ]
+  },
+  {
+    "slug": "wall-panels-b2b-resellers-product-range-margin",
+    "title": "Wall Panel Resellers: Price a Usable System Rather Than a Bare Face",
+    "targetKeyword": "wall panels B2B reseller range and supply margin",
+    "products": [
+      "wall-panels"
+    ],
+    "intent": "Make the complete quoted wall package visible before setting resale prices",
+    "answer": "A wall-panel reseller needs to understand whether its offer includes compatible trim, packaging and other services as well as the advertised panel. A product line may look inexpensive by face area while an essential accessory is missing. Decide whether the offer is actually usable for the selected installation.",
+    "method": "Review one typical customer elevation. Identify the proposed model, working cover, matching profiles and whole purchase units. Separately list costs of the panel and each associated component as well as confirmed services or excluded work. Keep optional finishes in a different commercial status from stock. Review supported descriptions before publishing them and track queries that remain open.",
+    "stop": "Do not invent a margin percentage, current market demand or a universal installed saving. A generic sample does not prove compatibility across the range.",
+    "request": "Ask ESHSIRE for a complete identified quote using the actual model and compatible profile lines. Use model-specific information to compare the intended reseller scope and keep uncertain items separate.",
+    "checks": [
+      [
+        "Range",
+        "Identified system and customer use",
+        "Avoid bare-face offers"
+      ],
+      [
+        "Units",
+        "Panel and profile quantities separately",
+        "Price the usable package"
+      ],
+      [
+        "Scope",
+        "Confirmed services and assumptions",
+        "Keep margin owned by reseller"
+      ]
+    ],
+    "links": [
+      "/wall-panels",
+      "/contact?product=wall-panels#quote-form"
+    ]
+  },
+  {
+    "slug": "spc-flooring-manufacturer-response-time",
+    "title": "SPC Manufacturer Response Time: Track Decisions, Not Just Acknowledgements",
+    "targetKeyword": "SPC flooring manufacturer enquiry response quality",
+    "products": [
+      "spc-flooring"
+    ],
+    "intent": "Measure whether a reply resolves a purchase dependency",
+    "answer": "A fast acknowledgement does not necessarily move an SPC purchase forward. The buyer needs a response that distinguishes the confirmed product, an alternative and a question still open. Set an enquiry tracking method that measures closure of defined decisions without expecting every answer immediately.",
+    "method": "Send a concise request with the model or intended use, quantity, destination and required information. Record the date the response arrives, the actual decisions answered and the unanswered dependencies. Clarify whether the next step needs a physical sample or a commercial revision. During production discussions use the same tracked order reference and avoid opening multiple threads that lead to inconsistent approvals.",
+    "stop": "Do not advertise a guaranteed reply window or treat a slow reply as evidence of product quality. A technical question may require additional review that an immediate general reply cannot provide.",
+    "request": "Ask ESHSIRE to distinguish the available answers from pending model or packing confirmation. Agree the next needed milestone for the actual buyer decision and retain the updated response with the quote.",
+    "checks": [
+      [
+        "Enquiry",
+        "Defined question and model/use",
+        "Make a useful response possible"
+      ],
+      [
+        "Reply",
+        "Answered vs acknowledged",
+        "Track closure rather than speed alone"
+      ],
+      [
+        "Dependency",
+        "Next review and owner",
+        "Update the correct record"
+      ]
+    ],
+    "links": [
+      "/spc-flooring/specs",
+      "/contact?product=spc-flooring#quote-form"
+    ]
+  },
+  {
+    "slug": "choose-wall-panel-manufacturer-china-long-term",
+    "title": "Choose a Wall Panel Manufacturer for Repeat Supply by Checking Profile Continuity",
+    "targetKeyword": "wall panel manufacturer China long term cooperation",
+    "products": [
+      "wall-panels"
+    ],
+    "intent": "Assess how the manufacturer would handle a change of a critical matching part",
+    "answer": "Long-term supply of decorative wall systems depends on the supplier's ability to identify the model, profiles and changes affecting the installed result. Rather than evaluating a factory on catalogue breadth alone, ask how a repeat order will be reviewed against the previously accepted assembly.",
+    "method": "Select a typical panel/trim pair and request the relevant model and pack identification. Ask how revised sections or proposed substitutes would be communicated and what sample checks can be arranged. Review how separate finish and production references remain identifiable at receiving. Discuss commercial and post-order issue routes separately using the actual order example.",
+    "stop": "Do not infer uninterrupted availability, unchanged costs or universal certification from factory presentation. A visit cannot establish every future batch or component fit.",
+    "request": "Ask ESHSIRE to review the buyer's retained references and intended repeat-supply process. Confirm samples and commercial terms for identified options and keep the accepted change procedure in the purchasing record.",
+    "checks": [
+      [
+        "Model",
+        "Identifiable panel/trim pairing",
+        "Focus on repeatable configuration"
+      ],
+      [
+        "Change",
+        "Notification and renewed sample decision",
+        "Avoid hidden substitution"
+      ],
+      [
+        "Receipt",
+        "Batch and pack linkage",
+        "Trace issues across orders"
+      ]
+    ],
+    "links": [
+      "/wall-panels",
+      "/contact?product=wall-panels#quote-form"
+    ]
+  },
+  {
+    "slug": "ask-eshsire-clear-spc-flooring-quotation",
+    "title": "Request a Clear ESHSIRE SPC Quotation With Separate Model Options",
+    "targetKeyword": "ESHSIRE SPC flooring quotation model options",
+    "products": [
+      "spc-flooring"
+    ],
+    "intent": "State known requirements and request explicit alternatives for unknowns",
+    "answer": "An SPC enquiry can start with an intended use rather than a complete factory model code. Record what the buyer already knows and distinguish constraints from preferences, especially finished height and desired appearance. Ask for identified offers rather than assuming an exact combination is available.",
+    "method": "List decided and undecided fields for the requested construction, surface, backing, quantity and destination. State whether a quote is for a sample, a preliminary budget or actual bulk supply. Request a separate line for any suggested alternative, including its packing assumptions and model information. Reconcile the offered details with physical samples before confirming the final quantity.",
+    "stop": "Do not insert missing dimensions or unverified performance claims to force a quotation. An enquiry is not an order or permission to substitute a model.",
+    "request": "Use ESHSIRE's SPC enquiry with the known requirements and ask for an identified quote, sample, packing scope and open questions. Preserve the approved response version before discussing the order.",
+    "checks": [
+      [
+        "Inputs",
+        "Use and confirmed model constraints",
+        "Make unknown fields explicit"
+      ],
+      [
+        "Alternatives",
+        "Separate identified configuration lines",
+        "Avoid ambiguous substitutions"
+      ],
+      [
+        "Approval",
+        "Physical sample and confirmed scope",
+        "Update the quote after review"
+      ]
+    ],
+    "links": [
+      "/spc-flooring/specs",
+      "/contact?product=spc-flooring#quote-form"
+    ]
+  },
+  {
+    "slug": "wall-panel-ceiling-panel-accessories-one-stop-supply",
+    "title": "Wall, Ceiling and Accessories Supply: Reconcile the Component Boundaries",
+    "targetKeyword": "wall panel ceiling panel accessory one stop project supply",
+    "products": [
+      "mixed-container"
+    ],
+    "intent": "Ensure coordinated sourcing does not hide three separate specifications",
+    "answer": "A single supplier enquiry can coordinate wall, ceiling and finishing components, but it should not combine their different model and installation responsibilities. Identify all product boundaries and compatible accessories for the proposed design before requesting group pricing.",
+    "method": "Build one project reference with three separate schedules. List panel cover and profile lengths under the appropriate system, then review perimeter and service-opening details with the installer and designer. Check whether the proposed accessories match the identified sections, and do not pool like-looking pieces. Arrange separate pack identifiers and review the combined freight only when the individual quantities are confirmed.",
+    "stop": "Do not imply a single product can serve all wall and overhead uses or that combined supply makes the complete installation approved. Model evidence and support design remain separate decisions.",
+    "request": "Ask ESHSIRE for separate product and accessory references, identified samples and line-by-line packing. Include a list of the coordinated junctions still awaiting review before confirming the whole package.",
+    "checks": [
+      [
+        "Scope",
+        "Three separate schedules",
+        "Keep model responsibilities clear"
+      ],
+      [
+        "Interface",
+        "Reviewed compatible profile",
+        "Do not mix by appearance"
+      ],
+      [
+        "Supply",
+        "Packing identification and logistics",
+        "Preserve line-level receipt"
+      ]
+    ],
+    "links": [
+      "/mixed-container-spc-flooring-wall-panels",
+      "/contact?product=mixed-container#quote-form"
+    ]
+  },
+  {
+    "slug": "spc-flooring-order-checklist-before-deposit",
+    "title": "SPC Order Release: Check the Model and Buyer Decisions Before Commercial Approval",
+    "targetKeyword": "SPC flooring pre deposit order approval checklist",
+    "products": [
+      "spc-flooring"
+    ],
+    "intent": "Identify any unresolved construction or quantity decision before a payment review",
+    "answer": "Before authorising an SPC bulk order, check that the buyer's chosen model and accepted sample correspond to the current order quantities and packaging. A deposit discussion is a commercial approval stage, not a substitute for updating technical decisions. Ask the designated finance reviewer what documents are required.",
+    "method": "Reconcile board and backing definitions, wear-layer declaration, decor and connection information with the accepted sample. Check carton units, artwork status and the named delivery scope against the current quote. Make a list of changes requiring a further sample decision or a revised order. Separate any remaining project documentation from the payment milestone and use the organisation's authorised verification process.",
+    "stop": "Do not prescribe a deposit percentage, legal procedure or guaranteed protection. Changes in payment instructions require independent verification through established business channels.",
+    "request": "Ask ESHSIRE to confirm the final offer and referenced attachments for the intended order. Give the authorised buyer team the known and open items, and obtain their decision before release.",
+    "checks": [
+      [
+        "Model",
+        "Accepted sample and specification",
+        "Close construction ambiguities"
+      ],
+      [
+        "Quantity",
+        "Whole cartons and pack references",
+        "Check order arithmetic"
+      ],
+      [
+        "Commercial",
+        "Verified milestone and scope",
+        "Retain authorised approvals"
+      ]
+    ],
+    "links": [
+      "/spc-flooring/specs",
+      "/contact?product=spc-flooring#quote-form"
+    ]
+  },
+  {
+    "slug": "build-long-term-wall-panel-supply-china-factory",
+    "title": "Long-Term Wall Panel Supply: Keep a Model and Installation History",
+    "targetKeyword": "long term wall panel supply factory model history",
+    "products": [
+      "wall-panels"
+    ],
+    "intent": "Retain enough history to quote a replacement even after the display changes",
+    "answer": "Repeat wall-panel supply needs a reliable product history. A buyer returning after several seasons may need a replacement trim for an older section rather than a new finish. Document actual supplied configurations, not just the current showroom selection.",
+    "method": "Create a reference archive with model, section, finish, matching accessories, approved samples and packaging references. Keep older configurations distinguishable when the catalogue changes. Ask which repeat orders can be confirmed and which need an alternative; compare a physical sample if parts must meet in one wall. Maintain an issue register with receiving observations and documented resolutions rather than generic customer anecdotes.",
+    "stop": "Do not claim guaranteed continuing stock or a permanent profile supply. Current availability and finish match must be confirmed for the particular repeat order.",
+    "request": "Ask ESHSIRE for a traceable model and change review process for the selected lines. Use the archived records to guide new samples and order discussions with clear version boundaries.",
+    "checks": [
+      [
+        "History",
+        "Original section and profile codes",
+        "Track the installed system"
+      ],
+      [
+        "Repeat",
+        "Current offer and retained sample",
+        "Review a replacement before ordering"
+      ],
+      [
+        "Learning",
+        "Closed and open supply issues",
+        "Use recorded changes rather than assumptions"
+      ]
+    ],
+    "links": [
+      "/wall-panels",
+      "/contact?product=wall-panels#quote-form"
+    ]
+  },
+  {
+    "slug": "spc-offcuts-and-room-by-room-carton-rounding",
+    "title": "SPC Offcuts and Carton Rounding: Calculate Each Room Before Pooling",
+    "targetKeyword": "SPC flooring offcut allocation carton rounding by room",
+    "products": [
+      "spc-flooring"
+    ],
+    "intent": "Keep usable offcuts separate from whole unopened-carton reserve",
+    "answer": "Room-by-room rounding can produce a different order from dividing the total floor area by carton coverage. Before pooling leftovers, review the actual layout, direction and compatible cut ends. Identify where an offcut is truly usable in another area, rather than counting every waste fragment as supply.",
+    "method": "Create a cut schedule by room and review it against the actual model dimensions and installation detail. For illustration, two rooms needing 4.2 and 3.1 square metres from hypothetical 2-square-metre cartons would round individually to three and two cartons, or four cartons if verified reusable material and layout permitted pooling. The example only demonstrates rounding; real patterns and whole planks can change the result.",
+    "stop": "Do not assume a cut piece fits any row or transfer material between different decors and joints. The illustrative carton coverage is not an ESHSIRE pack declaration.",
+    "request": "Ask ESHSIRE for confirmed model dimensions, declared carton area and piece count. Have the installer approve the cut and allocation plan, recording the unopened repair reserve separately.",
+    "checks": [
+      [
+        "Rooms",
+        "Layout and individual quantities",
+        "Identify what can be shared"
+      ],
+      [
+        "Offcuts",
+        "Usable edge and planned location",
+        "Count only feasible reuse"
+      ],
+      [
+        "Cartons",
+        "Confirmed packing and reserve",
+        "Round on the actual basis"
+      ]
+    ],
+    "links": [
+      "/spc-flooring/specs",
+      "/contact?product=spc-flooring#quote-form"
+    ]
+  },
+  {
+    "slug": "how-to-schedule-wall-panels-around-a-window",
+    "title": "Schedule Wall Panels Around a Window From the Actual Elevation",
+    "targetKeyword": "wall panel window opening cut schedule",
+    "products": [
+      "wall-panels"
+    ],
+    "intent": "Count above-window and side pieces using a visible starting datum",
+    "answer": "A window interrupts the regular pitch of a wall and may leave narrow pieces that cannot be cut and joined in the same way as a full panel. Start the schedule from a checked elevation and selected system instead of subtracting the window area from the gross wall.",
+    "method": "Measure the window position, surround dimensions and returns; mark the intended panel direction and start line. Draw the courses or strips above, beside and below the opening. Give each cut a source piece and check which factory edges or profiles must remain. For example, a cut above the window may share a board with a lower piece only if the required pattern direction, available length and approved join allow it.",
+    "stop": "Do not order just by net area or assume a trim fits both reveal and wall end. The installer must confirm the actual opening, support and termination details.",
+    "request": "Ask ESHSIRE for verified working dimensions and matching window-edge profile options. Use the reviewed elevation to create the whole-panel and profile list and reconcile confirmed packaging.",
+    "checks": [
+      [
+        "Elevation",
+        "Window and return positions",
+        "Locate the cut geometry"
+      ],
+      [
+        "Cut plan",
+        "Source board and required edges",
+        "Check real offcut use"
+      ],
+      [
+        "Finish",
+        "Compatible profile at the reveal",
+        "Order by approved detail"
+      ]
+    ],
+    "links": [
+      "/wall-panels",
+      "/contact?product=wall-panels#quote-form"
+    ]
+  },
+  {
+    "slug": "splitting-an-spc-shipment-between-two-warehouses",
+    "title": "Split an SPC Shipment Between Two Warehouses With Line-Level Allocation",
+    "targetKeyword": "SPC flooring two warehouse shipment allocation",
+    "products": [
+      "spc-flooring"
+    ],
+    "intent": "Allocate carton groups to receivers before the load and reconciliation",
+    "answer": "When an SPC order will go to two warehouses, the commercial total is only one part of the plan. Each receiver needs quantities by confirmed model and packing identifiers that remain readable after transfer. Establish the allocation and responsibility before dispatch.",
+    "method": "Prepare two receiving lists and reconcile them to the master order by carton and model reference. Mark which groups may be separated and whether a repair or project reserve belongs to one destination. Ask logistics staff to review transfers, handling and access; do not rely on placing the first warehouse's goods nearest the doors without their review. Update both lists after any confirmed package change.",
+    "stop": "Do not count the same whole pack for both receivers or mix distinct finishes because one destination has a shortfall. A generic pallet photo does not confirm transport sequencing.",
+    "request": "Give ESHSIRE the master order and confirmed allocation labels, requesting a packing proposal that preserves those identifiers. Have the logistics and receiving teams reconcile the final lists to the actual shipment.",
+    "checks": [
+      [
+        "Split",
+        "Carton quantities by receiver/model",
+        "Balance both against the master"
+      ],
+      [
+        "Marks",
+        "Readable package or group codes",
+        "Keep receiving ownership clear"
+      ],
+      [
+        "Changes",
+        "Reconciled final packing list",
+        "Update both destinations"
+      ]
+    ],
+    "links": [
+      "/spc-flooring/specs",
+      "/contact?product=spc-flooring#quote-form"
+    ]
+  },
+  {
+    "slug": "how-to-order-mirrored-wall-panel-returns",
+    "title": "Order Mirrored Wall Panel Returns With Left and Right Details Identified",
+    "targetKeyword": "wall panel mirrored return left right cut order",
+    "products": [
+      "wall-panels"
+    ],
+    "intent": "Prevent a mirrored corner drawing from producing the wrong edge detail",
+    "answer": "Left and right wall returns can look symmetrical on a sketch but may need different cut orientations and visible terminations. Identify handed details on the actual elevation, including the viewing direction and the position of any retained edge. Do not quote them as interchangeable pieces without confirmation.",
+    "method": "Draw both returns separately and label the face, opening and adjacent finish on each. Mark the intended grain or flute direction and the matching panel and profile references. Have the installer review how the cut and termination will be made, including whether the two parts can use opposite ends of one board. Keep the actual handed requirements visible in the ordering and bundle schedule.",
+    "stop": "Do not assume reversible profiles or that a mirrored print will appear identical. Some details may need separate samples or a revised arrangement before the pieces are ordered.",
+    "request": "Ask ESHSIRE to identify compatible sections and possible finish options from the two drawings. Confirm the approved left and right detail and maintain their identifiers through packing and site allocation.",
+    "checks": [
+      [
+        "Orientation",
+        "Separate left/right site drawings",
+        "Avoid reversed decorative faces"
+      ],
+      [
+        "Detail",
+        "Cut edge and profile engagement",
+        "Verify both assemblies"
+      ],
+      [
+        "Order",
+        "Handed references and quantities",
+        "Prevent package mix-up"
+      ]
+    ],
+    "links": [
+      "/wall-panels",
+      "/contact?product=wall-panels#quote-form"
+    ]
+  },
+  {
+    "slug": "spc-repair-stock-for-a-multi-room-project",
+    "title": "SPC Repair Stock for Multiple Rooms: Preserve the Installed Model Identity",
+    "targetKeyword": "SPC flooring multi room project repair reserve",
+    "products": [
+      "spc-flooring"
+    ],
+    "intent": "Allocate future repairs by model and actual installation rather than area alone",
+    "answer": "A repair reserve is useful only if the retained material matches the required installation or is reviewed for its replacement scope. Record which rooms received which approved SPC construction and decor before deciding how to hold spare boxes. A general leftover stack may not be suitable for each room.",
+    "method": "Make a room-level map linking cartons to flooring models, finish and relevant batch details. Separate unopened reserve from usable cut pieces and disputed goods. Ask the installer to define what a likely replacement might require, including adjacent areas that would need attention. Assign responsibility for storage and record when material is issued, then review whether remaining reserve still matches the intended scope.",
+    "stop": "Do not promise a fixed reserve percentage or guarantee that new batches will match the installed floor. Keep any substitution under a new approval.",
+    "request": "Ask ESHSIRE for the confirmed packing line and available identification needed to set aside agreed quantities. Retain the sample and specification with the project so a future request identifies the actual floor.",
+    "checks": [
+      [
+        "Room map",
+        "Installed references by area",
+        "Find the right replacement"
+      ],
+      [
+        "Reserve",
+        "Unopened vs usable offcuts",
+        "Avoid counting unusable parts"
+      ],
+      [
+        "Future issue",
+        "Recorded withdrawn material",
+        "Reassess remaining quantity"
+      ]
+    ],
+    "links": [
+      "/spc-flooring/specs",
+      "/contact?product=spc-flooring#quote-form"
+    ]
+  }
+]

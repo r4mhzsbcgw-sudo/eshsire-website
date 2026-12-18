@@ -6,6 +6,14 @@ const request = (path, options) => fetch(new URL(path, base), {
   redirect: "manual", signal: AbortSignal.timeout(20_000), ...options,
 });
 const publicPaths = ["/ru", "/ru/spc-flooring", "/ru/lvt-flooring", "/ru/contact", "/ru/blog"];
+if (base.hostname === "ru.eshsire.com") {
+  const root = await request("/");
+  assert.equal(root.status, 302);
+  assert.equal(root.headers.get("location"), "https://ru.eshsire.com/ru");
+  const language = await request("/en");
+  assert.equal(language.status, 302);
+  assert.equal(language.headers.get("location"), "https://www.eshsire.com/en");
+}
 for (const path of publicPaths) {
   const res = await request(path);
   assert.equal(res.status, 200, path);

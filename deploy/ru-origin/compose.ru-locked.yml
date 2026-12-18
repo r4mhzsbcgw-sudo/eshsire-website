@@ -1,0 +1,18 @@
+# Separate public Russian availability origin; no production data or tags.
+services:
+  site:
+    image: ${ESHSIRE_RU_RELEASE_IMAGE:?Set approved immutable image}
+    restart: unless-stopped
+    environment:
+      VERCEL_ENV: preview
+      RU_ANALYTICS_APPROVED: "0"
+      RU_LEAD_ENTRY_APPROVED: "0"
+    ports: ["127.0.0.1:3397:3000"]
+    read_only: true
+    tmpfs: [/tmp]
+    volumes: ["image-cache:/app/.next/cache"]
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    mem_limit: 768m
+volumes:
+  image-cache:

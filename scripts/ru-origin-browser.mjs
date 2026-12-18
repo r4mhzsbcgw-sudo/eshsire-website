@@ -5,7 +5,8 @@ const {chromium}=await import(process.env.PLAYWRIGHT_MODULE??"playwright");
 const base=new URL(process.argv[2]??"https://localhost:3443");
 const certificate=process.argv[3];
 const publicQA=base.hostname==="ru-test.eshsire.com";
-const dir=publicQA?"artifacts/ru-public-qa":"artifacts/ru-origin";
+const publicRU=base.hostname==="ru.eshsire.com";
+const dir=publicQA?"artifacts/ru-public-qa":publicRU?"artifacts/ru-public-locked":"artifacts/ru-origin";
 await mkdir(dir,{recursive:true});
 const browser=await chromium.launch({channel:process.env.PLAYWRIGHT_CHANNEL,
   ...(process.env.RU_QA_DIRECT==="1"?{args:["--no-proxy-server"]}:{})});
@@ -15,9 +16,14 @@ try{
     const context=await browser.newContext({viewport:{width,height:900},reducedMotion:"reduce",
       ...(certificate?{clientCertificates:[]}:{}),ignoreHTTPSErrors:false});
     // The local fixture certificate must be trusted by the runner, never bypass TLS validation.
-    await context.route(/^https?:\/\//,route=>new URL(route.request().url()).origin===base.origin?route.continue():route.abort());
+    const analyticsRequests=[];
+    await context.route(/^https?:\/\//,route=>{
+      const url=new URL(route.request().url());
+      if(/(^|\.)(googletagmanager\.com|google-analytics\.com|mc\.yandex\.ru|metrika\.yandex\.ru)$/.test(url.hostname))analyticsRequests.push(url.hostname);
+      return url.origin===base.origin?route.continue():route.abort();
+    });
     const page=await context.newPage(); const errors=[];page.on("pageerror",e=>errors.push(e.message));
-    for(const path of ["/ru","/ru/spc-flooring","/ru/lvt-flooring","/ru/wall-panels","/ru/contact","/ru/blog"]){
+    for(const path of ["/ru","/ru/spc-flooring","/ru/spc-flooring-for-distributors","/ru/lvt-flooring","/ru/wall-panels","/ru/contact","/ru/blog"]){
       const r=await page.goto(new URL(path,base).href,{waitUntil:"networkidle"});
       assert.equal(r.status(),200);assert.match(r.headers()["x-robots-tag"]??"",/noindex/);
       assert.equal(await page.locator("h1").count(),1);
@@ -40,8 +46,9 @@ try{
       result.push({url:page.url(),width,file});
     }
     assert.deepEqual(errors,[]);
+    assert.deepEqual(analyticsRequests,[],"locked origin attempted analytics requests");
     await context.close();
   }
 }finally{await browser.close()}
-await writeFile(dir+"/results.json",JSON.stringify({sha:process.env.RU_DEPLOYED_SHA??execFileSync("git",["rev-parse","HEAD"],{encoding:"utf8"}).trim(),source:publicQA?"public-qa-HTTPS":"local-compose-caddy-TLS",result},null,2));
+await writeFile(dir+"/results.json",JSON.stringify({sha:process.env.RU_DEPLOYED_SHA??execFileSync("git",["rev-parse","HEAD"],{encoding:"utf8"}).trim(),source:publicQA?"public-qa-HTTPS":publicRU?"public-ru-locked-HTTPS":"local-compose-caddy-TLS",result},null,2));
 console.log("RU origin: browser navigation, decoded images, scripts/styles and sales fallback passed");

@@ -7,7 +7,7 @@ services:
     environment:
       RU_STAGE_HOST: ${RU_STAGE_HOST:?Set the dedicated staging hostname}
     volumes:
-      - ./Caddyfile.public-qa:/etc/caddy/Caddyfile:ro
+      - ./${RU_PUBLIC_CADDYFILE:-Caddyfile.public-qa}:/etc/caddy/Caddyfile:ro
       - public-qa-certs:/data
       - public-qa-config:/config
     cap_drop: [ALL]

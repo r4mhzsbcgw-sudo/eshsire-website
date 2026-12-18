@@ -31,7 +31,7 @@ for(const locale of indexed){
 }
 const commercial=paths.filter(p=>p.startsWith("/en")&&!p.startsWith("/en/blog/")).map(p=>p.slice(3));
 const targets=[...new Set([...paths,...archives,...other.flatMap(l=>commercial.map(s=>"/"+l+s))])].sort();
-const rows=[],assets=new Map(),linkTargets=new Set();
+const rows=[],assets=new Map(),linkTargets=new Set(),renderedArticles=[];
 const attribute=(doc,selector,key="content")=>doc.querySelector(selector)?.getAttribute(key)??"";
 const classify=(text)=>/wall|panel|ceiling|стен|панел|потол|墙|板|panneau|revestimiento|ألواح/i.test(text)?"wall-panels":/\blvt\b|\blvp\b/i.test(text)?"lvt-flooring":/\bspc\b/i.test(text)?"spc-flooring":"manufacturer-procurement";
 await mkdir(out,{recursive:true});
@@ -104,6 +104,10 @@ async function inspect(path){
     row.contentHash=createHash("sha256").update(text).digest("hex");
     row.textExcerpt=text.slice(0,1000);
     if(article){
+      // Only authored prose blocks, not reusable site navigation/quote widgets.
+      const paragraphs=(body.querySelector('.prose-invert')?.childNodes??[]).filter(n=>n.rawTagName==='p').map(n=>n.text.replace(/\s+/g,' ').trim());
+      if(!paragraphs.length)errors.push('Rendered editorial prose missing');
+      renderedArticles.push({url:row.url,language:locale,paragraphs});
       row.archiveDiscovered=archiveDiscovery.has(path);
       if(!row.archiveDiscovered)errors.push("Article absent from crawlable directory");
       if(!row.quoteLinks.length||!row.productLinks.length)errors.push("Missing purchase route");
@@ -130,6 +134,27 @@ for(let i=0;i<pendingLinks.length;i+=8)await Promise.all(pendingLinks.slice(i,i+
   }catch(error){failedLinks.push({path,error:error.message})}
 }));
 const duplicates=rows.filter(r=>r.type==="article").filter((r,i,all)=>all.findIndex(o=>o.contentHash===r.contentHash&&o.locale===r.locale)!==i).map(r=>r.url);
+const exactRenderedGroups=[],nearRenderedPairs=[];
+const normalize=s=>s.toLowerCase().replace(/[^\p{L}\p{N}]+/gu,' ').trim();
+for(const language of new Set(renderedArticles.map(r=>r.language))){
+  const owners=new Map(),docs=[];
+  for(const article of renderedArticles.filter(r=>r.language===language)){
+    for(const paragraph of new Set(article.paragraphs.map(normalize).filter(p=>p.length>=90))){
+      if(!owners.has(paragraph))owners.set(paragraph,new Set());owners.get(paragraph).add(article.url);
+    }
+    const tokens=normalize(article.paragraphs.join(' ')).split(/\s+/),shingles=new Set();
+    for(let i=0;i<=tokens.length-5;i++)shingles.add(tokens.slice(i,i+5).join(' '));
+    docs.push({url:article.url,shingles});
+  }
+  for(const [paragraph,urls] of owners)if(urls.size>1)exactRenderedGroups.push({language,paragraph,urls:[...urls]});
+  for(let i=0;i<docs.length;i++)for(let j=i+1;j<docs.length;j++){
+    const a=docs[i],b=docs[j],small=a.shingles.size<b.shingles.size?a.shingles:b.shingles,large=small===a.shingles?b.shingles:a.shingles;
+    if(small.size<40)continue;let overlap=0;for(const token of small)if(large.has(token))overlap++;
+    const containment=overlap/small.size,jaccard=overlap/(a.shingles.size+b.shingles.size-overlap);
+    if(containment>=0.65&&jaccard>=0.35)nearRenderedPairs.push({language,a:a.url,b:b.url,containment,jaccard});
+  }
+}
+await writeFile(out+'/rendered-editorial-overlap.json',JSON.stringify({sha,scope:'All sitemap article prose as rendered, exact and five-word shingles; no navigation or CTA boilerplate; not semantic approval',articles:renderedArticles.length,exactRenderedGroups,nearRenderedPairs},null,2));
 // Also account for deliberately excluded internal/legacy routes, not just sitemap pages.
 const excluded=[];
 for(const locale of [...indexed,...other]){
@@ -163,7 +188,7 @@ for(let i=0;i<excluded.length;i+=8)await Promise.all(excluded.slice(i,i+8).map(a
   technicalRows.push(row);
 }));
 rows.push(...technicalRows);
-const summary={sha,startedAt,completedAt:new Date().toISOString(),environment:"LOCAL_PRODUCTION_BUILD",sitemapUrls:paths.length,checkedUrls:rows.length,technicalAndLegacyRoutes:technicalRows.length,archives:archives.length,articles:rows.filter(r=>r.type==="article").length,failedUrls:rows.filter(r=>r.technicalStatus==="FAIL").map(r=>({url:r.url,errors:r.errors})),assets:assets.size,missingAssets,internalLinks:linkTargets.size,failedLinks,duplicateArticleBodies:duplicates,editorialWarnings:rows.filter(r=>r.warnings.length).map(r=>({url:r.url,warnings:r.warnings})),actualIndexing:"NOT_VERIFIED"};
+const summary={sha,startedAt,completedAt:new Date().toISOString(),environment:"LOCAL_PRODUCTION_BUILD",sitemapUrls:paths.length,checkedUrls:rows.length,technicalAndLegacyRoutes:technicalRows.length,archives:archives.length,articles:rows.filter(r=>r.type==="article").length,failedUrls:rows.filter(r=>r.technicalStatus==="FAIL").map(r=>({url:r.url,errors:r.errors})),assets:assets.size,missingAssets,internalLinks:linkTargets.size,failedLinks,duplicateArticleBodies:duplicates,renderedExactGroups:exactRenderedGroups.length,renderedNearPairs:nearRenderedPairs.length,editorialWarnings:rows.filter(r=>r.warnings.length).map(r=>({url:r.url,warnings:r.warnings})),actualIndexing:"NOT_VERIFIED"};
 rows.sort((a,b)=>a.url.localeCompare(b.url));
 await writeFile(out+"/url-ledger.json",JSON.stringify({summary,rows},null,2));
 const columns=["url","locale","type","http","technicalStatus","title","description","primaryIntentCandidate","product","buyerStage","publishedAt","visibleChars","htmlBytes","canonical","robots","editorialStatus","imageRelevance","claimEvidence","actualGoogleStatus","actualYandexStatus","errors","warnings"];
@@ -171,4 +196,4 @@ const cell=value=>'"'+(typeof value==="object"?JSON.stringify(value):String(valu
 await writeFile(out+"/url-ledger.csv","\uFEFF"+[columns,...rows.map(row=>columns.map(key=>row[key]))].map(row=>row.map(cell).join(",")).join("\r\n"));
 await writeFile(out+"/summary.json",JSON.stringify(summary,null,2));
 console.log(JSON.stringify(summary));
-if(summary.failedUrls.length||missingAssets.length||failedLinks.length||duplicates.length)process.exitCode=1;
+if(summary.failedUrls.length||missingAssets.length||failedLinks.length||duplicates.length||exactRenderedGroups.length||nearRenderedPairs.length)process.exitCode=1;

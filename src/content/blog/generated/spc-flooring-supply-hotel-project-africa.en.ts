@@ -1,74 +1,63 @@
+// Individually revised procurement guide; historical slug, date and slot retained.
 import type { BlogPost } from "../types";
-import { b2bCtaBlock, imgBlock, internalLinksBlock } from "../b2b-blocks";
 
 export const post: BlogPost = {
-  slug: "spc-flooring-supply-hotel-project-africa",
-  slot: "morning",
-  title: "What African Building Materials Distributors Should Know Before Importing SPC Flooring",
-  metaTitle: "What African Building Materials Distributors Shou... | Eshsire Group",
-  description: "What African Building Materials Distributors Should Know Before Importing SPC Flooring. For importers and distributors: SPC flooring supplier for Africa, weight-based container planning, daily production updates, and lower supply risk from Eshsire Group China factory.",
-  date: "2026-06-05",
-  readMinutes: 11,
-  heroImage: "/images/blog/editorial/08-hotel-commercial-interior.jpg",
-  ogImage: "/images/blog/editorial/08-hotel-commercial-interior.jpg",
-  blocks: [
-    { type: "p", text: "A good sample does not mean the full container will be the same. For SPC flooring importers, the real risk starts after the deposit is paid." },
-    { type: "p", text: "This guide focuses on SPC flooring supplier for Africa for flooring distributors, wholesalers, and building material importers sourcing from China — factory pricing logic, weight-based shipment planning, and supply chain control, not decoration trends." },
-    { type: "h2", text: "The Real Problem Importers Face" },
-    imgBlock("/images/blog/editorial/05-warehouse-inventory-aisle.jpg", "SPC flooring supplier for Africa — distributor warehouse stock planning", "Distributor stock — plan replenishment cadence for regional warehouses"),
-    { type: "p", text: "Professional importers evaluating SPC flooring supplier for Africa face supplier noise — fast replies, glossy samples, and vague production timelines. The risk starts when deposit is paid and visibility stops." },
-    { type: "p", text: "Africa and hospitality distributors often combine waterproof SPC with wall panels and PVC ceiling panels. Mixed loading in one 40HQ — when weight allows — reduces freight cost per category versus separate LCL shipments. Plan OEM cartons and English/French labels before production." },
-    { type: "p", text: "Distributors need partners who understand landed cost, MOQ structure, carton efficiency, and replenishment cadence — not showroom marketing." },
-    { type: "p", text: "When spc flooring manufacturer china cannot show weight-based loading plans, daily production updates, and pre-shipment QC evidence, import risk rises quickly." },
-    { type: "h2", text: "Why This Problem Costs Money" },
-    imgBlock("/images/blog/editorial/12-interior-design-showroom.jpg", "SPC flooring supplier for Africa — building materials product display", "Product display — OEM carton and label planning for Africa customs"),
-    { type: "p", text: "Every week of production silence adds finance cost, warehouse gap risk, and lost retail sell-through. Distributors pay twice — once in holding cost, once in emergency air freight or LCL premiums." },
-    { type: "p", text: "Claims on color mismatch, damaged click-lock, or short carton count typically run 3–8% of order value when QC is weak — erasing any FOB savings from a cheaper quote." },
-    { type: "p", text: "Margin erosion compounds when importers optimize FOB alone. Landed cost must include ocean freight, insurance, port charges, inland delivery, and expected claim allowance." },
-    { type: "p", text: "Retail and project customers penalize late stock. Your customer does not care why the shipment was delayed — they only know your inventory did not arrive on time." },
-    { type: "h2", text: "What Most Suppliers Do Wrong" },
-    { type: "p", text: "Recommend 40HQ for every SPC-only order without calculating total weight, carton gross weight, and destination port limits." },
-    { type: "p", text: "Push volume-based container advice without explaining that 20GP and 40HQ weight limits are often near 28 tonnes — so 40HQ is not automatically better for heavy SPC-only loads." },
-    { type: "p", text: "Reply quickly before payment, then go quiet during production — no daily production updates, no visual production tracking, no loading photos." },
-    { type: "p", text: "Quote single FOB price without MOQ matrix, wear layer options, OEM packaging specs, or mixed-loading scenarios with wall panels and PVC ceiling panels." },
-    { type: "p", text: "Skip quality inspection before shipment — no batch QC checklist, no pre-loading sample sign-off, no seal and BL alignment." },
-    { type: "h2", text: "What a Professional Supplier Should Calculate" },
-    { type: "ul", items: ["Wear layer and thickness matrix mapped to traffic class, MOQ per SKU, and carton efficiency","Production timeline with daily production updates and visual production tracking milestones","OEM packaging dimensions, private label artwork lead time, and carton drop standard","Pre-shipment quality inspection checklist and claim handling process","Weight-based loading calculation when combining SPC with other building materials"] },
-    { type: "p", text: "Professional suppliers calculate total weight, carton size, pallet or non-pallet loading, product thickness, product mix, destination port rules, overweight risk, and loading sequence before recommending 20GP or 40HQ." },
-    { type: "h2", text: "How Eshsire Group Reduces This Risk" },
-    { type: "p", text: "Eshsire Group operates integrated SPC flooring and wall panel production with export teams serving importers across Africa, Middle East, Europe, and Southeast Asia." },
-    { type: "p", text: "Daily Production Updates and Visual Production Tracking keep distributors informed from deposit to loading — not generic \"in progress\" emails." },
-    { type: "p", text: "Container Optimization and Weight-based Loading Calculation mean every shipment plan starts with weight tables, not volume guesses. For standard SPC-only orders, 20GP is usually enough. 40HQ becomes useful when SPC shares space with lighter interior materials." },
-    { type: "p", text: "OEM Packaging Support and Quality Inspection Before Shipment protect brand reputation before cartons leave the factory." },
-    { type: "p", text: "Mixed Loading With Wall Panels / PVC Ceiling Panels / Accessories helps building materials distributors reduce freight cost per category without overweight risk." },
-    { type: "p", text: "Lower Import Risk and Fast Response come from documented QC, loading photos, and responsive export coordination." },
-    { type: "rich-p", segments: ["Review ", { link: "SPC flooring factory capability and production lines", href: "/factory" }] },
-    { type: "rich-p", segments: ["Explore ", { link: "wall panel and mixed container supply programs", href: "/wall-panels" }] },
-    { type: "rich-p", segments: ["Request ", { link: "factory quotation and weight-based loading plan", href: "/contact" }] },
-    { type: "h2", text: "Buying Checklist for Importers" },
-    { type: "ul", items: ["Confirm factory address matches export documentation and loading photos","Request three reference importers in your destination region with repeat order history","Lock pre-production sample on color, wear layer, thickness, and carton marking","Get weight-based container loading plan — 20GP for standard SPC-only, 40HQ only for verified mixed loading","Agree daily production updates format and QC hold escalation process","Review loading photos, seal number, and draft BL before vessel departure","Document landed cost model including freight, claims allowance, and warehouse carrying cost"] },
-    { type: "h2", text: "FAQ" },
-    { type: "h3", text: "How do importers verify a real SPC flooring supplier for Africa?" },
-    { type: "p", text: "Factory visit or video audit, production line photos, export record samples, and reference checks. Trading companies often cannot show consistent loading photos from one facility." },
-    { type: "h3", text: "What MOQ should distributors expect?" },
-    { type: "p", text: "MOQ varies by SKU, thickness, and wear layer. Serious factories publish MOQ matrix per color and support mixed-SKU programs with documented carton efficiency — not one blanket MOQ." },
-    { type: "h3", text: "Why do samples differ from full production?" },
-    { type: "p", text: "Sample rooms use controlled batches. Full production risk starts after deposit — daily production updates and quality inspection before shipment catch drift early." },
-    { type: "h2", text: "Conclusion" },
-    { type: "p", text: "What African Building Materials Distributors Should Know Before Importing SPC Flooring — professional importers win on supply chain discipline, not lowest FOB alone. Choose partners who deliver SPC flooring supplier for Africa, daily production updates, weight-based loading calculation, and quality inspection before shipment. When factory pricing, production visibility, and container planning align, distributors improve margins and lower import risk." },
-    { type: "rich-p", segments: ["Eshsire Group operates as a ", { link: "SPC flooring supplier and China flooring factory", href: "/spc-flooring" }] },
-    { type: "p", text: "Import planning note 1: when evaluating spc flooring manufacturer china alongside SPC flooring supplier for Africa, model three shipment scenarios — standard 20GP SPC load, mixed loading with lighter wall or ceiling materials in 40HQ, and emergency LCL top-up. For each scenario record production days, QC hold risk, total weight against port limits, freight per sqm, and gross margin after claims. Distributors who run this analysis before annual supply agreements avoid optimizing FOB while ignoring weight limits and inventory carrying cost. Partners offering daily production updates, visual production tracking, and weight-based loading calculation deserve priority when scaling import volume." },
-    { type: "p", text: "Import planning note 2: when evaluating wholesale flooring supplier china alongside SPC flooring supplier for Africa, model three shipment scenarios — standard 20GP SPC load, mixed loading with lighter wall or ceiling materials in 40HQ, and emergency LCL top-up. For each scenario record production days, QC hold risk, total weight against port limits, freight per sqm, and gross margin after claims. Distributors who run this analysis before annual supply agreements avoid optimizing FOB while ignoring weight limits and inventory carrying cost. Partners offering daily production updates, visual production tracking, and weight-based loading calculation deserve priority when scaling import volume." },
-    { type: "p", text: "Import planning note 3: when evaluating bulk spc flooring order alongside SPC flooring supplier for Africa, model three shipment scenarios — standard 20GP SPC load, mixed loading with lighter wall or ceiling materials in 40HQ, and emergency LCL top-up. For each scenario record production days, QC hold risk, total weight against port limits, freight per sqm, and gross margin after claims. Distributors who run this analysis before annual supply agreements avoid optimizing FOB while ignoring weight limits and inventory carrying cost. Partners offering daily production updates, visual production tracking, and weight-based loading calculation deserve priority when scaling import volume." },
-    { type: "p", text: "Import planning note 4: when evaluating flooring for contractor supply alongside SPC flooring supplier for Africa, model three shipment scenarios — standard 20GP SPC load, mixed loading with lighter wall or ceiling materials in 40HQ, and emergency LCL top-up. For each scenario record production days, QC hold risk, total weight against port limits, freight per sqm, and gross margin after claims. Distributors who run this analysis before annual supply agreements avoid optimizing FOB while ignoring weight limits and inventory carrying cost. Partners offering daily production updates, visual production tracking, and weight-based loading calculation deserve priority when scaling import volume." },
-    { type: "p", text: "Import planning note 5: when evaluating spc flooring price per sqm alongside SPC flooring supplier for Africa, model three shipment scenarios — standard 20GP SPC load, mixed loading with lighter wall or ceiling materials in 40HQ, and emergency LCL top-up. For each scenario record production days, QC hold risk, total weight against port limits, freight per sqm, and gross margin after claims. Distributors who run this analysis before annual supply agreements avoid optimizing FOB while ignoring weight limits and inventory carrying cost. Partners offering daily production updates, visual production tracking, and weight-based loading calculation deserve priority when scaling import volume." },
-    { type: "p", text: "Import planning note 6: when evaluating spc flooring manufacturer china alongside SPC flooring supplier for Africa, model three shipment scenarios — standard 20GP SPC load, mixed loading with lighter wall or ceiling materials in 40HQ, and emergency LCL top-up. For each scenario record production days, QC hold risk, total weight against port limits, freight per sqm, and gross margin after claims. Distributors who run this analysis before annual supply agreements avoid optimizing FOB while ignoring weight limits and inventory carrying cost. Partners offering daily production updates, visual production tracking, and weight-based loading calculation deserve priority when scaling import volume." },
-    { type: "p", text: "Import planning note 7: when evaluating wholesale flooring supplier china alongside SPC flooring supplier for Africa, model three shipment scenarios — standard 20GP SPC load, mixed loading with lighter wall or ceiling materials in 40HQ, and emergency LCL top-up. For each scenario record production days, QC hold risk, total weight against port limits, freight per sqm, and gross margin after claims. Distributors who run this analysis before annual supply agreements avoid optimizing FOB while ignoring weight limits and inventory carrying cost. Partners offering daily production updates, visual production tracking, and weight-based loading calculation deserve priority when scaling import volume." },
-    { type: "p", text: "Import planning note 8: when evaluating bulk spc flooring order alongside SPC flooring supplier for Africa, model three shipment scenarios — standard 20GP SPC load, mixed loading with lighter wall or ceiling materials in 40HQ, and emergency LCL top-up. For each scenario record production days, QC hold risk, total weight against port limits, freight per sqm, and gross margin after claims. Distributors who run this analysis before annual supply agreements avoid optimizing FOB while ignoring weight limits and inventory carrying cost. Partners offering daily production updates, visual production tracking, and weight-based loading calculation deserve priority when scaling import volume." },
-    { type: "p", text: "Import planning note 9: when evaluating flooring for contractor supply alongside SPC flooring supplier for Africa, model three shipment scenarios — standard 20GP SPC load, mixed loading with lighter wall or ceiling materials in 40HQ, and emergency LCL top-up. For each scenario record production days, QC hold risk, total weight against port limits, freight per sqm, and gross margin after claims. Distributors who run this analysis before annual supply agreements avoid optimizing FOB while ignoring weight limits and inventory carrying cost. Partners offering daily production updates, visual production tracking, and weight-based loading calculation deserve priority when scaling import volume." },
-    { type: "p", text: "Import planning note 10: when evaluating spc flooring price per sqm alongside SPC flooring supplier for Africa, model three shipment scenarios — standard 20GP SPC load, mixed loading with lighter wall or ceiling materials in 40HQ, and emergency LCL top-up. For each scenario record production days, QC hold risk, total weight against port limits, freight per sqm, and gross margin after claims. Distributors who run this analysis before annual supply agreements avoid optimizing FOB while ignoring weight limits and inventory carrying cost. Partners offering daily production updates, visual production tracking, and weight-based loading calculation deserve priority when scaling import volume." },
-    imgBlock("/images/blog/editorial/06-container-port-logistics.jpg", "SPC flooring supplier for Africa — container export logistics to Africa ports", "Export logistics — mixed loading and documentation for Africa-bound containers"),
-    internalLinksBlock("en"),
-    b2bCtaBlock("en", "Contact Eshsire Group to get an SPC flooring quotation, OEM packaging support, daily production updates, and a practical container loading plan based on weight, product mix, and shipment requirements."),
+  "slug": "spc-flooring-supply-hotel-project-africa",
+  "slot": "morning",
+  "title": "Specify SPC flooring for a hotel delivery in Africa",
+  "metaTitle": "Specify SPC flooring for a hotel delivery in Africa | ESHSIRE",
+  "description": "A hotel flooring package should be quoted for a named project and delivery point, not for an entire continent as a single market. The importing distributor first needs room schedules, finish references, measured floor areas, local approval requirements and the sequence in which floors are available for installation..",
+  "date": "2026-06-05",
+  "readMinutes": 2,
+  "heroImage": "/images/content-library/spc-flooring/spc-flooring-spc-img-0008-fa3f70c0.webp",
+  "ogImage": "/images/content-library/spc-flooring/spc-flooring-spc-img-0008-fa3f70c0.webp",
+  "imageAlt": "Wood-look flooring plank faces and visible edges arranged as samples",
+  "heroCaption": "Existing SPC product-library sample image. It does not establish a measurement, test result or batch identity.",
+  "productCategory": "SPC Flooring",
+  "targetKeyword": "SPC flooring hotel procurement Africa",
+  "inquiryProducts": [
+    "spc-flooring"
   ],
+  "internalLinks": [
+    "/spc-flooring",
+    "/contact"
+  ],
+  "blocks": [
+    {
+      "type": "p",
+      "text": "A hotel flooring package should be quoted for a named project and delivery point, not for an entire continent as a single market. The importing distributor first needs room schedules, finish references, measured floor areas, local approval requirements and the sequence in which floors are available for installation."
+    },
+    {
+      "type": "h2",
+      "text": "Translate the hotel installation plan into a purchase schedule"
+    },
+    {
+      "type": "p",
+      "text": "Classify the rooms and public circulation zones separately. Ask the contractor to confirm substrate readiness and the installation system proposed for each zone. Wet areas, service spaces and entrances may need different flooring or a documented installation arrangement. Do not infer suitability from a showroom picture or a generic waterproof label."
+    },
+    {
+      "type": "p",
+      "text": "Match the freight plan to the site programme. If the receiving warehouse serves several hotels, label the pallets by allocation only after the exact quantities and purchasing references are approved. Confirm who will arrange inland transport from the named port, including any delivery constraints at the hotel. Keep buffer material in the same identified finish where feasible."
+    },
+    {
+      "type": "h2",
+      "text": "Buyer review checklist"
+    },
+    {
+      "type": "ul",
+      "items": [
+        "Room and public area finish schedule",
+        "Local project acceptance requirements",
+        "Named delivery point and allocation"
+      ]
+    },
+    {
+      "type": "p",
+      "text": "Share the area schedule and destination with ESHSIRE for a model-specific quotation and sample selection. Obtain the local project's required documents from the responsible consultant before final acceptance; the sample photo is not evidence of a completed African hotel project."
+    },
+    {
+      "type": "cta",
+      "title": "Request a model-specific quotation"
+    }
+  ]
 };

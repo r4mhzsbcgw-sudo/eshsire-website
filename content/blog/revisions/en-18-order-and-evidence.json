@@ -103,6 +103,7 @@
   },
   {
     "slug": "spc-flooring-vs-lvt-wholesale-programs",
+    "inlineImageKeys": ["lvt-flex-sample"],
     "title": "SPC or LVT for Wholesale: Compare Two Real Offer Configurations",
     "targetKeyword": "SPC vs LVT flooring wholesale programme comparison",
     "products": [
@@ -112,7 +113,7 @@
     "intent": "Separate the two product offers and their installation requirements",
     "answer": "A wholesale SPC and LVT comparison should start with actual candidate models rather than the assumption that one label is always more durable or economical. Clarify construction, installation and customer use, then compare each proposal's commercial scope. A similar wood design does not make the two flooring types interchangeable.",
     "method": "Prepare separate sheets for the two identified models. Verify available dimensions, declared protective layers and the intended installation from their respective information. Include substrate and transitions, care guidance and any project evidence needed. Obtain physical samples of both. Compare the cost of an equivalent complete proposal while stating differences in fitting responsibilities and confirmed packing. Keep a sales role for each only if it addresses a real need.",
-    "stop": "The pictured SPC samples do not depict an LVT specimen. Do not infer results for LVT from SPC evidence or claim universal superiority, common MOQ or interchangeable installation.",
+    "stop": "The hero shows SPC samples; the separate LVT photograph shows a flexible sample with its backing. Neither demonstrates the performance or identification of the offered model. Do not infer results for LVT from SPC evidence or claim universal superiority, common MOQ or interchangeable installation.",
     "request": "Request identified SPC and LVT options from ESHSIRE for the actual buyer use. Review each sample and specification separately and select whichever configuration matches the project after review.",
     "checks": [
       [

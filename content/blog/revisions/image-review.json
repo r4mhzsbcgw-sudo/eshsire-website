@@ -1,6 +1,7 @@
 {
   "method":"Visual inspection of existing local files; no new image generation or factory/model certification inferred.",
   "assets":{
+    "lvt-flex-sample":{"src":"/images/products/lvt/04-lvt-backing-flexibility-sample.webp","alt":"A hand bends an LVT sample to show its dark backing","caption":"Supplier-provided LVT sample photo for comparison with the separate SPC sample. The pictured flexibility is not a measured test result or identification of an offered SKU.","provenance":"Existing user-supplied LVT material, visually inspected in this continuation; shows a flexible plank and backing."},
     "eir-diagram":{"src":"/images/blog/editorial/factory-series/eir.webp","alt":"Diagram comparing texture marks that follow a printed knot with marks that cross the pattern","caption":"Conceptual illustration of registered versus unregistered texture, not a product close-up or test result.","provenance":"Existing repository factory-series diagram, visually inspected; the coloured lines illustrate alignment relative to a printed knot."},
     "ceiling-sections":{"src":"/images/products/wall-panels/cards/pvc-ceiling-panels.png","alt":"Supplier PVC ceiling-panel presentation showing decorative faces and hollow joint sections","caption":"Existing supplier ceiling-panel presentation, not an installed-project photograph or approval of a fixing system. Confirm the offered section, dimensions and ceiling-use instructions separately.","provenance":"Repository PVC ceiling category presentation visually inspected; multiple faces and hollow joint sections are visible, without verified model identifiers."},
     "profile-samples":{"src":"/images/cases/scenario-wall-panel-accessories.jpg","alt":"White finishing profile samples showing straight and curved sections","caption":"Existing profile-sample image; it does not establish composition, dimensions, model identity or compatibility with a particular panel. Approve the actual panel/profile assembly separately.","provenance":"Existing repository accessory sample photograph visually inspected; white strips and shaped sections visible. Not described as a customer case."},
@@ -16,6 +17,17 @@
     "loading":{"src":"/images/home/factory/container-loading.webp","alt":"Cartons stacked inside an open shipping container","caption":"Existing loading reference showing cartons in a container; not proof of a particular order's load quantity or safe-load approval.","provenance":"Existing repository loading reference; visually inspected."}
   },
   "articles":{
+    "pricing-wall-panels-by-piece-or-square-metre":"profile-samples",
+    "checking-an-spc-display-before-a-dealer-launch":"decors",
+    "fluted-panel-cutouts-around-an-electrical-box":"wpc-presentation",
+    "estimating-spc-delivery-by-installation-zone":"cartons",
+    "how-to-label-a-wall-panel-replacement-kit":"profile-samples",
+    "spc-pallet-weights-on-a-mixed-thickness-order":"cartons",
+    "panel-samples-for-a-backlit-reception-wall":"wall-decor-display",
+    "spc-sample-acceptance-after-a-film-change":"decors",
+    "estimating-spare-clips-for-a-wall-panel-order":"profile-samples",
+    "comparing-replacement-costs-for-two-spc-ranges":"planks",
+    "year-end-inventory-review-for-decorative-wall-panels":"staging",
     "wall-panel-repeat-orders-color-spec-consistency":"profile-samples",
     "confirm-spc-flooring-loading-quantity":"loading",
     "wall-panel-private-label-program-distributors":"wall-decor-display",

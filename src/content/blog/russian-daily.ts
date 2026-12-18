@@ -15,6 +15,8 @@ type DailyDraft = {
   heroImage: string;
   heroCaption?: string;
   imageAlt: string;
+  targetKeyword?: string;
+  inquiryProducts?: BlogPost["inquiryProducts"];
   readMinutes: number;
   blocks: BlogBlock[];
 };
@@ -48,6 +50,8 @@ export async function getRussianDailyPosts(): Promise<BlogPost[]> {
       heroCaption: draft.heroCaption,
       ogImage: draft.heroImage,
       imageAlt: draft.imageAlt,
+      targetKeyword: draft.targetKeyword,
+      inquiryProducts: draft.inquiryProducts,
       readMinutes: draft.readMinutes,
       date: item.at.slice(0, 10),
       publishedAt: item.at,

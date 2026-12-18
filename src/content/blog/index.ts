@@ -65,6 +65,18 @@ export function isBlogPostVisible(post: BlogPost, today = beijingToday()): boole
   return status === "scheduled" && post.approvedForPublish === true;
 }
 
+// Reviewed legacy article assets, localized separately from the article title.
+// The photo is contextual, not evidence of the model or an order's status.
+const legacyImageLabels: Record<string, Partial<Record<Locale,string>>> = {
+  '/images/home/factory/01-production.jpg':{zh:'工厂内设备与工作区域',es:'Maquinaria y zonas de trabajo de una fábrica',fr:'Machines et zones de travail en usine',ar:'آلات ومناطق عمل داخل المصنع'},
+  '/images/home/factory/carton-staging.webp':{zh:'仓储区内整齐摆放的包装件',es:'Bultos agrupados en una zona de almacén',fr:'Colis regroupés dans une zone de stockage',ar:'طرود مجمعة في منطقة التخزين'},
+  '/images/home/factory/container-loading.webp':{zh:'装入集装箱的纸箱',es:'Cajas apiladas dentro de un contenedor',fr:'Cartons empilés dans un conteneur',ar:'صناديق مرصوصة داخل حاوية'},
+  '/images/content-library/spc-flooring/spc-flooring-spc-img-0026-2bbf77d7.webp':{zh:'托盘上堆叠的 SPC 地板彩箱',es:'Cajas de suelo SPC sobre un palé',fr:'Cartons de lames SPC sur une palette',ar:'صناديق أرضيات SPC على منصة نقالة'},
+  '/images/content-library/spc-flooring/spc-flooring-spc-img-0008-fa3f70c0.webp':{zh:'木纹地板样板及可见边缘',es:'Muestras de suelo con veta de madera y cantos visibles',fr:'Échantillons de lames aspect bois aux chants visibles',ar:'عينات أرضيات بنقشة الخشب مع حواف ظاهرة'},
+  '/images/content-library/spc-flooring/spc-flooring-1784365386-164b5409.webp':{zh:'深浅不同的木纹地板样板',es:'Muestras de suelo con vetas claras y oscuras',fr:'Échantillons de lames avec des décors bois clairs et foncés',ar:'عينات أرضيات بتدرجات خشبية فاتحة وداكنة'},
+};
+const legacyImageCaveat: Partial<Record<Locale,string>> = {zh:'资料参考图，并非特定型号、订单或检测结果的证明。',es:'Imagen de referencia; no acredita un modelo, pedido ni resultado de ensayo concreto.',fr:'Image de référence, sans validation d’un modèle, d’une commande ou d’un résultat d’essai précis.',ar:'صورة مرجعية لا تثبت طرازاً أو طلباً محدداً أو نتيجة اختبار.'};
+
 function edition(post: BlogPost, locale: Locale): BlogPost {
   const english = { ...post, language: "en" };
   const versions: Partial<Record<Locale, string[]>> = editions[post.slug as keyof typeof editions];
@@ -77,10 +89,13 @@ function edition(post: BlogPost, locale: Locale): BlogPost {
   }
   const [title, intro, action, example, heading, conclusion] = copy;
   const extended = locale === "fr" || locale === "ar";
+  const imageLabel=legacyImageLabels[post.heroImage]?.[locale];
   return {
     ...post, title, metaTitle: title + " | ESHSIRE", description: intro,
-    language: locale, author: "ESHSIRE", readMinutes: 1, productCategory: "SPC",
-    imageAlt: title,
+    language: locale, author: "ESHSIRE", readMinutes: 1, productCategory: post.productCategory ?? "SPC",
+    targetKeyword: title,
+    imageAlt: imageLabel ?? title,
+    heroCaption: imageLabel ? legacyImageCaveat[locale] : undefined,
     blocks: [
       { type: "p", text: intro },
       { type: "h2", text: extended ? action : locale === "zh" ? "采购核对与示例" : "Comprobación y ejemplo de compra" },

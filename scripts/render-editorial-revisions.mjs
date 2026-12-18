@@ -17,6 +17,11 @@ for(const r of revisions){
   const entry=bySlug.get(r.slug);assert.ok(entry,"Unknown historical slug: "+r.slug);
   const reviewedImage=imageReview.assets[imageReview.articles[r.slug]];
   assert.ok(reviewedImage,r.slug+" requires a deliberate reviewed image assignment");
+  const inlineImages=(r.inlineImageKeys??[]).map(key=>{
+    const image=imageReview.assets[key];assert.ok(image,r.slug+": missing reviewed inline image "+key);
+    return {src:image.src,alt:image.alt,caption:image.caption,position:"after-introduction"};
+  });
+  assert.ok(inlineImages.length<=2,r.slug+": too many inline images");
   assert.ok(r.intent?.length>=15,r.slug+" missing distinct intent");
   assert.ok(r.targetKeyword&&/SPC|LVT|LVP|flooring|wall panel|ceiling|WPC|PVC/i.test(r.targetKeyword),r.slug+": product-specific target query required");
   assert.ok(r.products?.length&&r.products.every(p=>PRODUCT_INTERESTS.includes(p)),r.slug+": explicit valid product associations required");
@@ -30,7 +35,7 @@ for(const r of revisions){
   assert.ok(body.length>=1000,r.slug+": insufficient authored answer, not padded");
   Object.assign(entry,{title,targetKeyword:r.targetKeyword,inquiryProducts:r.products,evidenceFigure:r.evidenceFigure,metaTitle:title+" | ESHSIRE",metaDescription:r.summary??r.answer.split(/(?<=\.)\s+/)[0],
     excerpt:r.summary??r.answer.split(/(?<=\.)\s+/)[0],body,
-    featuredImage:{src:reviewedImage.src,alt:reviewedImage.alt,caption:reviewedImage.caption},inlineImages:[],
+    featuredImage:{src:reviewedImage.src,alt:reviewedImage.alt,caption:reviewedImage.caption},inlineImages,
     faq:r.faqQuestion&&r.faqAnswer?[{question:r.faqQuestion,answer:r.faqAnswer}]:[],
     cta:{...entry.cta,title:"Request the model-specific details",text:"Share the selected model, intended use and delivery destination."},
     internalLinks:[...new Set([...(r.links??[]),...(entry.internalLinks??[]).map(l=>typeof l==="string"?l:l.href)].map(href=>href==="/spc-flooring-wholesale"?"/spc-flooring-for-distributors":href))].filter(href=>{

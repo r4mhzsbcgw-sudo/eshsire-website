@@ -1,6 +1,8 @@
 [
   {
     "slot":1,
+    "targetKeyword": "SPC оптом сравнение цены 5 мм",
+    "products": ["spc-flooring"],
     "image":"planks",
     "imageAlt":"Образцы древесных декоров и видимые кромки планок SPC; изображение не подтверждает толщину или цену",
     "paragraphs":[
@@ -13,6 +15,8 @@
   },
   {
     "slot":2,
+    "targetKeyword": "проверка образцов SPC перед заказом",
+    "products": ["spc-flooring"],
     "image":"decors",
     "imageAlt":"Светлые и тёмные образцы древесных декоров SPC; фотография не является протоколом приёмки",
     "paragraphs":[
@@ -25,6 +29,8 @@
   },
   {
     "slot":3,
+    "targetKeyword": "подложка IXPE для SPC выбор",
+    "products": ["spc-flooring"],
     "image":"planks",
     "imageAlt":"Планки SPC с видимыми кромками; снимок не подтверждает тип подложки или акустические характеристики",
     "paragraphs":[
@@ -37,6 +43,8 @@
   },
   {
     "slot":4,
+    "targetKeyword": "SPC для гостиницы пробный номер",
+    "products": ["spc-flooring"],
     "image":"planks",
     "imageAlt":"Образцы планок SPC с древесным рисунком; не фотография гостиничного проекта или результата испытаний",
     "paragraphs":[
@@ -49,6 +57,8 @@
   },
   {
     "slot":5,
+    "targetKeyword": "контроль SPC перед отгрузкой",
+    "products": ["spc-flooring"],
     "image":"cartons",
     "imageAlt":"Коробки SPC на палете; фотография для справки, не акт контроля конкретной партии",
     "paragraphs":[
@@ -61,6 +71,8 @@
   },
   {
     "slot": 6,
+    "targetKeyword": "отчёт испытаний SPC проверка модели",
+    "products": ["spc-flooring"],
     "image": "planks",
     "imageAlt": "Планки SPC из каталога: снимок не идентифицирует испытанный образец",
     "paragraphs": [
@@ -72,6 +84,8 @@
   },
   {
     "slot": 7,
+    "targetKeyword": "сравнение образцов стеновых панелей",
+    "products": ["wall-panels"],
     "image": "wpc-presentation",
     "imageAlt": "Пример декоративной панели и её сечения; не утверждённый образец конкретного заказа",
     "paragraphs": [
@@ -83,6 +97,8 @@
   },
   {
     "slot": 8,
+    "targetKeyword": "себестоимость SPC коробка палета склад",
+    "products": ["spc-flooring"],
     "image": "cartons",
     "imageAlt": "Палета с коробками SPC; не данные о массе или комплектации заказа",
     "paragraphs": [
@@ -94,6 +110,8 @@
   },
   {
     "slot": 9,
+    "targetKeyword": "повторный заказ SPC декор образец",
+    "products": ["spc-flooring"],
     "image": "decors",
     "imageAlt": "Образцы светлых и тёмных древесных декоров SPC; не гарантия совпадения партий",
     "paragraphs": [
@@ -105,6 +123,8 @@
   },
   {
     "slot": 10,
+    "targetKeyword": "защитный слой SPC назначение",
+    "products": ["spc-flooring"],
     "image": "planks",
     "imageAlt": "Планки SPC и их кромки; изображение не показывает толщину защитного слоя",
     "paragraphs": [
@@ -116,6 +136,8 @@
   },
   {
     "slot": 11,
+    "targetKeyword": "стеновые панели коридор пробный участок",
+    "products": ["wall-panels"],
     "image": "wpc-presentation",
     "imageAlt": "Иллюстрация стеновой отделки и сечения панели; не снимок конкретного коридора",
     "paragraphs": [
@@ -127,6 +149,8 @@
   },
   {
     "slot": 12,
+    "targetKeyword": "сравнение замков SPC сборка",
+    "products": ["spc-flooring"],
     "image": "planks",
     "imageAlt": "Видимые кромки планок SPC; не чертёж и не результат испытания замка",
     "paragraphs": [
@@ -138,6 +162,8 @@
   },
   {
     "slot": 13,
+    "targetKeyword": "маркировка SPC номер партии",
+    "products": ["spc-flooring"],
     "image": "cartons",
     "imageAlt": "Коробки SPC с печатным оформлением; не этикетки конкретного заказа",
     "paragraphs": [
@@ -149,6 +175,8 @@
   },
   {
     "slot": 14,
+    "targetKeyword": "документы на стеновые панели для проекта",
+    "products": ["wall-panels"],
     "image": "wall-decor-display",
     "imageAlt": "Экспозиция декоративных отделок; фотография не подтверждает технические свойства или допуск",
     "paragraphs": [
@@ -160,6 +188,8 @@
   },
   {
     "slot": 15,
+    "targetKeyword": "SPC входная зона магазина",
+    "products": ["spc-flooring"],
     "image": "planks",
     "imageAlt": "Фото образцов планок SPC; не снимок входной зоны и не доказательство допуска",
     "paragraphs": [
@@ -171,6 +201,8 @@
   },
   {
     "slot": 16,
+    "targetKeyword": "OEM упаковка стеновых панелей защита кромок",
+    "products": ["oem"],
     "image": "staging",
     "imageAlt": "Упаковки в складской зоне; не утверждённая фирменная тара",
     "paragraphs": [
@@ -182,6 +214,8 @@
   },
   {
     "slot": 17,
+    "targetKeyword": "смешанная загрузка SPC и стеновых панелей",
+    "products": ["mixed-container"],
     "image": "loading",
     "imageAlt": "Коробки в открытом контейнере; справочное фото не проверяет предложенную загрузку",
     "paragraphs": [
@@ -193,6 +227,8 @@
   },
   {
     "slot": 18,
+    "targetKeyword": "первая оптовая партия SPC ассортимент",
+    "products": ["spc-flooring"],
     "image": "decors",
     "imageAlt": "Несколько физических образцов с древесным рисунком; не данные о продажах или запасе",
     "paragraphs": [
@@ -204,6 +240,8 @@
   },
   {
     "slot": 19,
+    "targetKeyword": "этикетка SPC OEM под своей маркой",
+    "products": ["oem"],
     "image": "cartons",
     "imageAlt": "Складские коробки SPC; не макет этикеток заказчика",
     "paragraphs": [
@@ -215,6 +253,8 @@
   },
   {
     "slot": 20,
+    "targetKeyword": "эмиссия SPC отчёт по конструкции",
+    "products": ["spc-flooring"],
     "image": "planks",
     "imageAlt": "Каталожные образцы планок SPC; не испытуемые экземпляры по отчёту об эмиссии",
     "paragraphs": [
@@ -226,6 +266,8 @@
   },
   {
     "slot": 21,
+    "targetKeyword": "рабочая ширина стеновых панелей расчёт",
+    "products": ["wall-panels"],
     "image": "wpc-presentation",
     "imageAlt": "Стеновая панель и пример профиля; изображение не задаёт рабочую ширину",
     "paragraphs": [
@@ -237,6 +279,8 @@
   },
   {
     "slot": 22,
+    "targetKeyword": "повреждения SPC при выгрузке",
+    "products": ["spc-flooring"],
     "image": "cartons",
     "imageAlt": "Палета с коробками SPC; не фото повреждённого груза",
     "paragraphs": [
@@ -248,6 +292,8 @@
   },
   {
     "slot": 23,
+    "targetKeyword": "утверждение образца SPC задание на производство",
+    "products": ["spc-flooring"],
     "image": "decors",
     "imageAlt": "Каталожные образцы SPC; фотография не подтверждает, какой экземпляр утверждён",
     "paragraphs": [
@@ -259,6 +305,8 @@
   },
   {
     "slot": 24,
+    "targetKeyword": "контроль оттенка стеновых панелей партия",
+    "products": ["wall-panels"],
     "image": "wall-decor-display",
     "imageAlt": "Экспозиция декоративных отделок; снимок не подтверждает оттенки партии",
     "paragraphs": [
@@ -270,6 +318,8 @@
   },
   {
     "slot": 25,
+    "targetKeyword": "расчёт коробок SPC запас на ремонт",
+    "products": ["spc-flooring"],
     "image": "cartons",
     "imageAlt": "Иллюстрация коробок SPC на палете; не пример вместимости выбранной модели",
     "paragraphs": [
@@ -281,6 +331,8 @@
   },
   {
     "slot": 26,
+    "targetKeyword": "акустический отчёт SPC шум шагов",
+    "products": ["spc-flooring"],
     "image": "planks",
     "imageAlt": "Образцы SPC; фотография не показывает испытанную акустическую сборку",
     "paragraphs": [
@@ -292,6 +344,8 @@
   },
   {
     "slot": 27,
+    "targetKeyword": "плоские и реечные стеновые панели шоурум",
+    "products": ["wall-panels"],
     "image": "wpc-presentation",
     "imageAlt": "Иллюстрация декоративной стены и сечения; не подтверждённый дизайн шоурума",
     "paragraphs": [
@@ -303,6 +357,8 @@
   },
   {
     "slot": 28,
+    "targetKeyword": "упаковочный лист SPC сверка коробок",
+    "products": ["spc-flooring"],
     "image": "cartons",
     "imageAlt": "Коробки SPC на палете; не упаковочный лист конкретной отгрузки",
     "paragraphs": [
@@ -314,6 +370,8 @@
   },
   {
     "slot": 29,
+    "targetKeyword": "SPC для офиса кресла на колёсиках",
+    "products": ["spc-flooring"],
     "image": "planks",
     "imageAlt": "Образцы SPC; фотография не подтверждает совместимость с колёсными нагрузками",
     "paragraphs": [
@@ -325,6 +383,8 @@
   },
   {
     "slot": 30,
+    "targetKeyword": "комплексный запрос SPC и стеновые панели",
+    "products": ["mixed-container"],
     "image": "loading",
     "imageAlt": "Упаковки в контейнере; не утверждённый расчёт смешанного заказа",
     "paragraphs": [

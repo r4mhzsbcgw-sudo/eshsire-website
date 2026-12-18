@@ -14289,7 +14289,7 @@
         "/en/spc-flooring-for-distributors",
         "/en/contact"
       ],
-      "body": "A wholesale SPC and LVT comparison should start with actual candidate models rather than the assumption that one label is always more durable or economical. Clarify construction, installation and customer use, then compare each proposal's commercial scope. A similar wood design does not make the two flooring types interchangeable.\n\n## Separate the two product offers and their installation requirements\n\nPrepare separate sheets for the two identified models. Verify available dimensions, declared protective layers and the intended installation from their respective information. Include substrate and transitions, care guidance and any project evidence needed. Obtain physical samples of both. Compare the cost of an equivalent complete proposal while stating differences in fitting responsibilities and confirmed packing. Keep a sales role for each only if it addresses a real need.\n| Procurement checkpoint | Record to obtain | Decision before ordering |\n| --- | --- | --- |\n| Model | Separate SPC and LVT identifiers | Do not transfer characteristics |\n| Assembly | Installation and project requirements | Compare actual fitted scope |\n| Commercial choice | Model, order conditions and packing | Quote both independently |\n\n\n\nThe pictured SPC samples do not depict an LVT specimen. Do not infer results for LVT from SPC evidence or claim universal superiority, common MOQ or interchangeable installation.\n\n## Evidence to request from the factory\n\nRequest identified SPC and LVT options from ESHSIRE for the actual buyer use. Review each sample and specification separately and select whichever configuration matches the project after review.",
+      "body": "A wholesale SPC and LVT comparison should start with actual candidate models rather than the assumption that one label is always more durable or economical. Clarify construction, installation and customer use, then compare each proposal's commercial scope. A similar wood design does not make the two flooring types interchangeable.\n\n## Separate the two product offers and their installation requirements\n\nPrepare separate sheets for the two identified models. Verify available dimensions, declared protective layers and the intended installation from their respective information. Include substrate and transitions, care guidance and any project evidence needed. Obtain physical samples of both. Compare the cost of an equivalent complete proposal while stating differences in fitting responsibilities and confirmed packing. Keep a sales role for each only if it addresses a real need.\n| Procurement checkpoint | Record to obtain | Decision before ordering |\n| --- | --- | --- |\n| Model | Separate SPC and LVT identifiers | Do not transfer characteristics |\n| Assembly | Installation and project requirements | Compare actual fitted scope |\n| Commercial choice | Model, order conditions and packing | Quote both independently |\n\n\n\nThe hero shows SPC samples; the separate LVT photograph shows a flexible sample with its backing. Neither demonstrates the performance or identification of the offered model. Do not infer results for LVT from SPC evidence or claim universal superiority, common MOQ or interchangeable installation.\n\n## Evidence to request from the factory\n\nRequest identified SPC and LVT options from ESHSIRE for the actual buyer use. Review each sample and specification separately and select whichever configuration matches the project after review.",
       "faq": [],
       "cta": {
         "title": "Request the model-specific details",
@@ -14308,7 +14308,14 @@
         "alt": "Wood-look flooring plank faces and visible edges arranged as samples",
         "caption": "Existing SPC product-library sample image. It does not establish a measurement, test result or batch identity."
       },
-      "inlineImages": [],
+      "inlineImages": [
+        {
+          "src": "/images/products/lvt/04-lvt-backing-flexibility-sample.webp",
+          "alt": "A hand bends an LVT sample to show its dark backing",
+          "caption": "Supplier-provided LVT sample photo for comparison with the separate SPC sample. The pictured flexibility is not a measured test result or identification of an offered SKU.",
+          "position": "after-introduction"
+        }
+      ],
       "inquiryProducts": [
         "spc-flooring",
         "lvt-flooring"
@@ -16663,17 +16670,17 @@
     {
       "dayNumber": 256,
       "locale": "en",
-      "title": "Pricing wall panels by piece or square metre",
+      "title": "Wall Panel Pricing by Piece or Square Metre: Reconcile the Cover Basis",
       "slug": "pricing-wall-panels-by-piece-or-square-metre",
-      "metaTitle": "Pricing wall panels by piece or square metre",
-      "metaDescription": "A 2.9 m panel with 400 mm of effective coverage supplies 1.16 m².",
-      "targetKeyword": "Pricing wall panels by piece or square metre",
+      "metaTitle": "Wall Panel Pricing by Piece or Square Metre: Reconcile the Cover Basis | ESHSIRE",
+      "metaDescription": "A price per panel and a price per square metre are only comparable when the buyer knows the declared unit and how the ordered area is calculated.",
+      "targetKeyword": "wall panels price per piece vs square metre",
       "secondaryKeywords": [],
       "publishDate": "2026-12-26",
       "status": "scheduled",
       "approvedForPublish": true,
       "isPlaceholder": false,
-      "excerpt": "A 2.9 m panel with 400 mm of effective coverage supplies 1.16 m². At a hypothetical USD 8.12 per piece, the material rate is USD 7 per m² before cuts. Ask whether the supplier prices the outer dimensions or the exposed surface, particularly where adjacent pieces overlap.",
+      "excerpt": "A price per panel and a price per square metre are only comparable when the buyer knows the declared unit and how the ordered area is calculated.",
       "category": "Wall Panels",
       "tags": [
         "wall panels"
@@ -16682,16 +16689,18 @@
         "wall-panels"
       ],
       "internalLinks": [
+        "/wall-panels",
+        "/contact?product=wall-panels#quote-form",
         "/en/wall-panels",
         "/en/wall-panel-supplier-china",
         "/en/accessories",
         "/en/contact"
       ],
-      "body": "A 2.9 m panel with 400 mm of effective coverage supplies 1.16 m². At a hypothetical USD 8.12 per piece, the material rate is USD 7 per m² before cuts. Ask whether the supplier prices the outer dimensions or the exposed surface, particularly where adjacent pieces overlap.\n\n## Normalize a price per piece\n\nCompare a 400 mm effective width with a 600 mm alternative at the same 2.9 m length. Their coverage is 1.16 and 1.74 m² respectively. At equal cost per square metre, the wider piece can cost 50% more per piece. Recheck that ratio after rounding to full pieces for the actual wall.\n\n## Order by usable width\n\nA 3.6 m uninterrupted wall takes six runs at 600 mm effective cover or nine at 400 mm. Check whether the tongue is included in the nominal width before counting pieces.\n\n## Compare 400 and 600 mm modules\n\nAcross a 2.4 m clear width, six 400 mm modules create five internal seams. Four 600 mm modules create three. Repeat the drawing around windows because the option with fewer seams can produce more waste.\n\n## Price the installed area\n\nFor a hypothetical 100 m² wall, 108 m² purchased at USD 6 costs USD 648. Add USD 72 of trim, USD 30 packing and USD 150 freight. The subtotal is USD 900, or USD 9 per installed m² before destination charges and labour.",
+      "body": "A price per panel and a price per square metre are only comparable when the buyer knows the declared unit and how the ordered area is calculated. Get both the actual piece dimensions and the effective cover basis. The installed wall and the purchased material may represent different quantities.\n\n## Check the invoice quantity against the working-width schedule\n\nFor illustration, a hypothetical panel with 0.40 m working width and 2.50 m usable length covers 1 square metre before cuts; a piece costing ten illustrative currency units would correspond to ten per square metre on that basis. A different nominal width or billing convention changes the comparison. On the actual layout, reconcile the required whole pieces, separate profile lengths and packaging before calculating the equivalent quoted unit price.\n| Procurement checkpoint | Record to obtain | Decision before ordering |\n| --- | --- | --- |\n| Piece | Actual dimensions and declared quantity | Identify purchase unit |\n| Cover | Working basis and cuts | Do not use nominal area blindly |\n| Price | Same quote scope and conversion | Compare equivalent offers |\n\n\n\nDo not use those sample numbers as available ESHSIRE sizes or prices. Do not infer the price per installed square metre without the approved cutting schedule and separate site-cost assumptions.\n\n## Evidence to request from the factory\n\nAsk ESHSIRE for the model's confirmed dimensions, working cover, packing and quoted billing units. Attach the calculation to the order schedule and resolve any discrepant area before approving it.",
       "faq": [],
       "cta": {
-        "title": "Request panel samples and pricing",
-        "text": "Include your wall dimensions, finish reference and delivery city.",
+        "title": "Request the model-specific details",
+        "text": "Share the selected model, intended use and delivery destination.",
         "href": "/en/contact"
       },
       "publishGroupDate": "2026-12-26",
@@ -16700,22 +16709,37 @@
       "contentAngle": "Pricing wall panels by piece or square metre",
       "primaryTopic": "Pricing wall panels by piece or square metre",
       "imageTopic": "wall-panels",
-      "applicationScenario": "Pricing wall panels by piece or square metre"
+      "applicationScenario": "Pricing wall panels by piece or square metre",
+      "inquiryProducts": [
+        "wall-panels"
+      ],
+      "featuredImage": {
+        "src": "/images/cases/scenario-wall-panel-accessories.jpg",
+        "alt": "White finishing profile samples showing straight and curved sections",
+        "caption": "Existing profile-sample image; it does not establish composition, dimensions, model identity or compatibility with a particular panel. Approve the actual panel/profile assembly separately."
+      },
+      "inlineImages": [],
+      "editorialRevision": {
+        "issue": 25,
+        "record": "pricing-wall-panels-by-piece-or-square-metre",
+        "review": "awaiting-final-acceptance",
+        "method": "separately-authored-answer-and-worksheet"
+      }
     },
     {
       "dayNumber": 257,
       "locale": "en",
-      "title": "Checking an SPC display before a dealer launch",
+      "title": "SPC Dealer Launch: Test Whether Staff Can Find the Right Model From the Display",
       "slug": "checking-an-spc-display-before-a-dealer-launch",
-      "metaTitle": "Checking an SPC display before a dealer launch",
-      "metaDescription": "Ask a salesperson to select a sample, retrieve the correct carton and quote two rooms without help from the buyer.",
-      "targetKeyword": "Checking an SPC display before a dealer launch",
+      "metaTitle": "SPC Dealer Launch: Test Whether Staff Can Find the Right Model From the Display | ESHSIRE",
+      "metaDescription": "Before launching an SPC range, check that a salesperson can translate a showroom choice into the actual proposed model.",
+      "targetKeyword": "SPC flooring dealer launch display model verification",
       "secondaryKeywords": [],
       "publishDate": "2026-12-27",
       "status": "scheduled",
       "approvedForPublish": true,
       "isPlaceholder": false,
-      "excerpt": "Ask a salesperson to select a sample, retrieve the correct carton and quote two rooms without help from the buyer. Time the task and note which labels cause confusion. If the sample refers to an obsolete finish, quarantine that display card until the stock mapping is corrected.",
+      "excerpt": "Before launching an SPC range, check that a salesperson can translate a showroom choice into the actual proposed model.",
       "category": "SPC Flooring",
       "tags": [
         "SPC"
@@ -16724,16 +16748,18 @@
         "spc-flooring"
       ],
       "internalLinks": [
+        "/spc-flooring/specs",
+        "/contact?product=spc-flooring#quote-form",
         "/en/spc-flooring",
         "/en/spc-flooring/specs",
         "/en/spc-flooring-for-distributors",
         "/en/contact"
       ],
-      "body": "Ask a salesperson to select a sample, retrieve the correct carton and quote two rooms without help from the buyer. Time the task and note which labels cause confusion. If the sample refers to an obsolete finish, quarantine that display card until the stock mapping is corrected.\n\n## Run a blind reorder at the counter\n\nCover the collection name and leave only the sample label visible. Ask another employee to find the matching warehouse carton and name the included pad. If the catalogue shows two constructions under the same décor, revise the sample code so the till cannot sell a 4 mm build against a 5 mm display.\n\n## Own the product cross-reference\n\nMap a private retail name to the exact factory decor and profile revision in a restricted master sheet. Retain the mapping after a brand refresh so a dealer can source a replacement years later.\n\n## Lay out the sample board\n\nShow a broad face, cut section and working joint. Print the decor code and total build directly beside each piece. Leave a slot for a replaceable label if availability changes.\n\n## Build a support register\n\nList the files dealers need for launch, installation and after-sales work. Give each file an owner, language and revision date. Ask a new salesperson to find a specific test report without help.",
+      "body": "Before launching an SPC range, check that a salesperson can translate a showroom choice into the actual proposed model. A well-designed display can still create wrong enquiries if sample labels point to old specifications or confuse construction with decor.\n\n## Run a trial enquiry using only the labels a customer sees\n\nChoose three distinct displayed samples and ask staff to quote each one using its visible reference and the internal model record. Check whether the returned offer specifies the declared construction, finish and applicable pack. Include one example that is display only and verify the salesperson treats it as enquiry rather than available stock. Record which label or lookup failed and retest after changing it.\n| Procurement checkpoint | Record to obtain | Decision before ordering |\n| --- | --- | --- |\n| Display | Visible model and decor reference | Check label legibility |\n| Test quote | Matched specification and pack | Detect stale data |\n| Status | Display only vs offerable | Avoid accidental inventory claim |\n\n\n\nDo not use a display test to verify technical characteristics or stock availability. Teach staff to differentiate customer appearance preference from any required documentation and sample approval.\n\n## Evidence to request from the factory\n\nAsk ESHSIRE for a current model/sample cross-reference for the identified display items. Review substitutions and do not release the refreshed labels until the corresponding quotation references are confirmed.",
       "faq": [],
       "cta": {
-        "title": "Request SPC samples and pricing",
-        "text": "Include your preferred construction, area and destination.",
+        "title": "Request the model-specific details",
+        "text": "Share the selected model, intended use and delivery destination.",
         "href": "/en/contact"
       },
       "publishGroupDate": "2026-12-27",
@@ -16742,22 +16768,37 @@
       "contentAngle": "Checking an SPC display before a dealer launch",
       "primaryTopic": "Checking an SPC display before a dealer launch",
       "imageTopic": "spc-flooring",
-      "applicationScenario": "Checking an SPC display before a dealer launch"
+      "applicationScenario": "Checking an SPC display before a dealer launch",
+      "inquiryProducts": [
+        "spc-flooring"
+      ],
+      "featuredImage": {
+        "src": "/images/content-library/spc-flooring/spc-flooring-1784365386-164b5409.webp",
+        "alt": "Several light and dark wood-look flooring plank samples",
+        "caption": "Physical decor examples from the existing SPC product library; final decor approval requires identified samples."
+      },
+      "inlineImages": [],
+      "editorialRevision": {
+        "issue": 25,
+        "record": "checking-an-spc-display-before-a-dealer-launch",
+        "review": "awaiting-final-acceptance",
+        "method": "separately-authored-answer-and-worksheet"
+      }
     },
     {
       "dayNumber": 258,
       "locale": "en",
-      "title": "Fluted panel cutouts around an electrical box",
+      "title": "Fluted Wall Panel Cutouts: Coordinate the Electrical Box Before Cutting",
       "slug": "fluted-panel-cutouts-around-an-electrical-box",
-      "metaTitle": "Fluted panel cutouts around an electrical box",
-      "metaDescription": "Draw the perimeter of the cover plate over a full-scale rib profile.",
-      "targetKeyword": "Fluted panel cutouts around an electrical box",
+      "metaTitle": "Fluted Wall Panel Cutouts: Coordinate the Electrical Box Before Cutting | ESHSIRE",
+      "metaDescription": "A fluted panel around an electrical box must be coordinated with the wall assembly and service requirements.",
+      "targetKeyword": "fluted wall panel electrical box cutout coordination",
       "secondaryKeywords": [],
       "publishDate": "2026-12-27",
       "status": "scheduled",
       "approvedForPublish": true,
       "isPlaceholder": false,
-      "excerpt": "Draw the perimeter of the cover plate over a full-scale rib profile. A plate spanning a hollow may require a separate mounting detail. Have the project electrician and panel installer confirm a suitable arrangement before cutting. Keep a section drawing in the room file so the next outlet follows the same detail.",
+      "excerpt": "A fluted panel around an electrical box must be coordinated with the wall assembly and service requirements.",
       "category": "Wall Panels",
       "tags": [
         "wall panels"
@@ -16766,16 +16807,18 @@
         "wall-panels"
       ],
       "internalLinks": [
+        "/wall-panels",
+        "/contact?product=wall-panels#quote-form",
         "/en/wall-panels",
         "/en/wall-panel-supplier-china",
         "/en/accessories",
         "/en/contact"
       ],
-      "body": "Draw the perimeter of the cover plate over a full-scale rib profile. A plate spanning a hollow may require a separate mounting detail. Have the project electrician and panel installer confirm a suitable arrangement before cutting. Keep a section drawing in the room file so the next outlet follows the same detail.\n\n## Maintain the rhythm of flutes\n\nMeasure pitch from one groove centre to the next and then across a joint. If the joining rib changes that spacing, move the seam to a less exposed point or request a matching starter piece.\n\n## Calculate the last flute\n\nDivide the clear width by the assembled repeat, including the joining detail. Sketch the remaining rib at both edges. Centring the run may avoid an awkward sliver on the most visible side.\n\n## Measure the finished projection\n\nAn 8 mm panel on a 20 mm support projects at least 28 mm before other layers. Mark that depth beside switches, door frames and existing skirting on the survey drawing.\n\n## Review the drawing before cutting the finish\n\nAsk the qualified electrical installer for the approved box and cover dimensions. Superimpose the outline on the rib layout and mark which ribs support the perimeter. If the cover bridges a recess, obtain an approved mounting detail before finishing the panel. Keep this detail with the room elevation for future replacements.",
+      "body": "A fluted panel around an electrical box must be coordinated with the wall assembly and service requirements. Mark the actual box location and its visible cover before selecting the flute layout. Do not cut or change electrical components based on a decorative drawing.\n\n## Plan the relief and cut edge without assuming the box detail can be moved\n\nAsk the responsible electrical and installation professionals to confirm the allowed opening and access details. Lay out the selected panel section and proposed trim around the confirmed position. On a separate mock-up, review where the cut passes through raised and recessed areas, how the exposed profile is finished and whether the cover can be accessed as designed. Keep any electrical work separate from the panel supply schedule.\n| Procurement checkpoint | Record to obtain | Decision before ordering |\n| --- | --- | --- |\n| Opening | Confirmed box and cover detail | Respect the service design |\n| Pattern | Flute layout around opening | Check exposed sections |\n| Access | Professionally reviewed detail | Do not obstruct maintenance |\n\n\n\nDo not give wiring or live-work instructions, prescribe a universal opening size or assume a cover can support the panel. The qualified professionals must approve the specific service and support arrangement.\n\n## Evidence to request from the factory\n\nAsk ESHSIRE for the confirmed profile drawing, finish sample and compatible edge options with the service constraints noted. Reconcile the cut plan only after the responsible team confirms the opening.",
       "faq": [],
       "cta": {
-        "title": "Request panel samples and pricing",
-        "text": "Include your wall dimensions, finish reference and delivery city.",
+        "title": "Request the model-specific details",
+        "text": "Share the selected model, intended use and delivery destination.",
         "href": "/en/contact"
       },
       "publishGroupDate": "2026-12-27",
@@ -16784,22 +16827,37 @@
       "contentAngle": "Fluted panel cutouts around an electrical box",
       "primaryTopic": "Fluted panel cutouts around an electrical box",
       "imageTopic": "wall-panels",
-      "applicationScenario": "Fluted panel cutouts around an electrical box"
+      "applicationScenario": "Fluted panel cutouts around an electrical box",
+      "inquiryProducts": [
+        "wall-panels"
+      ],
+      "featuredImage": {
+        "src": "/images/products/wall-panels/cards/wpc-wall-panels.png",
+        "alt": "Interior wall-panel presentation with an inset showing hollow panel sections",
+        "caption": "Existing wall-panel presentation. Identify the quoted model separately; the image does not establish composition or test performance."
+      },
+      "inlineImages": [],
+      "editorialRevision": {
+        "issue": 25,
+        "record": "fluted-panel-cutouts-around-an-electrical-box",
+        "review": "awaiting-final-acceptance",
+        "method": "separately-authored-answer-and-worksheet"
+      }
     },
     {
       "dayNumber": 259,
       "locale": "en",
-      "title": "Estimating SPC delivery by installation zone",
+      "title": "Estimate SPC Deliveries by Installation Zone, Not Whole-Project Area",
       "slug": "estimating-spc-delivery-by-installation-zone",
-      "metaTitle": "Estimating SPC delivery by installation zone",
-      "metaDescription": "A crew expecting to cover 90 m² per day needs about 450 m² for five days before extra allowances.",
-      "targetKeyword": "Estimating SPC delivery by installation zone",
+      "metaTitle": "Estimate SPC Deliveries by Installation Zone, Not Whole-Project Area | ESHSIRE",
+      "metaDescription": "Installation-zone deliveries need a measured schedule, available storage and the confirmed product per area.",
+      "targetKeyword": "SPC flooring delivery estimate installation zone carton schedule",
       "secondaryKeywords": [],
       "publishDate": "2026-12-28",
       "status": "scheduled",
       "approvedForPublish": true,
       "isPlaceholder": false,
-      "excerpt": "A crew expecting to cover 90 m² per day needs about 450 m² for five days before extra allowances. Compare this with storage space, lift booking times and the actual room release schedule. If two floors share one lift, an early delivery can occupy space needed for preparation.",
+      "excerpt": "Installation-zone deliveries need a measured schedule, available storage and the confirmed product per area.",
       "category": "SPC Flooring",
       "tags": [
         "SPC"
@@ -16808,16 +16866,18 @@
         "spc-flooring"
       ],
       "internalLinks": [
+        "/spc-flooring/specs",
+        "/contact?product=spc-flooring#quote-form",
         "/en/spc-flooring",
         "/en/spc-flooring/specs",
         "/en/spc-flooring-for-distributors",
         "/en/contact"
       ],
-      "body": "A crew expecting to cover 90 m² per day needs about 450 m² for five days before extra allowances. Compare this with storage space, lift booking times and the actual room release schedule. If two floors share one lift, an early delivery can occupy space needed for preparation.\n\n## Check the carton count for a five-day delivery\n\nAt 2.2448 m² per carton, 200 cartons provide 448.96 m². The five-day target of 450 m² needs at least 201 cartons before cutting or reserves. Dividing shipments into five separate daily drops of 41 cartons raises the total to 205. Agree whether partial cartons may move between zones.\n\n## Plan office renovation by zone\n\nMark areas that must remain open and where stock can be staged overnight. Ask for floor preparation and handover time separately from plank laying. Check chair suitability against the selected model.\n\n## Separate readiness from arrival\n\nPut film availability, sample sign-off, production, inspection, booking cutoff and sailing on separate dates. A factory readiness date cannot tell an installer when the last pallet will clear the destination warehouse.\n\n## Reserve material by building\n\nFor a phased development, group connected rooms within one lot wherever possible. Release quantities by approved unit type and record who owns spare stock after each block is handed over.",
+      "body": "Installation-zone deliveries need a measured schedule, available storage and the confirmed product per area. A whole-project area does not say how many cartons must reach a particular level before its installers are ready. Keep site-readiness dates distinct from transport or production forecasts.\n\n## Turn each released room group into a receiving quantity and delivery dependency\n\nFor each zone, reconcile the approved model and room cut schedule to confirmed whole packs. Assign repair reserves separately. Ask the responsible receiving team to verify access, package handling and local transfer needs. Identify the requested delivery window and whether the zone is actually ready. Review the master order after allocating all cartons so a group of shared reserve is not accidentally promised twice.\n| Procurement checkpoint | Record to obtain | Decision before ordering |\n| --- | --- | --- |\n| Zone | Approved layout and whole-carton count | Allocate actual quantities |\n| Readiness | Site and receiving constraints | Separate demand from access |\n| Schedule | Confirmed order milestones | Keep forecasts provisional |\n\n\n\nDo not convert a desired delivery date into a guaranteed production or arrival time. Plan only against confirmed order-specific milestones, with unresolved dependencies made explicit.\n\n## Evidence to request from the factory\n\nAsk ESHSIRE for packing data and model references for the released zone list. Reconcile the actual supply proposal with the logistics team and identify any changed quantity before dispatch.",
       "faq": [],
       "cta": {
-        "title": "Request SPC samples and pricing",
-        "text": "Include your preferred construction, area and destination.",
+        "title": "Request the model-specific details",
+        "text": "Share the selected model, intended use and delivery destination.",
         "href": "/en/contact"
       },
       "publishGroupDate": "2026-12-28",
@@ -16826,22 +16886,37 @@
       "contentAngle": "Estimating SPC delivery by installation zone",
       "primaryTopic": "Estimating SPC delivery by installation zone",
       "imageTopic": "spc-flooring",
-      "applicationScenario": "Estimating SPC delivery by installation zone"
+      "applicationScenario": "Estimating SPC delivery by installation zone",
+      "inquiryProducts": [
+        "spc-flooring"
+      ],
+      "featuredImage": {
+        "src": "/images/content-library/spc-flooring/spc-flooring-spc-img-0026-2bbf77d7.webp",
+        "alt": "Printed SPC flooring cartons stacked on a pallet",
+        "caption": "Existing SPC carton reference, not the confirmed artwork, piece count or packing specification of a new order."
+      },
+      "inlineImages": [],
+      "editorialRevision": {
+        "issue": 25,
+        "record": "estimating-spc-delivery-by-installation-zone",
+        "review": "awaiting-final-acceptance",
+        "method": "separately-authored-answer-and-worksheet"
+      }
     },
     {
       "dayNumber": 260,
       "locale": "en",
-      "title": "How to label a wall panel replacement kit",
+      "title": "Label a Wall Panel Replacement Kit So the Receiving Team Can Find Its Original System",
       "slug": "how-to-label-a-wall-panel-replacement-kit",
-      "metaTitle": "How to label a wall panel replacement kit",
-      "metaDescription": "Place the front elevation, panel number and photograph of the adjoining joint in the maintenance folder.",
-      "targetKeyword": "How to label a wall panel replacement kit",
+      "metaTitle": "Label a Wall Panel Replacement Kit So the Receiving Team Can Find Its Original System | ESHSIRE",
+      "metaDescription": "A replacement kit should tell the site team which installed wall system its contents are intended to match.",
+      "targetKeyword": "wall panel replacement kit label model and profile",
       "secondaryKeywords": [],
       "publishDate": "2026-12-28",
       "status": "scheduled",
       "approvedForPublish": true,
       "isPlaceholder": false,
-      "excerpt": "Place the front elevation, panel number and photograph of the adjoining joint in the maintenance folder. Include the cross-section of the original connector. A replacement labelled only by wood colour may arrive with the wrong pitch. Keep one short factory edge to check future deliveries.",
+      "excerpt": "A replacement kit should tell the site team which installed wall system its contents are intended to match.",
       "category": "Wall Panels",
       "tags": [
         "wall panels"
@@ -16850,16 +16925,18 @@
         "wall-panels"
       ],
       "internalLinks": [
+        "/wall-panels",
+        "/contact?product=wall-panels#quote-form",
         "/en/wall-panels",
         "/en/wall-panel-supplier-china",
         "/en/accessories",
         "/en/contact"
       ],
-      "body": "Place the front elevation, panel number and photograph of the adjoining joint in the maintenance folder. Include the cross-section of the original connector. A replacement labelled only by wood colour may arrive with the wrong pitch. Keep one short factory edge to check future deliveries.\n\n## Identify the part without opening the kit\n\nPut the wall reference, elevation revision and panel position on the outside label. Include an orientation arrow and the adjacent profile code inside. Ask a colleague who did not prepare the kit to locate the replacement on the drawing. If two positions look possible, add a fixed landmark such as a numbered doorway.\n\n## Repeat a finish after several months\n\nSend the old panel code, film reference, gloss level, joint drawing and a retained offcut. Ask the factory to mount the new sample against that offcut. If the difference remains visible, plan the change at a room corner and obtain approval before production.\n\n## Group panels by shared components\n\nMap each panel to compatible corners, clips and end caps. A small range sharing profiles can require fewer spare parts than a collection with identical colours and incompatible edges.",
+      "body": "A replacement kit should tell the site team which installed wall system its contents are intended to match. A matching colour name does not identify the panel section, fitting detail or compatible trim. Keep long lengths and small profile components traceable even after their outer package is removed.\n\n## Preserve the installed panel and accessory references on replacement stock\n\nBuild a kit schedule from the archived installed model, finish and accepted junction. Give each component a kit identifier, type, quantity and reference to the location it serves. Label the inner bundle if an outer carton could be split at receiving. Ask the installer to verify the proposed replacement against the retained system before allocating it. Include the method for reporting a missing or mismatched item.\n| Procurement checkpoint | Record to obtain | Decision before ordering |\n| --- | --- | --- |\n| Location | Installed area and original system | Identify the intended repair |\n| Components | Panel and accessory codes | Avoid colour-only labels |\n| Receipt | Whole kit and split-bundle marking | Keep identity after unpacking |\n\n\n\nDo not assume a new finish or profile can replace the previous one without review. A label preserves identity but does not guarantee fit or exact colour match after installation.\n\n## Evidence to request from the factory\n\nAsk ESHSIRE to reconcile the proposed kit against the actual earlier model and marked location. Confirm any substitute separately and keep the approved replacement references with the receiving list.",
       "faq": [],
       "cta": {
-        "title": "Request panel samples and pricing",
-        "text": "Include your wall dimensions, finish reference and delivery city.",
+        "title": "Request the model-specific details",
+        "text": "Share the selected model, intended use and delivery destination.",
         "href": "/en/contact"
       },
       "publishGroupDate": "2026-12-28",
@@ -16868,22 +16945,37 @@
       "contentAngle": "How to label a wall panel replacement kit",
       "primaryTopic": "How to label a wall panel replacement kit",
       "imageTopic": "wall-panels",
-      "applicationScenario": "How to label a wall panel replacement kit"
+      "applicationScenario": "How to label a wall panel replacement kit",
+      "inquiryProducts": [
+        "wall-panels"
+      ],
+      "featuredImage": {
+        "src": "/images/cases/scenario-wall-panel-accessories.jpg",
+        "alt": "White finishing profile samples showing straight and curved sections",
+        "caption": "Existing profile-sample image; it does not establish composition, dimensions, model identity or compatibility with a particular panel. Approve the actual panel/profile assembly separately."
+      },
+      "inlineImages": [],
+      "editorialRevision": {
+        "issue": 25,
+        "record": "how-to-label-a-wall-panel-replacement-kit",
+        "review": "awaiting-final-acceptance",
+        "method": "separately-authored-answer-and-worksheet"
+      }
     },
     {
       "dayNumber": 261,
       "locale": "en",
-      "title": "SPC pallet weights on a mixed-thickness order",
+      "title": "SPC Pallet Weight: Reconcile a Mixed-Thickness Order Line by Line",
       "slug": "spc-pallet-weights-on-a-mixed-thickness-order",
-      "metaTitle": "SPC pallet weights on a mixed-thickness order",
-      "metaDescription": "Suppose six pallets weigh 950 kg each and another eight weigh 1,150 kg each.",
-      "targetKeyword": "SPC pallet weights on a mixed-thickness order",
+      "metaTitle": "SPC Pallet Weight: Reconcile a Mixed-Thickness Order Line by Line | ESHSIRE",
+      "metaDescription": "A mixed-thickness SPC order can contain package variants with different masses and carton arrangements.",
+      "targetKeyword": "SPC flooring mixed thickness pallet gross weight",
       "secondaryKeywords": [],
       "publishDate": "2026-12-29",
       "status": "scheduled",
       "approvedForPublish": true,
       "isPlaceholder": false,
-      "excerpt": "Suppose six pallets weigh 950 kg each and another eight weigh 1,150 kg each. Total cargo is 14,900 kg before separately packed accessories. Multiplying all fourteen by the lighter figure understates the load by 1,600 kg. Use the weights of the finished packs and identify any partial pallet individually.",
+      "excerpt": "A mixed-thickness SPC order can contain package variants with different masses and carton arrangements.",
       "category": "SPC Flooring",
       "tags": [
         "SPC"
@@ -16892,16 +16984,18 @@
         "spc-flooring"
       ],
       "internalLinks": [
+        "/spc-flooring/specs",
+        "/contact?product=spc-flooring#quote-form",
         "/en/spc-flooring",
         "/en/spc-flooring/specs",
         "/en/spc-flooring-for-distributors",
         "/en/contact"
       ],
-      "body": "Suppose six pallets weigh 950 kg each and another eight weigh 1,150 kg each. Total cargo is 14,900 kg before separately packed accessories. Multiplying all fourteen by the lighter figure understates the load by 1,600 kg. Use the weights of the finished packs and identify any partial pallet individually.\n\n## Find the error in a single average weight\n\nSix pallets at 950 kg and eight at 1,150 kg weigh 14,900 kg in total. A simple average of the two pallet weights gives 1,050 kg and understates the load by 200 kg across fourteen pallets. Give the carrier a separate count for each weight class and flag any partial pallet.\n\n## Estimate square metres from two limits\n\nMultiply the number of pallet positions by cartons per pallet and coverage per carton. Separately divide permitted cargo weight by packed weight per square metre. Use the lower limit and round down to whole packs.\n\n## Review the bottom carton\n\nInspect pallet deck gaps, overhang and band locations. Request a side view after wrapping and a close-up where the bottom carton meets the deck. A neat top sheet can hide unsupported corners.",
+      "body": "A mixed-thickness SPC order can contain package variants with different masses and carton arrangements. Ask for confirmed packing data for each actual product and don't assume that nominal thickness alone predicts weight. The load assessment needs the mass of the real package, not an average catalogue board.\n\n## Calculate gross packing mass by confirmed model rather than one average\n\nPrepare a table of model, carton count, gross carton mass and pallet allocation. Determine whether the quoted package weights already include the pallet and additional materials. For a purely illustrative calculation, ten 20 kg cartons and five 24 kg cartons total 320 kg before any separately accounted transport support. Keep separate contributions visible and have responsible logistics staff check the actual load and handling constraints.\n| Procurement checkpoint | Record to obtain | Decision before ordering |\n| --- | --- | --- |\n| Inputs | Gross mass and pack basis by model | Do not use average thickness |\n| Pallet | Actual carton allocation and packing inclusion | Prevent double counting |\n| Review | Responsible load and handling assessment | Do not infer safe capacity |\n\n\n\nThose figures are not ESHSIRE model weights or transport limits. Do not infer safe stacking or pallet capacity from the arithmetic. Recalculate whenever packing or the assortment changes.\n\n## Evidence to request from the factory\n\nAsk ESHSIRE for model-specific confirmed gross packing data and a pallet identification schedule. Reconcile the actual shipment records with the logistics reviewer before confirming loading.",
       "faq": [],
       "cta": {
-        "title": "Request SPC samples and pricing",
-        "text": "Include your preferred construction, area and destination.",
+        "title": "Request the model-specific details",
+        "text": "Share the selected model, intended use and delivery destination.",
         "href": "/en/contact"
       },
       "publishGroupDate": "2026-12-29",
@@ -16910,22 +17004,37 @@
       "contentAngle": "SPC pallet weights on a mixed-thickness order",
       "primaryTopic": "SPC pallet weights on a mixed-thickness order",
       "imageTopic": "spc-flooring",
-      "applicationScenario": "SPC pallet weights on a mixed-thickness order"
+      "applicationScenario": "SPC pallet weights on a mixed-thickness order",
+      "inquiryProducts": [
+        "spc-flooring"
+      ],
+      "featuredImage": {
+        "src": "/images/content-library/spc-flooring/spc-flooring-spc-img-0026-2bbf77d7.webp",
+        "alt": "Printed SPC flooring cartons stacked on a pallet",
+        "caption": "Existing SPC carton reference, not the confirmed artwork, piece count or packing specification of a new order."
+      },
+      "inlineImages": [],
+      "editorialRevision": {
+        "issue": 25,
+        "record": "spc-pallet-weights-on-a-mixed-thickness-order",
+        "review": "awaiting-final-acceptance",
+        "method": "separately-authored-answer-and-worksheet"
+      }
     },
     {
       "dayNumber": 262,
       "locale": "en",
-      "title": "Panel samples for a backlit reception wall",
+      "title": "Choose Samples for a Backlit Reception Wall With the Designer and Installer",
       "slug": "panel-samples-for-a-backlit-reception-wall",
-      "metaTitle": "Panel samples for a backlit reception wall",
-      "metaDescription": "Ask the design team to identify which edges receive light and how close the lighting is to the surface.",
-      "targetKeyword": "Panel samples for a backlit reception wall",
+      "metaTitle": "Choose Samples for a Backlit Reception Wall With the Designer and Installer | ESHSIRE",
+      "metaDescription": "A backlit reception-wall design needs more information than an attractive panel thumbnail.",
+      "targetKeyword": "wall panel samples backlit reception wall lighting",
       "secondaryKeywords": [],
       "publishDate": "2026-12-29",
       "status": "scheduled",
       "approvedForPublish": true,
       "isPlaceholder": false,
-      "excerpt": "Ask the design team to identify which edges receive light and how close the lighting is to the surface. Build a short corner using two real faces, the intended joint and an end trim. Examine the line of reflected light in the evening as well as during daytime before committing to a full reception run.",
+      "excerpt": "A backlit reception-wall design needs more information than an attractive panel thumbnail.",
       "category": "Wall Panels",
       "tags": [
         "wall panels"
@@ -16934,16 +17043,18 @@
         "wall-panels"
       ],
       "internalLinks": [
+        "/wall-panels",
+        "/contact?product=wall-panels#quote-form",
         "/en/wall-panels",
         "/en/wall-panel-supplier-china",
         "/en/accessories",
         "/en/contact"
       ],
-      "body": "Ask the design team to identify which edges receive light and how close the lighting is to the surface. Build a short corner using two real faces, the intended joint and an end trim. Examine the line of reflected light in the evening as well as during daytime before committing to a full reception run.\n\n## Separate edge glow from a face defect\n\nPhotograph the sample with the lighting off and again at the proposed lighting level from the same marked position. If a bright line appears only at a joint, temporarily mask the rear gap on the mock-up. Ask the designer to approve the revised detail before repeating that joint across the reception wall.\n\n## Read the reflection on UV marble\n\nPlace two sheets below a linear light. Check whether the reflected line bends at the joint or reveals substrate variation. Approve the vein direction and gloss together on the mounted sample.\n\n## Judge a seam from the room entrance\n\nInstall three panels under side light. Compare a flush joint, a bevel or a deliberate reveal where available. Measure the repeated shadow line and photograph the join from normal viewing distance.\n\n## Read the wall vertically\n\nStand the full sample against the proposed wall at midday and after dark. Label the chosen face and orientation. Flat samples on a desk reflect ceiling lights differently from an installed wall.",
+      "body": "A backlit reception-wall design needs more information than an attractive panel thumbnail. Define whether the light is intended to pass through a material, highlight a profile or create an edge effect. Those effects use different arrangements and must be assessed for the actual components.\n\n## Check whether the requested visual effect is supported by the actual panel system\n\nAsk the designer to identify the lighting position, visual intent and relevant support and service conditions. Request a physical panel sample suited to discussing the proposed effect, then view a representative mock-up with the lighting team. Record observations about shadows, apparent colour and junctions. Have responsible professionals review the light equipment, access and installation separately. Keep any requested transmission or other technical property pending until model-specific evidence is available.\n| Procurement checkpoint | Record to obtain | Decision before ordering |\n| --- | --- | --- |\n| Intent | Defined lighting effect | Distinguish edge light from transmission |\n| Sample | Identified mock-up and observation | Review actual appearance |\n| System | Professional lighting/support assessment | Do not infer technical suitability |\n\n\n\nDo not infer translucency, light transmission, electrical safety or fire performance from the decorative reference. The photograph is not a tested lighting assembly or an ESHSIRE backlit project.\n\n## Evidence to request from the factory\n\nAsk ESHSIRE which identified panel examples can be supplied for the defined visual review. Clarify any unsupported use and agree the sample, section and compatible finish options before approving quantities.",
       "faq": [],
       "cta": {
-        "title": "Request panel samples and pricing",
-        "text": "Include your wall dimensions, finish reference and delivery city.",
+        "title": "Request the model-specific details",
+        "text": "Share the selected model, intended use and delivery destination.",
         "href": "/en/contact"
       },
       "publishGroupDate": "2026-12-29",
@@ -16952,22 +17063,37 @@
       "contentAngle": "Panel samples for a backlit reception wall",
       "primaryTopic": "Panel samples for a backlit reception wall",
       "imageTopic": "wall-panels",
-      "applicationScenario": "Panel samples for a backlit reception wall"
+      "applicationScenario": "Panel samples for a backlit reception wall",
+      "inquiryProducts": [
+        "wall-panels"
+      ],
+      "featuredImage": {
+        "src": "/images/products/wall-panels/line-uv.jpg",
+        "alt": "Display of decorative wall-panel finishes including marble-look designs",
+        "caption": "Existing decorative-panel display. The pictured finishes do not establish material composition, a current SKU, stone content or a performance rating; confirm the quoted model and physical sample separately."
+      },
+      "inlineImages": [],
+      "editorialRevision": {
+        "issue": 25,
+        "record": "panel-samples-for-a-backlit-reception-wall",
+        "review": "awaiting-final-acceptance",
+        "method": "separately-authored-answer-and-worksheet"
+      }
     },
     {
       "dayNumber": 263,
       "locale": "en",
-      "title": "SPC sample acceptance after a film change",
+      "title": "Recheck an SPC Sample After a Decorative Film Change",
       "slug": "spc-sample-acceptance-after-a-film-change",
-      "metaTitle": "SPC sample acceptance after a film change",
-      "metaDescription": "Two films with similar tones may have different repeat lengths.",
-      "targetKeyword": "SPC sample acceptance after a film change",
+      "metaTitle": "Recheck an SPC Sample After a Decorative Film Change | ESHSIRE",
+      "metaDescription": "When a supplier proposes a film revision after a buyer has selected an SPC decor, the earlier appearance decision may no longer describe the offered product.",
+      "targetKeyword": "SPC flooring sample approval after decorative film change",
       "secondaryKeywords": [],
       "publishDate": "2026-12-30",
       "status": "scheduled",
       "approvedForPublish": true,
       "isPlaceholder": false,
-      "excerpt": "Two films with similar tones may have different repeat lengths. Lay old and new boards in alternating rows. Mark distinctive grain features and count how often they return. Record whether approval applies to a separate room, a complete new lot or repairs beside existing boards.",
+      "excerpt": "When a supplier proposes a film revision after a buyer has selected an SPC decor, the earlier appearance decision may no longer describe the offered product.",
       "category": "SPC Flooring",
       "tags": [
         "SPC"
@@ -16976,16 +17102,18 @@
         "spc-flooring"
       ],
       "internalLinks": [
+        "/spc-flooring/specs",
+        "/contact?product=spc-flooring#quote-form",
         "/en/spc-flooring",
         "/en/spc-flooring/specs",
         "/en/spc-flooring-for-distributors",
         "/en/contact"
       ],
-      "body": "Two films with similar tones may have different repeat lengths. Lay old and new boards in alternating rows. Mark distinctive grain features and count how often they return. Record whether approval applies to a separate room, a complete new lot or repairs beside existing boards.\n\n## Compare repeat patterns across a full row\n\nLabel the first visible knot on each sample and record the distance to its next appearance. A small chip can match in colour while a repeated landmark looks conspicuous across a long corridor. Ask for a dry layout using several planks from the new print run and retain the signed photograph with the film code.\n\n## Check colour across pallets\n\nPull a sample from the start, middle and end of the lot. Assemble them together before distributing cartons across rooms. Record the batch allocation where adjoining rooms share an open doorway.\n\n## Verify EIR by following a knot\n\nFind a knot in the printed wood image. Turn the plank under a low light and trace the relief around that knot. Repeat on another feature. With standard embossing, the relief can run across the print independently.\n\n## Own the product cross-reference\n\nMap a private retail name to the exact factory decor and profile revision in a restricted master sheet. Retain the mapping after a brand refresh so a dealer can source a replacement years later.",
+      "body": "When a supplier proposes a film revision after a buyer has selected an SPC decor, the earlier appearance decision may no longer describe the offered product. Ask which model and attributes have changed and what remains confirmed. A decor name alone cannot demonstrate that the new face is equivalent.\n\n## Distinguish retained appearance approval from a newly proposed film\n\nObtain an identified new sample and pair it with the retained reference under common light. Compare several faces where repeat variation matters, noting grain scale, apparent tone and the relation to any selected texture or edge finish. Ask whether the proposed change affects other declared parameters and any project evidence; have the relevant reviewer consider those separately. Record the new approval status and do not overwrite the previous sample identifier.\n| Procurement checkpoint | Record to obtain | Decision before ordering |\n| --- | --- | --- |\n| Change | Earlier and proposed reference | Identify what changed |\n| Appearance | Physical sample comparison | Record actual visual observations |\n| Release | Updated approval and affected documentation | Do not reuse the old decision blindly |\n\n\n\nDo not assume all changes are cosmetic or transfer a performance statement without review. If the buyer accepts only the visual effect, keep all other open questions visible.\n\n## Evidence to request from the factory\n\nAsk ESHSIRE to document the proposed change, identify the revised sample and link it to the quotation. Confirm the new record before authorising production of the affected model.",
       "faq": [],
       "cta": {
-        "title": "Request SPC samples and pricing",
-        "text": "Include your preferred construction, area and destination.",
+        "title": "Request the model-specific details",
+        "text": "Share the selected model, intended use and delivery destination.",
         "href": "/en/contact"
       },
       "publishGroupDate": "2026-12-30",
@@ -16994,22 +17122,37 @@
       "contentAngle": "SPC sample acceptance after a film change",
       "primaryTopic": "SPC sample acceptance after a film change",
       "imageTopic": "spc-flooring",
-      "applicationScenario": "SPC sample acceptance after a film change"
+      "applicationScenario": "SPC sample acceptance after a film change",
+      "inquiryProducts": [
+        "spc-flooring"
+      ],
+      "featuredImage": {
+        "src": "/images/content-library/spc-flooring/spc-flooring-1784365386-164b5409.webp",
+        "alt": "Several light and dark wood-look flooring plank samples",
+        "caption": "Physical decor examples from the existing SPC product library; final decor approval requires identified samples."
+      },
+      "inlineImages": [],
+      "editorialRevision": {
+        "issue": 25,
+        "record": "spc-sample-acceptance-after-a-film-change",
+        "review": "awaiting-final-acceptance",
+        "method": "separately-authored-answer-and-worksheet"
+      }
     },
     {
       "dayNumber": 264,
       "locale": "en",
-      "title": "Estimating spare clips for a wall panel order",
+      "title": "Estimate Spare Wall Panel Clips From a Reviewed Fixing Schedule",
       "slug": "estimating-spare-clips-for-a-wall-panel-order",
-      "metaTitle": "Estimating spare clips for a wall panel order",
-      "metaDescription": "A drawing showing 28 fixing lines with 11 approved fixing points on each calls for 308 field clips.",
-      "targetKeyword": "Estimating spare clips for a wall panel order",
+      "metaTitle": "Estimate Spare Wall Panel Clips From a Reviewed Fixing Schedule | ESHSIRE",
+      "metaDescription": "A spare-clip allowance should start from the reviewed model-specific fixing schedule.",
+      "targetKeyword": "wall panel spare clip quantity planning",
       "secondaryKeywords": [],
       "publishDate": "2026-12-30",
       "status": "scheduled",
       "approvedForPublish": true,
       "isPlaceholder": false,
-      "excerpt": "A drawing showing 28 fixing lines with 11 approved fixing points on each calls for 308 field clips. Four packs of 100 leave 92 pieces before damage or spares. Price starters and special corner parts separately. The number of fixing points must come from the approved system drawing for that wall.",
+      "excerpt": "A spare-clip allowance should start from the reviewed model-specific fixing schedule.",
       "category": "Wall Panels",
       "tags": [
         "wall panels"
@@ -17018,16 +17161,18 @@
         "wall-panels"
       ],
       "internalLinks": [
+        "/accessories",
+        "/contact?product=accessories#quote-form",
         "/en/wall-panels",
         "/en/wall-panel-supplier-china",
         "/en/accessories",
         "/en/contact"
       ],
-      "body": "A drawing showing 28 fixing lines with 11 approved fixing points on each calls for 308 field clips. Four packs of 100 leave 92 pieces before damage or spares. Price starters and special corner parts separately. The number of fixing points must come from the approved system drawing for that wall.\n\n## Round spare clips to purchasable packs\n\nThe drawing accounts for 308 clips. A hypothetical 5% handling reserve brings the order to 324 whole clips after rounding up. With packs of 100, four packs supply 400 clips. Record the remaining 76 as stock. The allowance covers handling losses and does not determine fixing spacing.\n\n## Set out the support grid\n\nMark backing locations and unsupported joints on the elevation. Ask the manufacturer for approved support centres and compatible fixings. Reconcile the grid with panel modules before purchasing battens.\n\n## Identify bundles without opening them\n\nMark decor, length, profile section, quantity and room or floor destination on an exposed end. Keep the batch field readable after wrapping and use a separate marking for replacement stock.",
+      "body": "A spare-clip allowance should start from the reviewed model-specific fixing schedule. Do not infer how many clips a wall uses from its area or copy spacing from another system. Confirm which clip references the proposed panel requires and how they are supplied.\n\n## Separate the approved fixing quantity from a repair reserve\n\nRequest the installer-approved layout and quantify the specified fasteners or clips by section and location. Count distinct references separately, then consider the buyer's agreed replacement or trial allowance. For example only, a confirmed list of 100 matching clips and a separately approved reserve of 8 means 108 before any required whole-pack rounding; it says nothing about spacing. Preserve spare components under clear identifiers.\n| Procurement checkpoint | Record to obtain | Decision before ordering |\n| --- | --- | --- |\n| Base count | Reviewed fixing schedule | Use actual approved arrangement |\n| Reserve | Separately agreed matching parts | Do not estimate by wall area alone |\n| Receipt | Confirmed pack and clip identity | Preserve compatible spares |\n\n\n\nDo not publish universal clip quantities, support limits or guarantee compatibility. An extra clip is useful only if it matches the system and can be accessed by the reviewed repair method.\n\n## Evidence to request from the factory\n\nAsk ESHSIRE to confirm the compatible clip and supplied packing unit for the selected model. Have the installer approve the count and reserve independently and maintain separate package references.",
       "faq": [],
       "cta": {
-        "title": "Request panel samples and pricing",
-        "text": "Include your wall dimensions, finish reference and delivery city.",
+        "title": "Request the model-specific details",
+        "text": "Share the selected model, intended use and delivery destination.",
         "href": "/en/contact"
       },
       "publishGroupDate": "2026-12-30",
@@ -17036,22 +17181,37 @@
       "contentAngle": "Estimating spare clips for a wall panel order",
       "primaryTopic": "Estimating spare clips for a wall panel order",
       "imageTopic": "wall-panels",
-      "applicationScenario": "Estimating spare clips for a wall panel order"
+      "applicationScenario": "Estimating spare clips for a wall panel order",
+      "inquiryProducts": [
+        "accessories"
+      ],
+      "featuredImage": {
+        "src": "/images/cases/scenario-wall-panel-accessories.jpg",
+        "alt": "White finishing profile samples showing straight and curved sections",
+        "caption": "Existing profile-sample image; it does not establish composition, dimensions, model identity or compatibility with a particular panel. Approve the actual panel/profile assembly separately."
+      },
+      "inlineImages": [],
+      "editorialRevision": {
+        "issue": 25,
+        "record": "estimating-spare-clips-for-a-wall-panel-order",
+        "review": "awaiting-final-acceptance",
+        "method": "separately-authored-answer-and-worksheet"
+      }
     },
     {
       "dayNumber": 265,
       "locale": "en",
-      "title": "Comparing replacement costs for two SPC ranges",
+      "title": "Compare Replacement Costs for Two SPC Ranges Using One Repair Scenario",
       "slug": "comparing-replacement-costs-for-two-spc-ranges",
-      "metaTitle": "Comparing replacement costs for two SPC ranges",
-      "metaDescription": "A lower-priced range can cost more to maintain if the locking version changes before the next refurbishment.",
-      "targetKeyword": "Comparing replacement costs for two SPC ranges",
+      "metaTitle": "Compare Replacement Costs for Two SPC Ranges Using One Repair Scenario | ESHSIRE",
+      "metaDescription": "A future floor repair may involve a single visible damaged plank, adjacent material and a transition that must be accessed.",
+      "targetKeyword": "SPC flooring ranges replacement cost comparison",
       "secondaryKeywords": [],
       "publishDate": "2026-12-31",
       "status": "scheduled",
       "approvedForPublish": true,
       "isPlaceholder": false,
-      "excerpt": "A lower-priced range can cost more to maintain if the locking version changes before the next refurbishment. Price a single carton, a small replacement shipment and the labour to reach the affected row. Record how long matching parts are expected to remain available and who keeps the original reference.",
+      "excerpt": "A future floor repair may involve a single visible damaged plank, adjacent material and a transition that must be accessed.",
       "category": "SPC Flooring",
       "tags": [
         "SPC"
@@ -17060,16 +17220,18 @@
         "spc-flooring"
       ],
       "internalLinks": [
+        "/spc-flooring/specs",
+        "/contact?product=spc-flooring#quote-form",
         "/en/spc-flooring",
         "/en/spc-flooring/specs",
         "/en/spc-flooring-for-distributors",
         "/en/contact"
       ],
-      "body": "A lower-priced range can cost more to maintain if the locking version changes before the next refurbishment. Price a single carton, a small replacement shipment and the labour to reach the affected row. Record how long matching parts are expected to remain available and who keeps the original reference.\n\n## Estimate the cost of losing a matching lock\n\nIf a damaged 3 m² patch cannot connect to the replacement profile, ask the installer to price the smallest section that can actually be lifted and reinstalled. If that section measures 18 m², the material area at risk is six times the visible damage. Compare the difference with the cost of holding matching spare cartons.\n\n## Ask how a claim is assessed\n\nObtain the warranty for the intended use and country. Highlight exclusions, evidence requirements and the remedy offered. Confirm separately whether replacement material, transport and labour are included.\n\n## Identify a single-source component\n\nAsk which film, profile tool or printed pack has the longest replacement time. Keep an approved reference and decision date for alternatives. Review supply continuity before a high-volume promotion.",
+      "body": "A future floor repair may involve a single visible damaged plank, adjacent material and a transition that must be accessed. Compare two identified SPC ranges against the same plausible repair scenario with the installer. The replacement material price alone does not establish the cost.\n\n## Compare the full intervention scope rather than the price of one plank\n\nChoose one documented room and define the extent of the issue for illustration. Ask the installer to review each model's permitted repair and disassembly process and estimate the work involved. Add identified current material and packing needed, separate the use of retained reserve from a new purchase and mark uncertain matching or lead-time questions. Keep hypothetical costs distinct from actual warranties or agreed remedies.\n| Procurement checkpoint | Record to obtain | Decision before ordering |\n| --- | --- | --- |\n| Scenario | Same room and repair boundary | Compare like-for-like work |\n| Inputs | Applicable repair method and actual material | Separate reserve and new purchase |\n| Decision | Documented estimates and unknowns | Do not promise future cost |\n\n\n\nDo not claim one range always costs less to repair or that every plank is individually removable. A future lot may need visual or profile reapproval before use.\n\n## Evidence to request from the factory\n\nAsk ESHSIRE for the model information and relevant available replacement options for both candidates. Keep the installer-reviewed scenario and confirmed purchasing basis with the comparison.",
       "faq": [],
       "cta": {
-        "title": "Request SPC samples and pricing",
-        "text": "Include your preferred construction, area and destination.",
+        "title": "Request the model-specific details",
+        "text": "Share the selected model, intended use and delivery destination.",
         "href": "/en/contact"
       },
       "publishGroupDate": "2026-12-31",
@@ -17078,22 +17240,37 @@
       "contentAngle": "Comparing replacement costs for two SPC ranges",
       "primaryTopic": "Comparing replacement costs for two SPC ranges",
       "imageTopic": "spc-flooring",
-      "applicationScenario": "Comparing replacement costs for two SPC ranges"
+      "applicationScenario": "Comparing replacement costs for two SPC ranges",
+      "inquiryProducts": [
+        "spc-flooring"
+      ],
+      "featuredImage": {
+        "src": "/images/content-library/spc-flooring/spc-flooring-spc-img-0008-fa3f70c0.webp",
+        "alt": "Wood-look flooring plank faces and visible edges arranged as samples",
+        "caption": "Existing SPC product-library sample image. It does not establish a measurement, test result or batch identity."
+      },
+      "inlineImages": [],
+      "editorialRevision": {
+        "issue": 25,
+        "record": "comparing-replacement-costs-for-two-spc-ranges",
+        "review": "awaiting-final-acceptance",
+        "method": "separately-authored-answer-and-worksheet"
+      }
     },
     {
       "dayNumber": 266,
       "locale": "en",
-      "title": "Year-end inventory review for decorative wall panels",
+      "title": "Year-End Wall Panel Inventory: Reconcile Physical Systems Before Reordering",
       "slug": "year-end-inventory-review-for-decorative-wall-panels",
-      "metaTitle": "Year-end inventory review for decorative wall panels",
-      "metaDescription": "Count complete bundles, loose pieces and damaged ends separately.",
-      "targetKeyword": "Year-end inventory review for decorative wall panels",
+      "metaTitle": "Year-End Wall Panel Inventory: Reconcile Physical Systems Before Reordering | ESHSIRE",
+      "metaDescription": "A wall-panel inventory count should show whether stock forms useful, identifiable systems.",
+      "targetKeyword": "decorative wall panel year end inventory review",
       "secondaryKeywords": [],
       "publishDate": "2026-12-31",
       "status": "scheduled",
       "approvedForPublish": true,
       "isPlaceholder": false,
-      "excerpt": "Count complete bundles, loose pieces and damaged ends separately. A long damaged panel might supply a shorter return but cannot be committed to a full-height wall. Match the usable quantity with available corners and end trims. Record how many complete bays can be sold without ordering additional components.",
+      "excerpt": "A wall-panel inventory count should show whether stock forms useful, identifiable systems.",
       "category": "Wall Panels",
       "tags": [
         "wall panels"
@@ -17102,16 +17279,18 @@
         "wall-panels"
       ],
       "internalLinks": [
+        "/wall-panels",
+        "/contact?product=wall-panels#quote-form",
         "/en/wall-panels",
         "/en/wall-panel-supplier-china",
         "/en/accessories",
         "/en/contact"
       ],
-      "body": "Count complete bundles, loose pieces and damaged ends separately. A long damaged panel might supply a shorter return but cannot be committed to a full-height wall. Match the usable quantity with available corners and end trims. Record how many complete bays can be sold without ordering additional components.\n\n## Group panels by shared components\n\nMap each panel to compatible corners, clips and end caps. A small range sharing profiles can require fewer spare parts than a collection with identical colours and incompatible edges.\n\n## Count the complete bays you can supply\n\nSuppose one bay needs six panels, two ends and one corner. With 51 panels, 14 ends and nine corners, the warehouse can supply only seven complete bays. Two extra ends unlock an eighth bay without buying more panels. Check the colour and revision of those ends before placing a replenishment order.\n\n## Check the minimum for each finish\n\nTwo widths sharing one film may still require separate profile runs. Ask for the minimum by finish, length, panel section and custom packaging. Record whether leftover film can support a later order.",
+      "body": "A wall-panel inventory count should show whether stock forms useful, identifiable systems. The total number of panels may look healthy while matching corners or edge profiles are missing. Separate the physical count from the plan for display, resale and repeat purchases.\n\n## Distinguish complete saleable systems from disconnected components\n\nCount received packages and loose identified parts by model, finish and section, noting any held or unlabelled groups. Match profile stock to the panel systems for which it is intended and compare the complete kits with known customer commitments. Mark obsolete display references separately from potentially quoteable goods. Reconcile discrepancies before estimating demand for the next order.\n| Procurement checkpoint | Record to obtain | Decision before ordering |\n| --- | --- | --- |\n| Physical stock | Model, section and finish | Keep unidentified goods separate |\n| System | Compatible profiles and complete kits | Find the missing component |\n| Replenishment | Actual demand and confirmed new offer | Avoid copying historical assumptions |\n\n\n\nDo not advertise an aged catalogue finish as current factory stock or infer compatibility from similar colour. Unknown goods need identification before commercial release, and replacing a discontinued section may require renewed sample review.\n\n## Evidence to request from the factory\n\nAsk ESHSIRE for current model and compatible component proposals for the actual replenishment needs. Preserve retained examples and make substitutions explicit rather than combining incompatible parts into one count.",
       "faq": [],
       "cta": {
-        "title": "Request panel samples and pricing",
-        "text": "Include your wall dimensions, finish reference and delivery city.",
+        "title": "Request the model-specific details",
+        "text": "Share the selected model, intended use and delivery destination.",
         "href": "/en/contact"
       },
       "publishGroupDate": "2026-12-31",
@@ -17120,7 +17299,22 @@
       "contentAngle": "Year-end inventory review for decorative wall panels",
       "primaryTopic": "Year-end inventory review for decorative wall panels",
       "imageTopic": "wall-panels",
-      "applicationScenario": "Year-end inventory review for decorative wall panels"
+      "applicationScenario": "Year-end inventory review for decorative wall panels",
+      "inquiryProducts": [
+        "wall-panels"
+      ],
+      "featuredImage": {
+        "src": "/images/home/factory/carton-staging.webp",
+        "alt": "Bundled packages arranged in a warehouse staging area",
+        "caption": "Existing warehouse reference; order-specific identity, quantities and release status need separate confirmation."
+      },
+      "inlineImages": [],
+      "editorialRevision": {
+        "issue": 25,
+        "record": "year-end-inventory-review-for-decorative-wall-panels",
+        "review": "awaiting-final-acceptance",
+        "method": "separately-authored-answer-and-worksheet"
+      }
     }
   ],
   "queueStrategy": {

@@ -11,7 +11,7 @@ const words=s=>plain(s).split(/\s+/).filter(Boolean);
 const paragraphs=s=>s.split(/\n\s*\n/).filter(p=>!/^\s*(#|\|)/.test(p)).map(norm).filter(p=>p.length>=90);
 const add=(source,language,slug,body,extra={})=>rows.push({source,language,slug,url:'https://www.eshsire.com/'+language+'/blog/'+slug,body,paragraphs:paragraphs(body),...extra,semanticAcceptance:'NOT_GRANTED_BY_AUTOMATION'});
 for(const p of (await read('content/blog/blogQueue.en.json')).entries)add('english-queue','en',p.slug,p.body,{targetKeyword:p.targetKeyword,products:p.inquiryProducts??[],authored:!!p.editorialRevision});
-for(const p of await read('content/blog/russian-daily.json'))add('russian-daily','ru',p.slug,p.blocks.filter(b=>b.type==='p').map(b=>b.text).join('\n\n'),{authored:!!p.editorialRevision});
+for(const p of await read('content/blog/russian-daily.json'))add('russian-daily','ru',p.slug,p.blocks.filter(b=>b.type==='p').map(b=>b.text).join('\n\n'),{authored:!!p.editorialRevision,targetKeyword:p.targetKeyword,products:p.inquiryProducts??[]});
 for(const p of await read('src/content/blog/factory-editorial.json'))for(const [language,v] of Object.entries(p.editions))add('factory-editorial',language,p.slug,v.sections.flatMap(s=>s.paragraphs??[]).join('\n\n'),{targetKeyword:v.keyword});
 for(const [slug,editions] of Object.entries(await read('src/content/blog/buyer-editions.json')))for(const [language,copy] of Object.entries(editions))add('buyer-edition',language,slug,copy.slice(1).join('\n\n'));
 const property=(node,key)=>node.properties?.find(p=>ts.isPropertyAssignment(p)&&p.name?.getText().replaceAll('"','').replaceAll("'",'')===key)?.initializer;

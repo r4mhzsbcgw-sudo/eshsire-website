@@ -1,75 +1,63 @@
+// Individually revised procurement guide; historical slug, date and slot retained.
 import type { BlogPost } from "../types";
-import { b2bCtaBlock, imgBlock, internalLinksBlock } from "../b2b-blocks";
 
 export const post: BlogPost = {
-  slug: "spc-flooring-container-loading-strategies-that-reduce-import-costs",
-  slot: "evening",
-  title: "How to Mix SPC Flooring With Wall Panels and PVC Ceiling Panels in One Shipment",
-  metaTitle: "How to Mix SPC Flooring With Wall Panels and PVC ... | Eshsire Group",
-  description: "How to Mix SPC Flooring With Wall Panels and PVC Ceiling Panels in One Shipment. For importers and distributors: SPC flooring mixed container loading, weight-based container planning, daily production updates, and lower supply risk from Eshsire Group China factory.",
-  date: "2026-06-05",
-  readMinutes: 11,
-  heroImage: "/images/blog/editorial/04-warehouse-pallet-racks.jpg",
-  ogImage: "/images/blog/editorial/04-warehouse-pallet-racks.jpg",
-  blocks: [
-    { type: "p", text: "A good sample does not mean the full container will be the same. For SPC flooring importers, the real risk starts after the deposit is paid." },
-    { type: "p", text: "Because SPC flooring is a heavy product, container loading is mainly limited by weight, not volume. For many standard SPC flooring shipments, a 20GP container is already enough. A 40HQ container is more useful when SPC flooring is combined with lighter products such as wall panels, PVC ceiling panels, accessories, or other interior materials. This guide focuses on SPC flooring mixed container loading for flooring distributors, wholesalers, and building material importers sourcing from China." },
-    { type: "h2", text: "The Real Problem Importers Face" },
-    imgBlock("/images/blog/editorial/06-container-port-logistics.jpg", "SPC flooring mixed container loading — port containers for combined building materials export", "Port logistics — mixed loading reduces freight cost per product category"),
-    { type: "p", text: "Importers planning SPC flooring mixed container loading often receive volume-based advice that ignores weight limits. SPC flooring cartons are heavy — a full load can hit port limits before the container looks full." },
-    { type: "p", text: "The real problem is not finding a factory quote. It is getting a supplier who calculates total gross weight, carton stacking, SKU mix, and destination weighbridge rules before production starts." },
-    { type: "p", text: "When spc flooring manufacturer china partners treat every order as a 40HQ volume play, distributors absorb overweight fees, reworked packing lists, and delayed BL release." },
-    { type: "h2", text: "Why This Problem Costs Money" },
-    imgBlock("/images/blog/editorial/13-distribution-center.jpg", "SPC flooring mixed container loading — distribution center loading plan", "Distribution center — pallet build-up for wall panels and SPC in one container"),
-    { type: "p", text: "Every week of production silence adds finance cost, warehouse gap risk, and lost retail sell-through. Distributors pay twice — once in holding cost, once in emergency air freight or LCL premiums." },
-    { type: "p", text: "Claims on color mismatch, damaged click-lock, or short carton count typically run 3–8% of order value when QC is weak — erasing any FOB savings from a cheaper quote." },
-    { type: "p", text: "Overweight containers trigger port penalties, reload fees, and insurance disputes. Freight cost per usable sqm rises when loading plans ignore weight limits." },
-    { type: "p", text: "Retail and project customers penalize late stock. Your customer does not care why the shipment was delayed — they only know your inventory did not arrive on time." },
-    { type: "h2", text: "What Most Suppliers Do Wrong" },
-    imgBlock("/images/blog/wall-panel/living-room-wall-panel.jpg", "SPC flooring mixed container loading — interior wall panels for mixed shipment programs", "Wall panels combined with SPC flooring under weight-based loading calculation"),
-    { type: "p", text: "Recommend 40HQ for every SPC-only order without calculating total weight, carton gross weight, and destination port limits." },
-    { type: "p", text: "Push volume-based container advice without explaining that 20GP and 40HQ weight limits are often near 28 tonnes — so 40HQ is not automatically better for heavy SPC-only loads." },
-    { type: "p", text: "Reply quickly before payment, then go quiet during production — no daily production updates, no visual production tracking, no loading photos." },
-    { type: "p", text: "Quote single FOB price without MOQ matrix, wear layer options, OEM packaging specs, or mixed-loading scenarios with wall panels and PVC ceiling panels." },
-    { type: "p", text: "Skip quality inspection before shipment — no batch QC checklist, no pre-loading sample sign-off, no seal and BL alignment." },
-    { type: "h2", text: "What a Professional Supplier Should Calculate" },
-    imgBlock("/images/blog/editorial/07-freight-yard-shipping.jpg", "SPC flooring mixed container loading — freight yard before container seal", "Freight yard — final staging before 20GP or 40HQ mixed export load"),
-    { type: "ul", items: ["Total gross weight per SKU and combined container weight against 20GP / 40HQ limits","Carton size, pallet or non-pallet loading, and product thickness impact on stack height","Product mix: SPC-only 20GP vs mixed loading with lighter wall panels, PVC ceiling panels, skirting, trims, underlayment, and accessories in 40HQ","Destination port rules, weighbridge limits, overweight risk, and loading sequence","Freight cost per usable product category — not vanity sqm claims that ignore weight caps"] },
-    { type: "p", text: "Professional suppliers calculate total weight, carton size, pallet or non-pallet loading, product thickness, product mix, destination port rules, overweight risk, and loading sequence before recommending 20GP or 40HQ." },
-    { type: "h2", text: "How Eshsire Group Reduces This Risk" },
-    { type: "p", text: "Eshsire Group operates integrated SPC flooring and wall panel production with export teams serving importers across Africa, Middle East, Europe, and Southeast Asia." },
-    { type: "p", text: "Daily Production Updates and Visual Production Tracking keep distributors informed from deposit to loading — not generic \"in progress\" emails." },
-    { type: "p", text: "Container Optimization and Weight-based Loading Calculation mean every shipment plan starts with weight tables, not volume guesses. For standard SPC-only orders, 20GP is usually enough. 40HQ becomes useful when SPC shares space with lighter interior materials." },
-    { type: "p", text: "OEM Packaging Support and Quality Inspection Before Shipment protect brand reputation before cartons leave the factory." },
-    { type: "p", text: "Mixed Loading With Wall Panels / PVC Ceiling Panels / Accessories helps building materials distributors reduce freight cost per category without overweight risk." },
-    { type: "p", text: "Lower Import Risk and Fast Response come from documented QC, loading photos, and responsive export coordination." },
-    { type: "rich-p", segments: ["Review ", { link: "SPC flooring factory capability and production lines", href: "/factory" }] },
-    { type: "rich-p", segments: ["Explore ", { link: "wall panel and mixed container supply programs", href: "/wall-panels" }] },
-    { type: "rich-p", segments: ["Request ", { link: "factory quotation and weight-based loading plan", href: "/contact" }] },
-    { type: "h2", text: "Buying Checklist for Importers" },
-    { type: "ul", items: ["Confirm factory address matches export documentation and loading photos","Request three reference importers in your destination region with repeat order history","Lock pre-production sample on color, wear layer, thickness, and carton marking","Get weight-based container loading plan — 20GP for standard SPC-only, 40HQ only for verified mixed loading","Agree daily production updates format and QC hold escalation process","Review loading photos, seal number, and draft BL before vessel departure","Document landed cost model including freight, claims allowance, and warehouse carrying cost"] },
-    { type: "h2", text: "FAQ" },
-    { type: "h3", text: "Is 40HQ always better for SPC flooring mixed container loading?" },
-    { type: "p", text: "No. SPC flooring is heavy, so loading is mainly limited by weight. For many standard orders, 20GP is already enough. 40HQ is more useful when SPC is combined with lighter products such as wall panels, PVC ceiling panels, or accessories." },
-    { type: "h3", text: "What should importers verify before container loading?" },
-    { type: "p", text: "Total weight against port limits, carton stacking plan, SKU mix, loading sequence, and pre-shipment quality inspection sign-off. Professional suppliers calculate these before recommending 20GP or 40HQ." },
-    { type: "h3", text: "Can SPC flooring and wall panels ship in one container?" },
-    { type: "p", text: "Yes — mixed loading is a core profit lever for building materials distributors. Weight-based loading calculation ensures SPC and lighter materials fill the container without overweight risk." },
-    { type: "h2", text: "Conclusion" },
-    { type: "p", text: "How to Mix SPC Flooring With Wall Panels and PVC Ceiling Panels in One Shipment — professional importers win on supply chain discipline, not lowest FOB alone. Choose partners who deliver SPC flooring mixed container loading, daily production updates, weight-based loading calculation, and quality inspection before shipment. When factory pricing, production visibility, and container planning align, distributors improve margins and lower import risk." },
-    { type: "rich-p", segments: ["Eshsire Group operates as a ", { link: "SPC flooring supplier and China flooring factory", href: "/spc-flooring" }] },
-    { type: "p", text: "Import planning note 1: when evaluating spc flooring manufacturer china alongside SPC flooring mixed container loading, model three shipment scenarios — standard 20GP SPC load, mixed loading with lighter wall or ceiling materials in 40HQ, and emergency LCL top-up. For each scenario record production days, QC hold risk, total weight against port limits, freight per sqm, and gross margin after claims. Distributors who run this analysis before annual supply agreements avoid optimizing FOB while ignoring weight limits and inventory carrying cost. Partners offering daily production updates, visual production tracking, and weight-based loading calculation deserve priority when scaling import volume." },
-    { type: "p", text: "Import planning note 2: when evaluating wholesale flooring supplier china alongside SPC flooring mixed container loading, model three shipment scenarios — standard 20GP SPC load, mixed loading with lighter wall or ceiling materials in 40HQ, and emergency LCL top-up. For each scenario record production days, QC hold risk, total weight against port limits, freight per sqm, and gross margin after claims. Distributors who run this analysis before annual supply agreements avoid optimizing FOB while ignoring weight limits and inventory carrying cost. Partners offering daily production updates, visual production tracking, and weight-based loading calculation deserve priority when scaling import volume." },
-    { type: "p", text: "Import planning note 3: when evaluating bulk spc flooring order alongside SPC flooring mixed container loading, model three shipment scenarios — standard 20GP SPC load, mixed loading with lighter wall or ceiling materials in 40HQ, and emergency LCL top-up. For each scenario record production days, QC hold risk, total weight against port limits, freight per sqm, and gross margin after claims. Distributors who run this analysis before annual supply agreements avoid optimizing FOB while ignoring weight limits and inventory carrying cost. Partners offering daily production updates, visual production tracking, and weight-based loading calculation deserve priority when scaling import volume." },
-    { type: "p", text: "Import planning note 4: when evaluating flooring for contractor supply alongside SPC flooring mixed container loading, model three shipment scenarios — standard 20GP SPC load, mixed loading with lighter wall or ceiling materials in 40HQ, and emergency LCL top-up. For each scenario record production days, QC hold risk, total weight against port limits, freight per sqm, and gross margin after claims. Distributors who run this analysis before annual supply agreements avoid optimizing FOB while ignoring weight limits and inventory carrying cost. Partners offering daily production updates, visual production tracking, and weight-based loading calculation deserve priority when scaling import volume." },
-    { type: "p", text: "Import planning note 5: when evaluating spc flooring price per sqm alongside SPC flooring mixed container loading, model three shipment scenarios — standard 20GP SPC load, mixed loading with lighter wall or ceiling materials in 40HQ, and emergency LCL top-up. For each scenario record production days, QC hold risk, total weight against port limits, freight per sqm, and gross margin after claims. Distributors who run this analysis before annual supply agreements avoid optimizing FOB while ignoring weight limits and inventory carrying cost. Partners offering daily production updates, visual production tracking, and weight-based loading calculation deserve priority when scaling import volume." },
-    { type: "p", text: "Import planning note 6: when evaluating spc flooring manufacturer china alongside SPC flooring mixed container loading, model three shipment scenarios — standard 20GP SPC load, mixed loading with lighter wall or ceiling materials in 40HQ, and emergency LCL top-up. For each scenario record production days, QC hold risk, total weight against port limits, freight per sqm, and gross margin after claims. Distributors who run this analysis before annual supply agreements avoid optimizing FOB while ignoring weight limits and inventory carrying cost. Partners offering daily production updates, visual production tracking, and weight-based loading calculation deserve priority when scaling import volume." },
-    { type: "p", text: "Import planning note 7: when evaluating wholesale flooring supplier china alongside SPC flooring mixed container loading, model three shipment scenarios — standard 20GP SPC load, mixed loading with lighter wall or ceiling materials in 40HQ, and emergency LCL top-up. For each scenario record production days, QC hold risk, total weight against port limits, freight per sqm, and gross margin after claims. Distributors who run this analysis before annual supply agreements avoid optimizing FOB while ignoring weight limits and inventory carrying cost. Partners offering daily production updates, visual production tracking, and weight-based loading calculation deserve priority when scaling import volume." },
-    { type: "p", text: "Import planning note 8: when evaluating bulk spc flooring order alongside SPC flooring mixed container loading, model three shipment scenarios — standard 20GP SPC load, mixed loading with lighter wall or ceiling materials in 40HQ, and emergency LCL top-up. For each scenario record production days, QC hold risk, total weight against port limits, freight per sqm, and gross margin after claims. Distributors who run this analysis before annual supply agreements avoid optimizing FOB while ignoring weight limits and inventory carrying cost. Partners offering daily production updates, visual production tracking, and weight-based loading calculation deserve priority when scaling import volume." },
-    { type: "p", text: "Import planning note 9: when evaluating flooring for contractor supply alongside SPC flooring mixed container loading, model three shipment scenarios — standard 20GP SPC load, mixed loading with lighter wall or ceiling materials in 40HQ, and emergency LCL top-up. For each scenario record production days, QC hold risk, total weight against port limits, freight per sqm, and gross margin after claims. Distributors who run this analysis before annual supply agreements avoid optimizing FOB while ignoring weight limits and inventory carrying cost. Partners offering daily production updates, visual production tracking, and weight-based loading calculation deserve priority when scaling import volume." },
-    { type: "p", text: "Import planning note 10: when evaluating spc flooring price per sqm alongside SPC flooring mixed container loading, model three shipment scenarios — standard 20GP SPC load, mixed loading with lighter wall or ceiling materials in 40HQ, and emergency LCL top-up. For each scenario record production days, QC hold risk, total weight against port limits, freight per sqm, and gross margin after claims. Distributors who run this analysis before annual supply agreements avoid optimizing FOB while ignoring weight limits and inventory carrying cost. Partners offering daily production updates, visual production tracking, and weight-based loading calculation deserve priority when scaling import volume." },
-    imgBlock("/images/blog/editorial/07-freight-yard-shipping.jpg", "SPC flooring mixed container loading — freight yard before container seal", "Freight yard — final staging before 20GP or 40HQ mixed export load"),
-    internalLinksBlock("en"),
-    b2bCtaBlock("en", "Contact Eshsire Group to get an SPC flooring quotation, OEM packaging support, daily production updates, and a practical container loading plan based on weight, product mix, and shipment requirements."),
+  "slug": "spc-flooring-container-loading-strategies-that-reduce-import-costs",
+  "slot": "evening",
+  "title": "Plan a mixed container of SPC, wall panels and ceiling panels",
+  "metaTitle": "Plan a mixed container of SPC, wall panels and ceiling panels | ESHSIRE",
+  "description": "A mixed shipment should be designed around the most vulnerable package rather than filling the last visible gap with any item that fits. Dense flooring and long decorative-panel packages have different support and handling needs.",
+  "date": "2026-06-05",
+  "readMinutes": 2,
+  "heroImage": "/images/home/factory/container-loading.webp",
+  "ogImage": "/images/home/factory/container-loading.webp",
+  "imageAlt": "Cartons stacked inside an open shipping container",
+  "heroCaption": "Existing loading reference showing cartons in a container; not proof of a particular order's load quantity or safe-load approval.",
+  "productCategory": "Mixed container",
+  "targetKeyword": "SPC wall panel mixed container layout",
+  "inquiryProducts": [
+    "mixed-container"
   ],
+  "internalLinks": [
+    "/mixed-container-spc-flooring-wall-panels",
+    "/contact"
+  ],
+  "blocks": [
+    {
+      "type": "p",
+      "text": "A mixed shipment should be designed around the most vulnerable package rather than filling the last visible gap with any item that fits. Dense flooring and long decorative-panel packages have different support and handling needs. Ask the buyer's warehouse how they will unload before deciding where the products are placed."
+    },
+    {
+      "type": "h2",
+      "text": "Protect long lightweight packs beside dense flooring"
+    },
+    {
+      "type": "p",
+      "text": "Prepare a packing map listing each package's orientation, weight, allowed stacking and required handling access. Identify unsupported spans and areas where a concentrated flooring load could press against decorative surfaces, profiles or ceiling sections. Request appropriate separation and restraint; the packaging supplier and loading team must confirm the actual design."
+    },
+    {
+      "type": "p",
+      "text": "Consider an illustrative order with a wall panel range intended for immediate installation and a flooring range intended for stock. If the site truck cannot receive the floor packs on the same day, unloading the wall panels first may matter more than nominal space utilisation. Mark that sequence on the packing plan and reconcile every bundle with the packing list."
+    },
+    {
+      "type": "h2",
+      "text": "Buyer review checklist"
+    },
+    {
+      "type": "ul",
+      "items": [
+        "Pack support and orientation",
+        "Unloading sequence by destination",
+        "Separate bundle identification"
+      ]
+    },
+    {
+      "type": "p",
+      "text": "Provide ESHSIRE with the full product mix and receiving sequence. Request the individual pack details and a proposed layout before committing freight. The existing container photo is a packaging reference, not proof of suitability for a specific combination."
+    },
+    {
+      "type": "cta",
+      "title": "Request a model-specific quotation"
+    }
+  ]
 };

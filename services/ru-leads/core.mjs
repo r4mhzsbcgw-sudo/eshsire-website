@@ -2,6 +2,7 @@ import { createHmac, randomUUID } from "node:crypto";
 
 export const statuses = ["NEW","CONTACTED","QUOTED","SAMPLE_SENT","NEGOTIATING","WON","LOST"];
 import lvt from "./lvt-options.json" with { type: "json" };
+import { productIds } from "./products.mjs";
 
 export const thicknesses = lvt.thicknesses;
 export const layers = [...lvt.wearLayerExamples,"custom"];
@@ -11,7 +12,7 @@ export const hmac = (key, data) => createHmac("sha256",key).update(data).digest(
 
 export function validate(body, cfg) {
   if (!body || typeof body !== "object" || Array.isArray(body) || body.website || body.acknowledged !== true ||
-      (cfg.requiresConsent && body.consent !== true) || !["spc","lvt"].includes(body.product)) return null;
+      (cfg.requiresConsent && body.consent !== true) || !productIds.includes(body.product)) return null;
   const fields = {name:100,company:160,country:80,contact:254,destination:100,quantity:100,notes:1500};
   const d = {};
   for (const [key,max] of Object.entries(fields)) {

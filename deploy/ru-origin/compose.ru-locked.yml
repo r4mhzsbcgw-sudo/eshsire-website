@@ -4,7 +4,9 @@ services:
     image: ${ESHSIRE_RU_RELEASE_IMAGE:?Set approved immutable image}
     restart: unless-stopped
     environment:
-      VERCEL_ENV: preview
+      # Public mirror must use the real publication clock, never editorial preview mode.
+      VERCEL_ENV: ru-locked
+      ESHSIRE_RU_MIRROR: "1"
       RU_ANALYTICS_APPROVED: "0"
       RU_LEAD_ENTRY_APPROVED: "0"
     ports: ["127.0.0.1:3397:3000"]

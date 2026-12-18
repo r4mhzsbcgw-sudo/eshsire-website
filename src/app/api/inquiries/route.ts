@@ -5,7 +5,7 @@ import { isHoneypotTriggered, validateInquiryPayload } from "@/lib/inquiries/val
 
 export async function POST(request: Request) {
   // Preview must never write inquiries or send notifications, regardless of its environment variables.
-  if (process.env.VERCEL_ENV === "preview") {
+  if (process.env.VERCEL_ENV === "preview" || process.env.ESHSIRE_RU_MIRROR === "1" || process.env.VERCEL_ENV === "ru-locked") {
     return NextResponse.json({ ok: false, userMessage: "delivery_failed" }, { status: 503 });
   }
   let body: unknown;

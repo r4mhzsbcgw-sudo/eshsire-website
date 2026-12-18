@@ -1,0 +1,47 @@
+#!/usr/bin/env bash
+set -euo pipefail
+umask 077
+cd /opt/eshsire-public-qa-preflight
+state=/var/lib/eshsire-ru-qa
+exec 8>"$state/sync.lock"
+flock -n 8
+creds=/etc/eshsire-ru-vercel-read
+if [ ! -r "$creds/token" ] || [ ! -r "$creds/team-id" ]; then
+  # Existing publication remains monitored. New releases require read-only Vercel access.
+  exec docker run --rm --network host -v "$PWD:/qa:ro" node:24-bookworm-slim node /qa/ru-source-guard.mjs /qa/approved-source.json
+fi
+resolve() {
+  docker run --rm --network host -v "$PWD:/qa:ro" -v "$creds:/run/ru-vercel:ro" node:24-bookworm-slim node /qa/ru-source-guard.mjs /qa/approved-source.json --resolve
+}
+next=$(resolve)
+field() { docker run --rm -i --network none node:24-bookworm-slim node -e 'let s="";process.stdin.on("data",d=>s+=d);process.stdin.on("end",()=>console.log(JSON.parse(s)[process.argv[1]]))' "$1"; }
+sha=$(printf '%s' "$next" | field sourceCommit)
+old=$(field sourceCommit < approved-source.json)
+[[ "$sha" =~ ^[0-9a-f]{40}$ ]]
+if [ "$sha" = "$old" ]; then
+  # Rebuild of the same approved source: update deployment identity, not content.
+  printf '%s\n' "$next" > approved-source.json.next
+  mv approved-source.json.next approved-source.json
+  exec docker run --rm --network host -v "$PWD:/qa:ro" node:24-bookworm-slim node /qa/ru-source-guard.mjs /qa/approved-source.json
+fi
+test "$(df -P / | awk 'NR==2 {sub(/%/, "", $5); print $5}')" -lt 70
+repo="$state/source-repo.git"
+if [ ! -d "$repo" ]; then GIT_TERMINAL_PROMPT=0 git clone --bare https://github.com/r4mhzsbcgw-sudo/eshsire-website.git "$repo"; fi
+GIT_TERMINAL_PROMPT=0 git -C "$repo" fetch https://github.com/r4mhzsbcgw-sudo/eshsire-website.git main
+git -C "$repo" merge-base --is-ancestor "$sha" FETCH_HEAD
+build=$(mktemp -d "$state/build.XXXXXXXX")
+trap 'case "$build" in "$state"/build.*) rm -rf -- "$build";; esac' EXIT
+git -C "$repo" archive "$sha" | tar -x -C "$build"
+install -D -m 0644 mirror.Dockerfile "$build/deploy/ru-origin/Dockerfile"
+install -m 0644 mirror.dockerignore "$build/.dockerignore"
+(cd "$build"; git apply --check "$OLDPWD/mirror-source.patch"; git apply "$OLDPWD/mirror-source.patch")
+docker build --network host --cpu-shares 128 --memory 2100m --build-arg NEXT_PUBLIC_YANDEX_METRICA_ID=115121014 --label "eshsire.source=$sha" -f "$build/deploy/ru-origin/Dockerfile" -t "eshsire-ru-mirror:$sha" "$build"
+test "$(resolve)" = "$next" # Global alias must not have changed during the build.
+candidate=$(docker image inspect --format '{{.Id}}' "eshsire-ru-mirror:$sha")
+cp approved-source.json approved-source.previous.json
+printf '%s\n' "$next" > approved-source.json.next
+mv approved-source.json.next approved-source.json
+if ! bash promote-ru-mirror.sh "$candidate"; then
+  mv approved-source.previous.json approved-source.json
+  exit 1
+fi

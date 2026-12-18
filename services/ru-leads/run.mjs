@@ -28,6 +28,7 @@ const integer=(name,max)=>{
 if (command==="migrate") {
   if(!test&&!approved) throw new Error("Production residency approval required");
   await pool.query(await readFile(new URL("./migrations/001-init.sql",import.meta.url),"utf8"));
+  await pool.query(await readFile(new URL("./migrations/002-quote-categories.sql",import.meta.url),"utf8"));
   await pool.end();
 } else if(command==="worker") {
   if(test || !approved || e.RU_LEAD_MAIL_APPROVED!=="1") throw new Error("Real SMTP disabled");

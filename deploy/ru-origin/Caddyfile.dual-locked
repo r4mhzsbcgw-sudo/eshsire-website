@@ -19,14 +19,6 @@
         header Allow "GET, HEAD"
         respond 405
     }
-    @robots path /robots.txt
-    handle @robots {
-        header Content-Type "text/plain; charset=utf-8"
-        respond <<ROBOTS
-            User-agent: *
-            Disallow: /
-            ROBOTS 200
-    }
     @sitemaps path /sitemap.xml /sitemap*.xml
     handle @sitemaps {
         respond 404
@@ -35,6 +27,13 @@
 
 ru-test.eshsire.com {
     import locked_policies
+    handle /robots.txt {
+        header Content-Type "text/plain; charset=utf-8"
+        respond <<ROBOTS
+            User-agent: *
+            Disallow: /
+            ROBOTS 200
+    }
     handle {
         reverse_proxy 127.0.0.1:3300 {
             header_down -X-Robots-Tag
@@ -45,6 +44,16 @@ ru-test.eshsire.com {
 
 ru.eshsire.com {
     import locked_policies
+    # Let crawlers read the explicit noindex/canonical while the mirror is duplicate.
+    # Do not submit a conflicting sitemap until the canonical migration is approved.
+    handle /robots.txt {
+        header Content-Type "text/plain; charset=utf-8"
+        respond <<ROBOTS
+            User-agent: *
+            Allow: /
+            Disallow: /api/
+            ROBOTS 200
+    }
     @root path /
     handle @root {
         redir https://ru.eshsire.com/ru 302

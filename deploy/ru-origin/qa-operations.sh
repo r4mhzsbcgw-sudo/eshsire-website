@@ -17,7 +17,11 @@ case "${1:-}" in
     curl "${curl_args[@]}" --resolve "$host:443:127.0.0.1" -D "$tmp/headers" -o /dev/null "https://$host/ru"
     grep -Eiq '^x-robots-tag:.*noindex' "$tmp/headers"
     curl "${curl_args[@]}" --resolve "$host:443:127.0.0.1" -o "$tmp/robots" "https://$host/robots.txt"
-    grep -Fxq 'Disallow: /' "$tmp/robots"
+    if [ "$host" = ru-test.eshsire.com ]; then
+      grep -Fxq 'Disallow: /' "$tmp/robots"
+    else
+      grep -Fxq 'Allow: /' "$tmp/robots"
+    fi
     if [ "$(curl --silent --show-error --noproxy '*' --max-time 15 --resolve "$host:443:127.0.0.1" -o /dev/null -w '%{http_code}' "https://$host/api/inquiries")" != 503 ]; then
       echo 'QA intake edge is not rejecting access' >&2; exit 1
     fi
@@ -50,5 +54,8 @@ case "${1:-}" in
   parity)
     docker run --rm --network host -v /opt/eshsire-public-qa-preflight/ru-release-parity.mjs:/test.mjs:ro node:24-bookworm-slim node /test.mjs https://ru.eshsire.com https://www.eshsire.com --strict
     ;;
-  *) echo 'Usage: qa-operations.sh monitor|backup|parity' >&2; exit 2 ;;
+  source)
+    bash /opt/eshsire-public-qa-preflight/sync-ru-release.sh
+    ;;
+  *) echo 'Usage: qa-operations.sh monitor|backup|parity|source' >&2; exit 2 ;;
 esac

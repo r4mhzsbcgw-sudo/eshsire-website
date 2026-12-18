@@ -24,7 +24,7 @@ for (const path of publicPaths) {
 }
 const robots = await request("/robots.txt");
 assert.equal(robots.status, 200);
-assert.match(await robots.text(), /^User-agent: \*\r?\nDisallow: \/\s*$/);
+assert.match(await robots.text(), base.hostname === "ru.eshsire.com" ? /^User-agent: \*\r?\nAllow: \/\r?\nDisallow: \/api\/\s*$/ : /^User-agent: \*\r?\nDisallow: \/\s*$/);
 assert.equal((await request("/sitemap.xml")).status, 404);
 for (const path of ["/api/inquiries", "/api/leads"]) {
   const res = await request(path, {method:"POST",headers:{"Content-Type":"application/json"},body:"{}"});
@@ -36,4 +36,4 @@ const image = await request("/images/home/carousel/homepage-hero-01-factory-disp
 assert.equal(image.status, 200);
 assert.match(image.headers.get("content-type") ?? "", /^image\//);
 assert.ok((await image.arrayBuffer()).byteLength > 0);
-console.log(JSON.stringify({origin:base.origin, mode:loopback?"loopback HTTP":"public HTTPS",pages:publicPaths.length, robots:"disallow all",sitemap:404,inquiries:503,leadApi:503, image:"loaded"}));
+console.log(JSON.stringify({origin:base.origin, mode:loopback?"loopback HTTP":"public HTTPS",pages:publicPaths.length, robots:base.hostname==="ru.eshsire.com"?"crawl allowed, index blocked by header":"disallow all",sitemap:404,inquiries:503,leadApi:503, image:"loaded"}));

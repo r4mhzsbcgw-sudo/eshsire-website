@@ -13,14 +13,17 @@ const clean = value => value?.replace(/<!--.*?-->/gs, "").replace(/<[^>]+>/g, " 
 const one = (html, name) => clean(html.match(new RegExp(`<${name}\\b[^>]*>([\\s\\S]*?)</${name}>`, "i"))?.[1]);
 const canonicalOf = html => [...html.matchAll(/<link\b[^>]*>/gi)].map(x => x[0]).find(t => /\brel="canonical"/i.test(t))?.match(/\bhref="([^"]+)"/i)?.[1];
 const hash = text => createHash("sha256").update(text).digest("hex").slice(0, 16);
+// The Russian mirror deliberately has a closed, non-collecting form until legal approval.
+const withoutIntake = html => html.replace(/<form\b[^>]*\bdata-inquiry-form(?:="[^"]*")?[^>]*>[\s\S]*?<\/form>/gi, "").replace(/<section\b[^>]*\bdata-ru-intake-closed(?:="[^"]*")?[^>]*>[\s\S]*?<\/section>/gi, "");
 
 async function read(origin, path, qa) {
   const response = await fetch(new URL(path, origin), { redirect: "manual", signal: AbortSignal.timeout(25_000) });
   assert.equal(response.status, 200, `${origin.host}${path}`);
   const html = await response.text();
   const title = one(html, "title"), h1 = one(html, "h1"), canonical = canonicalOf(html);
-  const headings = [...html.matchAll(/<h[23]\b[^>]*>([\s\S]*?)<\/h[23]>/gi)].map(x => clean(x[1])).filter(Boolean);
-  const mainFragment = html.match(/<main\b[^>]*>([\s\S]*?)<\/main>/i)?.[1] ?? "";
+  const comparable = withoutIntake(html);
+  const headings = [...comparable.matchAll(/<h[23]\b[^>]*>([\s\S]*?)<\/h[23]>/gi)].map(x => clean(x[1])).filter(Boolean);
+  const mainFragment = comparable.match(/<main\b[^>]*>([\s\S]*?)<\/main>/i)?.[1] ?? "";
   const mainText = clean(mainFragment.replace(/<(script|style)\b[^>]*>[\s\S]*?<\/\1>/gi, ""));
   assert.match(html, /<html\b[^>]+lang="ru"/i, path);
   assert.ok(title && h1 && mainText, path);

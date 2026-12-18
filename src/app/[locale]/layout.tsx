@@ -74,11 +74,11 @@ export default async function LocaleLayout(
       className={fontClass + (rtl ? " text-right" : "")}
     >
       <JsonLd locale={locale} />
-      <LocaleProvider locale={locale} dict={dict}>
+      <LocaleProvider locale={locale} dict={dict} russianMirror={locale === "ru" && process.env.ESHSIRE_RU_MIRROR === "1"}>
         <Header />
         <main>{children}</main>
         <Footer />
-        {locale === "ru" && <RussianAnalytics approved={process.env.RU_ANALYTICS_APPROVED === "1" && process.env.VERCEL_ENV === "production"} />}
+        {locale === "ru" && <RussianAnalytics approved={process.env.RU_ANALYTICS_APPROVED === "1" && (process.env.VERCEL_ENV === "production" || (process.env.VERCEL_ENV === "ru-locked" && process.env.ESHSIRE_RU_MIRROR === "1"))} />}
       </LocaleProvider>
     </div>
   );

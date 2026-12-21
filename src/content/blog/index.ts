@@ -3,7 +3,7 @@ import { getAllBlogSlugs as getBlogSlugs } from "./slugs";
 import { chooseReliableSupplierPostEn } from "./choose-reliable-supplier.en";
 import { sevenMistakesPostEn } from "./seven-mistakes.en";
 import { spcSupplierManufacturerPostEn } from "./spc-supplier-manufacturer.en";
-import { generatedPostsEn } from "./generated/registry";
+import { activeGeneratedPosts } from "./generated/active-registry";
 import editions from "./buyer-editions.json";
 import { sprint1ApprovedBlogPosts } from "./approved-sprint-1";
 import { getPublishableQueuePosts } from "./queue";
@@ -109,7 +109,7 @@ function edition(post: BlogPost, locale: Locale): BlogPost {
 function buildPostsForLocale(locale: Locale, today: string): BlogPost[] {
   const queuePosts = locale === "en" ? getPublishableQueuePosts(today) : [];
   // Apply the publication rules to the source before selecting a concise native edition.
-  const originals = [...generatedPostsEn, ...manualNative.en]
+  const originals = [...activeGeneratedPosts, ...manualNative.en]
     .filter(post => isBlogPostVisible(post, today))
     .map(post => edition(post, locale))
     .filter(post => (locale !== "fr" && locale !== "ar") || post.language === locale);

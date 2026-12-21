@@ -12,8 +12,16 @@ const ru=JSON.parse(await readFile('content/blog/russian-daily.json','utf8'));
 const records=[];
 for(const file of (await readdir('content/blog/revisions')).filter(n=>/^en-.*\.json$/.test(n)))records.push(...JSON.parse(await readFile('content/blog/revisions/'+file,'utf8')));
 const source=new Map(queue.map(p=>[p.slug,p]));
+const factory=JSON.parse(await readFile('src/content/blog/factory-editorial.json','utf8'));
 const held=records.filter(r=>!isBlogQueueEntryPublishable(source.get(r.slug),beijingToday())).map(r=>({locale:'en',slug:r.slug}));
 const jobs=records.filter(r=>isBlogQueueEntryPublishable(source.get(r.slug),beijingToday())).map(r=>({locale:'en',slug:r.slug,answer:r.answer,caption:source.get(r.slug).featuredImage.caption,hero:source.get(r.slug).featuredImage.src,alt:source.get(r.slug).featuredImage.alt,figure:r.evidenceFigure,products:r.products,inline:source.get(r.slug).inlineImages??[]}));
+// An independently scheduled factory edition supersedes the older queue text at
+// the same historical URL. Test the actual edition rather than the old source.
+for(const job of jobs){
+  const edition=factory.find(r=>r.slug===job.slug&&r.date<=beijingToday());
+  if(!edition)continue;
+  Object.assign(job,{edition:'factory-editorial',answer:edition.editions.en.sections[0].paragraphs[0],hero:edition.hero,alt:edition.editions.en.alt,caption:undefined,figure:undefined,inline:[],products:['spc-flooring']});
+}
 const launch=JSON.parse(await readFile('content/blog/russian-daily-launch.json','utf8'));
 const released=new Set(russianReleasePlan(ru,launch.approvedLaunchDate,publicBlogTime(Date.now()),false).filter(p=>p.released).map(p=>p.slug));
 for(const r of JSON.parse(await readFile('content/blog/revisions/ru-paragraphs.json','utf8'))){
@@ -65,7 +73,9 @@ try{
         assert.equal(await page.locator('h1').count(),1);
         assert.equal(await page.locator('link[rel=canonical]').getAttribute('href'),'https://www.eshsire.com'+path);
         const body=await page.locator('article').innerText();assert.ok(body.includes(job.answer),job.slug+': authored answer not rendered');
-        const caption=page.locator('[data-editorial-image-caption]');assert.equal(await caption.innerText(),job.caption);
+        const caption=page.locator('[data-editorial-image-caption]');
+        if(job.caption)assert.equal(await caption.innerText(),job.caption);
+        else assert.equal(await caption.count(),0,'Unexpected caption on current factory edition');
         const hero=page.locator('article img').first();await hero.scrollIntoViewIfNeeded();
         await hero.evaluate(img=>img.decode());
         assert.ok(await hero.evaluate(img=>img.naturalWidth>0&&img.complete));
@@ -85,7 +95,8 @@ try{
           const figure=page.locator('[data-editorial-evidence-diagram]');assert.equal(await figure.count(),1);
           for(const text of [job.figure.title,job.figure.caption,...job.figure.steps.flatMap(s=>[s.label,s.detail])])assert.ok((await figure.innerText()).includes(text));
         }
-        assert.ok(await page.locator('article table').count());
+        if(job.edition!=='factory-editorial')assert.ok(await page.locator('article table').count());
+        else assert.ok(await page.locator('article .prose-invert > p').count()>=3,'Factory edition must contain substantive paragraphs');
         const links=await page.locator('article a[href]').evaluateAll(a=>a.map(x=>x.getAttribute('href')));
         assert.ok(links.some(l=>l?.includes('/'+job.locale+'/contact?')&&l.includes('article='+job.slug)),job.slug+': attributed local quote link missing');
         const quotes=await page.locator('[data-article-procurement] a[href]').evaluateAll(a=>a.map(x=>x.getAttribute('href')));

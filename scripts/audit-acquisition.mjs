@@ -78,7 +78,7 @@ async function inspect(path){
     }
     row.links=[...new Set(main.querySelectorAll("a[href]").map(a=>a.getAttribute("href")))];
     row.quoteLinks=row.links.filter(l=>/^\/[^/]+\/contact/.test(l));
-    row.productLinks=row.links.filter(l=>/^\/[^/]+\/(spc-flooring|lvt-flooring|wall-panels)/.test(l));
+    row.productLinks=row.links.filter(l=>/^\/[^/]+\/(spc-flooring|lvt-flooring|wall-panels|mixed-container-spc-flooring-wall-panels|accessories|oem-service)(?:[/?#-]|$)/.test(l));
     for(const link of row.links){
       try{const u=new URL(link,site+path);if(u.origin===site&&!u.pathname.startsWith("/api/")){
         linkTargets.add(u.pathname+(u.pathname.endsWith("/blog")?u.search:""));

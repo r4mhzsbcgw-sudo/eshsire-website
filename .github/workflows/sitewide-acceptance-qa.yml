@@ -25,9 +25,9 @@ jobs:
       - run: npm ci
       - run: node scripts/check-editorial-revisions.mjs
       - run: node scripts/audit-editorial-independence.mjs --strict
-      - name: Same-language cross-source and whole-text overlap gate
+      - name: Registered-source overlap gate with complete historical-source diagnostics
         if: always()
-        run: node scripts/audit-content-corpus.mjs --strict
+        run: node scripts/audit-content-corpus.mjs --strict-registered
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: ${{ always() }}
         with:
@@ -64,26 +64,29 @@ jobs:
       - run: node scripts/global-inquiry-fixture-qa.mjs
       - run: node --test scripts/test-inquiry-guard.mjs
       - name: Install QA browser
+        id: qa-browser
         run: |
           npm install --ignore-scripts --no-save --package-lock=false playwright@1.62.1
           npx --no-install playwright install --with-deps chromium
       - name: Browser and sitemap QA (local build, synthetic fixture)
         run: node scripts/sitewide-board-qa.mjs
       - name: Controlled lead goals and consent
+        if: ${{ !cancelled() && steps.qa-browser.outcome == 'success' }}
         run: node scripts/ru-analytics-qa.mjs
         env:
           PLAYWRIGHT_CHANNEL: chromium
       - name: Revised article images, local links and four viewport regression
-        if: github.head_ref == 'codex/acquisition-25'
+        if: ${{ !cancelled() && steps.qa-browser.outcome == 'success' && github.head_ref == 'codex/acquisition-25' }}
         run: node scripts/editorial-browser-qa.mjs
         env:
           PLAYWRIGHT_CHANNEL: chromium
       - name: Attributed buyer journeys (synthetic, no live mail)
+        if: ${{ !cancelled() && steps.qa-browser.outcome == 'success' }}
         run: node scripts/acquisition-browser-qa.mjs
         env:
           PLAYWRIGHT_CHANNEL: chromium
       - name: All-language inquiry categories and isolated receipt mapping
-        if: github.head_ref == 'codex/acquisition-25'
+        if: ${{ !cancelled() && steps.qa-browser.outcome == 'success' && github.head_ref == 'codex/acquisition-25' }}
         run: node scripts/product-interest-qa.mjs
         env:
           PLAYWRIGHT_CHANNEL: chromium

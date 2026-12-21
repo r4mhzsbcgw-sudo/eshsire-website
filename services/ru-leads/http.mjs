@@ -2,6 +2,7 @@ import { createServer } from "node:http";
 import { hmac, quota, validate, saveLead, purge, statuses, transaction, uuid } from "./core.mjs";
 import { formPage, portalPage, browserScript, portalScript } from "./pages.mjs";
 import policy from "./privacy.json" with { type: "json" };
+import { productIds } from "./products.mjs";
 
 async function readJson(req) {
   if (req.headers["content-type"]?.split(";")[0] !== "application/json") return null;
@@ -80,7 +81,7 @@ export function service(pool,cfg,verifyAdmin=async()=>null) {
         if(req.method==="GET" && u.pathname==="/admin") return html(portalPage);
         if(req.method==="GET" && u.pathname==="/admin/leads") {
           const product=u.searchParams.get("product") || null, country=u.searchParams.get("country") || null, date=u.searchParams.get("from") || null;
-          if((product&&!["spc","lvt"].includes(product))||(country&&!/^[A-Z]{2}$/.test(country))||(date&&!/^\d{4}-\d{2}-\d{2}$/.test(date))) return error(400,"filter");
+          if((product&&!productIds.includes(product))||(country&&!/^[A-Z]{2}$/.test(country))||(date&&!/^\d{4}-\d{2}-\d{2}$/.test(date))) return error(400,"filter");
           const r=await pool.query("SELECT inquiry_id,product,country,created_at,status FROM leads WHERE deleted_at IS NULL AND ($1::text IS NULL OR product=$1) AND ($2::text IS NULL OR country=$2) AND ($3::date IS NULL OR created_at >= $3::date) ORDER BY created_at DESC LIMIT 100",[product,country,date]);
           await log("list");
           return json(200,r.rows);

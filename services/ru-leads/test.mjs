@@ -8,7 +8,7 @@ import {service} from "./http.mjs";
 import {validate,sendNext,purge,cleanupQuota,queueHealth,thicknesses,layers,installations} from "./core.mjs";
 
 export const synthetic={product:"lvt",name:"QA",company:"Synthetic Ltd",country:"RU",contact:"qa@example.invalid",destination:"QA",quantity:"QA",notes:"synthetic-not-a-real-lead",channel:"email",thickness:"6",installation:"dryback",layer:"0.3",acknowledged:true};
-export const migrate=await readFile(new URL("./migrations/001-init.sql",import.meta.url),"utf8");
+export const migrate=(await readFile(new URL("./migrations/001-init.sql",import.meta.url),"utf8"))+"\n"+(await readFile(new URL("./migrations/002-quote-categories.sql",import.meta.url),"utf8"));
 export async function fixture() {
   const db=new PGlite();
   await db.exec(migrate);
@@ -107,8 +107,13 @@ if(process.argv[1]?.endsWith("/test.mjs")||process.argv[1]?.endsWith("\\test.mjs
     // A production-mode receipt simulation, with no networked analytics.
     cfg.test=false;cfg.measurementApproved=true;
     const liveKey=randomUUID();
-    assert.equal((await post(synthetic,liveKey)).status,201);
-    assert.equal((await post(synthetic,liveKey)).status,200);
+    const eligible={...synthetic,contact:"fixture@example.com",analyticsConsent:true};
+    assert.equal((await post(eligible,liveKey)).status,201);
+    assert.equal((await post(eligible,liveKey)).status,200);
     assert.equal(await n("lead_measurement"),2);
+    for(const body of [{...eligible,analyticsConsent:false},{...eligible,name:"[TEST] Fixture"},{...synthetic,analyticsConsent:true}]){
+      assert.equal((await post(body,randomUUID())).status,201);
+      assert.equal(await n("lead_measurement"),2);
+    }
   } finally { await close(); }
 });

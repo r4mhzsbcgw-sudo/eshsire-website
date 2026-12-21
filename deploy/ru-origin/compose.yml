@@ -1,0 +1,22 @@
+services:
+  site:
+    image: ${ESHSIRE_SITE_IMAGE:?Set a reviewed immutable image tag or digest}
+    build:
+      context: ../..
+      dockerfile: deploy/ru-origin/Dockerfile
+    restart: unless-stopped
+    environment:
+      VERCEL_ENV: preview
+      RU_ANALYTICS_APPROVED: "0"
+      RU_LEAD_ENTRY_APPROVED: "0"
+    ports:
+      - "127.0.0.1:3300:3000"
+    read_only: true
+    tmpfs:
+      - /tmp
+    volumes:
+      - image-cache:/app/.next/cache
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+volumes:
+  image-cache:

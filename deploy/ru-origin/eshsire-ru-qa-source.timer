@@ -1,0 +1,10 @@
+[Unit]
+Description=Check approved global deployment and Russian published inventory
+
+[Timer]
+OnBootSec=3min
+OnUnitActiveSec=15min
+Unit=eshsire-ru-qa@source.service
+
+[Install]
+WantedBy=timers.target

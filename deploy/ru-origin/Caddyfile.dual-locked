@@ -1,0 +1,72 @@
+{
+    admin off
+    servers {
+        protocols h1 h2
+    }
+}
+
+(locked_policies) {
+    bind 0.0.0.0
+    header X-Robots-Tag "noindex, nofollow"
+    header Referrer-Policy "no-referrer"
+    @api path /api /api/*
+    handle @api {
+        header Content-Type application/json
+        respond `{"ok":false,"userMessage":"delivery_failed"}` 503
+    }
+    @write not method GET HEAD
+    handle @write {
+        header Allow "GET, HEAD"
+        respond 405
+    }
+    @sitemaps path /sitemap.xml /sitemap*.xml
+    handle @sitemaps {
+        respond 404
+    }
+}
+
+ru-test.eshsire.com {
+    import locked_policies
+    handle /robots.txt {
+        header Content-Type "text/plain; charset=utf-8"
+        respond <<ROBOTS
+            User-agent: *
+            Disallow: /
+            ROBOTS 200
+    }
+    handle {
+        reverse_proxy 127.0.0.1:3300 {
+            header_down -X-Robots-Tag
+            header_down -Referrer-Policy
+        }
+    }
+}
+
+ru.eshsire.com {
+    import locked_policies
+    # Let crawlers read the explicit noindex/canonical while the mirror is duplicate.
+    # Do not submit a conflicting sitemap until the canonical migration is approved.
+    handle /robots.txt {
+        header Content-Type "text/plain; charset=utf-8"
+        respond <<ROBOTS
+            User-agent: *
+            Allow: /
+            Disallow: /api/
+            ROBOTS 200
+    }
+    @root path /
+    handle @root {
+        redir https://ru.eshsire.com/ru 302
+    }
+    # Leave non-Russian organic and language navigation with the established site.
+    @otherLocale path_regexp otherLocale ^/(en|zh|es|fr|ar|de|it|pt|tr|he|id|vi|th|ja|ko)(/|$)
+    handle @otherLocale {
+        redir https://www.eshsire.com{uri} 302
+    }
+    handle {
+        reverse_proxy 127.0.0.1:3397 {
+            header_down -X-Robots-Tag
+            header_down -Referrer-Policy
+        }
+    }
+}

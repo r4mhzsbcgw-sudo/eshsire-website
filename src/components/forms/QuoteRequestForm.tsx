@@ -23,20 +23,29 @@ export function QuoteRequestForm({
   compact = false,
   product,
 }: QuoteRequestFormProps) {
-  const { locale, dict } = useLocale();
+  const { locale, dict, russianMirror } = useLocale();
   const pathname = usePathname();
   const f = dict.contact.quoteForm;
   const [status, setStatus] = useState<FormOutcome>("idle");
   const started = useRef(false);
+  const pending = useRef(false);
   const eventContext = {
     page_path: pathname,
     language: locale,
     cta_location: compact ? "quote_form_compact" : "quote_form",
   };
 
+  // Until the separately approved Russia-local intake is ready, do not solicit personal data.
+  if (russianMirror) return (
+    <section id={id} data-ru-intake-closed className="glass-card scroll-mt-28 p-6" aria-label="Приём заявок">
+      <h3 className="text-xl font-bold text-white">Приём заявок временно недоступен</h3>
+      <p className="mt-3 text-industrial-light">Онлайн-форма закрыта. Общие вопросы о продукции можно направить на <a className="text-accent underline" href={`mailto:${siteConfig.email}`}>{siteConfig.email}</a>.</p>
+    </section>
+  );
+
   async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
-    if (status === "submitting") return;
+    if (pending.current || status === "success") return;
     setStatus("submitting");
 
     const form = e.currentTarget;
@@ -49,6 +58,7 @@ export function QuoteRequestForm({
       setStatus("validation_error");
       return;
     }
+    pending.current = true;
 
     const productInterest = String(data.get("productInterest") ?? "");
     const payload = {
@@ -80,7 +90,7 @@ export function QuoteRequestForm({
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(payload),
       });
-      const json = (await res.json()) as { ok?: boolean; received?: boolean; duplicate?: boolean; test?: boolean; userMessage?: string };
+      const json = (await res.json()) as { ok?: boolean; received?: boolean; duplicate?: boolean; test?: boolean; userMessage?: string; conversionEligible?: boolean };
 
       if (json.userMessage === "validation_error" || res.status === 400) {
         trackEvent("lead_form_validation_error", eventContext);
@@ -100,7 +110,7 @@ export function QuoteRequestForm({
       }
 
       const markedTest=json.test===true || /^\s*\[TEST\]/i.test(String(payload.message??""));
-      if (json.received === true && json.duplicate !== true && !markedTest) {
+      if (json.received === true && json.duplicate !== true && json.conversionEligible === true && !markedTest) {
         trackEvent("generate_lead", {
           page_path: pathname,
           language: locale,
@@ -117,6 +127,7 @@ export function QuoteRequestForm({
       trackEvent("lead_form_delivery_failed", eventContext);
       setStatus("delivery_failed");
     } finally {
+      pending.current = false;
       window.clearTimeout(timer);
     }
   }

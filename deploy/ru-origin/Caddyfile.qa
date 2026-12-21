@@ -1,0 +1,8 @@
+{
+    auto_https disable_redirects
+}
+https://localhost {
+    tls internal
+    header X-Robots-Tag "noindex, nofollow"
+    reverse_proxy site:3000
+}

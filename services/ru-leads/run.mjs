@@ -29,6 +29,7 @@ if (command==="migrate") {
   if(!test&&!approved) throw new Error("Production residency approval required");
   await pool.query(await readFile(new URL("./migrations/001-init.sql",import.meta.url),"utf8"));
   await pool.query(await readFile(new URL("./migrations/002-quote-categories.sql",import.meta.url),"utf8"));
+  await pool.query(await readFile(new URL("./migrations/003-measurement-dispatch.sql",import.meta.url),"utf8"));
   await pool.end();
 } else if(command==="worker") {
   if(test || !approved || e.RU_LEAD_MAIL_APPROVED!=="1") throw new Error("Real SMTP disabled");
@@ -55,7 +56,9 @@ if (command==="migrate") {
 } else if(command==="serve") {
   const noticeApproved=approved && e.RU_LEAD_NOTICE_APPROVED==="1" && /^[a-zA-Z0-9._-]{1,80}$/.test(e.RU_LEAD_NOTICE_VERSION??"");
   const noticeText=noticeApproved&&e.RU_LEAD_NOTICE_FILE ? (await readFile(e.RU_LEAD_NOTICE_FILE,"utf8")).trim() : "";
-  const cfg={origin:origin.origin,test,intake:test || (noticeApproved&&e.RU_LEAD_INTAKE_ENABLED==="1"&&!!noticeText&&!!e.RU_LEAD_BASIS),
+  const runtimeReady=e.RU_LEAD_STORAGE_APPROVED==="1"&&e.RU_LEAD_BACKUP_APPROVED==="1"&&e.RU_LEAD_MAIL_APPROVED==="1"&&e.RU_LEAD_ADMIN_APPROVED==="1"&&e.RU_LEAD_QUOTA_RETENTION_APPROVED==="1"&&
+    !!(e.SMTP_HOST&&e.SMTP_FROM&&e.SMTP_TO&&e.SMTP_USER&&e.SMTP_PASSWORD&&e.OIDC_ISSUER&&e.OIDC_JWKS_URL&&e.OIDC_AUDIENCE);
+  const cfg={origin:origin.origin,test,intake:test || (noticeApproved&&runtimeReady&&e.RU_LEAD_INTAKE_ENABLED==="1"&&!!noticeText&&!!e.RU_LEAD_BASIS),
     notice:e.RU_LEAD_NOTICE_VERSION??"synthetic-v1",basis:e.RU_LEAD_BASIS??"synthetic-only",noticeText,noticeApproved,
     requiresConsent:e.RU_LEAD_REQUIRES_CONSENT==="1",digestKey:secret("RU_LEAD_DIGEST_KEY"),rateKey:secret("RU_LEAD_RATE_KEY"),
     trustPrivateProxy:!test&&e.RU_LEAD_PRIVATE_PROXY==="1",admin:approved&&e.RU_LEAD_ADMIN_APPROVED==="1"&&!!(e.OIDC_ISSUER&&e.OIDC_JWKS_URL&&e.OIDC_AUDIENCE),

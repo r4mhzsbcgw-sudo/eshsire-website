@@ -5,13 +5,8 @@ cd /opt/eshsire-public-qa-preflight
 state=/var/lib/eshsire-ru-qa
 exec 8>"$state/sync.lock"
 flock -n 8
-creds=/etc/eshsire-ru-vercel-read
-if [ ! -r "$creds/token" ] || [ ! -r "$creds/team-id" ]; then
-  # Existing publication remains monitored. New releases require read-only Vercel access.
-  exec docker run --rm --network host -v "$PWD:/qa:ro" node:24-bookworm-slim node /qa/ru-source-guard.mjs /qa/approved-source.json
-fi
 resolve() {
-  docker run --rm --network host -v "$PWD:/qa:ro" -v "$creds:/run/ru-vercel:ro" node:24-bookworm-slim node /qa/ru-source-guard.mjs /qa/approved-source.json --resolve
+  docker run --rm --network host -v "$PWD:/qa:ro" node:24-bookworm-slim node /qa/ru-source-guard.mjs /qa/approved-source.json --resolve
 }
 next=$(resolve)
 field() { docker run --rm -i --network none node:24-bookworm-slim node -e 'let s="";process.stdin.on("data",d=>s+=d);process.stdin.on("end",()=>console.log(JSON.parse(s)[process.argv[1]]))' "$1"; }
@@ -34,7 +29,9 @@ trap 'case "$build" in "$state"/build.*) rm -rf -- "$build";; esac' EXIT
 git -C "$repo" archive "$sha" | tar -x -C "$build"
 install -D -m 0644 mirror.Dockerfile "$build/deploy/ru-origin/Dockerfile"
 install -m 0644 mirror.dockerignore "$build/.dockerignore"
-(cd "$build"; git apply --check "$OLDPWD/mirror-source.patch"; git apply "$OLDPWD/mirror-source.patch")
+# Apply narrowly anchored mirror safety changes; any unforeseen upstream change
+# fails the rewrite rather than silently losing the Russian data/SEO guards.
+docker run --rm --network none -v "$build:/src" -v "$PWD/mirror-overlay.mjs:/overlay.mjs:ro" node:24-bookworm-slim node /overlay.mjs /src
 docker build --network host --cpu-shares 128 --memory 2100m --build-arg NEXT_PUBLIC_YANDEX_METRICA_ID=115121014 --label "eshsire.source=$sha" -f "$build/deploy/ru-origin/Dockerfile" -t "eshsire-ru-mirror:$sha" "$build"
 test "$(resolve)" = "$next" # Global alias must not have changed during the build.
 candidate=$(docker image inspect --format '{{.Id}}' "eshsire-ru-mirror:$sha")

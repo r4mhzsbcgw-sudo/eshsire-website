@@ -3,6 +3,8 @@ import { sendAdminInquiryEmail, sendCustomerConfirmationEmail, logCustomerEmailR
 import { syncInquiryLead } from "./sync";
 import { buildNextFollowUpDate, type InquiryLeadPayload, type StoredInquiryLead } from "./types";
 import { reserveInquirySubmission } from "./guard";
+import { fingerprint, productionLedger } from "./durable-receipts.mjs";
+import { inquiryConversionEligible } from "./conversion";
 
 export type ProcessResult =
   | { ok: true; lead: StoredInquiryLead; duplicate?: boolean; adminEmail: boolean; webhook: boolean }
@@ -24,6 +26,7 @@ function isDevLocalStore(): boolean {
 }
 
 export async function processInquirySubmission(payload: InquiryLeadPayload): Promise<ProcessResult> {
+  if (!isDevLocalStore()) return deliverDurably(payload);
   const reservation = reserveInquirySubmission(payload.email, payload.whatsapp, payload.message);
   if (reservation.status === "duplicate") {
     console.warn("[inquiries] duplicate submission suppressed");
@@ -39,6 +42,36 @@ export async function processInquirySubmission(payload: InquiryLeadPayload): Pro
     return result;
   } finally {
     reservation.finish(delivered);
+  }
+}
+
+async function deliverDurably(payload: InquiryLeadPayload): Promise<ProcessResult> {
+  try {
+    // The current production deployment uses Resend alone. Do not silently run
+    // an untested second destination without its own idempotent acknowledgement.
+    if (process.env.INQUIRY_WEBHOOK_URL?.trim()) throw Error("Durable webhook adapter required");
+    const {ledger,secret}=await productionLedger();
+    const key=fingerprint(payload,secret);
+    const reservation=await ledger.reserve(key);
+    if(reservation.status==="pending") return {ok:false,reason:"delivery_failed"};
+    const lead: StoredInquiryLead={...payload,id:reservation.id,createdAt:reservation.createdAt,nextFollowUpDate:buildNextFollowUpDate(new Date(reservation.createdAt)),status:"New"};
+    if(reservation.status==="duplicate") return {ok:true,lead,duplicate:true,adminEmail:false,webhook:false};
+    const mail=await sendAdminInquiryEmail(lead,"global-admin/"+lead.id);
+    if(!mail.ok||!mail.messageId) {
+      await ledger.retry(key,reservation.token);
+      return {ok:false,reason:"delivery_failed"};
+    }
+    // Only the owning lease can commit the first acknowledged receipt. If a
+    // response is lost or the DB commits late, retries replay the same email key.
+    if(!await ledger.accept(key,reservation.token,mail.messageId)) return {ok:false,reason:"delivery_failed"};
+    if(inquiryConversionEligible(lead,false)) {
+      const confirmation=await sendCustomerConfirmationEmail(lead,"global-customer/"+lead.id);
+      logCustomerEmailResult(lead.id,lead.email,lead.locale,confirmation);
+    }
+    return {ok:true,lead,adminEmail:true,webhook:false};
+  } catch {
+    console.error("[inquiries] durable receipt failed");
+    return {ok:false,reason:"delivery_failed"};
   }
 }
 

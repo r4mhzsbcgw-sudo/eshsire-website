@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { getClientIp, isRateLimited } from "@/lib/inquiries/guard";
 import { processInquirySubmission } from "@/lib/inquiries/process";
 import { isHoneypotTriggered, validateInquiryPayload } from "@/lib/inquiries/validate";
+import { inquiryConversionEligible } from "@/lib/inquiries/conversion";
 
 export async function POST(request: Request) {
   // Preview must never write inquiries or send notifications, regardless of its environment variables.
@@ -46,5 +47,6 @@ export async function POST(request: Request) {
     userMessage: "success",
     received: result.duplicate !== true,
     duplicate: result.duplicate ?? false,
+    conversionEligible: inquiryConversionEligible(validation.payload,result.duplicate===true),
   });
 }

@@ -102,7 +102,7 @@
     ]
   },
   {
-    "slug": "spc-flooring-underlayment-choices-markets",
+    "slug": "spc-flooring-underlayment-choices-markets", "evidenceFigure":{"title":"Check the installed flooring build-up","caption":"Conceptual layer order, not a product section or permission to install.","steps":[{"label":"Board","detail":"identify offered construction."},{"label":"Attached backing","detail":"confirm inclusion in stated height."},{"label":"Extra layer","detail":"include only if permitted by instructions."},{"label":"Threshold","detail":"compare complete height and site conditions."}]},
     "title": "SPC Underlayment by Market: Start With the Building, Not Geography",
     "targetKeyword": "SPC underlayment choice substrate and local project",
     "products": [
@@ -170,7 +170,7 @@
     ]
   },
   {
-    "slug": "spc-flooring-wear-resistance-claims-verify",
+    "slug": "spc-flooring-wear-resistance-claims-verify", "evidenceFigure":{"title":"Trace a proposed performance statement","caption":"Document audit, no measured wear result.","steps":[{"label":"Wording","detail":"record proposed buyer-facing claim."},{"label":"Specimen","detail":"match model and finish."},{"label":"Method","detail":"verify reported conditions and limits."},{"label":"Decision","detail":"remove wording that exceeds evidence."}]},
     "title": "Verify SPC Wear-Resistance Claims Before Publishing Them",
     "targetKeyword": "SPC flooring wear resistance claim test evidence",
     "products": [
@@ -238,7 +238,7 @@
     ]
   },
   {
-    "slug": "spc-flooring-slip-resistance-commercial-buyers",
+    "slug": "spc-flooring-slip-resistance-commercial-buyers", "evidenceFigure":{"title":"Map conditions to slip evidence","caption":"Conceptual review; no slip rating.","steps":[{"label":"Zone","detail":"identify entrances and exposure."},{"label":"Surface","detail":"match actual finish to document."},{"label":"Conditions","detail":"review method and cleaning routine."},{"label":"Open issues","detail":"leave unverified conditions pending."}]},
     "title": "SPC Slip Resistance for Commercial Buyers: Define the Actual Conditions",
     "targetKeyword": "SPC flooring commercial slip resistance evidence",
     "products": [
@@ -306,7 +306,7 @@
     ]
   },
   {
-    "slug": "spc-flooring-fire-performance-requirements",
+    "slug": "spc-flooring-fire-performance-requirements", "evidenceFigure":{"title":"From floor model to fire review","caption":"Document workflow, not a test report or fire rating.","steps":[{"label":"Product","detail":"identify board and backing."},{"label":"Assembly","detail":"record installation and substrate."},{"label":"Report","detail":"compare specimen and limitations."},{"label":"Reviewer","detail":"obtain project-specific decision before claiming approval."}]},
     "title": "SPC Fire Performance: Prepare the Project Requirement Before Shortlisting",
     "targetKeyword": "SPC flooring fire performance project requirements",
     "products": [
@@ -374,7 +374,7 @@
     ]
   },
   {
-    "slug": "spc-flooring-voc-indoor-air-importers",
+    "slug": "spc-flooring-voc-indoor-air-importers", "evidenceFigure":{"title":"Trace emissions evidence to the specimen","caption":"Process map, not a laboratory result.","steps":[{"label":"Identity","detail":"confirm construction and finish."},{"label":"Document","detail":"check specimen, method and reported quantities."},{"label":"Scope","detail":"distinguish adhesive and other room materials."},{"label":"Decision","detail":"escalate mismatches without inferring zero emissions."}]},
     "title": "SPC and Indoor Air: Check Which Evidence the Project Actually Requests",
     "targetKeyword": "SPC flooring VOC indoor air model evidence",
     "products": [

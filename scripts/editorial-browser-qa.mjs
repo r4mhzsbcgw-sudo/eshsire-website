@@ -26,7 +26,7 @@ const launch=JSON.parse(await readFile('content/blog/russian-daily-launch.json',
 const released=new Set(russianReleasePlan(ru,launch.approvedLaunchDate,publicBlogTime(Date.now()),false).filter(p=>p.released).map(p=>p.slug));
 for(const r of JSON.parse(await readFile('content/blog/revisions/ru-paragraphs.json','utf8'))){
   const p=ru.find(p=>p.slot===r.slot);
-  if(released.has(p.slug))jobs.push({locale:'ru',slug:p.slug,answer:r.paragraphs[0],caption:p.heroCaption,hero:p.heroImage,alt:p.imageAlt,products:r.products});
+  if(released.has(p.slug))jobs.push({locale:'ru',slug:p.slug,answer:r.paragraphs[0],caption:p.heroCaption,hero:p.heroImage,alt:p.imageAlt,products:r.products,figure:r.evidenceFigure});
   else held.push({locale:'ru',slug:p.slug});
 }
 const base='http://127.0.0.1:3199',dir='artifacts/editorial-browser-qa';

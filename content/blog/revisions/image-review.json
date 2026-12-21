@@ -1,6 +1,8 @@
 {
   "method":"Visual inspection of existing local files; no new image generation or factory/model certification inferred.",
   "assets":{
+    "fire-diagram":{"src":"/images/blog/editorial/factory-series/fire.webp","alt":"Conceptual illustration of a floor specimen, flame symbol and report document","caption":"Existing conceptual fire-evidence illustration. It does not depict testing, a classification or a certified product.","provenance":"Existing factory-series diagram reviewed visually; symbols are illustrative only."},
+    "emissions-diagram":{"src":"/images/blog/editorial/factory-series/emissions.webp","alt":"Conceptual illustration of emissions above a floor specimen alongside a document","caption":"Existing conceptual emissions-evidence illustration, not an emissions report, test photograph or result.","provenance":"Existing factory-series diagram reviewed visually; no laboratory or result depicted."},
     "lvt-flex-sample":{"src":"/images/products/lvt/04-lvt-backing-flexibility-sample.webp","alt":"A hand bends an LVT sample to show its dark backing","caption":"Supplier-provided LVT sample photo for comparison with the separate SPC sample. The pictured flexibility is not a measured test result or identification of an offered SKU.","provenance":"Existing user-supplied LVT material, visually inspected in this continuation; shows a flexible plank and backing."},
     "eir-diagram":{"src":"/images/blog/editorial/factory-series/eir.webp","alt":"Diagram comparing texture marks that follow a printed knot with marks that cross the pattern","caption":"Conceptual illustration of registered versus unregistered texture, not a product close-up or test result.","provenance":"Existing repository factory-series diagram, visually inspected; the coloured lines illustrate alignment relative to a printed knot."},
     "ceiling-sections":{"src":"/images/products/wall-panels/cards/pvc-ceiling-panels.png","alt":"Supplier PVC ceiling-panel presentation showing decorative faces and hollow joint sections","caption":"Existing supplier ceiling-panel presentation, not an installed-project photograph or approval of a fixing system. Confirm the offered section, dimensions and ceiling-use instructions separately.","provenance":"Repository PVC ceiling category presentation visually inspected; multiple faces and hollow joint sections are visible, without verified model identifiers."},
@@ -77,9 +79,9 @@
     "wall-panel-supplier-red-flags-importers":"wpc-presentation",
     "spc-flooring-slip-resistance-commercial-buyers":"planks",
     "source-wall-panels-real-estate-renovation":"wall-presentation",
-    "spc-flooring-fire-performance-requirements":"planks",
+    "spc-flooring-fire-performance-requirements":"fire-diagram",
     "contractors-prepare-wall-panel-inquiry":"profile-samples",
-    "spc-flooring-voc-indoor-air-importers":"planks",
+    "spc-flooring-voc-indoor-air-importers":"emissions-diagram",
     "wall-panels-commercial-interior-designers-contractors":"wall-presentation",
     "spc-flooring-sample-boards-sales-teams":"decors",
     "uv-marble-panels-feature-walls-commercial-spaces":"wall-decor-display",

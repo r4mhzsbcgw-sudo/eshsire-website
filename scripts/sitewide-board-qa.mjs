@@ -434,7 +434,7 @@ try {
     }catch(error){problems.push({path,detail:error.message.split("\n")[0]});}
   }));
   const qaEnv={...process.env,RU_AUDIT_OUTPUT:dir+"/ru-seo.json"};
-  for(const qa of ["scripts/audit-ru-release.mjs","scripts/verify-sitemap.mjs","scripts/check-blog-discovery.mjs","scripts/audit-search-integration.mjs","scripts/audit-acquisition.mjs"]){
+  for(const qa of ["scripts/audit-ru-release.mjs","scripts/check-russian-blog.mjs","scripts/verify-sitemap.mjs","scripts/check-blog-discovery.mjs","scripts/audit-search-integration.mjs","scripts/audit-acquisition.mjs"]){
     try{execFileSync(process.execPath,[qa,base,...(qa.endsWith("audit-search-integration.mjs")?[dir+"/search-integration.json"]:qa.endsWith("audit-acquisition.mjs")?[dir+"/acquisition"]:[])],{stdio:"inherit",env:qaEnv});}
     catch(error){problems.push({qa,status:error.status});}
   }

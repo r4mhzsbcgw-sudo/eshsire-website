@@ -68,7 +68,7 @@
     ]
   },
   {
-    "slug": "wall-panel-fire-performance-project-buyers",
+    "slug": "wall-panel-fire-performance-project-buyers", "evidenceFigure":{"title":"Match fire evaluation to the proposed wall","caption":"Conceptual document flow, no fire rating asserted.","steps":[{"label":"Wall section","detail":"identify facing and proposed support."},{"label":"Referenced assembly","detail":"compare described construction."},{"label":"Alterations","detail":"list backing or finish differences."},{"label":"Review","detail":"resolve applicability before using claim."}]},
     "title": "Wall Panel Fire Performance: Match the Assembly to the Review Requirement",
     "targetKeyword": "wall panel fire performance assembly evidence",
     "products": [
@@ -138,7 +138,7 @@
     ]
   },
   {
-    "slug": "wall-panel-moisture-resistance-importers",
+    "slug": "wall-panel-moisture-resistance-importers", "evidenceFigure":{"title":"Separate moisture conditions and panel appearance","caption":"Exposure map, not a waterproofing detail.","steps":[{"label":"Exposure","detail":"distinguish wiping, splash and persistent damp."},{"label":"Openings","detail":"review actual edge and penetration details."},{"label":"Responsibilities","detail":"identify separate substrate and moisture controls."},{"label":"Decision","detail":"verify guidance for intended exposure."}]},
     "title": "Wall Panel Moisture Resistance: Distinguish Material, Edge and Installation",
     "targetKeyword": "wall panel moisture resistance edge assembly verification",
     "products": [
@@ -172,7 +172,7 @@
     ]
   },
   {
-    "slug": "spc-flooring-core-stability-factory-questions",
+    "slug": "spc-flooring-core-stability-factory-questions", "evidenceFigure":{"title":"Investigate a dimensional observation","caption":"Evidence sequence, not a tolerance or measured test.","steps":[{"label":"Identify","detail":"record model, batch and specimen."},{"label":"Conditions","detail":"verify documented measurement environment."},{"label":"Compare","detail":"note site and assembly differences."},{"label":"Investigate","detail":"request agreed measurements and corrective review."}]},
     "title": "Ask the SPC Factory How a Stability Concern Would Be Investigated",
     "targetKeyword": "SPC flooring core dimensional stability factory evidence",
     "products": [

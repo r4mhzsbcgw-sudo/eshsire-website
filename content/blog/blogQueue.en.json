@@ -2768,7 +2768,29 @@
       },
       "inquiryProducts": [
         "wall-panels"
-      ]
+      ],
+      "evidenceFigure": {
+        "title": "Read the panel in section",
+        "caption": "Profile measurement map—not a dimensioned drawing.",
+        "steps": [
+          {
+            "label": "Face to back",
+            "detail": "record total depth of identified section."
+          },
+          {
+            "label": "Working cover",
+            "detail": "measure usable width after joining."
+          },
+          {
+            "label": "Fixing zone",
+            "detail": "locate specified mounting section."
+          },
+          {
+            "label": "Interface",
+            "detail": "compare projection at adjacent finish."
+          }
+        ]
+      }
     },
     {
       "dayNumber": 47,
@@ -3004,7 +3026,29 @@
       },
       "inquiryProducts": [
         "wall-panels"
-      ]
+      ],
+      "evidenceFigure": {
+        "title": "Trace potential water paths",
+        "caption": "Installation review map, not waterproof-system approval.",
+        "steps": [
+          {
+            "label": "Face",
+            "detail": "separate wiping and repeated splashing."
+          },
+          {
+            "label": "Edges",
+            "detail": "review seams, corners and penetrations."
+          },
+          {
+            "label": "Substrate",
+            "detail": "identify the separate water-management detail."
+          },
+          {
+            "label": "Decision",
+            "detail": "confirm documented assembly for exposure."
+          }
+        ]
+      }
     },
     {
       "dayNumber": 63,
@@ -3139,7 +3183,29 @@
       },
       "inquiryProducts": [
         "wall-panels"
-      ]
+      ],
+      "evidenceFigure": {
+        "title": "Match lining to the fire document",
+        "caption": "Document workflow only; no rating inferred.",
+        "steps": [
+          {
+            "label": "Specimen",
+            "detail": "match material and face."
+          },
+          {
+            "label": "Mounting",
+            "detail": "compare substrate, supports and fixings."
+          },
+          {
+            "label": "Differences",
+            "detail": "list deviations for project reviewer."
+          },
+          {
+            "label": "Release",
+            "detail": "record applicability before claiming compliance."
+          }
+        ]
+      }
     },
     {
       "dayNumber": 64,
@@ -6628,6 +6694,28 @@
         "record": "spc-flooring-click-system-importer-checklist",
         "review": "awaiting-final-acceptance",
         "method": "separately-authored-answer-and-worksheet"
+      },
+      "evidenceFigure": {
+        "title": "Separate fit checks and authorisation",
+        "caption": "Conceptual purchase checks, not proprietary lock geometry.",
+        "steps": [
+          {
+            "label": "Profile",
+            "detail": "record long-edge and short-edge references."
+          },
+          {
+            "label": "Samples",
+            "detail": "assemble using applicable instructions."
+          },
+          {
+            "label": "Claims",
+            "detail": "verify any branded system authorisation independently."
+          },
+          {
+            "label": "Change",
+            "detail": "review proposed profile substitution."
+          }
+        ]
       }
     },
     {
@@ -7097,6 +7185,28 @@
         "record": "spc-flooring-wear-layer-wholesale-commercial-selection",
         "review": "awaiting-final-acceptance",
         "method": "separately-authored-answer-and-worksheet"
+      },
+      "evidenceFigure": {
+        "title": "Follow the wear layer to its requirement",
+        "caption": "Evidence map, not a performance class or service life.",
+        "steps": [
+          {
+            "label": "Layer",
+            "detail": "request model-specific declaration and cross-section."
+          },
+          {
+            "label": "Use",
+            "detail": "state traffic, maintenance and site conditions."
+          },
+          {
+            "label": "Evidence",
+            "detail": "identify the relevant performance documentation."
+          },
+          {
+            "label": "Offer",
+            "detail": "compare other properties independently of thickness."
+          }
+        ]
       }
     },
     {
@@ -7499,6 +7609,28 @@
         "record": "waterproof-wall-panels-bathroom-kitchen-renovation",
         "review": "awaiting-final-acceptance",
         "method": "separately-authored-answer-and-worksheet"
+      },
+      "evidenceFigure": {
+        "title": "Plan wet-zone junctions",
+        "caption": "Conceptual elevation review, not construction instructions.",
+        "steps": [
+          {
+            "label": "Fixtures",
+            "detail": "mark splash boundaries."
+          },
+          {
+            "label": "Cut-outs",
+            "detail": "identify pipe and fitting penetrations."
+          },
+          {
+            "label": "Termination",
+            "detail": "review floor junction and ends."
+          },
+          {
+            "label": "Assembly",
+            "detail": "confirm water-management detail with designer."
+          }
+        ]
       }
     },
     {
@@ -8370,6 +8502,28 @@
         "record": "spc-flooring-click-lock-problems-buyer-guide",
         "review": "awaiting-final-acceptance",
         "method": "separately-authored-answer-and-worksheet"
+      },
+      "evidenceFigure": {
+        "title": "Isolate a joint symptom",
+        "caption": "Observation sequence, not a lock strength test.",
+        "steps": [
+          {
+            "label": "Unjoined edges",
+            "detail": "record visible damage."
+          },
+          {
+            "label": "Trial",
+            "detail": "follow model instructions on suitable surface."
+          },
+          {
+            "label": "Substitute",
+            "detail": "if permitted, replace one identified board."
+          },
+          {
+            "label": "Record",
+            "detail": "compare symptoms without forcing the joint."
+          }
+        ]
       }
     },
     {
@@ -8571,6 +8725,28 @@
         "record": "wall-panel-thickness-selection-hotels-offices-homes",
         "review": "awaiting-final-acceptance",
         "method": "separately-authored-answer-and-worksheet"
+      },
+      "evidenceFigure": {
+        "title": "Compare finished wall build-up",
+        "caption": "Conceptual cross-section order, not actual dimensions.",
+        "steps": [
+          {
+            "label": "Substrate",
+            "detail": "survey existing surface."
+          },
+          {
+            "label": "Support",
+            "detail": "identify specified mounting system."
+          },
+          {
+            "label": "Decorative face",
+            "detail": "record selected section."
+          },
+          {
+            "label": "Interface",
+            "detail": "check complete projection at outlets and trims."
+          }
+        ]
       }
     },
     {
@@ -11148,6 +11324,28 @@
         "record": "spc-flooring-schools-wear-layer-cleaning",
         "review": "awaiting-final-acceptance",
         "method": "separately-authored-answer-and-worksheet"
+      },
+      "evidenceFigure": {
+        "title": "Map school floor-use zones",
+        "caption": "Planning examples only; model suitability needs review.",
+        "steps": [
+          {
+            "label": "Entrance",
+            "detail": "note grit and exposure."
+          },
+          {
+            "label": "Classroom",
+            "detail": "record furniture and cleaning routines."
+          },
+          {
+            "label": "Circulation",
+            "detail": "identify actual use requirements."
+          },
+          {
+            "label": "Review",
+            "detail": "compare model evidence and maintenance instructions."
+          }
+        ]
       }
     },
     {
@@ -12138,6 +12336,28 @@
         "record": "wall-panel-price-differences-material-thickness-accessories",
         "review": "awaiting-final-acceptance",
         "method": "separately-authored-answer-and-worksheet"
+      },
+      "evidenceFigure": {
+        "title": "Compare two complete wall offers",
+        "caption": "Quote comparison map; no implied accessory compatibility.",
+        "steps": [
+          {
+            "label": "Elevation",
+            "detail": "use identical measured area."
+          },
+          {
+            "label": "Working width",
+            "detail": "count whole pieces with confirmed cover."
+          },
+          {
+            "label": "Terminations",
+            "detail": "list required trims for each model."
+          },
+          {
+            "label": "Total",
+            "detail": "include preparation and packing separately."
+          }
+        ]
       }
     },
     {
@@ -12996,6 +13216,28 @@
         "record": "spc-flooring-underlayment-choices-markets",
         "review": "awaiting-final-acceptance",
         "method": "separately-authored-answer-and-worksheet"
+      },
+      "evidenceFigure": {
+        "title": "Check the installed flooring build-up",
+        "caption": "Conceptual layer order, not a product section or permission to install.",
+        "steps": [
+          {
+            "label": "Board",
+            "detail": "identify offered construction."
+          },
+          {
+            "label": "Attached backing",
+            "detail": "confirm inclusion in stated height."
+          },
+          {
+            "label": "Extra layer",
+            "detail": "include only if permitted by instructions."
+          },
+          {
+            "label": "Threshold",
+            "detail": "compare complete height and site conditions."
+          }
+        ]
       }
     },
     {
@@ -13128,6 +13370,28 @@
         "record": "spc-flooring-wear-resistance-claims-verify",
         "review": "awaiting-final-acceptance",
         "method": "separately-authored-answer-and-worksheet"
+      },
+      "evidenceFigure": {
+        "title": "Trace a proposed performance statement",
+        "caption": "Document audit, no measured wear result.",
+        "steps": [
+          {
+            "label": "Wording",
+            "detail": "record proposed buyer-facing claim."
+          },
+          {
+            "label": "Specimen",
+            "detail": "match model and finish."
+          },
+          {
+            "label": "Method",
+            "detail": "verify reported conditions and limits."
+          },
+          {
+            "label": "Decision",
+            "detail": "remove wording that exceeds evidence."
+          }
+        ]
       }
     },
     {
@@ -13260,6 +13524,28 @@
         "record": "spc-flooring-slip-resistance-commercial-buyers",
         "review": "awaiting-final-acceptance",
         "method": "separately-authored-answer-and-worksheet"
+      },
+      "evidenceFigure": {
+        "title": "Map conditions to slip evidence",
+        "caption": "Conceptual review; no slip rating.",
+        "steps": [
+          {
+            "label": "Zone",
+            "detail": "identify entrances and exposure."
+          },
+          {
+            "label": "Surface",
+            "detail": "match actual finish to document."
+          },
+          {
+            "label": "Conditions",
+            "detail": "review method and cleaning routine."
+          },
+          {
+            "label": "Open issues",
+            "detail": "leave unverified conditions pending."
+          }
+        ]
       }
     },
     {
@@ -13379,9 +13665,9 @@
       "imageTopic": "flooring-product",
       "applicationScenario": "wholesale flooring supply",
       "featuredImage": {
-        "src": "/images/content-library/spc-flooring/spc-flooring-spc-img-0008-fa3f70c0.webp",
-        "alt": "Wood-look flooring plank faces and visible edges arranged as samples",
-        "caption": "Existing SPC product-library sample image. It does not establish a measurement, test result or batch identity."
+        "src": "/images/blog/editorial/factory-series/fire.webp",
+        "alt": "Conceptual illustration of a floor specimen, flame symbol and report document",
+        "caption": "Existing conceptual fire-evidence illustration. It does not depict testing, a classification or a certified product."
       },
       "inlineImages": [],
       "inquiryProducts": [
@@ -13392,6 +13678,28 @@
         "record": "spc-flooring-fire-performance-requirements",
         "review": "awaiting-final-acceptance",
         "method": "separately-authored-answer-and-worksheet"
+      },
+      "evidenceFigure": {
+        "title": "From floor model to fire review",
+        "caption": "Document workflow, not a test report or fire rating.",
+        "steps": [
+          {
+            "label": "Product",
+            "detail": "identify board and backing."
+          },
+          {
+            "label": "Assembly",
+            "detail": "record installation and substrate."
+          },
+          {
+            "label": "Report",
+            "detail": "compare specimen and limitations."
+          },
+          {
+            "label": "Reviewer",
+            "detail": "obtain project-specific decision before claiming approval."
+          }
+        ]
       }
     },
     {
@@ -13511,9 +13819,9 @@
       "imageTopic": "flooring-product",
       "applicationScenario": "wholesale flooring supply",
       "featuredImage": {
-        "src": "/images/content-library/spc-flooring/spc-flooring-spc-img-0008-fa3f70c0.webp",
-        "alt": "Wood-look flooring plank faces and visible edges arranged as samples",
-        "caption": "Existing SPC product-library sample image. It does not establish a measurement, test result or batch identity."
+        "src": "/images/blog/editorial/factory-series/emissions.webp",
+        "alt": "Conceptual illustration of emissions above a floor specimen alongside a document",
+        "caption": "Existing conceptual emissions-evidence illustration, not an emissions report, test photograph or result."
       },
       "inlineImages": [],
       "inquiryProducts": [
@@ -13524,6 +13832,28 @@
         "record": "spc-flooring-voc-indoor-air-importers",
         "review": "awaiting-final-acceptance",
         "method": "separately-authored-answer-and-worksheet"
+      },
+      "evidenceFigure": {
+        "title": "Trace emissions evidence to the specimen",
+        "caption": "Process map, not a laboratory result.",
+        "steps": [
+          {
+            "label": "Identity",
+            "detail": "confirm construction and finish."
+          },
+          {
+            "label": "Document",
+            "detail": "check specimen, method and reported quantities."
+          },
+          {
+            "label": "Scope",
+            "detail": "distinguish adhesive and other room materials."
+          },
+          {
+            "label": "Decision",
+            "detail": "escalate mismatches without inferring zero emissions."
+          }
+        ]
       }
     },
     {
@@ -14250,6 +14580,28 @@
         "record": "wall-panel-fire-performance-project-buyers",
         "review": "awaiting-final-acceptance",
         "method": "separately-authored-answer-and-worksheet"
+      },
+      "evidenceFigure": {
+        "title": "Match fire evaluation to the proposed wall",
+        "caption": "Conceptual document flow, no fire rating asserted.",
+        "steps": [
+          {
+            "label": "Wall section",
+            "detail": "identify facing and proposed support."
+          },
+          {
+            "label": "Referenced assembly",
+            "detail": "compare described construction."
+          },
+          {
+            "label": "Alterations",
+            "detail": "list backing or finish differences."
+          },
+          {
+            "label": "Review",
+            "detail": "resolve applicability before using claim."
+          }
+        ]
       }
     },
     {
@@ -14391,6 +14743,28 @@
         "record": "wall-panel-moisture-resistance-importers",
         "review": "awaiting-final-acceptance",
         "method": "separately-authored-answer-and-worksheet"
+      },
+      "evidenceFigure": {
+        "title": "Separate moisture conditions and panel appearance",
+        "caption": "Exposure map, not a waterproofing detail.",
+        "steps": [
+          {
+            "label": "Exposure",
+            "detail": "distinguish wiping, splash and persistent damp."
+          },
+          {
+            "label": "Openings",
+            "detail": "review actual edge and penetration details."
+          },
+          {
+            "label": "Responsibilities",
+            "detail": "identify separate substrate and moisture controls."
+          },
+          {
+            "label": "Decision",
+            "detail": "verify guidance for intended exposure."
+          }
+        ]
       }
     },
     {
@@ -14457,6 +14831,28 @@
         "record": "spc-flooring-core-stability-factory-questions",
         "review": "awaiting-final-acceptance",
         "method": "separately-authored-answer-and-worksheet"
+      },
+      "evidenceFigure": {
+        "title": "Investigate a dimensional observation",
+        "caption": "Evidence sequence, not a tolerance or measured test.",
+        "steps": [
+          {
+            "label": "Identify",
+            "detail": "record model, batch and specimen."
+          },
+          {
+            "label": "Conditions",
+            "detail": "verify documented measurement environment."
+          },
+          {
+            "label": "Compare",
+            "detail": "note site and assembly differences."
+          },
+          {
+            "label": "Investigate",
+            "detail": "request agreed measurements and corrective review."
+          }
+        ]
       }
     },
     {
@@ -17019,6 +17415,28 @@
         "record": "spc-pallet-weights-on-a-mixed-thickness-order",
         "review": "awaiting-final-acceptance",
         "method": "separately-authored-answer-and-worksheet"
+      },
+      "evidenceFigure": {
+        "title": "Calculate pallet contributions",
+        "caption": "Illustrative arithmetic only, not handle or load approval.",
+        "steps": [
+          {
+            "label": "Cartons A",
+            "detail": "10 × 20 kg = 200 kg."
+          },
+          {
+            "label": "Cartons B",
+            "detail": "5 × 24 kg = 120 kg."
+          },
+          {
+            "label": "Subtotal",
+            "detail": "320 kg before separately counted supports."
+          },
+          {
+            "label": "Verify",
+            "detail": "use actual package data and handling limits."
+          }
+        ]
       }
     },
     {

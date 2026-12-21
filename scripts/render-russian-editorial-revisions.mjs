@@ -23,6 +23,9 @@ for(const record of records){
     }else next.push(block);
   }
   assert.ok(inserted,"No baseline duplicated material found in slot "+record.slot);
+  if(record.evidenceFigure){
+    const at=next.findIndex(b=>b.type==='h2');next.splice(at<0?1:at,0,{type:'process-diagram',...record.evidenceFigure});
+  }
   const changed={...source,blocks:next,targetKeyword:record.targetKeyword,inquiryProducts:record.products,editorialRevision:{issue:25,review:"awaiting-final-acceptance",method:"shared-sections-replaced-with-topic-specific-analysis"}};
   if(record.image){
     assert.ok(images.assets[record.image]&&record.imageAlt,"Missing reviewed Russian image");

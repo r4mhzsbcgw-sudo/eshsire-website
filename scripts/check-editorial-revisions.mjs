@@ -47,6 +47,7 @@ const ruRows=ru.map(p=>{
   const r=ruRecords.find(r=>r.slot===p.slot);
   if(r)for(const paragraph of r.paragraphs)assert.ok(p.blocks.some(b=>b.type==="p"&&b.text===paragraph),p.slug+": Russian authored paragraph not serialized");
   if(r){assert.equal(p.targetKeyword,r.targetKeyword);assert.deepEqual(p.inquiryProducts,r.products);}
+  if(r?.evidenceFigure)assert.deepEqual(p.blocks.find(b=>b.type==='process-diagram'),{type:'process-diagram',...r.evidenceFigure});
   return {url:"https://www.eshsire.com/ru/blog/"+p.slug,language:"ru",slot:p.slot,title:p.title,
     sourceStatus:r?"AUTHORED_AND_SERIALIZATION_CHECKED":"NOT_REWRITTEN",publicationState:"UNCHANGED",
     image:p.heroImage,imageAlt:p.imageAlt,imageEvidence:r?.image?images.assets[r.image].provenance:"PENDING_VISUAL_REVIEW",

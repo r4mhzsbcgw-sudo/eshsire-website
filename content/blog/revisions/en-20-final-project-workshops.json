@@ -170,7 +170,7 @@
     ]
   },
   {
-    "slug": "spc-pallet-weights-on-a-mixed-thickness-order",
+    "slug": "spc-pallet-weights-on-a-mixed-thickness-order", "evidenceFigure":{"title":"Calculate pallet contributions","caption":"Illustrative arithmetic only, not handle or load approval.","steps":[{"label":"Cartons A","detail":"10 × 20 kg = 200 kg."},{"label":"Cartons B","detail":"5 × 24 kg = 120 kg."},{"label":"Subtotal","detail":"320 kg before separately counted supports."},{"label":"Verify","detail":"use actual package data and handling limits."}]},
     "title": "SPC Pallet Weight: Reconcile a Mixed-Thickness Order Line by Line",
     "targetKeyword": "SPC flooring mixed thickness pallet gross weight",
     "products": [

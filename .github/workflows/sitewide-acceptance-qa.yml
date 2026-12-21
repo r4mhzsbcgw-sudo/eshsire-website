@@ -85,6 +85,11 @@ jobs:
         run: node scripts/acquisition-browser-qa.mjs
         env:
           PLAYWRIGHT_CHANNEL: chromium
+      - name: Remaining sitemap article visuals at four widths
+        if: ${{ !cancelled() && steps.qa-browser.outcome == 'success' && github.head_ref == 'codex/acquisition-25' }}
+        run: node scripts/remaining-article-visuals.mjs artifacts/sitewide-board-qa/acquisition/url-ledger.json
+        env:
+          PLAYWRIGHT_CHANNEL: chromium
       - name: All-language inquiry categories and isolated receipt mapping
         if: ${{ !cancelled() && steps.qa-browser.outcome == 'success' && github.head_ref == 'codex/acquisition-25' }}
         run: node scripts/product-interest-qa.mjs
@@ -112,5 +117,13 @@ jobs:
         with:
           name: product-interest-receipt-qa
           path: artifacts/product-interest-qa/
+          if-no-files-found: warn
+          retention-days: 30
+      - name: Upload remaining article visual evidence
+        if: always() && github.head_ref == 'codex/acquisition-25'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: remaining-article-visuals
+          path: artifacts/remaining-article-visuals/
           if-no-files-found: warn
           retention-days: 30

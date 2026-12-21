@@ -107,8 +107,13 @@ if(process.argv[1]?.endsWith("/test.mjs")||process.argv[1]?.endsWith("\\test.mjs
     // A production-mode receipt simulation, with no networked analytics.
     cfg.test=false;cfg.measurementApproved=true;
     const liveKey=randomUUID();
-    assert.equal((await post(synthetic,liveKey)).status,201);
-    assert.equal((await post(synthetic,liveKey)).status,200);
+    const eligible={...synthetic,contact:"fixture@example.com",analyticsConsent:true};
+    assert.equal((await post(eligible,liveKey)).status,201);
+    assert.equal((await post(eligible,liveKey)).status,200);
     assert.equal(await n("lead_measurement"),2);
+    for(const body of [{...eligible,analyticsConsent:false},{...eligible,name:"[TEST] Fixture"},{...synthetic,analyticsConsent:true}]){
+      assert.equal((await post(body,randomUUID())).status,201);
+      assert.equal(await n("lead_measurement"),2);
+    }
   } finally { await close(); }
 });

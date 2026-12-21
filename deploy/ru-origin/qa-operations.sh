@@ -57,5 +57,18 @@ case "${1:-}" in
   source)
     bash /opt/eshsire-public-qa-preflight/sync-ru-release.sh
     ;;
-  *) echo 'Usage: qa-operations.sh monitor|backup|parity|source' >&2; exit 2 ;;
+  alert)
+    instance=${2:-}
+    case "$instance" in monitor|backup|parity|source|selftest) ;; *) exit 2;; esac
+    result=$(systemctl show "eshsire-ru-qa@$instance.service" --property=Result --value)
+    stamp=$(date -u +%FT%TZ)
+    dest=/var/lib/eshsire-ru-qa/alerts
+    install -d -m 0700 "$dest"
+    msg="time=$stamp component=$instance result=${result:-unknown}"
+    tmp=$(mktemp "$dest/.alert.XXXXXX")
+    printf '%s\n' "$msg" > "$tmp"
+    mv -f "$tmp" "$dest/$instance.latest"
+    if [ "$instance" = selftest ]; then logger -p daemon.notice -t eshsire-ru-qa-alert "synthetic $msg"; else logger -p daemon.err -t eshsire-ru-qa-alert "$msg"; fi
+    ;;
+  *) echo 'Usage: qa-operations.sh monitor|backup|parity|source|alert' >&2; exit 2 ;;
 esac

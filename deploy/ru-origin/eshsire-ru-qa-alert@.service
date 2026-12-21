@@ -1,0 +1,15 @@
+[Unit]
+Description=Record local ESHSIRE Moscow operational alert for %i
+
+[Service]
+Type=oneshot
+User=root
+ExecStart=/usr/bin/bash /opt/eshsire-public-qa-preflight/qa-operations.sh alert %i
+UMask=0077
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+StateDirectory=eshsire-ru-qa
+StateDirectoryMode=0700
+TimeoutStartSec=15

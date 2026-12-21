@@ -23,6 +23,7 @@ export const formPage=(cfg,product)=>layout("Запрос оптового пр�
     ${cfg.test?'<p>Тестовое уведомление: заявки не являются коммерческими и не отправляются в аналитику.</p>':'<a href="/privacy" target="_blank" rel="noopener">Уведомление об обработке данных</a>'}
     <label><span><input name="acknowledged" type="checkbox" required> Я ознакомился с уведомлением.</span></label>
     ${cfg.requiresConsent?'<label><span><input name="consent" type="checkbox" required> Я даю отдельное согласие на обработку данных для ответа на заявку в соответствии с условиями уведомления.</span></label>':""}
+    ${!cfg.test&&cfg.measurementApproved?'<label><span><input name="analyticsConsent" type="checkbox"> Я согласен на необязательную аналитику согласно утверждённому уведомлению.</span></label>':""}
     <button disabled>Отправить заявку</button><noscript>Для отправки нужен JavaScript.</noscript>
     <p id="result" role="status" aria-live="polite"></p>
   </form>`:"<p>Приём заявок пока не открыт. Персональные данные не запрашиваются.</p>",cfg.intake?"/form.js":null);
@@ -37,7 +38,7 @@ form.addEventListener("submit",async event=>{
   busy=true;button.disabled=true;result.textContent="Проверяем сохранение…";
   key ||= crypto.randomUUID();
   const entries=Object.fromEntries(new FormData(form));
-  entries.acknowledged=entries.acknowledged==="on";entries.consent=entries.consent==="on";
+  entries.acknowledged=entries.acknowledged==="on";entries.consent=entries.consent==="on";entries.analyticsConsent=entries.analyticsConsent==="on";
   try {
     const r=await fetch("/api/leads",{method:"POST",headers:{"Content-Type":"application/json","Idempotency-Key":key},body:JSON.stringify(entries),signal:AbortSignal.timeout(12000)});
     const data=await r.json();

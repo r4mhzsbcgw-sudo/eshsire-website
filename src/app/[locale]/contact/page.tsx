@@ -4,6 +4,7 @@ import { getDictionary } from "@/i18n/get-dictionary";
 import { isLocale, type Locale } from "@/i18n/locales";
 import { BreadcrumbJsonLd, WebPageJsonLd } from "@/components/seo/StructuredData";
 import { buildPageMetadata } from "@/lib/seo";
+import { PRODUCT_INTERESTS } from "@/lib/inquiries/types";
 
 const ruContactTitle = "Оптовая заявка на SPC и LVT: каталог и образцы | ESHSIRE";
 const ruContactDescription = "Запросите каталог, образцы или оптовый расчёт SPC и LVT. Укажите необходимый объём и город или порт поставки.";
@@ -47,7 +48,7 @@ export default async function ContactPage(
         description={locale === "ru" ? ruContactDescription : dict.meta.pageDesc.contact}
       />
       <BreadcrumbJsonLd locale={locale} path="/contact" />
-      <ContactContent product={["spc-flooring", "lvt-flooring", "wall-panels"].find(item => item === searchParams?.product)} />
+      <ContactContent product={PRODUCT_INTERESTS.find(item => item === searchParams?.product)} />
     </>
   );
 }

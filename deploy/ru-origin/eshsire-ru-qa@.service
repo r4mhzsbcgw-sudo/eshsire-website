@@ -2,6 +2,7 @@
 Description=ESHSIRE Moscow QA %i (isolated, synthetic)
 After=docker.service network-online.target
 Requires=docker.service
+OnFailure=eshsire-ru-qa-alert@%i.service
 
 [Service]
 Type=oneshot

@@ -23,6 +23,9 @@ export function validate(body, cfg) {
   if (!d.company || !/^[A-Z]{2}$/.test(d.country) || !d.contact || !["email","phone","whatsapp"].includes(body.channel)) return null;
   if (body.channel === "email" ? !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d.contact) : !/^\+?[0-9 ()-]{8,24}$/.test(d.contact) || !/^\d{8,15}$/.test(d.contact.replace(/\D/g,""))) return null;
   d.channel = body.channel;
+  // Separate optional analytics choice, stored with the accepted local record;
+  // privacy notice acknowledgement is not analytics consent.
+  d.analyticsConsent = cfg.measurementApproved === true && body.analyticsConsent === true;
   for (const [key,values] of Object.entries({thickness:thicknesses,layer:layers,installation:installations})) {
     if (!body[key]) continue;
     if (body.product !== "lvt" || !values.includes(body[key])) return null;
@@ -57,7 +60,9 @@ export function saveLead(pool, cfg, key, lead) {
     await db.query("INSERT INTO consent_records VALUES($1,$2,$3,$4,now())",[id,cfg.notice,cfg.basis,lead.consent]);
     await db.query("INSERT INTO lead_events(inquiry_id,kind,status) VALUES($1,'intake','NEW')",[id]);
     await db.query("INSERT INTO notification_outbox(inquiry_id) VALUES($1)",[id]);
-    if (!cfg.test && cfg.measurementApproved) {
+    const markedTest=[lead.details.name,lead.details.company,lead.details.notes].some(value=>/^\s*\[TEST\]/i.test(value??""))||
+      (lead.details.channel==="email"&&/@(?:[^@]+\.)?(?:invalid|test|example|localhost)$/i.test(lead.details.contact??""));
+    if (!cfg.test && cfg.measurementApproved && lead.details.analyticsConsent === true && !markedTest) {
       // Durable first-commit intents only. No external account, identifier or
       // impression is sent by this service before the accounting path is approved.
       await db.query("INSERT INTO lead_measurement(inquiry_id,event_name) VALUES($1,'generate_lead'),($1,'lead_submit_success')",[id]);

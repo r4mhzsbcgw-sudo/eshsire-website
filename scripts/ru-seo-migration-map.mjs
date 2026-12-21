@@ -1,0 +1,22 @@
+import assert from "node:assert/strict";
+const www="https://www.eshsire.com", mirror="https://ru.eshsire.com", test="https://ru-test.eshsire.com";
+const request=url=>fetch(url,{redirect:"manual",signal:AbortSignal.timeout(20000)});
+const site=await request(`${www}/sitemap.xml`); assert.equal(site.status,200);
+const seen=new Set();
+const mappings=[...(await site.text()).matchAll(/<url>([\s\S]*?)<\/url>/g)].flatMap(match=>{
+  const loc=match[1].match(/<loc>([^<]+)<\/loc>/)?.[1];
+  if(!loc||!loc.startsWith(`${www}/ru`))return [];
+  const url=new URL(loc);if(!/^\/ru(?:\/|$)/.test(url.pathname))return [];
+  assert.ok(!url.search&&!url.hash&&!seen.has(loc));seen.add(loc);
+  return [{oldCanonical:loc,proposedCanonical:mirror+url.pathname,lastmod:match[1].match(/<lastmod>([^<]+)<\/lastmod>/)?.[1]??null}];
+});
+assert.ok(mappings.length>20);
+const [formalRobots,qaRobots,formalPage,formalMap]=await Promise.all([request(`${mirror}/robots.txt`),request(`${test}/robots.txt`),request(`${mirror}/ru`),request(`${mirror}/sitemap.xml`)]);
+const html=await formalPage.text();
+assert.equal(formalPage.status,200);
+assert.match(html,/<link\b[^>]*rel="canonical"[^>]*href="https:\/\/www\.eshsire\.com\/ru"/i);
+assert.match(formalPage.headers.get("x-robots-tag")??"",/noindex/);
+assert.match(await formalRobots.text(),/Allow: \//);
+assert.match(await qaRobots.text(),/Disallow: \//);
+assert.equal(formalMap.status,404);
+console.log(JSON.stringify({generatedAt:new Date().toISOString(),state:"planning-only; no canonical, redirect or sitemap changes",count:mappings.length,blogCount:mappings.filter(x=>x.oldCanonical.includes("/ru/blog/")).length,ownerDecision:"approve migration of canonical Russian routes only before publishing redirected old URLs, reciprocal hreflang and new sitemap",mappings},null,2));

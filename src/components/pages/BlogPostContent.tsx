@@ -166,7 +166,7 @@ function ArticleCta({
             {labels.requestPriceList}
           </Link>
           <a
-            href={getSalesEmailUrl(`${productInterestLabel(product, locale, dict.contact.quoteForm.products, dict.contact.quoteForm.selectProduct)} quotation`)}
+            href={getSalesEmailUrl(`${productInterestLabel(product, locale, dict.contact.quoteForm.products, dict.common.products)} quotation`)}
             className="inline-block border border-white/20 px-6 py-3 text-sm font-semibold text-white hover:border-accent hover:text-accent"
           >
             {labels.containerQuotation}
@@ -231,7 +231,7 @@ type Suggestion = Pick<BlogPost, "slug" | "title">;
 function BlogInternalLinks({ post, locale, suggestions }: { post: BlogPost; locale: Locale; suggestions: Suggestion[] }) {
   const { dict } = useLocale();
   const product = blogPrimaryProduct(post);
-  const productLabel = productInterestLabel(product, locale, dict.contact.quoteForm.products, dict.contact.quoteForm.selectProduct);
+  const productLabel = productInterestLabel(product, locale, dict.contact.quoteForm.products, dict.common.products);
   const reading = suggestions.map(item => <Link key={item.slug} href={localizedPath(locale, "/blog/" + item.slug)}>{item.title}</Link>);
   if (post.factoryEditorialDate && locale !== "en" && (locale === "zh" || locale === "ru" || locale === "ar")) {
     const captions = {
@@ -241,7 +241,7 @@ function BlogInternalLinks({ post, locale, suggestions }: { post: BlogPost; loca
     }[locale];
     return <aside className="mt-12 flex flex-wrap gap-5 border-t border-white/10 pt-8 text-accent">
       <Link href={localizedPath(locale, "/blog")}>{captions[0]}</Link>
-      <Link href={localizedPath(locale, blogProductPath(product))}>{captions[1]}</Link>
+      {product && <Link href={localizedPath(locale, blogProductPath(product))}>{captions[1]}</Link>}
       <Link href={localizedPath(locale, blogQuotePath(post.slug, product))}>{captions[2]}</Link>
       {reading}
     </aside>;
@@ -255,7 +255,7 @@ function BlogInternalLinks({ post, locale, suggestions }: { post: BlogPost; loca
     }[locale];
     return <aside className="mt-12 flex flex-wrap gap-5 border-t border-white/10 pt-8 text-accent">
       <Link href={localizedPath(locale, "/blog")}>{library}</Link>
-      <Link href={localizedPath(locale, blogProductPath(product))}>{productLabel}</Link>
+      {product && <Link href={localizedPath(locale, blogProductPath(product))}>{productLabel}</Link>}
       <Link href={localizedPath(locale, blogQuotePath(post.slug, product))}>{request}</Link>
       {reading}
     </aside>;
@@ -299,7 +299,7 @@ function BlogInternalLinks({ post, locale, suggestions }: { post: BlogPost; loca
   const productLinks = post.internalLinks?.length
     ? [...new Set(post.internalLinks.map(href => href.replace(/^\/(en|zh|es|ru|fr|ar)(?=\/)/, "")))].map(href => ({href, label: labels[href] ?? href}))
     : [
-        { href: blogProductPath(product), label: productLabel },
+        ...(product ? [{ href: blogProductPath(product), label: productLabel }] : []),
         { href: "/about", label: "About the ESHSIRE factory" },
         { href: "/contact", label: "Contact ESHSIRE for samples and pricing" },
       ];
@@ -352,8 +352,8 @@ export function BlogPostContent({ post, suggestions = [] }: { post: BlogPost; su
             {post.date} | {post.author ?? "Eshsire Group"} | {post.readMinutes} {dict.blog.readTimeUnit}
           </p>
           {post.productCategory && (
-            <span className="mt-4 inline-flex rounded border border-accent/30 bg-accent/10 px-3 py-1 text-xs font-semibold uppercase tracking-wide text-accent">
-              {productInterestLabel(blogPrimaryProduct(post), locale, dict.contact.quoteForm.products, dict.contact.quoteForm.selectProduct)}
+            <span data-article-product-badge className="mt-4 inline-flex rounded border border-accent/30 bg-accent/10 px-3 py-1 text-xs font-semibold uppercase tracking-wide text-accent">
+              {blogBuyerProducts(post).map(product=>productInterestLabel(product,locale,dict.contact.quoteForm.products,dict.common.products)).join(" / ") || dict.common.products}
             </span>
           )}
         </FadeIn>

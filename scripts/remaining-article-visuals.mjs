@@ -34,6 +34,11 @@ try{
           const src=new URL(await image.getAttribute('src'),base);row.images.push({alt,src:src.pathname==='/_next/image'?src.searchParams.get('url'):src.pathname});
         }
         assert.ok(await page.locator('article a[href*="article="]').count());
+        if(job.locale!=='en'){
+          assert.equal(await page.locator('article').getByText('Email Us',{exact:true}).count(),0,'English email CTA on a native article');
+          assert.equal(await page.locator('article').getByText('Website: eshsire.com · Email: jason@eshsiregroup.com',{exact:true}).count(),0,'English fallback CTA description');
+        }
+        const badge=page.locator('[data-article-product-badge]');if(await badge.count())assert.ok(!(await badge.textContent()).includes('*'),'Form-required marker on article category');
         assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'Document horizontal overflow');
         assert.deepEqual(errors,[]);await page.evaluate(()=>scrollTo(0,0));
         row.screenshot=path.slice(1).replaceAll('/','-')+'-'+width+'.png';await page.screenshot({path:dir+'/'+row.screenshot,fullPage:true});row.status='PASS';

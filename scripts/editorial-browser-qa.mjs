@@ -73,6 +73,8 @@ try{
         assert.equal(await page.locator('h1').count(),1);
         assert.equal(await page.locator('link[rel=canonical]').getAttribute('href'),'https://www.eshsire.com'+path);
         const body=await page.locator('article').innerText();assert.ok(body.includes(job.answer),job.slug+': authored answer not rendered');
+        if(job.locale==='ru')assert.equal(await page.locator('article').getByText('Email Us',{exact:true}).count(),0,'English email CTA on Russian article');
+        const badge=page.locator('[data-article-product-badge]');if(await badge.count())assert.ok(!(await badge.textContent()).includes('*'),'Form-required marker on article category');
         const caption=page.locator('[data-editorial-image-caption]');
         if(job.caption)assert.equal(await caption.innerText(),job.caption);
         else assert.equal(await caption.count(),0,'Unexpected caption on current factory edition');

@@ -22,6 +22,11 @@ function getBuilt(locale: Locale): Dictionary {
       meta: {...dict.meta, pages: {...dict.meta.pages, spcSpecs:spcSpecificationLabels[locale]}},
       nav:{...dict.nav,accessories,blog,faq,certifications},
       common:{...dict.common,resources,requestQuote:dict.common.requestQuote===en.common.requestQuote?dict.common.getQuote:dict.common.requestQuote},
+      blog:{...dict.blog,
+        emailUs:dict.blog.emailUs===en.blog.emailUs?dict.common.email:dict.blog.emailUs,
+        ctaTitle:dict.blog.ctaTitle===en.blog.ctaTitle?dict.common.getQuote:dict.blog.ctaTitle,
+        ctaDesc:dict.blog.ctaDesc===en.blog.ctaDesc?dict.home.cta.description:dict.blog.ctaDesc,
+        getFreeQuote:dict.blog.getFreeQuote===en.blog.getFreeQuote?dict.common.getQuote:dict.blog.getFreeQuote},
       home:{...dict.home,quoteSection:dict.home.quoteSection.title===en.home.quoteSection.title
         ?{label:dict.common.sendInquiry,title:dict.common.getQuote,description:dict.home.cta.description}
         :dict.home.quoteSection},
@@ -90,7 +95,11 @@ for (const code of Object.keys(leadCopy) as (keyof typeof leadCopy)[]) {
   const summary = fr ? "Comparez les épaisseurs, préparez le chargement et vérifiez les lots avant leur départ." : "قارن السماكات وخطط لتحميل الحاوية وافحص الدفعات قبل الشحن.";
   dict.meta = { ...dict.meta, pages: { ...dict.meta.pages, blog: name }, headings: { ...dict.meta.headings, blog: name },
     seoTitles: { ...dict.meta.seoTitles, blog: name }, pageDesc: { ...dict.meta.pageDesc, blog: summary } };
-  dict.blog = { ...dict.blog, label: name, listSubtitle: summary, readTimeUnit: fr ? "min de lecture" : "دقيقة للقراءة" };
+  dict.blog = { ...dict.blog, label: name, listSubtitle: summary, readTimeUnit: fr ? "min de lecture" : "دقيقة للقراءة",
+    ctaTitle:fr?"Demander des échantillons et un devis":"طلب العينات وعرض السعر",
+    ctaDesc:fr?"Indiquez le produit, la quantité prévue et la destination de livraison.":"حدد المنتج والكمية المتوقعة ووجهة التسليم.",
+    emailUs:fr?"Écrire par e-mail":"راسلنا بالبريد الإلكتروني",
+    getFreeQuote:fr?"Demander un devis":"طلب عرض سعر" };
 }
 
 for (const code of ["es", "fr", "ar"] as const) localizeProducts(dictionaries[code], code);

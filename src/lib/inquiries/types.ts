@@ -45,7 +45,6 @@ export type InquiryLeadPayload = {
   locale: string;
   sourcePage: string;
   userAgent?: string;
-  attribution?: import("./attribution").AdAttribution;
 };
 
 export type StoredInquiryLead = InquiryLeadPayload & {

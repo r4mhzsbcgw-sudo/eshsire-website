@@ -1,0 +1,29 @@
+name: ESHSIRE external availability (read only)
+on:
+  schedule:
+    - cron: '17,47 * * * *'
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - '.github/workflows/eshsire-external-availability.yml'
+permissions:
+  contents: read
+concurrency:
+  group: external-availability
+  cancel-in-progress: false
+jobs:
+  public-check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Check public pages (no cookies or inquiries)
+        shell: bash
+        run: |
+          set -euo pipefail
+          for url in https://www.eshsire.com/en https://ru.eshsire.com/ru https://ru-test.eshsire.com/ru; do
+            if ! curl --fail --silent --show-error --retry 2 --retry-delay 4 --max-time 15 --output /dev/null "$url"; then
+              echo "::error title=ESHSIRE external availability::$url did not return a successful HTTPS response"
+              exit 1
+            fi
+          done
+          echo "All three public origins reachable; no lead or analytics sent"

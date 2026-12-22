@@ -82,7 +82,7 @@ export default async function LocaleLayout(
         <main>{children}</main>
         <Footer />
         {locale === "ru" && <RussianAnalytics approved={process.env.RU_ANALYTICS_APPROVED === "1" && (process.env.VERCEL_ENV === "production" || (process.env.VERCEL_ENV === "ru-locked" && process.env.ESHSIRE_RU_MIRROR === "1"))} />}
-        {locale !== "ru" && <GlobalAdAttribution locale={locale} approved={process.env.VERCEL_ENV==="production"&&process.env.GLOBAL_INQUIRY_ATTRIBUTION_APPROVED==="1"&&process.env.ESHSIRE_RU_MIRROR!=="1"} />}
+        {locale !== "ru" && <GlobalAdAttribution />}
       </LocaleProvider>
     </div>
   );

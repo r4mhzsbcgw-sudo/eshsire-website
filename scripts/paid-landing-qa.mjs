@@ -33,8 +33,7 @@ try {
       await page.locator("main h1").waitFor();
       if(mode!=="public"&&locale==="en"&&product==="spc-flooring"){
         assert.equal(await page.evaluate(()=>sessionStorage.getItem('eshsire_global_ad_source_v1')),null);
-        await page.getByRole('button',{name:'Allow campaign attribution'}).click();
-        assert.equal(await page.evaluate(()=>JSON.parse(sessionStorage.getItem('eshsire_global_ad_source_v1')).utm_source),'qa_only');
+        assert.equal(await page.getByRole('button',{name:'Allow campaign attribution'}).count(),0);
       }
       const hrefs=await page.locator(`main a[href*="/${locale}/contact"]`).evaluateAll(xs=>xs.map(a=>a.getAttribute("href")));
       assert.ok(hrefs.length,url+" missing contact CTA");
@@ -54,8 +53,8 @@ try {
         for(const [name,value] of Object.entries({name:'[TEST] Attribution fixture',email:'qa@example.invalid',country:'QA',message:'[TEST] source fixture'}))await form.locator(`[name=${name}]`).fill(value);
         await form.locator('[name=customerType]').selectOption('distributor');
         await form.locator('button[type=submit]').click();await form.waitFor({state:'detached'});
-        assert.equal(lastPayload.attributionConsent,true);assert.equal(lastPayload.attribution.utm_source,'qa_only');assert.equal(lastPayload.attribution.utm_campaign,'readiness');
-        await page.getByRole('button',{name:'Withdraw permission'}).click();assert.equal(await page.evaluate(()=>sessionStorage.getItem('eshsire_global_ad_source_v1')),null);
+        assert.equal(lastPayload.attributionConsent,undefined);assert.equal(lastPayload.attribution,undefined);
+        assert.equal(await page.evaluate(()=>sessionStorage.getItem('eshsire_global_ad_source_v1')),null);
       }
     }
     if(locale==="en"){

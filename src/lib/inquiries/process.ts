@@ -3,8 +3,7 @@ import { sendAdminInquiryEmail, sendCustomerConfirmationEmail, logCustomerEmailR
 import { syncInquiryLead } from "./sync";
 import { buildNextFollowUpDate, type InquiryLeadPayload, type StoredInquiryLead } from "./types";
 import { reserveInquirySubmission } from "./guard";
-import { accept, uuid } from "../../../services/global-leads/core.mjs";
-import { globalPool } from "../../../services/global-leads/runtime.mjs";
+import { deliverWithLedger, productionLedger } from "./durable-receipts.mjs";
 import { inquiryConversionEligible } from "./conversion";
 import { isEmailConfigured } from "./email";
 
@@ -27,21 +26,25 @@ function isDevLocalStore(): boolean {
   return process.env.NODE_ENV === "development";
 }
 
-export async function processInquirySubmission(payload: InquiryLeadPayload, submissionKey?: string): Promise<ProcessResult> {
-  if(process.env.GLOBAL_INQUIRY_MODE&&!['legacy','durable'].includes(process.env.GLOBAL_INQUIRY_MODE))return {ok:false,reason:"delivery_failed"};
-  if(process.env.GLOBAL_INQUIRY_MODE === "durable"){
+export async function processInquirySubmission(payload: InquiryLeadPayload): Promise<ProcessResult> {
+  if(process.env.VERCEL_ENV === "production"){
     try {
-      if(submissionKey&&!uuid.test(submissionKey))return {ok:false,reason:"conflict"};
-      const channels:string[]=[];
-      if(isEmailConfigured())channels.push("admin-email",...(payload.email?["customer-email"]:[]));
-      if(process.env.INQUIRY_WEBHOOK_URL?.trim())channels.push("webhook");
-      if(!channels.includes("admin-email")&&!channels.includes("webhook"))return {ok:false,reason:"delivery_failed"};
-      const test=!inquiryConversionEligible(payload,false)||process.env.GLOBAL_INQUIRY_SYNTHETIC==="1";
-      const row=await accept(globalPool(),{secret:process.env.GLOBAL_INQUIRY_DIGEST_KEY!,payload,submissionKey,test,channels});
-      if("conflict" in row)return {ok:false,reason:"conflict"};
-      const createdAt=new Date(row.created_at).toISOString();
-      return {ok:true,lead:{...payload,id:row.id,createdAt,nextFollowUpDate:buildNextFollowUpDate(new Date(createdAt)),status:"New"},duplicate:row.duplicate,durable:true,test:row.test,adminEmail:false,webhook:false};
-    }catch{console.error("global_lead_store_unavailable");return {ok:false,reason:"delivery_failed"};}
+      // Only the approved Resend destination and minimal receipt ledger are supported.
+      if(!isEmailConfigured() || process.env.INQUIRY_WEBHOOK_URL?.trim())return {ok:false,reason:"delivery_failed"};
+      const {ledger,secret}=await productionLedger();
+      const test=!inquiryConversionEligible(payload,false);
+      return await deliverWithLedger({ledger,secret,payload,test,makeLead:(id:string,createdAt:string):StoredInquiryLead=>({...payload,id,createdAt,nextFollowUpDate:buildNextFollowUpDate(new Date(createdAt)),status:"New"}),sendAdmin:sendAdminInquiryEmail,sendCustomer:async(lead:StoredInquiryLead,key:string)=>{
+        const result=await sendCustomerConfirmationEmail(lead,key);
+        logCustomerEmailResult(lead.id,lead.email,lead.locale,result);
+      }});
+    }catch{console.error("[inquiries] durable receipt failed");return {ok:false,reason:"delivery_failed"};}
+  }
+  // Preserve the existing isolated local receiver fixture, not a production fallback.
+  if(process.env.VERCEL_ENV!=="development"&&!isDevLocalStore())return {ok:false,reason:"delivery_failed"};
+  if(!isDevLocalStore()){
+    const destination=process.env.INQUIRY_WEBHOOK_URL;
+    if(isEmailConfigured()||!destination)return {ok:false,reason:"delivery_failed"};
+    try{const url=new URL(destination);if(url.protocol!=="http:"||!["127.0.0.1","localhost"].includes(url.hostname))return {ok:false,reason:"delivery_failed"};}catch{return {ok:false,reason:"delivery_failed"};}
   }
   const context = JSON.stringify([payload.productInterest,payload.quantity,payload.country,payload.company,payload.name,payload.targetPort,payload.oemNeeded,payload.targetPrice,payload.customerType,payload.locale,payload.sourcePage]);
   const reservation = reserveInquirySubmission(payload.email, payload.whatsapp, payload.message, context);

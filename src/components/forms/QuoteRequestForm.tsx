@@ -7,7 +7,6 @@ import { siteConfig } from "@/lib/config";
 import { trackEvent } from "@/lib/analytics";
 import { CUSTOMER_TYPES, PRODUCT_INTERESTS } from "@/lib/inquiries/types";
 import { productInterestLabel } from "@/lib/inquiries/product-labels";
-import { getSubmissionAttribution } from "@/lib/inquiries/attribution";
 
 type QuoteRequestFormProps = {
   sourcePage?: string;
@@ -30,7 +29,6 @@ export function QuoteRequestForm({
   const [status, setStatus] = useState<FormOutcome>("idle");
   const started = useRef(false);
   const pending = useRef(false);
-  const submission = useRef<{payload:string;key:string} | null>(null);
   const eventContext = {
     page_path: pathname,
     language: locale,
@@ -84,19 +82,17 @@ export function QuoteRequestForm({
       locale,
       sourcePage,
       userAgent: typeof navigator !== "undefined" ? navigator.userAgent : undefined,
-      ...getSubmissionAttribution(locale),
     };
 
     // Older embedded browsers may lack AbortSignal.timeout.
     const controller = new AbortController();
     const timer = window.setTimeout(() => controller.abort(), 25000);
     const serialized=JSON.stringify(payload);
-    if(submission.current?.payload!==serialized)submission.current={payload:serialized,key:typeof crypto.randomUUID==="function"?crypto.randomUUID():""};
     try {
       const res = await fetch("/api/inquiries", {
         method: "POST",
         signal: controller.signal,
-        headers: { "Content-Type": "application/json", ...(submission.current.key?{"Idempotency-Key":submission.current.key}:{}) },
+        headers: { "Content-Type": "application/json" },
         body: serialized,
       });
       const json = (await res.json()) as { ok?: boolean; received?: boolean; duplicate?: boolean; test?: boolean; userMessage?: string; conversionEligible?: boolean };

@@ -40,7 +40,6 @@ export async function POST(request: Request) {
     return NextResponse.json({ ok: false, userMessage: "validation_error" }, { status: 400 });
   }
 
-  const key=request.headers.get("Idempotency-Key")??undefined;
   const payload=validation.payload;
   const source=payload.sourcePage;
   const blog=source.match(/^\/([a-z]{2})\/blog\/([a-z0-9-]+)$/);
@@ -48,7 +47,7 @@ export async function POST(request: Request) {
   if(blog){if(!isLocale(blog[1])||blog[1]!==payload.locale||!(await getBlogPost(blog[2],blog[1])))payload.sourcePage="contact-page";}
   else if(commercial){if(commercial[1]!==payload.locale||!parseInquirySourcePage(commercial[2]))payload.sourcePage="contact-page";}
   else if(!["website","homepage-quote","contact-page"].includes(source))payload.sourcePage="contact-page";
-  const result = await processInquirySubmission(payload,key);
+  const result = await processInquirySubmission(payload);
 
   if (!result.ok) {
     return NextResponse.json({ ok: false, userMessage: "delivery_failed" }, { status: result.reason==="conflict"?409:503 });

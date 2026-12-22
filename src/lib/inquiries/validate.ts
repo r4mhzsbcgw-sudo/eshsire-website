@@ -5,7 +5,6 @@ import {
   type InquiryLeadPayload,
   type ProductInterest,
 } from "./types";
-import { cleanAdAttribution } from "./attribution";
 
 export const FIELD_LIMITS = {
   name: 120,
@@ -108,8 +107,6 @@ export function validateInquiryPayload(body: unknown): ValidationResult {
   }
 
   const userAgent = isNonEmptyString(data.userAgent) ? data.userAgent.trim().slice(0, 512) : undefined;
-  const attributionApproved=process.env.VERCEL_ENV==="production"&&process.env.GLOBAL_INQUIRY_MODE==="durable"&&(data.locale==="ru"?process.env.RU_ANALYTICS_APPROVED==="1":process.env.GLOBAL_INQUIRY_ATTRIBUTION_APPROVED==="1");
-  const attribution=attributionApproved&&data.attributionConsent===true?cleanAdAttribution(data.attribution):undefined;
 
   return {
     ok: true,
@@ -129,7 +126,6 @@ export function validateInquiryPayload(body: unknown): ValidationResult {
       locale: isNonEmptyString(data.locale) ? data.locale.trim().slice(0, 8) : "en",
       sourcePage,
       userAgent,
-      attribution,
     },
   };
 }

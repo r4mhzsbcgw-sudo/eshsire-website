@@ -6,7 +6,7 @@ permissions:
   contents: read
 jobs:
   standalone:
-    if: github.event.pull_request.head.repo.full_name == github.repository && github.head_ref == 'codex/ru-access-resilience'
+    if: github.event.pull_request.head.repo.full_name == github.repository && (github.head_ref == 'codex/ru-access-resilience' || github.head_ref == 'codex/unified-release')
     runs-on: ubuntu-latest
     timeout-minutes: 25
     steps:
@@ -20,7 +20,9 @@ jobs:
       - run: npm run lint
       - run: npm run typecheck
       - run: node --test services/ru-leads/test.mjs
-      - run: node services/ru-leads/pg16.qa.mjs --docker
+      - if: github.head_ref == 'codex/ru-access-resilience'
+        run: node services/ru-leads/pg16.qa.mjs --docker
+      - run: node services/ru-leads/quote-categories.qa.mjs
       - name: Synthetic same-origin lead container
         run: |
           docker compose -p ru-synthetic -f services/ru-leads/compose.synthetic.yml up -d --build --wait

@@ -139,7 +139,7 @@ export function logCustomerEmailResult(
   );
 }
 
-export async function sendAdminInquiryEmail(lead: StoredInquiryLead): Promise<EmailSendResult> {
+export async function sendAdminInquiryEmail(lead: StoredInquiryLead, idempotencyKey?:string): Promise<EmailSendResult> {
   const resend = getResendClient();
   if (!resend) {
     return { ok: false, error: "missing_resend_api_key" };
@@ -157,11 +157,11 @@ export async function sendAdminInquiryEmail(lead: StoredInquiryLead): Promise<Em
       ...(lead.email ? { replyTo: lead.email } : {}),
       subject: adminSubject(lead),
       html: adminHtml(lead),
-    });
+    }, idempotencyKey ? { idempotencyKey } : undefined);
 
-    if (error) {
-      console.error(`[inquiries] admin email failed: id=${lead.id} code=${error.name}`);
-      return { ok: false, error: error.message || "send_failed", errorCode: error.name };
+    if (error || !data?.id) {
+      console.error(`[inquiries] admin email failed: id=${lead.id} code=${error?.name??"missing_receipt"}`);
+      return { ok: false, error: error?.message || "send_failed", errorCode: error?.name??"missing_receipt" };
     }
 
     console.info(`[inquiries] admin email sent: id=${lead.id} to=redacted messageId=${data?.id ?? "unknown"}`);
@@ -173,7 +173,7 @@ export async function sendAdminInquiryEmail(lead: StoredInquiryLead): Promise<Em
   }
 }
 
-export async function sendCustomerConfirmationEmail(lead: StoredInquiryLead): Promise<EmailSendResult> {
+export async function sendCustomerConfirmationEmail(lead: StoredInquiryLead, idempotencyKey?:string): Promise<EmailSendResult> {
   if (!lead.email) {
     return { ok: false, error: "no_customer_email", errorCode: "no_customer_email" };
   }
@@ -201,10 +201,10 @@ export async function sendCustomerConfirmationEmail(lead: StoredInquiryLead): Pr
       replyTo: adminTo(),
       subject: copy.subject,
       html: copy.html,
-    });
+    }, idempotencyKey ? { idempotencyKey } : undefined);
 
-    if (error) {
-      return { ok: false, error: error.message || "send_failed", errorCode: error.name };
+    if (error || !data?.id) {
+      return { ok: false, error: error?.message || "send_failed", errorCode: error?.name??"missing_receipt" };
     }
 
     return { ok: true, messageId: data?.id };

@@ -17,6 +17,12 @@ promote() {
 rollback() {
   echo 'Moscow promotion failed; restoring previous immutable image' >&2
   promote "$previous"
+  for i in $(seq 1 30); do if curl -fsS --max-time 5 http://127.0.0.1:3397/ru >/dev/null; then
+    test "$(docker inspect --format '{{.Image}}' eshsire-ru-locked-site-1)" = "$previous"
+    test "$(curl -sS -o /dev/null -w '%{http_code}' -X POST http://127.0.0.1:3397/api/inquiries)" = 503
+    return 0
+  fi; sleep 2; done
+  echo 'Rollback health check failed; operator intervention required' >&2; return 1
 }
 verify() {
   for i in $(seq 1 30); do
@@ -28,5 +34,5 @@ verify() {
   docker run --rm --network host -v "$PWD:/qa:ro" node:24-bookworm-slim node /qa/ru-release-parity.mjs https://ru.eshsire.com https://www.eshsire.com --strict
 }
 echo "Moscow promotion previous=$previous candidate=$candidate"
-if ! promote "$candidate" || ! verify; then rollback; exit 1; fi
+if ! promote "$candidate" || ! verify; then rollback || echo 'CRITICAL: previous image not verified' >&2; exit 1; fi
 echo "Moscow promotion verified candidate=$candidate"

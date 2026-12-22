@@ -16,6 +16,8 @@ import {
 } from "@/i18n/locales";
 import { siteConfig } from "@/lib/config";
 import { RussianAnalytics } from "@/components/RussianAnalytics";
+import { GlobalAdAttribution } from "@/components/GlobalAdAttribution";
+import { approvedRussianLeadOrigin } from "@/lib/inquiries/ru-entry";
 
 export async function generateMetadata(
   props: {
@@ -62,6 +64,7 @@ export default async function LocaleLayout(
 
   const locale = localeParam as Locale;
   const dict = await getDictionary(locale);
+  const russianLeadOrigin=locale==="ru"?await approvedRussianLeadOrigin():undefined;
   const rtl = isRtlLocale(locale);
   const fontClass = cjkLocales.includes(locale)
     ? "font-[family-name:var(--font-noto)]"
@@ -74,11 +77,12 @@ export default async function LocaleLayout(
       className={fontClass + (rtl ? " text-right" : "")}
     >
       <JsonLd locale={locale} />
-      <LocaleProvider locale={locale} dict={dict} russianMirror={locale === "ru" && process.env.ESHSIRE_RU_MIRROR === "1"}>
+      <LocaleProvider locale={locale} dict={dict} russianMirror={locale === "ru" && process.env.ESHSIRE_RU_MIRROR === "1"} russianLeadOrigin={russianLeadOrigin}>
         <Header />
         <main>{children}</main>
         <Footer />
         {locale === "ru" && <RussianAnalytics approved={process.env.RU_ANALYTICS_APPROVED === "1" && (process.env.VERCEL_ENV === "production" || (process.env.VERCEL_ENV === "ru-locked" && process.env.ESHSIRE_RU_MIRROR === "1"))} />}
+        {locale !== "ru" && <GlobalAdAttribution locale={locale} approved={process.env.VERCEL_ENV==="production"&&process.env.GLOBAL_INQUIRY_ATTRIBUTION_APPROVED==="1"&&process.env.ESHSIRE_RU_MIRROR!=="1"} />}
       </LocaleProvider>
     </div>
   );

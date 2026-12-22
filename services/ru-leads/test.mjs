@@ -8,7 +8,7 @@ import {service} from "./http.mjs";
 import {validate,sendNext,purge,cleanupQuota,queueHealth,thicknesses,layers,installations} from "./core.mjs";
 
 export const synthetic={product:"lvt",name:"QA",company:"Synthetic Ltd",country:"RU",contact:"qa@example.invalid",destination:"QA",quantity:"QA",notes:"synthetic-not-a-real-lead",channel:"email",thickness:"6",installation:"dryback",layer:"0.3",acknowledged:true};
-export const migrate=(await readFile(new URL("./migrations/001-init.sql",import.meta.url),"utf8"))+"\n"+(await readFile(new URL("./migrations/002-quote-categories.sql",import.meta.url),"utf8"));
+export const migrate=(await Promise.all(["001-init.sql","002-quote-categories.sql","003-aligned-quote-categories.sql"].map(name=>readFile(new URL("./migrations/"+name,import.meta.url),"utf8")))).join("\n");
 export async function fixture() {
   const db=new PGlite();
   await db.exec(migrate);
@@ -91,6 +91,8 @@ if(process.argv[1]?.endsWith("/test.mjs")||process.argv[1]?.endsWith("\\test.mjs
     assert.equal(await sendNext(pool,async payload=>{
       assert.deepEqual(Object.keys(payload).sort(),["attempts","created_at","inquiry_id","product"]);
     }),"sent");
+    await db.exec("UPDATE notification_outbox SET status='leased',lease_until=now()-interval '1 second'");
+    let ambiguousSent=false;assert.equal(await sendNext(pool,async()=>{ambiguousSent=true;},6,{safeReplay:false}),"dead");assert.equal(ambiguousSent,false);
     const backup=await db.dumpDataDir();
     const restored=new PGlite({loadDataDir:backup});
     try { assert.equal((await restored.query("SELECT count(*)::int AS n FROM leads")).rows[0].n,1); }

@@ -1,0 +1,15 @@
+[Unit]
+Description=ESHSIRE Russia-local encrypted backup
+After=network-online.target
+OnFailure=eshsire-ru-lead-alert@backup.service
+[Service]
+Type=oneshot
+User=eshsire-ru
+Group=eshsire-ru
+EnvironmentFile=/etc/eshsire-ru/approved-runtime.env
+ExecStart=/usr/bin/bash /opt/eshsire-ru/services/ru-leads/deploy/production-backup.sh
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectSystem=strict
+ProtectHome=yes
+ReadWritePaths=/var/lib/eshsire-ru/backups

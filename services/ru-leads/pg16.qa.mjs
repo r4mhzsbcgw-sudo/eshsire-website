@@ -9,6 +9,8 @@ import {randomUUID} from "node:crypto";
 import pg from "pg";
 import {cleanupQuota,drain,queueHealth,saveLead,sendNext,validate} from "./core.mjs";
 import {migrate,synthetic} from "./test.mjs";
+import {exercise as globalQa} from "../global-leads/qa.mjs";
+import {exerciseHttp} from "../global-leads/http.qa.mjs";
 
 // Isolated cluster only. No production DSN or credential is read.
 const dir=await mkdtemp(join(tmpdir(),"eshsire-pg16-"));
@@ -46,6 +48,7 @@ try{
   assert.match(version,/^16\d{4}$/);
   if(!docker) await pool.query("CREATE DATABASE eshsire_synthetic");
   await pool.query("CREATE DATABASE eshsire_restored");
+  if(process.argv.includes("--global-http"))await pool.query("CREATE DATABASE eshsire_global_http");
   await pool.end();
   const options={host:"127.0.0.1",port,user:username,max:12,connectionTimeoutMillis:3000};
   pool=new pg.Pool({...options,database:db});
@@ -76,6 +79,12 @@ try{
   await assert.rejects(cleanupQuota(pool,undefined,now));
   assert.equal(await cleanupQuota(pool,1,now),1);
   assert.equal((await pool.query("SELECT bucket FROM intake_quota")).rows[0].bucket,"active");
+  // Two genuinely separate connection pools (different application instances).
+  const separate=new pg.Pool({...options,database:db});
+  let globalExpected;try{globalExpected=await globalQa(pool,separate);}finally{await separate.end();}
+  if(process.argv.includes("--global-http")){
+    const httpPool=new pg.Pool({...options,database:"eshsire_global_http"});try{await exerciseHttp(httpPool,port);}finally{await httpPool.end();}
+  }
   const backup=join(dir,"synthetic.dump");
   if(docker){
     const dump=exec("docker",["exec",container,"pg_dump","-U",username,"-Fc",db]);
@@ -88,6 +97,10 @@ try{
   restored=new pg.Pool({...options,database:"eshsire_restored"});
   assert.equal((await restored.query("SELECT count(*)::int n FROM leads")).rows[0].n,9);
   assert.equal((await restored.query("SELECT count(*)::int n FROM notification_outbox WHERE status='sent'")).rows[0].n,9);
+  assert.equal((await restored.query("SELECT count(*)::int n FROM global_leads")).rows[0].n,globalExpected.leads);
+  assert.equal((await restored.query("SELECT count(*)::int n FROM global_lead_outbox WHERE status='sent'")).rows[0].n,globalExpected.sent);
+  assert.equal((await restored.query("SELECT count(*)::int n FROM global_lead_outbox WHERE status='review'")).rows[0].n,globalExpected.review);
+  console.log(JSON.stringify({global:globalExpected,independentPools:true,sameKeyConflict:true,restored:true,realMail:false}));
   console.log(JSON.stringify({mode:docker?"Docker":"native",postgres:version,poolConnections:pool.totalCount,firstReceipts:1,changedDuplicate:"conflict",workers:3,restoredLeads:9,quotaCleanup:true}));
 }finally {
   if(restored) await restored.end();

@@ -10,7 +10,7 @@ permissions:
 
 jobs:
   editorial-independence:
-    if: github.event.pull_request.head.repo.full_name == github.repository && github.head_ref == 'codex/acquisition-25'
+    if: github.event.pull_request.head.repo.full_name == github.repository && (github.head_ref == 'codex/acquisition-25' || github.head_ref == 'codex/unified-release')
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
@@ -38,7 +38,7 @@ jobs:
   screenshots:
     env:
       NEXT_PUBLIC_YANDEX_METRICA_ID: "123456789"
-    if: github.event.pull_request.head.repo.full_name == github.repository && (github.head_ref == 'codex/ru-growth-seo' || github.head_ref == 'codex/seo-integration-20261216' || github.head_ref == 'codex/search-recovery-23' || github.head_ref == 'codex/acquisition-25')
+    if: github.event.pull_request.head.repo.full_name == github.repository && (github.head_ref == 'codex/ru-growth-seo' || github.head_ref == 'codex/seo-integration-20261216' || github.head_ref == 'codex/search-recovery-23' || github.head_ref == 'codex/acquisition-25' || github.head_ref == 'codex/unified-release')
     runs-on: ubuntu-latest
     timeout-minutes: 45
     steps:
@@ -91,8 +91,13 @@ jobs:
         env:
           PLAYWRIGHT_CHANNEL: chromium
       - name: All-language inquiry categories and isolated receipt mapping
-        if: ${{ !cancelled() && steps.qa-browser.outcome == 'success' && github.head_ref == 'codex/acquisition-25' }}
+        if: ${{ !cancelled() && steps.qa-browser.outcome == 'success' && (github.head_ref == 'codex/acquisition-25' || github.head_ref == 'codex/unified-release') }}
         run: node scripts/product-interest-qa.mjs
+        env:
+          PLAYWRIGHT_CHANNEL: chromium
+      - name: Unified advertising landing and conversion flow fixture
+        if: ${{ !cancelled() && steps.qa-browser.outcome == 'success' && github.head_ref == 'codex/unified-release' }}
+        run: node scripts/unified-paid-qa.mjs
         env:
           PLAYWRIGHT_CHANNEL: chromium
       - name: Upload screenshots and index
@@ -112,7 +117,7 @@ jobs:
           if-no-files-found: warn
           retention-days: 30
       - name: Upload inquiry category evidence
-        if: always() && github.head_ref == 'codex/acquisition-25'
+        if: always() && (github.head_ref == 'codex/acquisition-25' || github.head_ref == 'codex/unified-release')
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: product-interest-receipt-qa

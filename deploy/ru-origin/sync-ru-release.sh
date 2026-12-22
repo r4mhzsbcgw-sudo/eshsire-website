@@ -32,10 +32,16 @@ git -C "$repo" merge-base --is-ancestor "$sha" FETCH_HEAD
 build=$(mktemp -d "$state/build.XXXXXXXX")
 trap 'case "$build" in "$state"/build.*) rm -rf -- "$build";; esac' EXIT
 git -C "$repo" archive "$sha" | tar -x -C "$build"
-install -D -m 0644 mirror.Dockerfile "$build/deploy/ru-origin/Dockerfile"
-install -m 0644 mirror.dockerignore "$build/.dockerignore"
-(cd "$build"; git apply --check "$OLDPWD/mirror-source.patch"; git apply "$OLDPWD/mirror-source.patch")
-docker build --network host --cpu-shares 128 --memory 2100m --build-arg NEXT_PUBLIC_YANDEX_METRICA_ID=115121014 --label "eshsire.source=$sha" -f "$build/deploy/ru-origin/Dockerfile" -t "eshsire-ru-mirror:$sha" "$build"
+# Integrated source carries the reviewed mirror gates directly. Older deployed
+# source uses the existing pinned overlay; never apply it a second time.
+if [ -f "$build/deploy/ru-origin/Dockerfile" ] && grep -Fq 'ESHSIRE_RU_MIRROR' "$build/src/app/api/inquiries/route.ts" && grep -Fq 'data-ru-intake-closed' "$build/src/components/forms/QuoteRequestForm.tsx"; then
+  test -f "$build/.dockerignore"
+else
+  install -D -m 0644 mirror.Dockerfile "$build/deploy/ru-origin/Dockerfile"
+  install -m 0644 mirror.dockerignore "$build/.dockerignore"
+  (cd "$build"; git apply --check "$OLDPWD/mirror-source.patch"; git apply "$OLDPWD/mirror-source.patch")
+fi
+docker build --network host --cpu-shares 128 --memory 2100m --build-arg NEXT_PUBLIC_YANDEX_METRICA_ID="${NEXT_PUBLIC_YANDEX_METRICA_ID:-115121014}" --label "eshsire.source=$sha" -f "$build/deploy/ru-origin/Dockerfile" -t "eshsire-ru-mirror:$sha" "$build"
 test "$(resolve)" = "$next" # Global alias must not have changed during the build.
 candidate=$(docker image inspect --format '{{.Id}}' "eshsire-ru-mirror:$sha")
 cp approved-source.json approved-source.previous.json

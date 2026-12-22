@@ -5,6 +5,7 @@ on:
     branches: [main]
     paths:
       - 'services/ru-leads/**'
+      - 'services/global-leads/**'
       - '.github/workflows/ru-leads-postgres-qa.yml'
       - 'package-lock.json'
       - 'scripts/audit-acquisition.mjs'
@@ -26,6 +27,14 @@ jobs:
           node-version: '24'
       - run: npm ci
       - name: PGlite tests (synthetic)
-        run: node --test services/ru-leads/test.mjs
+        run: node --test services/ru-leads/test.mjs services/global-leads/test.mjs
       - name: PostgreSQL 16 Docker integration (synthetic)
-        run: node services/ru-leads/pg16.qa.mjs --docker
+        env:
+          HEAD_REF: ${{ github.head_ref }}
+        run: |
+          if [ "$HEAD_REF" = 'codex/unified-release' ]; then
+            npm run build
+            node services/ru-leads/pg16.qa.mjs --docker --global-http
+          else
+            node services/ru-leads/pg16.qa.mjs --docker
+          fi

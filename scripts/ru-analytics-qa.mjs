@@ -42,7 +42,7 @@ try {
       await form.locator(`[name="${field}"]`).fill(value);
     await form.locator('[name="customerType"]').selectOption("distributor");
     await form.locator('[name="productInterest"]').selectOption("spc-flooring");
-    await page.route("**/api/inquiries",r=>r.fulfill({status:scenario==="failure"?503:200,json:scenario==="failure"?{ok:false,userMessage:"delivery_failed"}:{ok:true,userMessage:"success",received:scenario!=="duplicate",duplicate:scenario==="duplicate",test:scenario==="test"}}),{times:1});
+    await page.route("**/api/inquiries",r=>r.fulfill({status:scenario==="failure"?503:200,json:scenario==="failure"?{ok:false,userMessage:"delivery_failed"}:{ok:true,userMessage:"success",received:scenario!=="duplicate",duplicate:scenario==="duplicate",test:scenario==="test",conversionEligible:scenario==="first"}}),{times:1});
     await form.locator('button[type="submit"]').click();
     if(scenario==="failure")await form.locator('[role="alert"]').waitFor();
     else {await form.waitFor({state:"detached"});await page.locator("#get-quote button").click();}

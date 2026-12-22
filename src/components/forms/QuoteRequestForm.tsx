@@ -7,6 +7,7 @@ import { siteConfig } from "@/lib/config";
 import { trackEvent } from "@/lib/analytics";
 import { CUSTOMER_TYPES, PRODUCT_INTERESTS } from "@/lib/inquiries/types";
 import { productInterestLabel } from "@/lib/inquiries/product-labels";
+import { getSubmissionAttribution } from "@/lib/inquiries/attribution";
 
 type QuoteRequestFormProps = {
   sourcePage?: string;
@@ -23,12 +24,13 @@ export function QuoteRequestForm({
   compact = false,
   product,
 }: QuoteRequestFormProps) {
-  const { locale, dict, russianMirror } = useLocale();
+  const { locale, dict, russianMirror, russianLeadOrigin } = useLocale();
   const pathname = usePathname();
   const f = dict.contact.quoteForm;
   const [status, setStatus] = useState<FormOutcome>("idle");
   const started = useRef(false);
   const pending = useRef(false);
+  const submission = useRef<{payload:string;key:string} | null>(null);
   const eventContext = {
     page_path: pathname,
     language: locale,
@@ -36,6 +38,10 @@ export function QuoteRequestForm({
   };
 
   // Until the separately approved Russia-local intake is ready, do not solicit personal data.
+  if(russianMirror&&russianLeadOrigin){
+    const target=new URL(russianLeadOrigin);if(PRODUCT_INTERESTS.some(p=>p===product))target.searchParams.set("product",product!);
+    return <section id={id} className="glass-card scroll-mt-28 p-6" data-ru-intake-independent><h3 className="text-xl font-bold text-white">Запросить расчёт</h3><p className="mt-3 text-industrial-light">Перейдите к отдельной форме заявок для России.</p><a href={target.href} className="mt-4 inline-block bg-accent px-5 py-3 font-semibold text-industrial-dark">Открыть форму</a></section>;
+  }
   if (russianMirror) return (
     <section id={id} data-ru-intake-closed className="glass-card scroll-mt-28 p-6" aria-label="Приём заявок">
       <h3 className="text-xl font-bold text-white">Приём заявок временно недоступен</h3>
@@ -78,17 +84,20 @@ export function QuoteRequestForm({
       locale,
       sourcePage,
       userAgent: typeof navigator !== "undefined" ? navigator.userAgent : undefined,
+      ...getSubmissionAttribution(locale),
     };
 
     // Older embedded browsers may lack AbortSignal.timeout.
     const controller = new AbortController();
     const timer = window.setTimeout(() => controller.abort(), 25000);
+    const serialized=JSON.stringify(payload);
+    if(submission.current?.payload!==serialized)submission.current={payload:serialized,key:typeof crypto.randomUUID==="function"?crypto.randomUUID():""};
     try {
       const res = await fetch("/api/inquiries", {
         method: "POST",
         signal: controller.signal,
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(payload),
+        headers: { "Content-Type": "application/json", ...(submission.current.key?{"Idempotency-Key":submission.current.key}:{}) },
+        body: serialized,
       });
       const json = (await res.json()) as { ok?: boolean; received?: boolean; duplicate?: boolean; test?: boolean; userMessage?: string; conversionEligible?: boolean };
 
@@ -144,7 +153,7 @@ export function QuoteRequestForm({
         <p className="mt-3 text-sm leading-relaxed text-industrial-light md:text-base">{f.successMessage}</p>
         <button
           type="button"
-          onClick={() => setStatus("idle")}
+          onClick={() => { submission.current=null; setStatus("idle"); }}
           className="mt-6 text-sm font-semibold text-accent hover:underline"
         >
           {f.submitAnother}

@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import { receiptLedger,fingerprint } from "../src/lib/inquiries/durable-receipts.mjs";
 const sql=await readFile(new URL("../deploy/global-inquiry/001-receipt-ledger.sql",import.meta.url),"utf8");
+const maintenanceSql=await readFile(new URL("../deploy/global-inquiry/002-receipt-maintenance.sql",import.meta.url),"utf8");
 const remote=process.env.QA_DATABASE_URL;
 let dbA,dbB,close;
 if(remote){
@@ -49,5 +50,30 @@ try{
   assert.equal(await a.accept(ackKey,sending.token,firstMail),false);
   await dbA.query("UPDATE global_inquiry_receipts SET created_at=clock_timestamp()-interval '24 hours',lease_until=clock_timestamp()-interval '1 minute' WHERE fingerprint=$1",[pendingKey]);
   assert.equal((await a.reserve(pendingKey)).status,"pending","do not replay after provider idempotency horizon");
+  if(remote) await dbA.query(maintenanceSql); else await dbA.exec(maintenanceSql);
+  await dbA.query("UPDATE global_inquiry_receipts SET accepted_at=clock_timestamp()-interval '7 days 1 minute' WHERE fingerprint=$1",[key]);
+  const maintenance=await a.maintain();
+  assert.deepEqual(maintenance,{purged:1,ambiguous:1});
+  assert.deepEqual(await b.maintain(),{purged:0,ambiguous:1});
+  assert.equal((await a.reserve(ackKey)).status,"duplicate","recent receipt preserved");
+  assert.equal((await a.reserve(pendingKey)).status,"pending","ambiguous receipt preserved");
+  assert.equal((await a.reserve(key)).status,"reserved","expired success can be treated as new");
+  // The separate app role is permitted to invoke the bounded cleanup only,
+  // not to delete the underlying table directly.
+  const role="global_receipt_qa_app";
+  const grant=`CREATE ROLE ${role}; GRANT USAGE ON SCHEMA public TO ${role};
+    GRANT SELECT, INSERT, UPDATE ON public.global_inquiry_receipts TO ${role};
+    GRANT EXECUTE ON FUNCTION public.global_inquiry_maintenance() TO ${role};`;
+  if(remote) await dbA.query(grant); else await dbA.exec(grant);
+  const roleDb=remote?await dbA.connect():dbA;
+  try {
+    await roleDb.query(`SET ROLE ${role}`);
+    await assert.rejects(()=>roleDb.query("DELETE FROM public.global_inquiry_receipts"), /permission denied/i);
+    assert.deepEqual(await receiptLedger(roleDb).maintain(),{purged:0,ambiguous:1});
+  }finally{
+    await roleDb.query("RESET ROLE");
+    if(remote) roleDb.release();
+  }
+  console.log(JSON.stringify({maintenance,repeatPurgeSafe:true,expiredPendingPreserved:true,directAppDeleteDenied:true}));
   console.log(JSON.stringify({engine:remote?"PostgreSQL separate pools":"PGlite",concurrentWinners:1,replayedSameId:true,staleWorkerRejected:true,firstCommitOnce:true,expiredAmbiguousBlocked:true,simulatedProviderDeliveries:providerDeliveries}));
 }finally{await close();}

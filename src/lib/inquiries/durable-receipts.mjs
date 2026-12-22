@@ -9,6 +9,10 @@ export function fingerprint(payload, secret) {
 
 export function receiptLedger(db) {
   return {
+    async maintain() {
+      const r=await db.query("SELECT purged,ambiguous FROM public.global_inquiry_maintenance()");
+      return {purged:Number(r.rows[0].purged),ambiguous:Number(r.rows[0].ambiguous)};
+    },
     /** @returns {Promise<{status:"reserved",id:string,createdAt:string,token:string}|{status:"duplicate",id:string,createdAt:string}|{status:"pending"}>} */
     async reserve(key) {
       const id=randomUUID(), token=randomUUID();
@@ -45,7 +49,7 @@ export async function productionLedger() {
   if(!["postgres:","postgresql:"].includes(url.protocol)||url.searchParams.has("sslmode")||url.searchParams.has("sslcert")||url.searchParams.has("sslkey")||url.searchParams.has("sslrootcert")) throw Error("Invalid TLS DSN; configure certificate validation in the driver");
   if(!pool) {
     const {default:pg}=await import("pg");
-    pool=new pg.Pool({connectionString:dsn,ssl:{rejectUnauthorized:true},connectionTimeoutMillis:5000,max:2,query_timeout:5000});
+    pool=new pg.Pool({connectionString:dsn,ssl:{rejectUnauthorized:true},connectionTimeoutMillis:12000,max:2,query_timeout:12000});
     pool.on("error",()=>console.error("[inquiries] receipt ledger pool error"));
   }
   return {ledger:receiptLedger(pool),secret};

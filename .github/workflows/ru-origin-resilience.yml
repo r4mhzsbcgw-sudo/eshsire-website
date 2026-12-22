@@ -23,6 +23,10 @@ jobs:
       - if: github.head_ref == 'codex/ru-access-resilience'
         run: node services/ru-leads/pg16.qa.mjs --docker
       - run: node services/ru-leads/quote-categories.qa.mjs
+      - if: github.head_ref == 'codex/unified-release'
+        run: |
+          node services/ru-leads/measurement-dispatch.qa.mjs
+          node scripts/ru-release-proof.qa.mjs
       - name: Synthetic same-origin lead container
         run: |
           docker compose -p ru-synthetic -f services/ru-leads/compose.synthetic.yml up -d --build --wait

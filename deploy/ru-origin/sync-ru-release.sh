@@ -15,9 +15,13 @@ old=$(field sourceCommit < approved-source.json)
 [[ "$sha" =~ ^[0-9a-f]{40}$ ]]
 if [ "$sha" = "$old" ]; then
   # Rebuild of the same approved source: update deployment identity, not content.
+  cp approved-source.json approved-source.previous.json
   printf '%s\n' "$next" > approved-source.json.next
   mv approved-source.json.next approved-source.json
-  exec docker run --rm --network host -v "$PWD:/qa:ro" node:24-bookworm-slim node /qa/ru-source-guard.mjs /qa/approved-source.json
+  if ! docker run --rm --network host -v "$PWD:/qa:ro" node:24-bookworm-slim node /qa/ru-source-guard.mjs /qa/approved-source.json; then
+    mv approved-source.previous.json approved-source.json; exit 1
+  fi
+  exit 0
 fi
 test "$(df -P / | awk 'NR==2 {sub(/%/, "", $5); print $5}')" -lt 70
 repo="$state/source-repo.git"
@@ -39,6 +43,10 @@ fi
 docker build --network host --cpu-shares 128 --memory 2100m --build-arg NEXT_PUBLIC_YANDEX_METRICA_ID="${NEXT_PUBLIC_YANDEX_METRICA_ID:-115121014}" --label "eshsire.source=$sha" -f "$build/deploy/ru-origin/Dockerfile" -t "eshsire-ru-mirror:$sha" "$build"
 test "$(resolve)" = "$next" # Global alias must not have changed during the build.
 candidate=$(docker image inspect --format '{{.Id}}' "eshsire-ru-mirror:$sha")
+# Verify the immutable candidate on a separate loopback port before touching the
+# serving mirror. No database, credentials, or provider flags are injected.
+bash verify-locked-candidate.sh "$candidate"
+test "$(resolve)" = "$next"
 cp approved-source.json approved-source.previous.json
 printf '%s\n' "$next" > approved-source.json.next
 mv approved-source.json.next approved-source.json

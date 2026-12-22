@@ -3,7 +3,7 @@ import {readFile} from "node:fs/promises";
 import {randomUUID} from "node:crypto";
 import {fixture,synthetic} from "./test.mjs";
 import {saveLead,validate} from "./core.mjs";
-import {dispatchOne} from "./measurement-dispatch.mjs";
+import {dispatchOne,quarantineClaims} from "./measurement-dispatch.mjs";
 const {db,pool,cfg,close}=await fixture();
 try {
   await db.exec(await readFile(new URL("./migrations/003-measurement-dispatch.sql",import.meta.url),"utf8"));
@@ -19,5 +19,8 @@ try {
   assert.deepEqual([a.state,b.state],["sent","uncertain"]);
   assert.deepEqual(await dispatchOne(pool,{approved:true,send:async()=>{throw Error("retry bug")}}),{processed:false});
   assert.equal(new Set(seen.map(x=>x.eventId)).size,2);
+  await db.query("UPDATE lead_measurement SET dispatch_state='claimed',claimed_at=now()-interval '30 minutes' WHERE dispatch_state='uncertain'");
+  await assert.rejects(quarantineClaims(pool));assert.equal(await quarantineClaims(pool,{approved:true}),1);
+  assert.deepEqual(await dispatchOne(pool,{approved:true,send:async()=>{throw Error('uncertain replay')}}),{processed:false});
   console.log("Measurement fixture: approved-only claim, success receipt and uncertain outcome quarantine passed; no network");
 }finally{await close();}

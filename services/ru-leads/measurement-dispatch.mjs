@@ -25,3 +25,10 @@ export async function dispatchOne(pool,{approved=false,send}={}) {
     WHERE attempt_id=$1 AND dispatch_state='claimed'`,[token,receipt?"sent":"uncertain",receipt]);
   return {processed:true,state:receipt?"sent":"uncertain"};
 }
+
+// A crashed dispatcher may have delivered a conversion. Move old claims into
+// review, never return them to pending automatically.
+export async function quarantineClaims(pool,{approved=false,minutes=15}={}){
+  if(!approved||!Number.isSafeInteger(minutes)||minutes<1)throw Error("Approved measurement reconciliation required");
+  return (await pool.query("UPDATE lead_measurement SET dispatch_state='uncertain' WHERE dispatch_state='claimed' AND claimed_at<=now()-$1*interval '1 minute' RETURNING inquiry_id",[minutes])).rows.length;
+}

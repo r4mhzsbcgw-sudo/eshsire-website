@@ -61,7 +61,7 @@ export function saveLead(pool, cfg, key, lead) {
     await db.query("INSERT INTO lead_events(inquiry_id,kind,status) VALUES($1,'intake','NEW')",[id]);
     await db.query("INSERT INTO notification_outbox(inquiry_id) VALUES($1)",[id]);
     const markedTest=[lead.details.name,lead.details.company,lead.details.notes].some(value=>/^\s*\[TEST\]/i.test(value??""))||
-      (lead.details.channel==="email"&&/@(?:[^@]+\.)?(?:invalid|test|example|localhost)$/i.test(lead.details.contact??""));
+      (lead.details.channel==="email"&&(/@(?:[^@]+\.)?(?:invalid|test|example|localhost)$/i.test(lead.details.contact??"")||/@(?:[^@]+\.)?example\.(?:com|net|org)$/i.test(lead.details.contact??"")));
     if (!cfg.test && cfg.measurementApproved && lead.details.analyticsConsent === true && !markedTest) {
       // Durable first-commit intents only. No external account, identifier or
       // impression is sent by this service before the accounting path is approved.

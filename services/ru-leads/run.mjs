@@ -38,14 +38,18 @@ if (command==="migrate") {
   const transport=nodemailer.createTransport({host:e.SMTP_HOST,port:465,secure:true,auth:{user:e.SMTP_USER,pass:e.SMTP_PASSWORD},connectionTimeout:10000,greetingTimeout:10000,socketTimeout:20000});
   const send=x=>transport.sendMail({from:e.SMTP_FROM,to:e.SMTP_TO,subject:"Новая заявка ESHSIRE",
     messageId:"<ru-lead-"+x.inquiry_id+"@eshsiregroup.com>",
-    text:["Новая заявка ESHSIRE",x.inquiry_id,x.product.toUpperCase(),new Date(x.created_at).toISOString(),origin.origin+"/admin"].join("\n")});
+    text:["Новая заявка ESHSIRE",x.inquiry_id,new Date(x.created_at).toISOString(),origin.origin+"/admin"].join("\n")});
   try {
     const batch=integer("RU_LEAD_WORKER_BATCH",100);
     const backlog=integer("RU_LEAD_BACKLOG_ALERT_COUNT",1000000);
-    const r=await drain(pool,send,batch);
+    // Only an explicit temporary SMTP rejection or a failure before the
+    // connection exists proves that the message was not accepted.
+    const r=await drain(pool,send,batch,error =>
+      (Number(error?.responseCode)>=400&&Number(error?.responseCode)<500) ||
+      (error?.command==="CONN"&&["ECONNECTION","ETIMEDOUT","EDNS"].includes(error?.code)));
     const health=await queueHealth(pool);
     console.info(JSON.stringify({event:"ru_lead_queue",...r,due:health.due,deadTotal:health.dead}));
-    if(health.dead>0||health.due>=backlog||r.pending>0) console.error("ru_lead_queue_alert");
+    if(health.dead>0||health.due>=backlog||r.pending>0) {console.error("ru_lead_queue_alert");process.exitCode=1;}
   } catch { console.error("ru_lead_worker_failure"); process.exitCode=1; }
   finally { await pool.end(); }
 } else if(command==="maintenance") {

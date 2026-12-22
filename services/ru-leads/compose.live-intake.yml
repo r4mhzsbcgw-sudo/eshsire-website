@@ -1,0 +1,27 @@
+# DO NOT start until the owner and qualified legal reviewer approve the runtime.
+# Layer on compose.live-db.yml; an empty DB does not imply customer intake.
+services:
+  intake:
+    profiles: ["approved"]
+    image: ${RU_LEAD_INTAKE_IMAGE:?Set verified reviewed intake image}
+    restart: unless-stopped
+    env_file: /etc/eshsire-ru/approved-runtime.env
+    environment:
+      RU_LEAD_MODE: live
+      PG_CA_FILE: /run/ru-ca.crt
+      RU_LEAD_NOTICE_FILE: /run/ru-notice.txt
+      RU_LEAD_BIND_HOST: 0.0.0.0
+    volumes:
+      - /etc/eshsire-ru-live/tls/ca.crt:/run/ru-ca.crt:ro
+      - /etc/eshsire-ru/approved-notice.txt:/run/ru-notice.txt:ro
+    ports: ["127.0.0.1:3196:3195"]
+    networks: [private-db, approved-egress]
+    depends_on:
+      postgres:
+        condition: service_healthy
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    tmpfs: [/tmp]
+networks:
+  approved-egress:

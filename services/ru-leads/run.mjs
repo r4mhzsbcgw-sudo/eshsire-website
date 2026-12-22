@@ -30,10 +30,10 @@ if (command==="migrate") {
   await transaction(pool,async db=>{
     await db.query("SELECT pg_advisory_xact_lock(7427913)");
     await db.query("CREATE TABLE IF NOT EXISTS ru_schema_migrations(version text PRIMARY KEY,applied_at timestamptz NOT NULL DEFAULT now())");
-    for(const version of ["001-init.sql","002-quote-categories.sql","003-aligned-quote-categories.sql"]){
+    for(const version of ["001-init.sql","002-quote-categories.sql","003-measurement-dispatch.sql","004-aligned-quote-categories.sql"]){
       if((await db.query("SELECT version FROM ru_schema_migrations WHERE version=$1",[version])).rows.length)continue;
       const sql=(await readFile(new URL("./migrations/"+version,import.meta.url),"utf8")).replace(/^\s*BEGIN;|COMMIT;\s*$/g,"");
-      // The 003 constraint supersedes 002. A pre-existing independent DB may
+      // The 004 constraint supersedes 002. A pre-existing independent DB may
       // already have been initialized through compose; don't temporarily narrow it.
       if(version!=="002-quote-categories.sql")await db.query(sql);
       await db.query("INSERT INTO ru_schema_migrations(version) VALUES($1)",[version]);
@@ -66,7 +66,8 @@ if (command==="migrate") {
   const noticeApproved=approved && e.RU_LEAD_NOTICE_APPROVED==="1" && /^[a-zA-Z0-9._-]{1,80}$/.test(e.RU_LEAD_NOTICE_VERSION??"");
   const noticeText=noticeApproved&&e.RU_LEAD_NOTICE_FILE ? (await readFile(e.RU_LEAD_NOTICE_FILE,"utf8")).trim() : "";
   const mailbox=/^[a-z0-9._+-]+@eshsiregroup\.com$/i;
-  const operational=approved&&e.RU_LEAD_MAIL_APPROVED==="1"&&e.RU_LEAD_BACKUP_APPROVED==="1"&&e.RU_LEAD_OPERATOR_APPROVED==="1"&&e.RU_LEAD_ADMIN_APPROVED==="1"&&!!(e.OIDC_ISSUER&&e.OIDC_JWKS_URL&&e.OIDC_AUDIENCE&&e.SMTP_HOST&&e.SMTP_USER&&e.SMTP_PASSWORD)&&mailbox.test(e.SMTP_FROM??"")&&mailbox.test(e.SMTP_TO??"");
+  const quotaMinutes=Number(e.RU_LEAD_QUOTA_RETENTION_MINUTES);
+  const operational=approved&&e.RU_LEAD_STORAGE_APPROVED==="1"&&e.RU_LEAD_MAIL_APPROVED==="1"&&e.RU_LEAD_BACKUP_APPROVED==="1"&&e.RU_LEAD_OPERATOR_APPROVED==="1"&&e.RU_LEAD_ADMIN_APPROVED==="1"&&e.RU_LEAD_QUOTA_RETENTION_APPROVED==="1"&&Number.isSafeInteger(quotaMinutes)&&quotaMinutes>0&&!!(e.OIDC_ISSUER&&e.OIDC_JWKS_URL&&e.OIDC_AUDIENCE&&e.SMTP_HOST&&e.SMTP_USER&&e.SMTP_PASSWORD)&&mailbox.test(e.SMTP_FROM??"")&&mailbox.test(e.SMTP_TO??"");
   const cfg={origin:origin.origin,test,intake:test || (operational&&noticeApproved&&e.RU_LEAD_INTAKE_ENABLED==="1"&&!!noticeText&&!!e.RU_LEAD_BASIS),
     notice:e.RU_LEAD_NOTICE_VERSION??"synthetic-v1",basis:e.RU_LEAD_BASIS??"synthetic-only",noticeText,noticeApproved,
     requiresConsent:e.RU_LEAD_REQUIRES_CONSENT==="1",digestKey:secret("RU_LEAD_DIGEST_KEY"),rateKey:secret("RU_LEAD_RATE_KEY"),

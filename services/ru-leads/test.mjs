@@ -8,7 +8,7 @@ import {service} from "./http.mjs";
 import {validate,sendNext,purge,cleanupQuota,queueHealth,thicknesses,layers,installations} from "./core.mjs";
 
 export const synthetic={product:"lvt",name:"QA",company:"Synthetic Ltd",country:"RU",contact:"qa@example.invalid",destination:"QA",quantity:"QA",notes:"synthetic-not-a-real-lead",channel:"email",thickness:"6",installation:"dryback",layer:"0.3",acknowledged:true};
-export const migrate=(await Promise.all(["001-init.sql","002-quote-categories.sql","003-aligned-quote-categories.sql"].map(name=>readFile(new URL("./migrations/"+name,import.meta.url),"utf8")))).join("\n");
+export const migrate=(await Promise.all(["001-init.sql","002-quote-categories.sql","003-measurement-dispatch.sql","004-aligned-quote-categories.sql"].map(name=>readFile(new URL("./migrations/"+name,import.meta.url),"utf8")))).join("\n");
 export async function fixture() {
   const db=new PGlite();
   await db.exec(migrate);

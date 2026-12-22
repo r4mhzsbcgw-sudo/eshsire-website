@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
+import { resolvePublishedSource } from "./ru-release-proof.mjs";
 
 // Read only. A changed public deployment must be independently resolved before
 // building source; a new main commit is not by itself a production release.
@@ -13,20 +14,7 @@ assert.equal(ids.size, 1, "cannot uniquely identify the global deployment");
 const deployment = [...ids][0];
 if (process.argv.includes("--resolve")) {
   if (deployment === record.deployment) { console.log(JSON.stringify(record)); process.exit(0); }
-  const token = (await readFile("/run/ru-vercel/token", "utf8")).trim();
-  const team = (await readFile("/run/ru-vercel/team-id", "utf8")).trim();
-  assert.ok(token && /^team_[a-zA-Z0-9]+$/.test(team));
-  const res = await fetch(`https://api.vercel.com/v13/deployments/${deployment}?teamId=${team}`, {headers:{Authorization:`Bearer ${token}`},redirect:"error",signal:AbortSignal.timeout(20000)});
-  assert.equal(res.status,200,"Vercel deployment lookup failed");
-  const d=await res.json();
-  assert.equal(d.target,"production");
-  assert.equal(d.readyState,"READY");
-  assert.equal(d.projectId,"prj_kBATIhRsSNgymqeJOmkd6vELsiND");
-  assert.equal(d.meta?.githubCommitRef,"main");
-  assert.equal(d.meta?.githubOrg,"r4mhzsbcgw-sudo");
-  assert.equal(d.meta?.githubRepo,"eshsire-website");
-  assert.match(d.meta?.githubCommitSha??"",/^[a-f0-9]{40}$/);
-  console.log(JSON.stringify({deployment,sourceCommit:d.meta.githubCommitSha}));
+  console.log(JSON.stringify(await resolvePublishedSource(deployment,request)));
   process.exit(0);
 }
 assert.equal(deployment, record.deployment, "global deployment changed; require verified production commit before promoting");

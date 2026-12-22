@@ -2,5 +2,7 @@
 # Not enabled by site-only config. RU_LEAD_ORIGIN must match this host exactly.
 {$RU_INQUIRY_HOST} {
     header X-Robots-Tag "noindex, nofollow"
-    reverse_proxy 127.0.0.1:3195
+    reverse_proxy 127.0.0.1:3196 {
+        header_up X-Internal-Client-IP {remote_host}
+    }
 }

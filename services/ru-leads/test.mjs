@@ -89,10 +89,14 @@ if(process.argv[1]?.endsWith("/test.mjs")||process.argv[1]?.endsWith("\\test.mjs
     assert.equal((await recovery()).status,409);
     assert.equal(Number((await db.query("SELECT count(*) n FROM admin_access_logs WHERE action='outbox_requeue'")).rows[0].n),1);
     assert.equal(await sendNext(pool,async payload=>{
-      assert.deepEqual(Object.keys(payload).sort(),["attempts","created_at","inquiry_id","product"]);
+      assert.deepEqual(Object.keys(payload).sort(),["attempts","created_at","inquiry_id"]);
     }),"sent");
     await db.exec("UPDATE notification_outbox SET status='leased',lease_until=now()-interval '1 second'");
-    let ambiguousSent=false;assert.equal(await sendNext(pool,async()=>{ambiguousSent=true;},6,{safeReplay:false}),"dead");assert.equal(ambiguousSent,false);
+    let ambiguousSent=false;assert.equal(await sendNext(pool,async()=>{ambiguousSent=true;},6,()=>false),"empty");assert.equal(ambiguousSent,false);
+    assert.equal((await db.query("SELECT last_error_code FROM notification_outbox")).rows[0].last_error_code,"delivery_uncertain");
+    assert.equal((await recovery()).status,409);
+    await db.query("UPDATE notification_outbox SET last_error_code='delivery_failed'");
+    assert.equal((await recovery()).status,409,"legacy unclassified errors also require reconciliation");
     const backup=await db.dumpDataDir();
     const restored=new PGlite({loadDataDir:backup});
     try { assert.equal((await restored.query("SELECT count(*)::int AS n FROM leads")).rows[0].n,1); }

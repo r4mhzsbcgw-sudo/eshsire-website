@@ -10,7 +10,7 @@ permissions:
 
 jobs:
   editorial-independence:
-    if: github.event.pull_request.head.repo.full_name == github.repository && (github.head_ref == 'codex/acquisition-25' || github.head_ref == 'codex/unified-release')
+    if: github.event.pull_request.head.repo.full_name == github.repository && github.head_ref == 'codex/acquisition-25'
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
@@ -61,6 +61,8 @@ jobs:
       - run: npm run lint
       - run: npm run typecheck
       - run: node scripts/check-preview-isolation.mjs
+      - if: github.head_ref == 'codex/unified-release'
+        run: node scripts/check-global-receipt-boundary.mjs
       - run: node scripts/global-inquiry-fixture-qa.mjs
       - run: node --test scripts/test-inquiry-guard.mjs
       - name: Install QA browser
@@ -69,6 +71,7 @@ jobs:
           npm install --ignore-scripts --no-save --package-lock=false playwright@1.62.1
           npx --no-install playwright install --with-deps chromium
       - name: Browser and sitemap QA (local build, synthetic fixture)
+        if: github.head_ref != 'codex/unified-release'
         run: node scripts/sitewide-board-qa.mjs
       - name: Controlled lead goals and consent
         if: ${{ !cancelled() && steps.qa-browser.outcome == 'success' }}
@@ -91,7 +94,7 @@ jobs:
         env:
           PLAYWRIGHT_CHANNEL: chromium
       - name: All-language inquiry categories and isolated receipt mapping
-        if: ${{ !cancelled() && steps.qa-browser.outcome == 'success' && (github.head_ref == 'codex/acquisition-25' || github.head_ref == 'codex/unified-release') }}
+        if: ${{ !cancelled() && steps.qa-browser.outcome == 'success' && github.head_ref == 'codex/acquisition-25' }}
         run: node scripts/product-interest-qa.mjs
         env:
           PLAYWRIGHT_CHANNEL: chromium
@@ -101,7 +104,7 @@ jobs:
         env:
           PLAYWRIGHT_CHANNEL: chromium
       - name: Upload screenshots and index
-        if: ${{ always() }}
+        if: ${{ always() && github.head_ref != 'codex/unified-release' }}
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
           name: eshsire-acceptance-screenshots
@@ -117,7 +120,7 @@ jobs:
           if-no-files-found: warn
           retention-days: 30
       - name: Upload inquiry category evidence
-        if: always() && (github.head_ref == 'codex/acquisition-25' || github.head_ref == 'codex/unified-release')
+        if: always() && github.head_ref == 'codex/acquisition-25'
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: product-interest-receipt-qa

@@ -45,13 +45,15 @@ if (command==="migrate") {
   const mailbox=/^[a-z0-9._+-]+@eshsiregroup\.com$/i;
   if(!mailbox.test(e.SMTP_FROM??"")||!mailbox.test(e.SMTP_TO??"")||!e.SMTP_HOST||!e.SMTP_USER||!e.SMTP_PASSWORD) throw new Error("Approved company SMTP configuration required");
   const transport=nodemailer.createTransport({host:e.SMTP_HOST,port:465,secure:true,auth:{user:e.SMTP_USER,pass:e.SMTP_PASSWORD},connectionTimeout:10000,greetingTimeout:10000,socketTimeout:20000});
-  const send=async x=>{try{const result=await transport.sendMail({from:e.SMTP_FROM,to:e.SMTP_TO,subject:"Новая заявка ESHSIRE",
+  const send=async x=>{const result=await transport.sendMail({from:e.SMTP_FROM,to:e.SMTP_TO,subject:"Новая заявка ESHSIRE",
     messageId:"<ru-lead-"+x.inquiry_id+"@eshsiregroup.com>",
-    text:["Новая заявка ESHSIRE",x.inquiry_id,x.product.toUpperCase(),new Date(x.created_at).toISOString(),origin.origin+"/admin"].join("\n")});if(!result.accepted?.length)throw Error("smtp_receipt_missing");}catch(err){const error=new Error("smtp_delivery_failed");error.definitelyNotAccepted=Number(err?.responseCode)>=400&&Number(err?.responseCode)<500;throw error;}};
+    text:["Новая заявка ESHSIRE",x.inquiry_id,new Date(x.created_at).toISOString(),origin.origin+"/admin"].join("\n")});if(!result.accepted?.length)throw Error("smtp_receipt_missing");};
   try {
     const batch=integer("RU_LEAD_WORKER_BATCH",100);
     const backlog=integer("RU_LEAD_BACKLOG_ALERT_COUNT",1000000);
-    const r=await drain(pool,send,batch,{safeReplay:false});
+    const r=await drain(pool,send,batch,error =>
+      (Number(error?.responseCode)>=400&&Number(error?.responseCode)<500) ||
+      (error?.command==="CONN"&&["ECONNECTION","ETIMEDOUT","EDNS"].includes(error?.code)));
     const health=await queueHealth(pool);
     console.info(JSON.stringify({event:"ru_lead_queue",...r,due:health.due,deadTotal:health.dead}));
     if(health.dead>0||health.due>=backlog||r.pending>0) {console.error("ru_lead_queue_alert");process.exitCode=1;}

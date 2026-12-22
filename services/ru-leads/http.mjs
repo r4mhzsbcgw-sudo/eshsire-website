@@ -92,7 +92,7 @@ export function service(pool,cfg,verifyAdmin=async()=>null) {
         if(req.method==="POST" && retryId && uuid.test(retryId)) {
           if(user.role!=="manager" || !cfg.recoveryApproved) return error(403,"role");
           const retry=await transaction(pool,async db=>{
-            const r=await db.query("UPDATE notification_outbox o SET status='pending',attempts=0,next_attempt_at=now(),last_error_code=NULL FROM leads l WHERE o.inquiry_id=$1 AND l.inquiry_id=o.inquiry_id AND l.deleted_at IS NULL AND o.status='dead' RETURNING o.inquiry_id",[retryId]);
+            const r=await db.query("UPDATE notification_outbox o SET status='pending',attempts=0,next_attempt_at=now(),last_error_code=NULL FROM leads l WHERE o.inquiry_id=$1 AND l.inquiry_id=o.inquiry_id AND l.deleted_at IS NULL AND o.status='dead' AND o.last_error_code='delivery_rejected' RETURNING o.inquiry_id",[retryId]);
             if(r.rows.length) await log("outbox_requeue",retryId,db);
             return r.rows.length>0;
           });

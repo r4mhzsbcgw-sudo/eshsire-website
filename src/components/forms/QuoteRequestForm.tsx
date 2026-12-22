@@ -149,7 +149,7 @@ export function QuoteRequestForm({
         <p className="mt-3 text-sm leading-relaxed text-industrial-light md:text-base">{f.successMessage}</p>
         <button
           type="button"
-          onClick={() => { submission.current=null; setStatus("idle"); }}
+          onClick={() => setStatus("idle")}
           className="mt-6 text-sm font-semibold text-accent hover:underline"
         >
           {f.submitAnother}

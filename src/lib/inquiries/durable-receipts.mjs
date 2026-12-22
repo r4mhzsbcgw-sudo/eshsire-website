@@ -43,6 +43,7 @@ export function receiptLedger(db) {
 // This is the only durable delivery path. The DB receives the keyed digest and
 // provider acknowledgement; customer data exists only in this invocation and
 // the already-approved email channel. Dependencies allow isolated QA with no mail.
+/** @returns {Promise<import("./process").ProcessResult>} */
 export async function deliverWithLedger({ledger,secret,payload,test,makeLead,sendAdmin,sendCustomer}) {
   const key=fingerprint(payload,secret);
   const reservation=await ledger.reserve(key);

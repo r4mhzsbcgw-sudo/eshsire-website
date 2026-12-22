@@ -85,10 +85,10 @@ export async function cleanupQuota(pool, approvedMinutes, now=new Date()) {
   return (await pool.query("DELETE FROM intake_quota WHERE window_start < $1",[cutoff])).rowCount;
 }
 
-export async function drain(pool, send, maxJobs, options={}) {
+export async function drain(pool, send, maxJobs, safeRetry) {
   const outcome={sent:0,pending:0,dead:0,superseded:0};
   for(let i=0;i<maxJobs;i++){
-    const result=await sendNext(pool,send,6,options);
+    const result=await sendNext(pool,send,6,safeRetry);
     if(result==="empty") break;
     outcome[result]++;
   }
@@ -102,25 +102,30 @@ export async function queueHealth(pool) {
     FROM notification_outbox`)).rows[0];
 }
 
-export async function sendNext(pool, send, retries=6, {safeReplay=true}={}) {
+export async function sendNext(pool, send, retries=6, safeRetry) {
+  // A live SMTP lease may already have sent; never reclaim it for a repeat send.
+  if(safeRetry) await pool.query("UPDATE notification_outbox SET status='dead',lease_id=NULL,lease_until=NULL,last_error_code='delivery_uncertain' WHERE status='leased' AND lease_until<=now()");
   const lease = randomUUID();
   const item = (await pool.query(`
     WITH candidate AS (
-      SELECT o.inquiry_id,o.status AS prior_status FROM notification_outbox o JOIN leads l USING(inquiry_id)
-      WHERE l.deleted_at IS NULL AND ((o.status='pending' AND o.next_attempt_at<=now()) OR (o.status='leased' AND o.lease_until<=now()))
+      SELECT o.inquiry_id FROM notification_outbox o JOIN leads l USING(inquiry_id)
+      WHERE l.deleted_at IS NULL AND ((o.status='pending' AND o.next_attempt_at<=now()) OR (NOT $2::boolean AND o.status='leased' AND o.lease_until<=now()))
       ORDER BY o.next_attempt_at FOR UPDATE OF o SKIP LOCKED LIMIT 1
     ) UPDATE notification_outbox o SET status='leased',lease_id=$1,lease_until=now()+interval '5 minutes',attempts=o.attempts+1
     FROM candidate c, leads l WHERE o.inquiry_id=c.inquiry_id AND l.inquiry_id=c.inquiry_id
-    RETURNING o.inquiry_id,o.attempts,l.product,l.created_at,c.prior_status`,[lease])).rows[0];
+    RETURNING o.inquiry_id,o.attempts,l.created_at`,[lease,!!safeRetry])).rows[0];
   if (!item) return "empty";
-  let result = "dead";
-  if (item.attempts <= retries && (safeReplay||item.prior_status!=="leased")) {
-    try { const {prior_status: _prior,...notification}=item;await send(notification); result = "sent"; }
-    catch(error) { if (item.attempts < retries && (safeReplay||error?.definitelyNotAccepted===true)) result = "pending"; }
+  let result = "dead", errorCode="delivery_rejected";
+  if (item.attempts <= retries) {
+    try { await send(item); result = "sent"; }
+    catch(error) {
+      if(safeRetry&&!safeRetry(error)) errorCode="delivery_uncertain";
+      else if(item.attempts < retries) result = "pending";
+    }
   }
   const next = new Date(Date.now()+Math.min(21600000,30000*2**item.attempts)+Math.random()*15000);
   const done = await pool.query("UPDATE notification_outbox SET status=$2,next_attempt_at=$3,lease_id=NULL,lease_until=NULL,last_error_code=$4,sent_at=CASE WHEN $2='sent' THEN now() END WHERE inquiry_id=$1 AND lease_id=$5 AND status='leased' RETURNING status",
-    [item.inquiry_id,result,next,result==="sent"?null:"delivery_failed",lease]);
+    [item.inquiry_id,result,next,result==="sent"?null:errorCode,lease]);
   return done.rows[0]?.status ?? "superseded";
 }
 

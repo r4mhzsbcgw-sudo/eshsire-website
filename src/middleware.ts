@@ -78,7 +78,7 @@ function withSeoHeaders(
 export function middleware(request: NextRequest) {
   const { pathname } = request.nextUrl;
 
-  if (pathname === "/sitemap.xml" || pathname === "/ru/blog" || pathname.startsWith("/ru/blog/")) {
+  if (pathname === "/sitemap.xml" || /^\/(en|ru)\/blog(?:\/|$)/.test(pathname)) {
     const requestHeaders = new Headers(request.headers);
     requestHeaders.delete(RUSSIAN_REVIEW_HEADER);
     if (process.env.VERCEL_ENV === "preview") {

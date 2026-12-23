@@ -1,10 +1,11 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { usePathname } from "next/navigation";
 import { useLocale } from "@/context/LocaleContext";
 import { siteConfig } from "@/lib/config";
 import { trackEvent } from "@/lib/analytics";
+import { russianGoal } from "@/components/RussianAnalytics";
 import { CUSTOMER_TYPES, PRODUCT_INTERESTS } from "@/lib/inquiries/types";
 
 type QuoteRequestFormProps = {
@@ -26,10 +27,11 @@ export function QuoteRequestForm({
   const pathname = usePathname();
   const f = dict.contact.quoteForm;
   const [status, setStatus] = useState<FormOutcome>("idle");
+  const pending=useRef(false);
 
   async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
-    if (status === "submitting") return;
+    if (pending.current || status === "success") return;
     setStatus("submitting");
 
     const form = e.currentTarget;
@@ -41,6 +43,7 @@ export function QuoteRequestForm({
       setStatus("validation_error");
       return;
     }
+    pending.current=true;
 
     const productInterest = String(data.get("productInterest") ?? "");
     const payload = {
@@ -72,7 +75,7 @@ export function QuoteRequestForm({
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(payload),
       });
-      const json = (await res.json()) as { ok?: boolean; received?: boolean; duplicate?: boolean; userMessage?: string };
+      const json = (await res.json()) as { ok?: boolean; received?: boolean; duplicate?: boolean; userMessage?: string; conversionEligible?:boolean };
 
       if (json.userMessage === "validation_error" || res.status === 400) {
         setStatus("validation_error");
@@ -89,13 +92,14 @@ export function QuoteRequestForm({
         return;
       }
 
-      if (json.received === true) {
+      if (json.received === true && json.duplicate !== true && json.conversionEligible === true) {
         trackEvent("generate_lead", {
           page_path: pathname,
           language: locale,
           cta_location: compact ? "quote_form_compact" : "quote_form",
           product_interest: productInterest,
         });
+        if(locale==="ru") russianGoal("lead_submit_success");
       }
 
       setStatus("success");
@@ -103,6 +107,7 @@ export function QuoteRequestForm({
     } catch {
       setStatus("delivery_failed");
     } finally {
+      pending.current=false;
       window.clearTimeout(timer);
     }
   }

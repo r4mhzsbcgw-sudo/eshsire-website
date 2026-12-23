@@ -79,7 +79,7 @@ export function WallPanelsContent() {
                     <div className="mt-4 flex flex-wrap gap-3 text-sm font-semibold text-accent">
                       <Link href={localizedPath(locale, "/accessories")} className="hover:underline">{dict.nav.accessories}</Link>
                       <Link href={localizedPath(locale, "/oem-service")} className="hover:underline">OEM/ODM</Link>
-                      <Link href={localizedPath(locale, "/contact#quote-form")} className="hover:underline">{dict.common.requestQuote}</Link>
+                      <Link href={localizedPath(locale, "/contact?product=wall-panels#quote-form")} className="hover:underline">{dict.common.requestQuote}</Link>
                     </div>
                   </div>
                 </section>
@@ -87,7 +87,7 @@ export function WallPanelsContent() {
             ))}
           </div>
           <div className="mt-12 text-center">
-            <Button href={localizedPath(locale, "/contact")} variant="primary">
+            <Button href={localizedPath(locale, "/contact?product=wall-panels#quote-form")} variant="primary">
               {dict.common.getSamples}
             </Button>
           </div>

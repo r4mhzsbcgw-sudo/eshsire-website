@@ -52,7 +52,7 @@ export function SpcFlooringContent() {
                 </li>
               ))}
             </ul>
-            <Button href={localizedPath(locale, "/contact")} variant="primary" className="mt-8">
+            <Button href={localizedPath(locale, "/contact?product=spc-flooring#quote-form")} variant="primary" className="mt-8">
               {dict.common.requestCatalog}
             </Button>
             <Link href={localizedPath(locale, "/spc-flooring/specs")} className="mt-4 inline-block text-sm font-semibold text-accent hover:underline">

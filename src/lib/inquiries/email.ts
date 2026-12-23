@@ -1,5 +1,6 @@
 import { Resend } from "resend";
 import type { StoredInquiryLead } from "./types";
+import { inquiryConversionEligible } from "./conversion";
 
 export type EmailSendResult =
   | { ok: true; messageId?: string }
@@ -29,7 +30,7 @@ function productLabel(lead: StoredInquiryLead): string {
 }
 
 function adminSubject(lead: StoredInquiryLead): string {
-  return `[New Website Inquiry] ${lead.country} | ${productLabel(lead)} | ${lead.name}`;
+  return `${inquiryConversionEligible(lead,false) ? "" : "[TEST] "}[New Website Inquiry] ${lead.country} | ${productLabel(lead)} | ${lead.name}`;
 }
 
 function adminHtml(lead: StoredInquiryLead): string {
@@ -141,7 +142,7 @@ export function logCustomerEmailResult(
   );
 }
 
-export async function sendAdminInquiryEmail(lead: StoredInquiryLead): Promise<EmailSendResult> {
+export async function sendAdminInquiryEmail(lead: StoredInquiryLead, idempotencyKey?: string): Promise<EmailSendResult> {
   const resend = getResendClient();
   if (!resend) {
     return { ok: false, error: "missing_resend_api_key" };
@@ -159,7 +160,7 @@ export async function sendAdminInquiryEmail(lead: StoredInquiryLead): Promise<Em
       ...(lead.email ? { replyTo: lead.email } : {}),
       subject: adminSubject(lead),
       html: adminHtml(lead),
-    });
+    }, idempotencyKey ? { idempotencyKey } : undefined);
 
     if (error) {
       console.error(`[inquiries] admin email failed: id=${lead.id} code=${error.name}`);
@@ -175,7 +176,7 @@ export async function sendAdminInquiryEmail(lead: StoredInquiryLead): Promise<Em
   }
 }
 
-export async function sendCustomerConfirmationEmail(lead: StoredInquiryLead): Promise<EmailSendResult> {
+export async function sendCustomerConfirmationEmail(lead: StoredInquiryLead, idempotencyKey?: string): Promise<EmailSendResult> {
   if (!lead.email) {
     return { ok: false, error: "no_customer_email", errorCode: "no_customer_email" };
   }
@@ -203,7 +204,7 @@ export async function sendCustomerConfirmationEmail(lead: StoredInquiryLead): Pr
       replyTo: adminTo(),
       subject: copy.subject,
       html: copy.html,
-    });
+    }, idempotencyKey ? { idempotencyKey } : undefined);
 
     if (error) {
       return { ok: false, error: error.message || "send_failed", errorCode: error.name };

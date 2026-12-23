@@ -1,4 +1,10 @@
 {
+  "crons": [
+    {
+      "path": "/api/inquiries/maintenance",
+      "schedule": "0 4 * * *"
+    }
+  ],
   "headers": [
     {
       "source": "/robots.txt",

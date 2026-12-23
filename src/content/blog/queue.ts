@@ -1,6 +1,7 @@
 import queueData from "../../../content/blog/blogQueue.en.json";
 import { applyBlogImageAssignment } from "./image-plan";
 import { beijingToday, isBlogQueueEntryPublishable } from "./publishing";
+import { englishEffectiveDay } from "./editorial-recovery.mjs";
 import type { BlogBlock, BlogPost, BlogQueueEntry } from "./types";
 
 const queueEntries = queueData.entries as BlogQueueEntry[];
@@ -73,6 +74,7 @@ function markdownBodyToBlocks(body: string): BlogBlock[] {
 }
 
 function queueEntryToBlogPost(entry: BlogQueueEntry): BlogPost {
+  const effectiveDate = englishEffectiveDay(entry) ?? entry.publishDate;
   const blocks = markdownBodyToBlocks(entry.body);
   if(entry.evidenceFigure){
     const at=blocks.findIndex(block=>block.type==="h2");
@@ -97,9 +99,9 @@ function queueEntryToBlogPost(entry: BlogQueueEntry): BlogPost {
     title: entry.title,
     metaTitle: entry.metaTitle,
     description: entry.metaDescription || entry.excerpt,
-    date: entry.publishDate,
-    publishDate: entry.publishDate,
-    publishGroupDate: entry.publishGroupDate,
+    date: effectiveDate,
+    publishDate: effectiveDate,
+    publishGroupDate: effectiveDate,
     publishSlot: entry.publishSlot,
     contentType: entry.contentType,
     contentAngle: entry.contentAngle,

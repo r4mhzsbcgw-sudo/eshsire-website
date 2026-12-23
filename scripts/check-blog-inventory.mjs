@@ -1,6 +1,7 @@
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { pathToFileURL } from "node:url";
+import { englishEffectiveDay } from "../src/content/blog/editorial-recovery.mjs";
 
 // Editorial formats may overlap: a sample guide also serves procurement.
 // Coverage is evidence from the title/type, never a reason to relabel an article.
@@ -75,12 +76,16 @@ export function publishingInventory(entries, today) {
 if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1])).href) {
   const entries = JSON.parse(readFileSync(resolve("content/blog/blogQueue.en.json"), "utf8")).entries;
   const today = new Date(Date.now() + 8 * 3600_000).toISOString().slice(0, 10);
-  const inventory = publishingInventory(entries, today);
+  const effective = entries.flatMap(entry=>{
+    const date=englishEffectiveDay(entry);
+    return date ? [{...entry,publishDate:date,publishGroupDate:date}] : [];
+  });
+  const inventory = publishingInventory(effective, today);
   const overlaps = overlappingArticles(entries.filter(p => p.approvedForPublish && !p.isPlaceholder));
   console.log("English editorial review: pairs with at least 80% body overlap", overlaps.length);
   for (const pair of overlaps.slice(0, 20)) console.warn("Review similar articles", pair);
   console.log("BLOG CONTENT INVENTORY", JSON.stringify(inventory));
-  console.log("FUTURE EDITORIAL COVERAGE", JSON.stringify(editorialCoverage(entries.filter((entry) =>
+  console.log("FUTURE EDITORIAL COVERAGE", JSON.stringify(editorialCoverage(effective.filter((entry) =>
     entry.publishDate > today && entry.status === "scheduled" && entry.approvedForPublish === true))));
   if (inventory.level !== "NORMAL") {
     const threshold = inventory.level === "CRITICAL" ? 14 : 30;

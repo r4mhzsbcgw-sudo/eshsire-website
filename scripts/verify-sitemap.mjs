@@ -93,7 +93,7 @@ async function main() {
   }
 
   const toCheck = [...new Set([...(args.includes("--blog-only") ? [] : paths), ...blogPaths, ...duePaths])];
-  const sampleFuture = queue.entries.find((post) => post.publishDate > today && post.approvedForPublish);
+  const sampleFuture = queue.entries.find((post) => !isBlogQueueEntryPublishable(post,today) && post.approvedForPublish && post.status==='scheduled');
   if (sampleFuture) {
     const path = `/en/blog/${sampleFuture.slug}`;
     if ((await request(path)).status !== 404) failures.push(`Future article should return 404: ${path}`);

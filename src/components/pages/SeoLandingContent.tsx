@@ -61,7 +61,9 @@ const procurementEvidence = {
 export function SeoLandingContent({ page: source }: { page: LandingPageContent }) {
   const { locale } = useLocale();
   const page = buyerPage(source, locale);
-  const product = page.slug === "wall-panel-supplier-china" ? "wall-panels" : "spc-flooring";
+  const product = page.slug === "wall-panel-supplier-china" ? "wall-panels"
+    : page.slug === "mixed-container-spc-flooring-wall-panels" ? "mixed-container"
+    : page.slug === "spc-flooring-oem-manufacturer" ? "oem" : "spc-flooring";
   const isRussianDistributor = locale === "ru" && page.slug === "spc-flooring-for-distributors";
   const evidence = isRussianDistributor ? procurementEvidence.ru
     : locale === "en" && page.slug === "spc-flooring-oem-manufacturer" ? procurementEvidence.en : null;
@@ -96,14 +98,14 @@ export function SeoLandingContent({ page: source }: { page: LandingPageContent }
               {page.ctaDescription ?? "Share your target specification, quantity, destination and OEM needs. Jason will help confirm the next step."}
             </p>
             <Link
-              href={isRussianDistributor ? ruQuote("spc-flooring") : localizedPath(locale, `/contact?product=${product}#quote-form`)}
+              href={isRussianDistributor ? ruQuote("spc-flooring",undefined,"spc-flooring-for-distributors") : localizedPath(locale, `/contact?product=${product}&from=${page.slug}#quote-form`)}
               className="mt-6 inline-flex w-full justify-center rounded-lg bg-accent px-5 py-3 text-sm font-bold text-industrial-dark hover:bg-white"
             >
               {page.cta}
             </Link>
             {isRussianDistributor && (
               <div className="mt-4 flex flex-col gap-3 text-sm font-semibold text-accent">
-                <Link href={ruQuote("spc-flooring", "samples")}>Получить образцы</Link>
+                <Link href={ruQuote("spc-flooring", "samples", "spc-flooring-for-distributors")}>Получить образцы</Link>
                 <Link href="/ru/spc-flooring">Декоры и характеристики SPC</Link>
                 <Link href="/ru/blog">Статьи для оптовых покупателей SPC</Link>
               </div>

@@ -1,0 +1,7 @@
+[Unit]
+Description=Approved Russia-local encrypted backup schedule
+[Timer]
+OnCalendar=daily
+Persistent=true
+[Install]
+WantedBy=timers.target

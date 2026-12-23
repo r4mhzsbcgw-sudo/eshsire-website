@@ -40,7 +40,7 @@ function subscribeToPreference(listener: () => void) {
 const consentOnServer = () => false;
 
 export function russianGoal(goal: Goal) {
-  if (counter && hasConsent() && location.pathname.match(/^\/ru(?:\/|$)/)) window.ym?.(counter, "reachGoal", goal);
+  if (counter && window.eshsireRussianAnalyticsActive === true && hasConsent() && location.pathname.match(/^\/ru(?:\/|$)/)) window.ym?.(counter, "reachGoal", goal);
 }
 
 export function RussianAnalytics({ approved }: { approved: boolean }) {
@@ -49,6 +49,10 @@ export function RussianAnalytics({ approved }: { approved: boolean }) {
   const allowed = approved && consent;
   const initialized = useRef(false);
   const prior = useRef("");
+  useEffect(()=>{
+    window.eshsireRussianAnalyticsActive=allowed;
+    return ()=>{window.eshsireRussianAnalyticsActive=false};
+  },[allowed]);
 
   useEffect(() => {
     function onStorage(event: StorageEvent) {

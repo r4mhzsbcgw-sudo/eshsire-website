@@ -3,12 +3,13 @@ import { sendAdminInquiryEmail, sendCustomerConfirmationEmail, logCustomerEmailR
 import { syncInquiryLead } from "./sync";
 import { buildNextFollowUpDate, type InquiryLeadPayload, type StoredInquiryLead } from "./types";
 import { reserveInquirySubmission } from "./guard";
-import { fingerprint, productionLedger } from "./durable-receipts.mjs";
+import { deliverWithLedger, productionLedger } from "./durable-receipts.mjs";
 import { inquiryConversionEligible } from "./conversion";
+import { isEmailConfigured } from "./email";
 
 export type ProcessResult =
-  | { ok: true; lead: StoredInquiryLead; duplicate?: boolean; adminEmail: boolean; webhook: boolean }
-  | { ok: false; reason: "delivery_failed" };
+  | { ok: true; lead: StoredInquiryLead; duplicate?: boolean; adminEmail: boolean; webhook: boolean; durable?: boolean; test?: boolean }
+  | { ok: false; reason: "delivery_failed" | "conflict" };
 
 function createLead(payload: InquiryLeadPayload): StoredInquiryLead {
   const createdAt = new Date().toISOString();
@@ -25,53 +26,44 @@ function isDevLocalStore(): boolean {
   return process.env.NODE_ENV === "development";
 }
 
-export async function processInquirySubmission(payload: InquiryLeadPayload): Promise<ProcessResult> {
-  if (!isDevLocalStore()) return deliverDurably(payload);
-  const reservation = reserveInquirySubmission(payload.email, payload.whatsapp, payload.message);
+export async function processInquirySubmission(payload: InquiryLeadPayload, fingerprintPayload: InquiryLeadPayload = payload): Promise<ProcessResult> {
+  if(process.env.VERCEL_ENV === "production"){
+    try {
+      // Only the approved Resend destination and minimal receipt ledger are supported.
+      if(!isEmailConfigured() || process.env.INQUIRY_WEBHOOK_URL?.trim())return {ok:false,reason:"delivery_failed"};
+      const {ledger,secret}=await productionLedger();
+      const test=!inquiryConversionEligible(payload,false);
+      return await deliverWithLedger({ledger,secret,payload,fingerprintPayload,test,makeLead:(id:string,createdAt:string):StoredInquiryLead=>({...payload,id,createdAt,nextFollowUpDate:buildNextFollowUpDate(new Date(createdAt)),status:"New"}),sendAdmin:sendAdminInquiryEmail,sendCustomer:async(lead:StoredInquiryLead,key:string)=>{
+        const result=await sendCustomerConfirmationEmail(lead,key);
+        logCustomerEmailResult(lead.id,lead.email,lead.locale,result);
+      }});
+    }catch{console.error("[inquiries] durable receipt failed");return {ok:false,reason:"delivery_failed"};}
+  }
+  // Preserve the existing isolated local receiver fixture, not a production fallback.
+  if(process.env.VERCEL_ENV!=="development"&&!isDevLocalStore())return {ok:false,reason:"delivery_failed"};
+  if(!isDevLocalStore()){
+    const destination=process.env.INQUIRY_WEBHOOK_URL;
+    if(isEmailConfigured()||!destination)return {ok:false,reason:"delivery_failed"};
+    try{const url=new URL(destination);if(url.protocol!=="http:"||!["127.0.0.1","localhost"].includes(url.hostname))return {ok:false,reason:"delivery_failed"};}catch{return {ok:false,reason:"delivery_failed"};}
+  }
+  const context = JSON.stringify([payload.productInterest,payload.quantity,payload.country,payload.company,payload.name,payload.targetPort,payload.oemNeeded,payload.targetPrice,payload.customerType,payload.locale,payload.sourcePage]);
+  const reservation = reserveInquirySubmission(payload.email, payload.whatsapp, payload.message, context);
   if (reservation.status === "duplicate") {
     console.warn("[inquiries] duplicate submission suppressed");
-    const lead = createLead(payload);
+    const lead = { ...createLead(payload), ...reservation.receipt };
     return { ok: true, lead, duplicate: true, adminEmail: false, webhook: false };
   }
   if (reservation.status === "pending") return { ok: false, reason: "delivery_failed" };
 
   let delivered = false;
+  let receipt: Pick<StoredInquiryLead, "id" | "createdAt" | "nextFollowUpDate"> | undefined;
   try {
     const result = await deliverInquiry(payload);
     delivered = result.ok;
+    if (result.ok) receipt = { id:result.lead.id, createdAt:result.lead.createdAt, nextFollowUpDate:result.lead.nextFollowUpDate };
     return result;
   } finally {
-    reservation.finish(delivered);
-  }
-}
-
-async function deliverDurably(payload: InquiryLeadPayload): Promise<ProcessResult> {
-  try {
-    // The current production deployment uses Resend alone. Do not silently run
-    // an untested second destination without its own idempotent acknowledgement.
-    if (process.env.INQUIRY_WEBHOOK_URL?.trim()) throw Error("Durable webhook adapter required");
-    const {ledger,secret}=await productionLedger();
-    const key=fingerprint(payload,secret);
-    const reservation=await ledger.reserve(key);
-    if(reservation.status==="pending") return {ok:false,reason:"delivery_failed"};
-    const lead: StoredInquiryLead={...payload,id:reservation.id,createdAt:reservation.createdAt,nextFollowUpDate:buildNextFollowUpDate(new Date(reservation.createdAt)),status:"New"};
-    if(reservation.status==="duplicate") return {ok:true,lead,duplicate:true,adminEmail:false,webhook:false};
-    const mail=await sendAdminInquiryEmail(lead,"global-admin/"+lead.id);
-    if(!mail.ok||!mail.messageId) {
-      await ledger.retry(key,reservation.token);
-      return {ok:false,reason:"delivery_failed"};
-    }
-    // Only the owning lease can commit the first acknowledged receipt. If a
-    // response is lost or the DB commits late, retries replay the same email key.
-    if(!await ledger.accept(key,reservation.token,mail.messageId)) return {ok:false,reason:"delivery_failed"};
-    if(inquiryConversionEligible(lead,false)) {
-      const confirmation=await sendCustomerConfirmationEmail(lead,"global-customer/"+lead.id);
-      logCustomerEmailResult(lead.id,lead.email,lead.locale,confirmation);
-    }
-    return {ok:true,lead,adminEmail:true,webhook:false};
-  } catch {
-    console.error("[inquiries] durable receipt failed");
-    return {ok:false,reason:"delivery_failed"};
+    reservation.finish(delivered, receipt);
   }
 }
 
@@ -108,8 +100,10 @@ async function deliverInquiry(payload: InquiryLeadPayload): Promise<ProcessResul
     return { ok: false, reason: "delivery_failed" };
   }
 
-  const customerResult = await sendCustomerConfirmationEmail(lead);
-  logCustomerEmailResult(lead.id, lead.email, lead.locale, customerResult);
+  if(inquiryConversionEligible(payload,false)){
+    const customerResult = await sendCustomerConfirmationEmail(lead);
+    logCustomerEmailResult(lead.id, lead.email, lead.locale, customerResult);
+  }
 
   return {
     ok: true,

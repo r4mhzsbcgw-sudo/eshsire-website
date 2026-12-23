@@ -1,0 +1,2 @@
+# Deployment bundles are transferred from Windows to the Linux origin.
+deploy/ru-origin/*.sh text eol=lf

@@ -2,6 +2,7 @@ import { createServer } from "node:http";
 import { hmac, quota, validate, saveLead, purge, statuses, transaction, uuid } from "./core.mjs";
 import { formPage, portalPage, browserScript, portalScript } from "./pages.mjs";
 import policy from "./privacy.json" with { type: "json" };
+import { productIds } from "./products.mjs";
 
 async function readJson(req) {
   if (req.headers["content-type"]?.split(";")[0] !== "application/json") return null;
@@ -80,7 +81,7 @@ export function service(pool,cfg,verifyAdmin=async()=>null) {
         if(req.method==="GET" && u.pathname==="/admin") return html(portalPage);
         if(req.method==="GET" && u.pathname==="/admin/leads") {
           const product=u.searchParams.get("product") || null, country=u.searchParams.get("country") || null, date=u.searchParams.get("from") || null;
-          if((product&&!["spc","lvt"].includes(product))||(country&&!/^[A-Z]{2}$/.test(country))||(date&&!/^\d{4}-\d{2}-\d{2}$/.test(date))) return error(400,"filter");
+          if((product&&!productIds.includes(product))||(country&&!/^[A-Z]{2}$/.test(country))||(date&&!/^\d{4}-\d{2}-\d{2}$/.test(date))) return error(400,"filter");
           const r=await pool.query("SELECT inquiry_id,product,country,created_at,status FROM leads WHERE deleted_at IS NULL AND ($1::text IS NULL OR product=$1) AND ($2::text IS NULL OR country=$2) AND ($3::date IS NULL OR created_at >= $3::date) ORDER BY created_at DESC LIMIT 100",[product,country,date]);
           await log("list");
           return json(200,r.rows);
@@ -91,7 +92,7 @@ export function service(pool,cfg,verifyAdmin=async()=>null) {
         if(req.method==="POST" && retryId && uuid.test(retryId)) {
           if(user.role!=="manager" || !cfg.recoveryApproved) return error(403,"role");
           const retry=await transaction(pool,async db=>{
-            const r=await db.query("UPDATE notification_outbox o SET status='pending',attempts=0,next_attempt_at=now(),last_error_code=NULL FROM leads l WHERE o.inquiry_id=$1 AND l.inquiry_id=o.inquiry_id AND l.deleted_at IS NULL AND o.status='dead' RETURNING o.inquiry_id",[retryId]);
+            const r=await db.query("UPDATE notification_outbox o SET status='pending',attempts=0,next_attempt_at=now(),last_error_code=NULL FROM leads l WHERE o.inquiry_id=$1 AND l.inquiry_id=o.inquiry_id AND l.deleted_at IS NULL AND o.status='dead' AND o.last_error_code='delivery_rejected' RETURNING o.inquiry_id",[retryId]);
             if(r.rows.length) await log("outbox_requeue",retryId,db);
             return r.rows.length>0;
           });

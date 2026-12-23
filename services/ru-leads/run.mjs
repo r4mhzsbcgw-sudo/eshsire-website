@@ -3,7 +3,7 @@ import pg from "pg";
 import nodemailer from "nodemailer";
 import { createRemoteJWKSet, jwtVerify } from "jose";
 import { service } from "./http.mjs";
-import { cleanupQuota, drain, queueHealth } from "./core.mjs";
+import { cleanupQuota, drain, queueHealth, transaction } from "./core.mjs";
 
 const e=process.env;
 const test=e.RU_LEAD_MODE === "synthetic";
@@ -27,23 +27,36 @@ const integer=(name,max)=>{
 };
 if (command==="migrate") {
   if(!test&&!approved) throw new Error("Production residency approval required");
-  await pool.query(await readFile(new URL("./migrations/001-init.sql",import.meta.url),"utf8"));
+  await transaction(pool,async db=>{
+    await db.query("SELECT pg_advisory_xact_lock(7427913)");
+    await db.query("CREATE TABLE IF NOT EXISTS ru_schema_migrations(version text PRIMARY KEY,applied_at timestamptz NOT NULL DEFAULT now())");
+    for(const version of ["001-init.sql","002-quote-categories.sql","003-measurement-dispatch.sql","004-aligned-quote-categories.sql"]){
+      if((await db.query("SELECT version FROM ru_schema_migrations WHERE version=$1",[version])).rows.length)continue;
+      const sql=(await readFile(new URL("./migrations/"+version,import.meta.url),"utf8")).replace(/^\s*BEGIN;|COMMIT;\s*$/g,"");
+      // The 004 constraint supersedes 002. A pre-existing independent DB may
+      // already have been initialized through compose; don't temporarily narrow it.
+      if(version!=="002-quote-categories.sql")await db.query(sql);
+      await db.query("INSERT INTO ru_schema_migrations(version) VALUES($1)",[version]);
+    }
+  });
   await pool.end();
 } else if(command==="worker") {
   if(test || !approved || e.RU_LEAD_MAIL_APPROVED!=="1") throw new Error("Real SMTP disabled");
   const mailbox=/^[a-z0-9._+-]+@eshsiregroup\.com$/i;
   if(!mailbox.test(e.SMTP_FROM??"")||!mailbox.test(e.SMTP_TO??"")||!e.SMTP_HOST||!e.SMTP_USER||!e.SMTP_PASSWORD) throw new Error("Approved company SMTP configuration required");
   const transport=nodemailer.createTransport({host:e.SMTP_HOST,port:465,secure:true,auth:{user:e.SMTP_USER,pass:e.SMTP_PASSWORD},connectionTimeout:10000,greetingTimeout:10000,socketTimeout:20000});
-  const send=x=>transport.sendMail({from:e.SMTP_FROM,to:e.SMTP_TO,subject:"Новая заявка ESHSIRE",
+  const send=async x=>{const result=await transport.sendMail({from:e.SMTP_FROM,to:e.SMTP_TO,subject:"Новая заявка ESHSIRE",
     messageId:"<ru-lead-"+x.inquiry_id+"@eshsiregroup.com>",
-    text:["Новая заявка ESHSIRE",x.inquiry_id,x.product.toUpperCase(),new Date(x.created_at).toISOString(),origin.origin+"/admin"].join("\n")});
+    text:["Новая заявка ESHSIRE",x.inquiry_id,new Date(x.created_at).toISOString(),origin.origin+"/admin"].join("\n")});if(!result.accepted?.length)throw Error("smtp_receipt_missing");};
   try {
     const batch=integer("RU_LEAD_WORKER_BATCH",100);
     const backlog=integer("RU_LEAD_BACKLOG_ALERT_COUNT",1000000);
-    const r=await drain(pool,send,batch);
+    const r=await drain(pool,send,batch,error =>
+      (Number(error?.responseCode)>=400&&Number(error?.responseCode)<500) ||
+      (error?.command==="CONN"&&["ECONNECTION","ETIMEDOUT","EDNS"].includes(error?.code)));
     const health=await queueHealth(pool);
     console.info(JSON.stringify({event:"ru_lead_queue",...r,due:health.due,deadTotal:health.dead}));
-    if(health.dead>0||health.due>=backlog||r.pending>0) console.error("ru_lead_queue_alert");
+    if(health.dead>0||health.due>=backlog||r.pending>0) {console.error("ru_lead_queue_alert");process.exitCode=1;}
   } catch { console.error("ru_lead_worker_failure"); process.exitCode=1; }
   finally { await pool.end(); }
 } else if(command==="maintenance") {
@@ -54,7 +67,10 @@ if (command==="migrate") {
 } else if(command==="serve") {
   const noticeApproved=approved && e.RU_LEAD_NOTICE_APPROVED==="1" && /^[a-zA-Z0-9._-]{1,80}$/.test(e.RU_LEAD_NOTICE_VERSION??"");
   const noticeText=noticeApproved&&e.RU_LEAD_NOTICE_FILE ? (await readFile(e.RU_LEAD_NOTICE_FILE,"utf8")).trim() : "";
-  const cfg={origin:origin.origin,test,intake:test || (noticeApproved&&e.RU_LEAD_INTAKE_ENABLED==="1"&&!!noticeText&&!!e.RU_LEAD_BASIS),
+  const mailbox=/^[a-z0-9._+-]+@eshsiregroup\.com$/i;
+  const quotaMinutes=Number(e.RU_LEAD_QUOTA_RETENTION_MINUTES);
+  const operational=approved&&e.RU_LEAD_STORAGE_APPROVED==="1"&&e.RU_LEAD_MAIL_APPROVED==="1"&&e.RU_LEAD_BACKUP_APPROVED==="1"&&e.RU_LEAD_OPERATOR_APPROVED==="1"&&e.RU_LEAD_ADMIN_APPROVED==="1"&&e.RU_LEAD_QUOTA_RETENTION_APPROVED==="1"&&Number.isSafeInteger(quotaMinutes)&&quotaMinutes>0&&!!(e.OIDC_ISSUER&&e.OIDC_JWKS_URL&&e.OIDC_AUDIENCE&&e.SMTP_HOST&&e.SMTP_USER&&e.SMTP_PASSWORD)&&mailbox.test(e.SMTP_FROM??"")&&mailbox.test(e.SMTP_TO??"");
+  const cfg={origin:origin.origin,test,intake:test || (operational&&noticeApproved&&e.RU_LEAD_INTAKE_ENABLED==="1"&&!!noticeText&&!!e.RU_LEAD_BASIS),
     notice:e.RU_LEAD_NOTICE_VERSION??"synthetic-v1",basis:e.RU_LEAD_BASIS??"synthetic-only",noticeText,noticeApproved,
     requiresConsent:e.RU_LEAD_REQUIRES_CONSENT==="1",digestKey:secret("RU_LEAD_DIGEST_KEY"),rateKey:secret("RU_LEAD_RATE_KEY"),
     trustPrivateProxy:!test&&e.RU_LEAD_PRIVATE_PROXY==="1",admin:approved&&e.RU_LEAD_ADMIN_APPROVED==="1"&&!!(e.OIDC_ISSUER&&e.OIDC_JWKS_URL&&e.OIDC_AUDIENCE),
@@ -71,5 +87,8 @@ if (command==="migrate") {
   };
   const server=service(pool,cfg,authorise);
   server.requestTimeout=20000;server.headersTimeout=10000;
-  server.listen(Number(e.RU_LEAD_PORT??3195),"127.0.0.1");
+  const bind=e.RU_LEAD_BIND_HOST??"127.0.0.1";
+  if(!["127.0.0.1","0.0.0.0"].includes(bind)) throw Error("Invalid RU_LEAD_BIND_HOST");
+  if(bind==="0.0.0.0"&&!test&&e.RU_LEAD_PRIVATE_PROXY!=="1") throw Error("Container ingress requires approved private proxy");
+  server.listen(Number(e.RU_LEAD_PORT??3195),bind);
 } else throw new Error("Use migrate, serve, worker or maintenance");

@@ -8,7 +8,7 @@ import {service} from "./http.mjs";
 import {validate,sendNext,purge,cleanupQuota,queueHealth,thicknesses,layers,installations} from "./core.mjs";
 
 export const synthetic={product:"lvt",name:"QA",company:"Synthetic Ltd",country:"RU",contact:"qa@example.invalid",destination:"QA",quantity:"QA",notes:"synthetic-not-a-real-lead",channel:"email",thickness:"6",installation:"dryback",layer:"0.3",acknowledged:true};
-export const migrate=await readFile(new URL("./migrations/001-init.sql",import.meta.url),"utf8");
+export const migrate=(await Promise.all(["001-init.sql","002-quote-categories.sql","003-measurement-dispatch.sql","004-aligned-quote-categories.sql"].map(name=>readFile(new URL("./migrations/"+name,import.meta.url),"utf8")))).join("\n");
 export async function fixture() {
   const db=new PGlite();
   await db.exec(migrate);
@@ -89,8 +89,14 @@ if(process.argv[1]?.endsWith("/test.mjs")||process.argv[1]?.endsWith("\\test.mjs
     assert.equal((await recovery()).status,409);
     assert.equal(Number((await db.query("SELECT count(*) n FROM admin_access_logs WHERE action='outbox_requeue'")).rows[0].n),1);
     assert.equal(await sendNext(pool,async payload=>{
-      assert.deepEqual(Object.keys(payload).sort(),["attempts","created_at","inquiry_id","product"]);
+      assert.deepEqual(Object.keys(payload).sort(),["attempts","created_at","inquiry_id"]);
     }),"sent");
+    await db.exec("UPDATE notification_outbox SET status='leased',lease_until=now()-interval '1 second'");
+    let ambiguousSent=false;assert.equal(await sendNext(pool,async()=>{ambiguousSent=true;},6,()=>false),"empty");assert.equal(ambiguousSent,false);
+    assert.equal((await db.query("SELECT last_error_code FROM notification_outbox")).rows[0].last_error_code,"delivery_uncertain");
+    assert.equal((await recovery()).status,409);
+    await db.query("UPDATE notification_outbox SET last_error_code='delivery_failed'");
+    assert.equal((await recovery()).status,409,"legacy unclassified errors also require reconciliation");
     const backup=await db.dumpDataDir();
     const restored=new PGlite({loadDataDir:backup});
     try { assert.equal((await restored.query("SELECT count(*)::int AS n FROM leads")).rows[0].n,1); }
@@ -107,8 +113,13 @@ if(process.argv[1]?.endsWith("/test.mjs")||process.argv[1]?.endsWith("\\test.mjs
     // A production-mode receipt simulation, with no networked analytics.
     cfg.test=false;cfg.measurementApproved=true;
     const liveKey=randomUUID();
-    assert.equal((await post(synthetic,liveKey)).status,201);
-    assert.equal((await post(synthetic,liveKey)).status,200);
+    const eligible={...synthetic,channel:"phone",contact:"+1 202 555 0100",analyticsConsent:true};
+    assert.equal((await post(eligible,liveKey)).status,201);
+    assert.equal((await post(eligible,liveKey)).status,200);
     assert.equal(await n("lead_measurement"),2);
+    for(const body of [{...eligible,analyticsConsent:false},{...eligible,name:"[TEST] Fixture"},{...synthetic,analyticsConsent:true},{...synthetic,contact:"fixture@example.com",analyticsConsent:true}]){
+      assert.equal((await post(body,randomUUID())).status,201);
+      assert.equal(await n("lead_measurement"),2);
+    }
   } finally { await close(); }
 });

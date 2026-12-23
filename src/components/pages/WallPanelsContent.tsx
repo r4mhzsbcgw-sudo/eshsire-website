@@ -18,6 +18,7 @@ import { localizedRange } from "@/content/product-range";
 import Link from "next/link";
 
 const materialSections = ["spc-wall-panels", "wpc-panels", "pvc-ceiling", "bamboo-fiber", "carbon-crystal"];
+const materialInterests = ["wall-panels", "wpc-wall-panels", "pvc-ceiling", "bamboo-wood-fiber-wall-panels", "carbon-crystal-wall-panels"];
 const buyerNotes = {
   en:["Compare the joint on an assembled sample; confirm the face finish, panel dimensions and corner trims before ordering.", "Request a cross-section and a matching trim sample. Check slat spacing, the joint detail and the recommended fixing method.", "Send the ceiling layout and span. Confirm the panel’s effective cover width, support spacing and finishing profiles.", "Check the actual sample’s cross-section and surface. Confirm its thickness, format, joining method and compatible profiles together.", "Request the selected panel’s cross-section and finish sample. Confirm the substrate, joint detail and fixing method before scheduling work."],
   zh:["先拼接样板检查接缝，再确认饰面、板材尺寸和转角型材。","索取板材剖面及配套收边样品，核对格栅间距、接缝及固定方式。","提供吊顶排版和跨度，确认板材有效覆盖宽度、支撑间距与收边型材。","查看实物样品剖面及饰面，按选定型号确认厚度、规格、拼接方式和配套型材。","索取所选板材的剖面及饰面样品，排工前核对基层、拼接节点及固定方法。"],
@@ -79,7 +80,7 @@ export function WallPanelsContent() {
                     <div className="mt-4 flex flex-wrap gap-3 text-sm font-semibold text-accent">
                       <Link href={localizedPath(locale, "/accessories")} className="hover:underline">{dict.nav.accessories}</Link>
                       <Link href={localizedPath(locale, "/oem-service")} className="hover:underline">OEM/ODM</Link>
-                      <Link href={localizedPath(locale, "/contact?product=wall-panels#quote-form")} className="hover:underline">{dict.common.requestQuote}</Link>
+                      <Link href={localizedPath(locale, `/contact?product=${materialInterests[i]}&from=wall-panels#quote-form`)} className="hover:underline">{dict.common.requestQuote}</Link>
                     </div>
                   </div>
                 </section>
@@ -87,7 +88,7 @@ export function WallPanelsContent() {
             ))}
           </div>
           <div className="mt-12 text-center">
-            <Button href={localizedPath(locale, "/contact?product=wall-panels#quote-form")} variant="primary">
+            <Button href={localizedPath(locale, "/contact?product=wall-panels&from=wall-panels#quote-form")} variant="primary">
               {dict.common.getSamples}
             </Button>
           </div>

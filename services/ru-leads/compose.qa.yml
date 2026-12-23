@@ -9,6 +9,9 @@ services:
       - "127.0.0.1:55436:5432"
     volumes:
       - ./migrations/001-init.sql:/docker-entrypoint-initdb.d/001-init.sql:ro
+      - ./migrations/002-quote-categories.sql:/docker-entrypoint-initdb.d/002-quote-categories.sql:ro
+      - ./migrations/003-measurement-dispatch.sql:/docker-entrypoint-initdb.d/003-measurement-dispatch.sql:ro
+      - ./migrations/004-aligned-quote-categories.sql:/docker-entrypoint-initdb.d/004-aligned-quote-categories.sql:ro
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U synthetic -d eshsire_synthetic"]
       interval: 2s

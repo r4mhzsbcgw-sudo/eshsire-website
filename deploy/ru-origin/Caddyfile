@@ -1,0 +1,7 @@
+# Staging only. Bind a test hostname owned by the infrastructure owner.
+# No DNS/GeoDNS changes are made by this configuration.
+{$RU_STAGE_HOST} {
+    header X-Robots-Tag "noindex, nofollow"
+    # Access logs deliberately disabled; never log form payloads.
+    reverse_proxy 127.0.0.1:3300
+}

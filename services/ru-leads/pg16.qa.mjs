@@ -46,6 +46,7 @@ try{
   assert.match(version,/^16\d{4}$/);
   if(!docker) await pool.query("CREATE DATABASE eshsire_synthetic");
   await pool.query("CREATE DATABASE eshsire_restored");
+  if(process.argv.includes("--global-receipt"))await pool.query("CREATE DATABASE global_receipt_qa");
   await pool.end();
   const options={host:"127.0.0.1",port,user:username,max:12,connectionTimeoutMillis:3000};
   pool=new pg.Pool({...options,database:db});
@@ -76,6 +77,17 @@ try{
   await assert.rejects(cleanupQuota(pool,undefined,now));
   assert.equal(await cleanupQuota(pool,1,now),1);
   assert.equal((await pool.query("SELECT bucket FROM intake_quota")).rows[0].bucket,"active");
+  // The global receipt ledger uses its own database; never mix the two schemas.
+  if(process.argv.includes("--global-receipt")){
+    const isolatedEnv=Object.fromEntries(Object.entries(process.env).filter(([k])=>/^(PATH|SYSTEMROOT|WINDIR|TEMP|TMP|USERPROFILE|HOME)$/i.test(k)));
+    execFileSync(process.execPath,["scripts/global-receipt-ledger.qa.mjs"],{stdio:"inherit",env:{...isolatedEnv,QA_DATABASE_URL:`postgres://${username}@127.0.0.1:${port}/global_receipt_qa`}});
+    const global=new pg.Pool({...options,database:"global_receipt_qa"});try{
+      assert.equal((await global.query("SELECT to_regclass('public.leads') AS ru, to_regclass('public.global_leads') AS full_body")).rows[0].ru,null);
+      assert.equal((await global.query("SELECT to_regclass('public.global_leads') AS full_body")).rows[0].full_body,null);
+      assert.equal((await pool.query("SELECT to_regclass('public.global_inquiry_receipts') AS global")).rows[0].global,null);
+      console.log(JSON.stringify({separateGlobalAndRussianDatabases:true,fullBodyTableAbsent:true}));
+    }finally{await global.end();}
+  }
   const backup=join(dir,"synthetic.dump");
   if(docker){
     const dump=exec("docker",["exec",container,"pg_dump","-U",username,"-Fc",db]);

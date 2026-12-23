@@ -1,0 +1,36 @@
+# Isolated fake data only; never reuse production database names or secrets.
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: eshsire_synthetic
+      POSTGRES_USER: synthetic
+      POSTGRES_PASSWORD: local-synthetic-only
+    volumes:
+      - ./migrations/001-init.sql:/docker-entrypoint-initdb.d/001-init.sql:ro
+      - ./migrations/002-quote-categories.sql:/docker-entrypoint-initdb.d/002-quote-categories.sql:ro
+      - ./migrations/003-measurement-dispatch.sql:/docker-entrypoint-initdb.d/003-measurement-dispatch.sql:ro
+      - ./migrations/004-aligned-quote-categories.sql:/docker-entrypoint-initdb.d/004-aligned-quote-categories.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U synthetic -d eshsire_synthetic"]
+      interval: 2s
+      timeout: 2s
+      retries: 20
+  intake:
+    build:
+      context: ../..
+      dockerfile: services/ru-leads/Dockerfile
+    environment:
+      DATABASE_URL: postgres://synthetic:local-synthetic-only@postgres:5432/eshsire_synthetic
+      RU_LEAD_MODE: synthetic
+      RU_LEAD_ORIGIN: http://127.0.0.1:3195
+      RU_LEAD_BIND_HOST: 0.0.0.0
+      RU_LEAD_DIGEST_KEY: synthetic-digest-key-not-a-secret-12345
+      RU_LEAD_RATE_KEY: synthetic-rate-key-not-a-secret-1234567
+    ports: ["127.0.0.1:3195:3195"]
+    depends_on:
+      postgres:
+        condition: service_healthy
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]

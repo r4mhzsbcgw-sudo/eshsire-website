@@ -69,7 +69,7 @@ export function SpcSpecsContent() {
             ))}
           </div>
           <div className="mt-12 flex flex-wrap justify-center gap-4">
-            <Button href={localizedPath(locale, "/contact")} variant="primary">
+            <Button href={localizedPath(locale, "/contact?product=spc-flooring&from=spc-flooring#quote-form")} variant="primary">
               {dict.common.requestCatalog}
             </Button>
             <Link href={localizedPath(locale, "/spc-flooring")} className="text-sm font-semibold text-accent hover:underline">

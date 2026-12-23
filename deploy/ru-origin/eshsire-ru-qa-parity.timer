@@ -1,0 +1,10 @@
+[Unit]
+Description=Compare Moscow and global public Russian content after daily publication
+
+[Timer]
+OnCalendar=*-*-* 10:00:00 Europe/Moscow
+Persistent=true
+Unit=eshsire-ru-qa@parity.service
+
+[Install]
+WantedBy=timers.target

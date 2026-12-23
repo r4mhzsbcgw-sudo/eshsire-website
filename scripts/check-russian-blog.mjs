@@ -3,6 +3,7 @@ import { publicBlogTime } from "../src/content/blog/editorial-hold.mjs";
 import assert from "node:assert/strict";
 import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
+import { readBlogArchives } from "./lib/blog-archives.mjs";
 import {
   RUSSIAN_REVIEW_LAUNCH_DATE,
   RUSSIAN_REVIEW_PARAM,
@@ -22,6 +23,7 @@ const restrictedCopy = /пек[иі]н|шаньдун|beijing|shandong|linyi|л�
 const blocksText = (blocks) => blocks.flatMap((block) => [
   block.text, block.title, block.caption, block.alt, ...(block.items ?? []), ...(block.rows ?? []).flat(),
   ...(block.headers ?? []), ...(block.segments ?? []).map((s) => typeof s === "string" ? s : s.link),
+  ...(block.steps ?? []).flatMap(s => [s.label,s.detail]),
 ]).filter(Boolean).join(" ");
 
 function validatePack() {
@@ -94,19 +96,22 @@ async function verify(base, asOf) {
     if (preview) url.searchParams.set(RUSSIAN_REVIEW_PARAM, asOf);
     return fetch(url, { redirect: "manual", cache: "no-store", signal: AbortSignal.timeout(20_000) });
   };
-  const [list, sitemap] = await Promise.all([request("/ru/blog"), request("/sitemap.xml")]);
-  assert.equal(list.status, 200);
+  const [archive, sitemap] = await Promise.all([readBlogArchives('ru',async path=>{const response=await request(path);assert.equal(response.status,200);return response.text();}), request("/sitemap.xml")]);
   assert.equal(sitemap.status, 200);
-  const [html, xml] = await Promise.all([list.text(), sitemap.text()]);
+  const xml = await sitemap.text();
   const urls = new Map([...xml.matchAll(/<loc>([^<]+)<\/loc>\s*<lastmod>([^<]+)<\/lastmod>/g)]
     .map((m) => [m[1], m[2]]));
-  const slugs = [...html.matchAll(/<a\b[^>]*\shref="\/ru\/blog\/([^"/?#]+)"/g)].map((match) => match[1]);
+  const slugs = [...archive.articles].map(path=>path.split('/').pop());
   const old = ["tolshchina-spc-4-5-6-mm-optom", "eir-ili-obychnoe-tisnenie-spc", "sebestoimost-spc-optom-do-sklada"];
   for (const slug of old) {
     assert.ok(slugs.includes(slug), `Missing established article: ${slug}`);
     assert.ok(urls.has(`${site}/ru/blog/${slug}`), `Missing established sitemap URL: ${slug}`);
   }
-  assert.equal(new Set(slugs).size, old.length + plan.filter((p) => p.released).length);
+  // The separately approved factory series has its own Beijing-day schedule.
+  const factoryToday=new Date(Date.now()+8*60*60*1000).toISOString().slice(0,10);
+  const factory=JSON.parse(readFileSync('src/content/blog/factory-editorial.json','utf8')).filter(p=>p.date<=factoryToday&&p.editions.ru).map(p=>p.slug);
+  const expected=new Set([...old,...plan.filter(p=>p.released).map(p=>p.slug),...factory]);
+  assert.deepEqual([...new Set(slugs)].sort(),[...expected].sort());
   const failures = [];
   const pending = plan.slice();
   await Promise.all(Array.from({ length: 4 }, async () => {
@@ -126,7 +131,7 @@ async function verify(base, asOf) {
           const structured = [...body.matchAll(/<script\b[^>]*type="application\/ld\+json"[^>]*>(.*?)<\/script>/gs)]
             .map((m) => m[1]).join("\n");
           assert.doesNotMatch(structured, restrictedCopy, `${path} public schema brand and location`);
-          assert.ok(body.includes('href="/ru/contact#quote-form"'), `${path} quote CTA`);
+          assert.ok([...body.matchAll(/href="(\/ru\/contact\?[^"\s]+)"/g)].some(([,href])=>new URL(href.replaceAll('&amp;','&'),site).searchParams.get('article')===p.slug), `${path} attributed quote CTA`);
           const footer = body.match(/<footer\b[^>]*>(.*?)<\/footer>/s)?.[1] ?? "";
           assert.doesNotMatch(footer, restrictedCopy, `${path} daily footer location and brand`);
           assert.ok(footer.includes("ESHSIRE") && footer.includes('href="mailto:') &&

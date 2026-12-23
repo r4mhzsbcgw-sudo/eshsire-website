@@ -8,6 +8,7 @@ import { APPLICATION_SLUGS } from "../src/config/projectApplications.ts";
 const canonicalOrigin = "https://www.eshsire.com";
 const factoryEditions = new Map(JSON.parse(await readFile(new URL("../src/content/blog/factory-editorial.json",import.meta.url),"utf8"))
   .map(entry=>[entry.slug,Object.keys(entry.editions)]));
+const buyerEditions = JSON.parse(await readFile(new URL("../src/content/blog/buyer-editions.json", import.meta.url), "utf8"));
 const base = new URL(process.argv[2] ?? canonicalOrigin).origin;
 const productionBaseline = process.argv.includes("--production-baseline");
 const output = process.env.RU_AUDIT_OUTPUT;
@@ -118,7 +119,14 @@ await batch([...canonicalPaths].sort(), async path => {
   }
   if (/^\/ru\/blog\//.test(path)) {
     const slug=path.split("/").at(-1);
-    const editions=(factoryEditions.get(slug)??[]).filter(locale=>mapPaths.has(`/${locale}/blog/${slug}`) || sitemapUrls.some(u=>u.href===`${canonicalOrigin}/${locale}/blog/${slug}`));
+    // A factory editorial update may keep the same slug as a previously reviewed
+    // buyer edition (e.g. Spanish/French). The update replaces only its own language
+    // editions; retain the other native, published versions and verify reciprocity below.
+    const factoryLanguages = factoryEditions.get(slug) ?? [];
+    const nativeLanguages = factoryLanguages.includes("ru")
+      ? [...new Set([...factoryLanguages, ...Object.keys(buyerEditions[slug] ?? {})])]
+      : [];
+    const editions=nativeLanguages.filter(locale=>sitemapUrls.some(u=>u.href===`${canonicalOrigin}/${locale}/blog/${slug}`));
     const expected=editions.includes("en")?[...editions,"x-default"]:editions;
     const advertised=alternates(h);
     check(advertised.length===expected.length && expected.every(locale=>advertised.some(tag=>tag.hreflang===locale&&tag.href===`${canonicalOrigin}/${locale==="x-default"?"en":locale}/blog/${slug}`)),path+": alternates must reference only real, published editorial editions");

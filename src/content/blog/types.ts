@@ -1,4 +1,5 @@
 export type BlogBlock =
+  | { type: "process-diagram"; title: string; caption: string; steps: Array<{label:string; detail:string}> }
   | { type: "p"; text: string }
   | { type: "rich-p"; segments: Array<string | { link: string; href: string }> }
   | { type: "h2"; text: string }
@@ -33,6 +34,8 @@ export type BlogQueueEntry = {
   metaTitle: string;
   metaDescription: string;
   targetKeyword: string;
+  inquiryProducts?: import("../../lib/inquiries/types").ProductInterest[];
+  evidenceFigure?: {title:string; caption:string; steps:Array<{label:string; detail:string}>};
   secondaryKeywords: string[];
   publishDate: string;
   publishGroupDate?: string;
@@ -53,6 +56,7 @@ export type BlogQueueEntry = {
   faq: Array<{ question: string; answer: string }>;
   cta: { label?: string; title?: string; text?: string; href: string };
   isPlaceholder: boolean;
+  editorialRevision?: { issue: number; record?: string; review: string; method: string };
   featuredImage?: { src: string; alt: string; caption: string };
   inlineImages?: Array<{
     src: string;
@@ -77,6 +81,7 @@ export type BlogPost = {
   language?: string;
   author?: string;
   productCategory?: string;
+  inquiryProducts?: import("../../lib/inquiries/types").ProductInterest[];
   targetKeyword?: string;
   imageAlt?: string;
   internalLinks?: string[];
@@ -91,6 +96,7 @@ export type BlogPost = {
   applicationScenario?: string;
   readMinutes: number;
   heroImage: string;
+  heroCaption?: string;
   ogImage: string;
   hideTopHero?: boolean;
   slot?: ArticleSlot;

@@ -1,0 +1,32 @@
+# Empty, separate RU receipt database; no published port and no intake service.
+# Run on the approved Moscow host only. Never attach global customer data.
+services:
+  postgres:
+    image: ${RU_PG16_IMAGE:?Set verified PostgreSQL 16 image digest}
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: eshsire_ru_leads
+      POSTGRES_USER: ru_lead_owner
+      POSTGRES_PASSWORD_FILE: /run/secrets/db-owner
+    volumes:
+      - live-data:/var/lib/postgresql/data
+      - ./migrations/001-init.sql:/docker-entrypoint-initdb.d/001-init.sql:ro
+      - ./migrations/002-quote-categories.sql:/docker-entrypoint-initdb.d/002-quote-categories.sql:ro
+      - ./migrations/003-measurement-dispatch.sql:/docker-entrypoint-initdb.d/003-measurement-dispatch.sql:ro
+      - ./migrations/004-aligned-quote-categories.sql:/docker-entrypoint-initdb.d/004-aligned-quote-categories.sql:ro
+      - /etc/eshsire-ru-live/db-owner:/run/secrets/db-owner:ro
+      - /etc/eshsire-ru-live/tls/server.crt:/tls/server.crt:ro
+      - /etc/eshsire-ru-live/tls/server.key:/tls/server.key:ro
+      - ./live-pg-hba.conf:/etc/postgresql/live-pg-hba.conf:ro
+    command: ["postgres","-c","ssl=on","-c","ssl_cert_file=/tls/server.crt","-c","ssl_key_file=/tls/server.key","-c","hba_file=/etc/postgresql/live-pg-hba.conf","-c","password_encryption=scram-sha-256","-c","log_statement=none"]
+    networks: [private-db]
+    healthcheck:
+      test: ["CMD-SHELL","pg_isready -h 127.0.0.1 -U ru_lead_owner -d eshsire_ru_leads"]
+      interval: 5s
+      timeout: 3s
+      retries: 15
+networks:
+  private-db:
+    internal: true
+volumes:
+  live-data:

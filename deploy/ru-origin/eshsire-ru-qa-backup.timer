@@ -1,0 +1,10 @@
+[Unit]
+Description=Daily local backup of the synthetic ESHSIRE QA database
+
+[Timer]
+OnCalendar=*-*-* 03:40:00 Europe/Moscow
+Persistent=true
+Unit=eshsire-ru-qa@backup.service
+
+[Install]
+WantedBy=timers.target

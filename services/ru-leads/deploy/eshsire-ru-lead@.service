@@ -1,6 +1,7 @@
 [Unit]
 Description=ESHSIRE RU intake background task (%i)
 After=network-online.target
+OnFailure=eshsire-ru-lead-alert@%i.service
 
 [Service]
 Type=oneshot

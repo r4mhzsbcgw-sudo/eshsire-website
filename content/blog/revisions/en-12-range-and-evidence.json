@@ -1,0 +1,104 @@
+[
+  {
+    "slug": "spc-flooring-certifications-test-reports-importers",
+    "targetKeyword": "SPC flooring certificate and test report verification",
+    "products": [
+      "spc-flooring"
+    ],
+    "intent": "Check whether a certificate and a report answer the same purchasing question",
+    "answer": "A certificate and a test report are not interchangeable purchasing records. Start with the claim or requirement the buyer needs to verify, then identify the document that actually addresses it. A result on a named specimen does not automatically cover every thickness, finish, backing or brand under which flooring is sold.",
+    "method": "Build a cross-reference from the offered model to the document identifier, issuing organisation, specimen description and scope. Keep separate rows for each required property and ask the responsible reviewer to reconcile any differences in the construction. Record whether a document is current for its stated purpose rather than treating an old catalogue logo as evidence. Do not fill a missing row with a document for a different property simply because it names the same supplier.",
+    "checks": [
+      [
+        "Buyer requirement",
+        "Property and intended use recorded",
+        "Identify what must actually be demonstrated"
+      ],
+      [
+        "Document scope",
+        "Issuer, identifier and specimen linked to the model",
+        "Keep unmatched construction changes open"
+      ],
+      [
+        "Release decision",
+        "Reviewer response and permitted wording",
+        "Avoid a broader customer claim than the evidence supports"
+      ]
+    ],
+    "stop": "Do not rewrite a laboratory observation as a certification statement. If the model or scope cannot be reconciled, retain the requirement as unresolved; neither a photograph nor a supplier declaration of similar appearance closes it.",
+    "request": "Ask ESHSIRE which identified documents can be provided for the specific quoted model and intended use. Send the requirement matrix so missing evidence is visible before sampling or order approval. Keep the actual documents and review decision with the final specification.",
+    "links": [
+      "/spc-flooring/specs",
+      "/certifications",
+      "/contact?product=spc-flooring#quote-form"
+    ]
+  },
+  {
+    "slug": "choose-spc-flooring-manufacturer-china-repeat-orders",
+    "targetKeyword": "SPC flooring manufacturer repeat order change verification",
+    "products": [
+      "spc-flooring"
+    ],
+    "intent": "Verify what can be repeated when the original supplier specification is no longer current",
+    "answer": "A repeat order starts with the original model and packing records, not just the name of the colour. Ask the manufacturer to confirm whether it can offer the same construction or must propose a change. A retained floor sample and an old quotation serve different purposes and should both be identified.",
+    "method": "Retrieve the first order's product schedule, retained sample and receiving record. Compare them with the new quotation before placing the repeat order. Where a component or finish has changed, determine whether new material will meet old material within one installation, or whether the new batch can be allocated to a separate area. Have the installer review a practical transition or joint if the old and new products must meet. Keep a confirmed alternative under its own reference.",
+    "checks": [
+      [
+        "Repeat baseline",
+        "Original scheduled specification and retained sample",
+        "Do not use a catalogue name as the only identifier"
+      ],
+      [
+        "Change impact",
+        "Old/new joint or visible transition requirements",
+        "Test the seam that actually matters to the buyer"
+      ],
+      [
+        "Stock separation",
+        "Receiving plan for distinguishable versions",
+        "Do not mix revised cartons into old stock without review"
+      ]
+    ],
+    "stop": "Do not guarantee a colour match, connection compatibility or unchanged availability across orders. If the proposed repeat alters the finish or profile, a separate installation area may be an option only after the responsible reviewer accepts it.",
+    "request": "Send ESHSIRE the original order reference and describe where the new material will be installed. Ask for written confirmation of the offered construction and a new identified sample where differences matter. Confirm the accepted repeat or alternative before ordering packing or planning the shipment.",
+    "links": [
+      "/spc-flooring-for-distributors",
+      "/spc-flooring/specs",
+      "/contact?product=spc-flooring#quote-form"
+    ]
+  },
+  {
+    "slug": "spc-flooring-collection-wholesale-customers",
+    "targetKeyword": "SPC flooring wholesale collection channel assortment",
+    "products": [
+      "spc-flooring"
+    ],
+    "intent": "Give each proposed wholesale decor a job before adding it to the collection",
+    "answer": "A wholesale SPC collection can start from a small group of distinct selling roles rather than the largest available colour chart. Decide which finishes will be stocked, which will be used for showroom comparison and which will only be quoted when a project requests them.",
+    "method": "Group actual customer questions by appearance, use and budget, then identify candidates with physical samples. Compare the candidates side by side, recording where two similar decors serve the same customer rather than different needs. Seek confirmed construction and ordering conditions separately from appearance feedback. Keep the stock decision reversible: a decor can remain a labelled sample without being described as available inventory.",
+    "checks": [
+      [
+        "Sales role",
+        "Specific customer decision each decor supports",
+        "Do not count similar colours as independent market demand"
+      ],
+      [
+        "Sample review",
+        "Physical reference and current model proposal",
+        "Show the appearance a buyer can actually examine"
+      ],
+      [
+        "Commitment level",
+        "Stock, display or project enquiry decision",
+        "Match purchasing exposure to the evidence"
+      ]
+    ],
+    "stop": "Do not publish a universal best-seller list or promise a decor is in stock. A proposed collection is not an availability guarantee for every wear layer, format or backing. Confirm the applicable combinations and reordering conditions for each chosen line.",
+    "request": "Send ESHSIRE the collection roles and available enquiry history, asking for an identified proposal and sample for each selected role. Record the proposed packing and order conditions separately; commit quantities only after the buyer decides which lines warrant an inventory position.",
+    "links": [
+      "/spc-flooring",
+      "/spc-flooring-for-distributors",
+      "/contact?product=spc-flooring#quote-form"
+    ]
+  }
+]

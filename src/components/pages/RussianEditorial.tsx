@@ -3,6 +3,7 @@ import Link from "next/link";
 import { Button } from "@/components/ui/Button";
 import { buildPageMetadata, pageUrl } from "@/lib/seo";
 import { ruQuote, type RussianPage } from "@/content/russian-products";
+import { parseInquirySourcePage } from "@/lib/inquiries/source-pages";
 
 export function russianMetadata(path: string, page: RussianPage, singleLanguage = false) {
   const metadata = buildPageMetadata({ locale: "ru", path, title: page.title.includes("ESHSIRE") ? page.title : page.title + " | ESHSIRE", description: page.description, ogImage: page.image?.src });
@@ -13,6 +14,7 @@ export function russianMetadata(path: string, page: RussianPage, singleLanguage 
 
 export function RussianEditorial({ page, path }: { page: RussianPage; path: string }) {
   const heading = page.heading ?? page.title;
+  const from = parseInquirySourcePage(path.slice(1));
   const url = pageUrl("ru", path);
   const schema = {
     "@context": "https://schema.org",
@@ -37,8 +39,8 @@ export function RussianEditorial({ page, path }: { page: RussianPage; path: stri
             <h1 className="mt-2 text-3xl font-bold md:text-5xl">{heading}</h1>
             <p className="mt-5 leading-relaxed text-industrial-light md:text-lg">{page.description}</p>
             {path !== "/privacy" && <div className="mt-6 flex flex-wrap gap-3">
-              <Button href={ruQuote(page.product)} variant="primary">Получить каталог и оптовый расчёт</Button>
-              {page.product && <Button href={ruQuote(page.product, "samples")} variant="outline">Получить образцы</Button>}
+              <Button href={ruQuote(page.product, undefined, from)} variant="primary">Получить каталог и оптовый расчёт</Button>
+              {page.product && <Button href={ruQuote(page.product, "samples", from)} variant="outline">Получить образцы</Button>}
             </div>}
           </div>
           {page.image && (
@@ -63,7 +65,7 @@ export function RussianEditorial({ page, path }: { page: RussianPage; path: stri
         {page.links && <nav aria-label="Полезные ссылки" className="mt-10 flex flex-wrap gap-x-5 gap-y-3">
           {page.links.map(([href, label]) => <Link key={href} href={href} className="text-accent hover:underline">{label}</Link>)}
         </nav>}
-        {page.product && <div className="mt-10"><Button href={ruQuote(page.product, "price")} variant="primary">Запросить цену</Button></div>}
+        {page.product && <div className="mt-10"><Button href={ruQuote(page.product, "price", from)} variant="primary">Запросить цену</Button></div>}
       </div>
     </article>
   );

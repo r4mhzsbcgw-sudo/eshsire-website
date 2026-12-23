@@ -69,7 +69,7 @@ function withSeoHeaders(
   nextResponse.headers.set("x-locale", locale);
   nextResponse.headers.set("x-pathname", pathname);
   if (locale === "ru") nextResponse.headers.set("Referrer-Policy", "no-referrer");
-  if (process.env.VERCEL_ENV === "preview") {
+  if (process.env.VERCEL_ENV === "preview" || process.env.VERCEL_ENV === "ru-locked" || process.env.ESHSIRE_RU_MIRROR === "1") {
     nextResponse.headers.set("X-Robots-Tag", "noindex, nofollow");
   }
   return nextResponse;

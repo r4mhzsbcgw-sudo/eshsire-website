@@ -22,7 +22,7 @@ export const zh: Dictionary = {
     },
     seoTitles: {
       spcFlooring: "中国 SPC 地板制造商 | OEM 批发出口 | Eshsire Group",
-      wallPanels: "中国 SPC 墙板供应商 | UV 大理石板 | Eshsire Group",
+      wallPanels: "WPC、竹木纤维与碳晶装饰墙板 | 中国工厂供应 | ESHSIRE",
       factory: "中国 SPC 地板工厂｜生产与质检｜ESHSIRE",
       oemService: "SPC 地板 OEM/ODM 定制 | 专属包装贴牌 | Eshsire Group",
       about: "关于 Eshsire Group | 30 年 SPC 地板制造经验",
@@ -35,7 +35,7 @@ export const zh: Dictionary = {
     },
     headings: {
       spcFlooring: "商用 SPC 地板 — 中国 OEM 批发出口",
-      wallPanels: "SPC 与装饰墙板 — 全球工程项目",
+      wallPanels: "WPC、竹木纤维与碳晶装饰墙板",
       factory: "SPC 地板生产制造基地",
       oemService: "OEM / ODM 定制制造服务",
       about: "关于 Eshsire Group",
@@ -50,7 +50,7 @@ export const zh: Dictionary = {
       spcFlooring:
         "中国自有工厂供应 SPC 地板。欢迎索取项目规格、样品与 OEM 报价。",
       wallPanels:
-        "SPC 墙板、UV 大理石板及室内装饰材，中国工厂直供，面向全球经销商与工程项目。",
+        "中国工厂供应 WPC、竹木纤维、碳晶装饰墙板及 PVC 天花板，服务经销商与工程采购。按具体型号核对结构、花色、尺寸和配套收边。",
       factory:
         "了解中国自有 SPC 地板工厂的生产、质检、包装与装柜流程。",
       oemService:
@@ -269,7 +269,7 @@ export const zh: Dictionary = {
     },
   },
   wallPanels: {
-    heroSubtitle: "适用于住宅与商业项目的 SPC、UV 大理石及装饰墙板。",
+    heroSubtitle: "面向经销商与工程采购的 WPC、竹木纤维、碳晶装饰墙板及 PVC 天花板，按型号核对结构与配套安装要求。",
     label: "产品",
     title: "室内墙板解决方案",
     description: "全系列墙板系统，支持全球品牌 OEM 定制。",
@@ -292,7 +292,7 @@ export const zh: Dictionary = {
         },
         {
           q: "墙板是否防水？",
-          a: "SPC 与 WPC 墙板具备防潮性能，适用于多种室内场景。请与团队确认项目环境与安装方式。",
+          a: "防潮、防水表现应按具体型号、基层、接缝及安装环境核实；请先确认样品、施工要求和适用的检测资料，不将全系列视为相同性能。",
         },
         {
           q: "能否同时订购 WPC、SPC 和装饰墙板？",
@@ -419,7 +419,7 @@ export const zh: Dictionary = {
       successMessage:
         "跟单团队会审阅您的询盘，并说明我们如何同步样品、生产、包装和装柜等关键节点的图片与视频。",
       fallbackSuccessTitle: "感谢提交",
-      fallbackSuccessMessage: "Your inquiry has been submitted. Our team will contact you soon.",
+      fallbackSuccessMessage: "请确认提交结果；如需协助，可通过销售邮箱联系我们。",
       validationErrorTitle: "请检查表单",
       validationErrorMessage: "部分字段缺失或格式不正确，请修改后重试。",
       deliveryFailedTitle: "提交暂时未能完成",
@@ -437,7 +437,7 @@ export const zh: Dictionary = {
       selectProduct: "请选择产品",
       products: {
         spc: "SPC 地板",
-        wall: "SPC 墙板",
+        wall: "装饰墙板",
         uv: "UV 大理石板",
         oem: "OEM 定制项目",
       },

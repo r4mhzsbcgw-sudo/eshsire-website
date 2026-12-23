@@ -1,0 +1,77 @@
+name: Russian independent origin QA
+on:
+  pull_request:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  standalone:
+    if: github.event.pull_request.head.repo.full_name == github.repository && (github.head_ref == 'codex/ru-access-resilience' || github.head_ref == 'codex/unified-release')
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '24'
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run typecheck
+      - run: node --test services/ru-leads/test.mjs
+      - if: github.head_ref == 'codex/ru-access-resilience'
+        run: node services/ru-leads/pg16.qa.mjs --docker
+      - run: node services/ru-leads/quote-categories.qa.mjs
+      - if: github.head_ref == 'codex/unified-release'
+        run: |
+          node services/ru-leads/measurement-dispatch.qa.mjs
+          node services/ru-leads/smtp-ambiguity.qa.mjs
+          node scripts/ru-release-proof.qa.mjs
+      - name: Synthetic same-origin lead container
+        run: |
+          docker compose -p ru-synthetic -f services/ru-leads/compose.synthetic.yml up -d --build --wait
+          for i in $(seq 1 30); do curl -fsS http://127.0.0.1:3195/ >/dev/null && break; sleep 2; done
+          node scripts/ru-intake-container-qa.mjs
+          test "$(docker compose -p ru-synthetic -f services/ru-leads/compose.synthetic.yml exec -T postgres psql -U synthetic -d eshsire_synthetic -Atc 'SELECT count(*) FROM leads')" = "1"
+          test "$(docker compose -p ru-synthetic -f services/ru-leads/compose.synthetic.yml exec -T postgres psql -U synthetic -d eshsire_synthetic -Atc 'SELECT count(*) FROM notification_outbox')" = "1"
+      - name: Build independent production image
+        run: docker build -f deploy/ru-origin/Dockerfile -t eshsire-origin:qa .
+      - name: Start staging without provider credentials
+        env:
+          ESHSIRE_SITE_IMAGE: eshsire-origin:qa
+        run: docker compose -f deploy/ru-origin/compose.yml -f deploy/ru-origin/compose.tls-qa.yml up -d --wait
+      - name: Complete bodies and local resource smoke
+        run: |
+          for i in $(seq 1 30); do curl -fsS http://127.0.0.1:3300/ru >/dev/null && break; sleep 2; done
+          node scripts/ru-origin-smoke.mjs http://127.0.0.1:3300
+      - name: Browser and trusted TLS fixture
+        if: github.head_ref != 'codex/unified-release'
+        run: |
+          docker compose -f deploy/ru-origin/compose.yml -f deploy/ru-origin/compose.tls-qa.yml cp tls:/data/caddy/pki/authorities/local/root.crt /tmp/ru-qa-root.crt
+          sudo cp /tmp/ru-qa-root.crt /usr/local/share/ca-certificates/ru-qa-root.crt
+          sudo update-ca-certificates
+          sudo apt-get update && sudo apt-get install -y libnss3-tools
+          mkdir -p "$HOME/.pki/nssdb"
+          certutil -N -d sql:"$HOME/.pki/nssdb" --empty-password
+          certutil -A -d sql:"$HOME/.pki/nssdb" -n ru-local-qa -t "C,," -i /tmp/ru-qa-root.crt
+          npm install --no-save --package-lock=false playwright@1.62.1
+          npx playwright install --with-deps chromium
+          NODE_EXTRA_CA_CERTS=/tmp/ru-qa-root.crt node scripts/ru-origin-smoke.mjs https://localhost:3443
+          node scripts/ru-origin-browser.mjs https://localhost:3443
+        env:
+          ESHSIRE_SITE_IMAGE: eshsire-origin:qa
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: ${{ always() && github.head_ref != 'codex/unified-release' }}
+        with:
+          name: ru-origin-browser
+          path: artifacts/ru-origin
+          if-no-files-found: warn
+      - name: Stop isolated fixture
+        if: ${{ always() }}
+        env:
+          ESHSIRE_SITE_IMAGE: eshsire-origin:qa
+        run: docker compose -f deploy/ru-origin/compose.yml -f deploy/ru-origin/compose.tls-qa.yml down
+      - name: Stop synthetic database
+        if: ${{ always() }}
+        run: docker compose -p ru-synthetic -f services/ru-leads/compose.synthetic.yml down -v

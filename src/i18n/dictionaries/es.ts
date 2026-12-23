@@ -35,6 +35,7 @@ export const es: Dictionary = {
       accessories: "Accesorios SPC | Zócalos y Perfiles | Eshsire Group",
       faq: "FAQ Suelos SPC | OEM MOQ y Exportación | Eshsire Group",
       certifications: "Documentación por modelo y control de calidad | ESHSIRE",
+      blog: "Guías de compra de suelos SPC, LVT y paneles | ESHSIRE",
     },
     headings: {
       ...en.meta.headings,
@@ -47,6 +48,7 @@ export const es: Dictionary = {
       accessories: "Accesorios para Suelos SPC y Paneles",
       faq: "Preguntas Frecuentes",
       certifications: "Certificaciones y Cumplimiento",
+      blog: "Guías de compra de suelos SPC, LVT y paneles",
     },
     pageDesc: {
       ...en.meta.pageDesc,
@@ -68,6 +70,7 @@ export const es: Dictionary = {
         "Respuestas sobre MOQ OEM, plazos, envío, certificaciones y muestras de suelos SPC desde China.",
       certifications:
         "Confirme los informes y declaraciones disponibles para el modelo y mercado de destino.",
+      blog: "Compare especificaciones, muestras, controles de calidad, embalaje y logística para importar suelos SPC, LVT y paneles de pared de China.",
     },
   },
   nav: {
@@ -373,7 +376,7 @@ export const es: Dictionary = {
   blog: {
     ...en.blog,
     label: "Blog",
-    listSubtitle: "Guías prácticas para distribuidores que importan suelos SPC y paneles desde China.",
+    listSubtitle: "Guías prácticas para distribuidores que importan suelos SPC, LVT y paneles de pared desde China.",
     readTimeUnit: "min de lectura",
     ctaTitle: "Contacte a ESHSIRE para muestras y cotización",
     ctaDesc: "Web: eshsire.com · Email: jason@eshsiregroup.com",

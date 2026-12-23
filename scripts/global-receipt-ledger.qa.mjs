@@ -78,6 +78,21 @@ try{
   const failed=make(a,{...body,message:"provider failure"},true);failed.sendAdmin=async()=>({ok:false});
   assert.equal((await deliverWithLedger(failed)).ok,false);
   assert.equal((await deliverWithLedger(make(b,failed.payload,true))).ok,true);
+  // A receipt accepted by PR #27 uses the originally validated sourcePage.
+  // PR #28 may normalize an unrecognized source before the outbound email.
+  // Neither a deployment nor rollback may silently change the original HMAC.
+  const original={...body,message:"[TEST] legacy receipt",sourcePage:"/en/contact"};
+  const normalized={...original,sourcePage:"contact-page"};
+  const oldKey=fingerprint(original,"isolated-qa-key-not-production");
+  const oldReceipt=await a.reserve(oldKey);
+  assert.equal(oldReceipt.status,"reserved");
+  assert.equal(await a.accept(oldKey,oldReceipt.token,"legacy-provider-receipt"),true);
+  const adminBefore=adminCalls,customerBefore=customerCalls;
+  const crossRelease=await deliverWithLedger({...make(b,normalized,true),fingerprintPayload:original});
+  assert.equal(crossRelease.ok,true);assert.equal(crossRelease.duplicate,true);
+  assert.equal(crossRelease.lead.id,oldReceipt.id);
+  assert.equal(adminCalls,adminBefore);assert.equal(customerCalls,customerBefore);
+  console.log("PR #27 accepted-receipt compatibility across normalized source pages passed");
   const rows=(await dbA.query("SELECT * FROM public.global_inquiry_receipts")).rows;
   assert.doesNotMatch(JSON.stringify(rows),/qa@example\.invalid|production orchestration fixture|provider failure|productInterest/);
   // The separate app role is permitted to invoke the bounded cleanup only,

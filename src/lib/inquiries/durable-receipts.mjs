@@ -44,8 +44,8 @@ export function receiptLedger(db) {
 // provider acknowledgement; customer data exists only in this invocation and
 // the already-approved email channel. Dependencies allow isolated QA with no mail.
 /** @returns {Promise<import("./process").ProcessResult>} */
-export async function deliverWithLedger({ledger,secret,payload,test,makeLead,sendAdmin,sendCustomer}) {
-  const key=fingerprint(payload,secret);
+export async function deliverWithLedger({ledger,secret,payload,fingerprintPayload=payload,test,makeLead,sendAdmin,sendCustomer}) {
+  const key=fingerprint(fingerprintPayload,secret);
   const reservation=await ledger.reserve(key);
   if(reservation.status==="pending")return {ok:false,reason:"delivery_failed"};
   const lead=makeLead(reservation.id,reservation.createdAt);

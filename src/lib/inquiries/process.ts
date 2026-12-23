@@ -26,14 +26,14 @@ function isDevLocalStore(): boolean {
   return process.env.NODE_ENV === "development";
 }
 
-export async function processInquirySubmission(payload: InquiryLeadPayload): Promise<ProcessResult> {
+export async function processInquirySubmission(payload: InquiryLeadPayload, fingerprintPayload: InquiryLeadPayload = payload): Promise<ProcessResult> {
   if(process.env.VERCEL_ENV === "production"){
     try {
       // Only the approved Resend destination and minimal receipt ledger are supported.
       if(!isEmailConfigured() || process.env.INQUIRY_WEBHOOK_URL?.trim())return {ok:false,reason:"delivery_failed"};
       const {ledger,secret}=await productionLedger();
       const test=!inquiryConversionEligible(payload,false);
-      return await deliverWithLedger({ledger,secret,payload,test,makeLead:(id:string,createdAt:string):StoredInquiryLead=>({...payload,id,createdAt,nextFollowUpDate:buildNextFollowUpDate(new Date(createdAt)),status:"New"}),sendAdmin:sendAdminInquiryEmail,sendCustomer:async(lead:StoredInquiryLead,key:string)=>{
+      return await deliverWithLedger({ledger,secret,payload,fingerprintPayload,test,makeLead:(id:string,createdAt:string):StoredInquiryLead=>({...payload,id,createdAt,nextFollowUpDate:buildNextFollowUpDate(new Date(createdAt)),status:"New"}),sendAdmin:sendAdminInquiryEmail,sendCustomer:async(lead:StoredInquiryLead,key:string)=>{
         const result=await sendCustomerConfirmationEmail(lead,key);
         logCustomerEmailResult(lead.id,lead.email,lead.locale,result);
       }});

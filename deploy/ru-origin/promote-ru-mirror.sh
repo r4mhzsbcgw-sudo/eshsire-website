@@ -34,5 +34,6 @@ verify() {
   docker run --rm --network host -v "$PWD:/qa:ro" node:24-bookworm-slim node /qa/ru-release-parity.mjs https://ru.eshsire.com https://www.eshsire.com --strict
 }
 echo "Moscow promotion previous=$previous candidate=$candidate"
-if ! promote "$candidate" || ! verify; then rollback || echo 'CRITICAL: previous image not verified' >&2; exit 1; fi
+source ./promotion-flow.sh
+promote_verified_or_restore "$candidate" || exit 1
 echo "Moscow promotion verified candidate=$candidate"

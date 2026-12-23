@@ -33,8 +33,10 @@ trap 'case "$build" in "$state"/build.*) rm -rf -- "$build";; esac' EXIT
 git -C "$repo" archive "$sha" | tar -x -C "$build"
 # Integrated source carries the reviewed mirror gates directly. Older deployed
 # source uses the existing pinned overlay; never apply it a second time.
-if [ -f "$build/deploy/ru-origin/Dockerfile" ] && grep -Fq 'ESHSIRE_RU_MIRROR' "$build/src/app/api/inquiries/route.ts" && grep -Fq 'data-ru-intake-closed' "$build/src/components/forms/QuoteRequestForm.tsx"; then
-  test -f "$build/.dockerignore"
+source ./mirror-source-mode.sh
+mode=$(mirror_source_mode "$build")
+if [ "$mode" = integrated ]; then
+  echo 'Using integrated standalone mirror source'
 else
   install -D -m 0644 mirror.Dockerfile "$build/deploy/ru-origin/Dockerfile"
   install -m 0644 mirror.dockerignore "$build/.dockerignore"

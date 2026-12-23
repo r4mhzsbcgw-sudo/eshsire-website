@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {BLOG_HOLD_LAST_PUBLIC_DAY, publicBlogDay, publicBlogTime} from '../src/content/blog/editorial-hold.mjs';
 import {russianReleaseAt} from '../src/content/blog/russian-daily-schedule.mjs';
-const read = name => readFileSync(new URL(`../${name}`, import.meta.url), 'utf8');
+const read = name => readFileSync(new URL(`../${name}`, import.meta.url), 'utf8').replace(/\r\n/g,'\n');
 const pack = read('content/blog/revisions/jan-2027-review-pack.md');
 const en = JSON.parse(read('content/blog/blogQueue.en.json')).entries;
 const ru = JSON.parse(read('content/blog/russian-daily.json'));

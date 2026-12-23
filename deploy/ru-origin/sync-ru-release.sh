@@ -47,7 +47,7 @@ test "$(resolve)" = "$next" # Global alias must not have changed during the buil
 candidate=$(docker image inspect --format '{{.Id}}' "eshsire-ru-mirror:$sha")
 # Verify the immutable candidate on a separate loopback port before touching the
 # serving mirror. No database, credentials, or provider flags are injected.
-bash verify-locked-candidate.sh "$candidate"
+bash verify-locked-candidate.sh "$candidate" "$mode"
 test "$(resolve)" = "$next"
 cp approved-source.json approved-source.previous.json
 printf '%s\n' "$next" > approved-source.json.next

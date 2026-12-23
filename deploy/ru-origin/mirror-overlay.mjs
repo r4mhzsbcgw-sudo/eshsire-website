@@ -12,6 +12,12 @@ async function edit(file,pairs) {
   }
   changes.set(path,source);
 }
+// The mirror Dockerfile copies .next/standalone. Global main deliberately
+// uses Vercel's normal output; enable standalone only on the archived Moscow
+// build copy, without altering global SEO or the production source tree.
+await edit("next.config.mjs",[
+  ["const nextConfig = {","const nextConfig = {\n  output: \"standalone\","],
+]);
 await edit("src/context/LocaleContext.tsx",[
   ["  dict: Dictionary;","  dict: Dictionary;\n  russianMirror?: boolean;"],
   ["  dict,\n  children,","  dict,\n  russianMirror,\n  children,"],
@@ -36,4 +42,4 @@ await edit("src/app/api/inquiries/route.ts",[
   ['process.env.VERCEL_ENV === "preview"','process.env.VERCEL_ENV === "preview" || process.env.ESHSIRE_RU_MIRROR === "1" || process.env.VERCEL_ENV === "ru-locked"'],
 ]);
 for(const [path,source] of changes)await writeFile(path,source);
-console.log("Applied four narrowly anchored locked Russian mirror overlays");
+console.log("Applied five narrowly anchored locked Russian mirror overlays");

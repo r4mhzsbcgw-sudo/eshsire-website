@@ -1,0 +1,54 @@
+name: Approved blog recovery QA
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - '.github/workflows/blog-recovery-qa.yml'
+      - 'src/content/blog/**'
+      - 'content/blog/blogQueue.en.json'
+      - 'content/blog/russian-daily*.json'
+      - 'scripts/check-blog-recovery.mjs'
+      - 'src/middleware.ts'
+permissions:
+  contents: read
+jobs:
+  calendar:
+    if: github.event.pull_request.head.repo.full_name == github.repository && github.head_ref == 'codex/blog-fifo-recovery-20261223'
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    env:
+      NEXT_TELEMETRY_DISABLED: '1'
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '24'
+          cache: npm
+      - run: npm ci
+      - run: VERCEL_ENV=preview npm run build
+      - run: npm run typecheck
+      - run: npm run lint
+      - name: Full archive, detail and sitemap time boundary checks
+        run: |
+          VERCEL_ENV=preview node node_modules/next/dist/bin/next start --hostname 127.0.0.1 --port 3407 &
+          preview=$!
+          trap 'kill "$preview" 2>/dev/null || true' EXIT
+          for i in $(seq 1 30); do curl -fsS --max-time 3 http://127.0.0.1:3407/sitemap.xml >/dev/null && break; sleep 1; done
+          node scripts/check-blog-recovery.mjs http://127.0.0.1:3407
+      - name: Production ignores Preview review clock
+        run: |
+          VERCEL_ENV=production node node_modules/next/dist/bin/next start --hostname 127.0.0.1 --port 3408 &
+          prod=$!
+          trap 'kill "$prod" 2>/dev/null || true' EXIT
+          for i in $(seq 1 30); do curl -fsS --max-time 3 http://127.0.0.1:3408/sitemap.xml >/dev/null && break; sleep 1; done
+          node --input-type=module - <<'NODE'
+          import assert from 'node:assert/strict';
+          const base='http://127.0.0.1:3408/sitemap.xml';
+          const live=await (await fetch(base)).text();
+          const spoof=await (await fetch(base+'?ruBlogAt=2027-02-01T06:00:00Z',{headers:{'x-eshsire-ru-blog-review-time':'2027-02-01T06:00:00Z'}})).text();
+          assert.equal(spoof,live);
+          console.log('Production ignores spoofed preview timestamp');
+          NODE

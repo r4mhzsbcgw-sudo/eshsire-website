@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import {readFileSync,existsSync,writeFileSync} from 'node:fs';
 import {resolve} from 'node:path';
+import {recoveryPlan,addRecoveryDays} from '../src/content/blog/editorial-recovery.mjs';
 const read=path=>readFileSync(new URL(`../${path}`,import.meta.url),'utf8').replace(/\r\n/g,'\n');
 const folder='content/blog/revisions/';
 const base=read(folder+'jan-2027-review-pack.md');
@@ -42,12 +43,19 @@ for(const [,day,section] of base.matchAll(/^## (\d{4}-\d{2}-\d{2})\n([\s\S]*?)(?
     assert(body.includes(`/${locale}/${product}`),`missing specific product path ${slug}`);
     const quote=`/${locale}/contact?product=${product}#quote-form`;
     const cta=ru?'Запросить условия поставки и образец':'Request model-specific samples and a quotation';
-    triad.push(track);records.push({day,track,slug,title,words,product,locale,image:asset.src,alt,caption,quote,status:'awaiting-approval'});
-    rendered.push(`\n---\n\n## ${day} · ${track} · ${title}\n\n**Draft slug:** ${slug} · **Words:** ${words}\n\n![${alt}](https://www.eshsire.com${asset.src})\n\n*${caption}*\n\n${body.replace(/\]\(\/(en|ru)\//g,'](https://www.eshsire.com/$1/')}\n\n[${cta}](https://www.eshsire.com${quote})\n`);
+    const proposedDay=addRecoveryDays(recoveryPlan.at(-1).day,1+Math.floor(records.length/3));
+    triad.push(track);records.push({day,proposedDay,track,slug,title,words,product,locale,image:asset.src,alt,caption,quote,status:'awaiting-approval'});
+    rendered.push(`\n---\n\n## ${proposedDay} · ${track} · ${title}\n\n**Draft slug:** ${slug} · **Words:** ${words}\n\n![${alt}](https://www.eshsire.com${asset.src})\n\n*${caption}*\n\n${body.replace(/\]\(\/(en|ru)\//g,'](https://www.eshsire.com/$1/')}\n\n[${cta}](https://www.eshsire.com${quote})\n`);
   }
   assert.deepEqual(triad,['EN-SPC','EN-WALL','RU']);
 }
 assert.equal(records.length,42);assert.equal(extensions.size,42);
+assert.equal(records[0].proposedDay,'2027-01-09');
+assert.equal(records.at(-1).proposedDay,'2027-01-22');
+assert.equal(new Set(records.map(r=>r.proposedDay)).size,14);
+assert.equal(new Set(records.map(r=>r.title)).size,42);
+assert.equal(recoveryPlan.length,16);
+assert(records.every(r=>r.status==='awaiting-approval'&&!recoveryPlan.some(p=>[p.spc,p.wall,p.ru].includes(r.slug))));
 for(const r of records)assert(extensions.has(r.slug));
 const english=records.filter(r=>r.track!=='RU'),russian=records.filter(r=>r.track==='RU');
 console.log(JSON.stringify({status:'awaiting-approval',days:14,english:english.length,russian:russian.length,englishWordRange:[Math.min(...english.map(x=>x.words)),Math.max(...english.map(x=>x.words))],russianWordRange:[Math.min(...russian.map(x=>x.words)),Math.max(...russian.map(x=>x.words))],images:[...new Set(records.map(x=>x.image))].length,records},null,2));

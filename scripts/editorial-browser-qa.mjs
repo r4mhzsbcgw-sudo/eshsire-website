@@ -3,8 +3,7 @@ import assert from 'node:assert/strict';
 import {readFile,readdir,mkdir,writeFile} from 'node:fs/promises';
 import {spawn,execFileSync} from 'node:child_process';
 import {isBlogQueueEntryPublishable,beijingToday} from '../src/content/blog/publishing.ts';
-import {publicBlogTime} from '../src/content/blog/editorial-hold.mjs';
-import {russianReleasePlan} from '../src/content/blog/russian-daily-schedule.mjs';
+import {russianRecoveredPlan} from '../src/content/blog/editorial-recovery.mjs';
 const {chromium}=await import(process.env.PLAYWRIGHT_MODULE??'playwright');
 const sha=execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim();
 const queue=JSON.parse(await readFile('content/blog/blogQueue.en.json','utf8')).entries;
@@ -23,7 +22,7 @@ for(const job of jobs){
   Object.assign(job,{edition:'factory-editorial',answer:edition.editions.en.sections[0].paragraphs[0],hero:edition.hero,alt:edition.editions.en.alt,caption:undefined,figure:undefined,inline:[],products:['spc-flooring']});
 }
 const launch=JSON.parse(await readFile('content/blog/russian-daily-launch.json','utf8'));
-const released=new Set(russianReleasePlan(ru,launch.approvedLaunchDate,publicBlogTime(Date.now()),false).filter(p=>p.released).map(p=>p.slug));
+const released=new Set(russianRecoveredPlan(ru,launch.approvedLaunchDate,Date.now(),false).filter(p=>p.released).map(p=>p.slug));
 for(const r of JSON.parse(await readFile('content/blog/revisions/ru-paragraphs.json','utf8'))){
   const p=ru.find(p=>p.slot===r.slot);
   if(released.has(p.slug))jobs.push({locale:'ru',slug:p.slug,answer:r.paragraphs[0],caption:p.heroCaption,hero:p.heroImage,alt:p.imageAlt,products:r.products,figure:r.evidenceFigure});

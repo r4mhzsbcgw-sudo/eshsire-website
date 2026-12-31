@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-import { publicBlogTime } from "../src/content/blog/editorial-hold.mjs";
+import { RECOVERY_START_DAY, recoveryPlan, russianRecoveredPlan } from "../src/content/blog/editorial-recovery.mjs";
 import assert from "node:assert/strict";
 import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
@@ -83,9 +83,9 @@ async function verify(base, asOf) {
     return;
   }
 
-  const plan = russianReleasePlan(posts, launch, publicBlogTime(now), preview);
+  const plan = russianRecoveredPlan(posts, launch, now, preview);
   const remaining = russianConsecutiveStock(plan, now);
-  const lowStock = now === publicBlogTime(now) && remaining < RUSSIAN_LOW_STOCK_DAYS;
+  const lowStock = recoveryPlan.length > 0 && now >= Date.parse(RECOVERY_START_DAY+'T06:00:00Z') && remaining < RUSSIAN_LOW_STOCK_DAYS;
   if (process.env.GITHUB_OUTPUT) {
     const { appendFileSync } = await import("node:fs");
     appendFileSync(process.env.GITHUB_OUTPUT, `remaining=${remaining}\nlow_stock=${lowStock}\n`);
@@ -108,7 +108,7 @@ async function verify(base, asOf) {
     assert.ok(urls.has(`${site}/ru/blog/${slug}`), `Missing established sitemap URL: ${slug}`);
   }
   // The separately approved factory series has its own Beijing-day schedule.
-  const factoryToday=new Date(Date.now()+8*60*60*1000).toISOString().slice(0,10);
+  const factoryToday=new Date(now+8*60*60*1000).toISOString().slice(0,10);
   const factory=JSON.parse(readFileSync('src/content/blog/factory-editorial.json','utf8')).filter(p=>p.date<=factoryToday&&p.editions.ru).map(p=>p.slug);
   const expected=new Set([...old,...plan.filter(p=>p.released).map(p=>p.slug),...factory]);
   assert.deepEqual([...new Set(slugs)].sort(),[...expected].sort());

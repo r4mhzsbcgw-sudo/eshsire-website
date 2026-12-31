@@ -13,6 +13,7 @@ import { applyBlogImageAssignment } from "./image-plan";
 import { beijingToday } from "./publishing";
 import type { BlogPost } from "./types";
 import { publicBlogDay } from "./editorial-hold.mjs";
+import { explicitBlogReviewTime } from "./russian-daily-preview";
 import { factoryEditorialSlugs, withFactoryEditorialPosts } from "./factory-editorial";
 
 const manualNative = {
@@ -113,12 +114,17 @@ function buildPostsForLocale(locale: Locale, today: string): BlogPost[] {
     .filter(post => isBlogPostVisible(post, today))
     .map(post => edition(post, locale))
     .filter(post => (locale !== "fr" && locale !== "ar") || post.language === locale);
-  return sortByDateDesc(withFactoryEditorialPosts(locale, today, [...originals, ...queuePosts.filter(post => isBlogPostVisible(post, today))]));
+  // Queue already applies its approved effective date; do not apply the old
+  // generic editorial freeze a second time to recovered posts.
+  return sortByDateDesc(withFactoryEditorialPosts(locale, today, [...originals, ...queuePosts.filter(hasApprovedBody)]));
 }
 
 const postsByLocale = new Map<Locale, { date: string; posts: BlogPost[] }>();
 
 export async function getBlogPosts(locale: Locale, today = beijingToday()): Promise<BlogPost[]> {
+  // Only protected Preview requests can simulate a release boundary.
+  const reviewTime = await explicitBlogReviewTime();
+  if (reviewTime !== null) today = beijingToday(reviewTime);
   if (locale === "ru") {
     return sortByDateDesc(withFactoryEditorialPosts(locale, today, [
       ...russianSpcPosts.filter((post) => isBlogPostVisible(post, today)),

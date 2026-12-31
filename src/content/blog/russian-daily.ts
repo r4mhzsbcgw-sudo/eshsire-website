@@ -1,8 +1,8 @@
-import { publicBlogTime } from "./editorial-hold.mjs";
+import { russianRecoveredPlan } from "./editorial-recovery.mjs";
 import draftPack from "../../../content/blog/russian-daily.json";
 import launch from "../../../content/blog/russian-daily-launch.json";
 import { russianDailyClock } from "./russian-daily-preview";
-import { RUSSIAN_REVIEW_LAUNCH_DATE, russianReleasePlan, validDay } from "./russian-daily-schedule.mjs";
+import { RUSSIAN_REVIEW_LAUNCH_DATE, validDay } from "./russian-daily-schedule.mjs";
 import type { BlogBlock, BlogPost } from "./types";
 
 type DailyDraft = {
@@ -34,11 +34,11 @@ export function russianDailySlugs(): string[] {
 }
 
 export async function getRussianDailyPosts(): Promise<BlogPost[]> {
-  const clock = await russianDailyClock(Math.max(...drafts.map((post) => post.slot)));
+  const clock = await russianDailyClock();
   const launchDate = clock.preview ? RUSSIAN_REVIEW_LAUNCH_DATE : productionLaunch;
   if (typeof launchDate !== "string" || !validDay(launchDate)) return [];
 
-  return russianReleasePlan(drafts, launchDate, publicBlogTime(clock.now), clock.preview).flatMap((item) => {
+  return russianRecoveredPlan(drafts, launchDate, clock.now, clock.preview).flatMap((item) => {
     if (!item.released) return [];
     const draft = draftsBySlug.get(item.slug)!;
     return [{

@@ -1,5 +1,5 @@
 import type { BlogQueueEntry } from "./types";
-import { publicBlogDay } from "./editorial-hold.mjs";
+import { englishEffectiveDay } from "./editorial-recovery.mjs";
 
 const MINIMUM_COMPLETE_BODY_CHARACTERS = 1000;
 
@@ -14,10 +14,11 @@ export function hasCompleteQueueBody(entry: BlogQueueEntry): boolean {
 }
 
 export function isBlogQueueEntryPublishable(entry: BlogQueueEntry, today = beijingToday()): boolean {
+  const effectiveDay = englishEffectiveDay(entry);
   return entry.locale === "en" &&
     (entry.status === "scheduled" || entry.status === "published") &&
     entry.approvedForPublish === true &&
     /^\d{4}-\d{2}-\d{2}$/.test(entry.publishDate) &&
-    entry.publishDate <= publicBlogDay(today) &&
+    effectiveDay !== null && effectiveDay <= today &&
     hasCompleteQueueBody(entry);
 }

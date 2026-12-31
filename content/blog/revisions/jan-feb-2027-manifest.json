@@ -1,0 +1,3597 @@
+{
+  "status": "awaiting-approval",
+  "releaseEnabled": false,
+  "days": 30,
+  "english": 60,
+  "russian": 30,
+  "assetBlobSha": {
+    "fire-diagram": "a476ebe93c136e7032f3355c4d1272e6ad00603a",
+    "emissions-diagram": "3647672467943368cfc17fd8cab16a8a5449162e",
+    "lvt-flex-sample": "8fd334cb9989877559cc2f1d57e827f0d611827a",
+    "eir-diagram": "3dc774f13b2e55da78b53f54c71a81edd4e3da95",
+    "ceiling-sections": "1875ec7dc9977b482b83346fcd984a02b7eb16f5",
+    "profile-samples": "97f24f54d0c6f15a85e39d6a2efde2041348a7ee",
+    "wall-decor-display": "559a62e888607ecb0aeb7025cf95799f9b6ff570",
+    "wall-presentation": "d0858718ce38cf117bb1197a99e49485a5539c58",
+    "wpc-presentation": "90c758694df33a95b236511aa49358184a999624",
+    "cartons": "977da27ef802c575556a24a5bc6f4c9640cc5e66",
+    "stacks": "67ba444ecd4b1a78d672720b90f4dc529db88589",
+    "staging": "60d603998f5d1d556ab9483df7232ec6acf99b69",
+    "planks": "c29c20aa473289d4feb6fa415c911fe5420b1a69",
+    "decors": "798d88025b2fb383abbe47c80747cff06408358e",
+    "factory": "e1e56b218b2b35b8903b0a377f9dbc3231bbcb0e",
+    "loading": "627f4134ae03b1e0b1febc21df1aaee191f8dddb"
+  },
+  "entries": [
+    {
+      "date": "2027-01-09",
+      "track": "EN-SPC",
+      "slug": "spc-door-clearance-survey",
+      "title": "Survey door clearances before selecting SPC",
+      "keyword": "SPC flooring door clearance survey",
+      "description": "Survey door gaps, thresholds and the complete floor assembly before ordering SPC; retain a door register and installer-approved transitions.",
+      "summaryZh": "门底净空调查与SPC构造审查。",
+      "products": [
+        "spc-flooring",
+        "accessories"
+      ],
+      "image": "planks",
+      "source": "existing42",
+      "alt": "Wood-look flooring plank faces and visible edges arranged as samples",
+      "caption": "Existing SPC product-library sample image. It does not establish a measurement, test result or batch identity.",
+      "status": "awaiting-approval",
+      "metaTitle": "Survey door clearances before selecting SPC",
+      "locale": "en",
+      "imagePath": "/images/content-library/spc-flooring/spc-flooring-spc-img-0008-fa3f70c0.webp",
+      "links": [
+        {
+          "product": "spc-flooring",
+          "label": "SPC flooring",
+          "path": "/en/spc-flooring/specs",
+          "quote": "/en/contact?product=spc-flooring&article=spc-door-clearance-survey#quote-form"
+        },
+        {
+          "product": "accessories",
+          "label": "Accessories",
+          "path": "/en/accessories",
+          "quote": "/en/contact?product=accessories&article=spc-door-clearance-survey#quote-form"
+        }
+      ],
+      "publishTimeBeijing": "00:00",
+      "publishTimeMoscow": "19:00 previous day",
+      "words": 377,
+      "proposedPublishAt": "2027-01-09T00:00:00+08:00",
+      "approvedForPublish": false,
+      "bodySource": [
+        "jan-2027-review-pack.md",
+        "jan-2027-en-development.md"
+      ]
+    },
+    {
+      "date": "2027-01-09",
+      "track": "EN-WALL",
+      "slug": "wall-panel-access-hatch-detail",
+      "title": "Detail a removable service hatch in a decorative wall",
+      "keyword": "decorative wall panel removable service hatch detail",
+      "description": "Specify a removable service hatch within a decorative wall, including the approved edge, access needs and separate fabrication checks.",
+      "summaryZh": "墙板检修口独立核验与加工。",
+      "products": [
+        "wall-panels",
+        "accessories"
+      ],
+      "image": "profile-samples",
+      "source": "existing42",
+      "alt": "White finishing profile samples showing straight and curved sections",
+      "caption": "Existing profile-sample image; it does not establish composition, dimensions, model identity or compatibility with a particular panel. Approve the actual panel/profile assembly separately.",
+      "status": "awaiting-approval",
+      "metaTitle": "Detail a removable service hatch in a decorative wall",
+      "locale": "en",
+      "imagePath": "/images/cases/scenario-wall-panel-accessories.jpg",
+      "links": [
+        {
+          "product": "wall-panels",
+          "label": "Wall panels",
+          "path": "/en/wall-panels",
+          "quote": "/en/contact?product=wall-panels&article=wall-panel-access-hatch-detail#quote-form"
+        },
+        {
+          "product": "accessories",
+          "label": "Accessories",
+          "path": "/en/accessories",
+          "quote": "/en/contact?product=accessories&article=wall-panel-access-hatch-detail#quote-form"
+        }
+      ],
+      "publishTimeBeijing": "00:00",
+      "publishTimeMoscow": "19:00 previous day",
+      "words": 324,
+      "proposedPublishAt": "2027-01-09T00:00:00+08:00",
+      "approvedForPublish": false,
+      "bodySource": [
+        "jan-2027-review-pack.md",
+        "jan-2027-en-development.md"
+      ]
+    },
+    {
+      "date": "2027-01-09",
+      "track": "RU",
+      "slug": "ru-spc-door-transition-purchase-file",
+      "title": "Как закупщику SPC согласовать дверные переходы до заказа?",
+      "keyword": "SPC дверные переходы закупка",
+      "description": "Согласуйте высоту сборки SPC, дверные зазоры и переходы по ведомости помещений до утверждения оптового заказа.",
+      "summaryZh": "SPC门槛与标高采购。",
+      "products": [
+        "spc-flooring",
+        "accessories"
+      ],
+      "image": "planks",
+      "alt": "Образцы напольных планок с древесным рисунком и видимыми кромками.",
+      "caption": "Справочное изображение образцов SPC; не показывает фактический дверной зазор, измеренную толщину или утверждённый узел примыкания.",
+      "source": "existing42",
+      "status": "awaiting-approval",
+      "metaTitle": "Как закупщику SPC согласовать дверные переходы до заказа?",
+      "locale": "ru",
+      "imagePath": "/images/content-library/spc-flooring/spc-flooring-spc-img-0008-fa3f70c0.webp",
+      "links": [
+        {
+          "product": "spc-flooring",
+          "label": "SPC",
+          "path": "/ru/spc-flooring/specs",
+          "quote": "/ru/contact?product=spc-flooring&article=ru-spc-door-transition-purchase-file#quote-form"
+        },
+        {
+          "product": "accessories",
+          "label": "Комплектующие",
+          "path": "/ru/accessories",
+          "quote": "/ru/contact?product=accessories&article=ru-spc-door-transition-purchase-file#quote-form"
+        }
+      ],
+      "publishTimeBeijing": "14:00",
+      "publishTimeMoscow": "09:00",
+      "words": 710,
+      "proposedPublishAt": "2027-01-09T09:00:00+03:00",
+      "approvedForPublish": false,
+      "bodySource": [
+        "jan-2027-review-pack.md",
+        "jan-2027-ru-development.md"
+      ]
+    },
+    {
+      "date": "2027-01-10",
+      "track": "EN-SPC",
+      "slug": "spc-carton-receiving-quarantine-map",
+      "title": "Plan a quarantine area for incoming SPC cartons",
+      "keyword": "SPC receiving quarantine area",
+      "description": "Plan a warehouse hold area for incoming SPC cartons, distinguish unverified stock and record the release decision before sale.",
+      "summaryZh": "SPC到货隔离区及放行。",
+      "products": [
+        "spc-flooring"
+      ],
+      "image": "cartons",
+      "source": "existing42",
+      "alt": "Printed SPC flooring cartons stacked on a pallet",
+      "caption": "Existing SPC carton reference, not the confirmed artwork, piece count or packing specification of a new order.",
+      "status": "awaiting-approval",
+      "metaTitle": "Plan a quarantine area for incoming SPC cartons",
+      "locale": "en",
+      "imagePath": "/images/content-library/spc-flooring/spc-flooring-spc-img-0026-2bbf77d7.webp",
+      "links": [
+        {
+          "product": "spc-flooring",
+          "label": "SPC flooring",
+          "path": "/en/spc-flooring/specs",
+          "quote": "/en/contact?product=spc-flooring&article=spc-carton-receiving-quarantine-map#quote-form"
+        }
+      ],
+      "publishTimeBeijing": "00:00",
+      "publishTimeMoscow": "19:00 previous day",
+      "words": 305,
+      "proposedPublishAt": "2027-01-10T00:00:00+08:00",
+      "approvedForPublish": false,
+      "bodySource": [
+        "jan-2027-review-pack.md",
+        "jan-2027-en-development.md"
+      ]
+    },
+    {
+      "date": "2027-01-10",
+      "track": "EN-WALL",
+      "slug": "decorative-panel-forklift-route",
+      "title": "Check the warehouse route for long decorative panels",
+      "keyword": "long wall panel warehouse handling route",
+      "description": "Check package dimensions, access points and the warehouse route before buying long decorative panels for wholesale stock.",
+      "summaryZh": "长墙板箱仓库通道。",
+      "products": [
+        "wall-panels"
+      ],
+      "image": "staging",
+      "source": "existing42",
+      "alt": "Bundled packages arranged in a warehouse staging area",
+      "caption": "Existing warehouse reference; order-specific identity, quantities and release status need separate confirmation.",
+      "status": "awaiting-approval",
+      "metaTitle": "Check the warehouse route for long decorative panels",
+      "locale": "en",
+      "imagePath": "/images/home/factory/carton-staging.webp",
+      "links": [
+        {
+          "product": "wall-panels",
+          "label": "Wall panels",
+          "path": "/en/wall-panels",
+          "quote": "/en/contact?product=wall-panels&article=decorative-panel-forklift-route#quote-form"
+        }
+      ],
+      "publishTimeBeijing": "00:00",
+      "publishTimeMoscow": "19:00 previous day",
+      "words": 296,
+      "proposedPublishAt": "2027-01-10T00:00:00+08:00",
+      "approvedForPublish": false,
+      "bodySource": [
+        "jan-2027-review-pack.md",
+        "jan-2027-en-development.md"
+      ]
+    },
+    {
+      "date": "2027-01-10",
+      "track": "RU",
+      "slug": "ru-spc-priemka-hold-zone",
+      "title": "Зачем оптовику отдельная зона приёмки SPC на складе?",
+      "keyword": "приёмка SPC зона карантина склада",
+      "description": "Разделите проверенные и ожидающие приёмки коробки SPC, фиксируйте статус партии и решение о выпуске товара.",
+      "summaryZh": "SPC仓库验收隔离。",
+      "products": [
+        "spc-flooring"
+      ],
+      "image": "cartons",
+      "alt": "Маркированные коробки напольного покрытия SPC, сложенные на паллете.",
+      "caption": "Справочное фото упаковки; не подтверждает количество мест, маркировку, состояние или состав конкретной поставки.",
+      "source": "existing42",
+      "status": "awaiting-approval",
+      "metaTitle": "Зачем оптовику отдельная зона приёмки SPC на складе?",
+      "locale": "ru",
+      "imagePath": "/images/content-library/spc-flooring/spc-flooring-spc-img-0026-2bbf77d7.webp",
+      "links": [
+        {
+          "product": "spc-flooring",
+          "label": "SPC",
+          "path": "/ru/spc-flooring/specs",
+          "quote": "/ru/contact?product=spc-flooring&article=ru-spc-priemka-hold-zone#quote-form"
+        }
+      ],
+      "publishTimeBeijing": "14:00",
+      "publishTimeMoscow": "09:00",
+      "words": 675,
+      "proposedPublishAt": "2027-01-10T09:00:00+03:00",
+      "approvedForPublish": false,
+      "bodySource": [
+        "jan-2027-review-pack.md",
+        "jan-2027-ru-development.md"
+      ]
+    },
+    {
+      "date": "2027-01-11",
+      "track": "EN-SPC",
+      "slug": "spc-subfloor-risk-register",
+      "title": "Build a subfloor risk register for an SPC tender",
+      "keyword": "SPC flooring subfloor risk register",
+      "description": "Record substrate conditions, open project risks and responsible review before approving a specific SPC tender configuration.",
+      "summaryZh": "基层风险及招标清单。",
+      "products": [
+        "spc-flooring"
+      ],
+      "image": "planks",
+      "source": "existing42",
+      "alt": "Wood-look flooring plank faces and visible edges arranged as samples",
+      "caption": "Existing SPC product-library sample image. It does not establish a measurement, test result or batch identity.",
+      "status": "awaiting-approval",
+      "metaTitle": "Build a subfloor risk register for an SPC tender",
+      "locale": "en",
+      "imagePath": "/images/content-library/spc-flooring/spc-flooring-spc-img-0008-fa3f70c0.webp",
+      "links": [
+        {
+          "product": "spc-flooring",
+          "label": "SPC flooring",
+          "path": "/en/spc-flooring/specs",
+          "quote": "/en/contact?product=spc-flooring&article=spc-subfloor-risk-register#quote-form"
+        }
+      ],
+      "publishTimeBeijing": "00:00",
+      "publishTimeMoscow": "19:00 previous day",
+      "words": 292,
+      "proposedPublishAt": "2027-01-11T00:00:00+08:00",
+      "approvedForPublish": false,
+      "bodySource": [
+        "jan-2027-review-pack.md",
+        "jan-2027-en-development.md"
+      ]
+    },
+    {
+      "date": "2027-01-11",
+      "track": "EN-WALL",
+      "slug": "wall-panel-substrate-interface-register",
+      "title": "Separate substrate preparation from wall panel supply",
+      "keyword": "wall panel substrate preparation scope",
+      "description": "Separate decorative panel supply from substrate preparation, document the actual wall assembly and assign project responsibilities.",
+      "summaryZh": "墙板供货及基层分工。",
+      "products": [
+        "wall-panels"
+      ],
+      "image": "wpc-presentation",
+      "source": "existing42",
+      "alt": "Interior wall-panel presentation with an inset showing hollow panel sections",
+      "caption": "Existing wall-panel presentation. Identify the quoted model separately; the image does not establish composition or test performance.",
+      "status": "awaiting-approval",
+      "metaTitle": "Separate substrate preparation from wall panel supply",
+      "locale": "en",
+      "imagePath": "/images/products/wall-panels/cards/wpc-wall-panels.png",
+      "links": [
+        {
+          "product": "wall-panels",
+          "label": "Wall panels",
+          "path": "/en/wall-panels",
+          "quote": "/en/contact?product=wall-panels&article=wall-panel-substrate-interface-register#quote-form"
+        }
+      ],
+      "publishTimeBeijing": "00:00",
+      "publishTimeMoscow": "19:00 previous day",
+      "words": 280,
+      "proposedPublishAt": "2027-01-11T00:00:00+08:00",
+      "approvedForPublish": false,
+      "bodySource": [
+        "jan-2027-review-pack.md",
+        "jan-2027-en-development.md"
+      ]
+    },
+    {
+      "date": "2027-01-11",
+      "track": "RU",
+      "slug": "ru-wall-panel-osnovanie-otdelka",
+      "title": "Как разделить закупку стеновых панелей и подготовку основания?",
+      "keyword": "стеновые панели подготовка основания закупка",
+      "description": "Разграничьте объём закупки панелей и работы по основанию, согласуйте данные стены и ответственных до заказа.",
+      "summaryZh": "墙体准备与供货边界。",
+      "products": [
+        "wall-panels"
+      ],
+      "image": "wpc-presentation",
+      "alt": "Презентация декоративных стеновых панелей с изображением полых сечений.",
+      "caption": "Иллюстративная презентация панели, а не подтверждённый проект, материал основания или допустимый способ крепления.",
+      "source": "existing42",
+      "status": "awaiting-approval",
+      "metaTitle": "Как разделить закупку стеновых панелей и подготовку основания?",
+      "locale": "ru",
+      "imagePath": "/images/products/wall-panels/cards/wpc-wall-panels.png",
+      "links": [
+        {
+          "product": "wall-panels",
+          "label": "Стеновые панели",
+          "path": "/ru/wall-panels",
+          "quote": "/ru/contact?product=wall-panels&article=ru-wall-panel-osnovanie-otdelka#quote-form"
+        }
+      ],
+      "publishTimeBeijing": "14:00",
+      "publishTimeMoscow": "09:00",
+      "words": 682,
+      "proposedPublishAt": "2027-01-11T09:00:00+03:00",
+      "approvedForPublish": false,
+      "bodySource": [
+        "jan-2027-review-pack.md",
+        "jan-2027-ru-development.md"
+      ]
+    },
+    {
+      "date": "2027-01-12",
+      "track": "EN-SPC",
+      "slug": "spc-dealer-claims-control-sheet",
+      "title": "Give dealers a controlled SPC claims sheet",
+      "keyword": "SPC dealer product claims evidence sheet",
+      "description": "Give dealers controlled model-specific data and supporting evidence; record which claims are confirmed and which remain open.",
+      "summaryZh": "经销商产品证据卡。",
+      "products": [
+        "spc-flooring"
+      ],
+      "image": "planks",
+      "source": "existing42",
+      "alt": "Wood-look flooring plank faces and visible edges arranged as samples",
+      "caption": "Existing SPC product-library sample image. It does not establish a measurement, test result or batch identity.",
+      "status": "awaiting-approval",
+      "metaTitle": "Give dealers a controlled SPC claims sheet",
+      "locale": "en",
+      "imagePath": "/images/content-library/spc-flooring/spc-flooring-spc-img-0008-fa3f70c0.webp",
+      "links": [
+        {
+          "product": "spc-flooring",
+          "label": "SPC flooring",
+          "path": "/en/spc-flooring/specs",
+          "quote": "/en/contact?product=spc-flooring&article=spc-dealer-claims-control-sheet#quote-form"
+        }
+      ],
+      "publishTimeBeijing": "00:00",
+      "publishTimeMoscow": "19:00 previous day",
+      "words": 282,
+      "proposedPublishAt": "2027-01-12T00:00:00+08:00",
+      "approvedForPublish": false,
+      "bodySource": [
+        "jan-2027-review-pack.md",
+        "jan-2027-en-development.md"
+      ]
+    },
+    {
+      "date": "2027-01-12",
+      "track": "EN-WALL",
+      "slug": "wall-panel-project-lighting-record",
+      "title": "Capture lighting conditions in a wall finish approval",
+      "keyword": "wall panel finish approval project lighting",
+      "description": "Record the intended lighting, actual finish sample and visual approval conditions before releasing decorative wall panels.",
+      "summaryZh": "项目灯光下选墙板。",
+      "products": [
+        "wall-panels"
+      ],
+      "image": "wall-decor-display",
+      "source": "existing42",
+      "alt": "Display of decorative wall-panel finishes including marble-look designs",
+      "caption": "Existing decorative-panel display. The pictured finishes do not establish material composition, a current SKU, stone content or a performance rating; confirm the quoted model and physical sample separately.",
+      "status": "awaiting-approval",
+      "metaTitle": "Capture lighting conditions in a wall finish approval",
+      "locale": "en",
+      "imagePath": "/images/products/wall-panels/line-uv.jpg",
+      "links": [
+        {
+          "product": "wall-panels",
+          "label": "Wall panels",
+          "path": "/en/wall-panels",
+          "quote": "/en/contact?product=wall-panels&article=wall-panel-project-lighting-record#quote-form"
+        }
+      ],
+      "publishTimeBeijing": "00:00",
+      "publishTimeMoscow": "19:00 previous day",
+      "words": 278,
+      "proposedPublishAt": "2027-01-12T00:00:00+08:00",
+      "approvedForPublish": false,
+      "bodySource": [
+        "jan-2027-review-pack.md",
+        "jan-2027-en-development.md"
+      ]
+    },
+    {
+      "date": "2027-01-12",
+      "track": "RU",
+      "slug": "ru-spc-claim-matrix-dealer",
+      "title": "Как составить для продавцов карточку подтверждённых характеристик SPC?",
+      "keyword": "карточка характеристик SPC для дилера",
+      "description": "Разделите подтверждённые сведения модели, документацию и открытые вопросы в карточке SPC для отдела продаж.",
+      "summaryZh": "SPC销售特性证据卡。",
+      "products": [
+        "spc-flooring"
+      ],
+      "image": "planks",
+      "alt": "Образцы напольных планок с рисунком древесины и видимыми кромками.",
+      "caption": "Справочное изображение образцов; не подтверждает результаты испытаний, свойства, модель или конкретную партию.",
+      "source": "existing42",
+      "status": "awaiting-approval",
+      "metaTitle": "Как составить для продавцов карточку подтверждённых характеристик SPC?",
+      "locale": "ru",
+      "imagePath": "/images/content-library/spc-flooring/spc-flooring-spc-img-0008-fa3f70c0.webp",
+      "links": [
+        {
+          "product": "spc-flooring",
+          "label": "SPC",
+          "path": "/ru/spc-flooring/specs",
+          "quote": "/ru/contact?product=spc-flooring&article=ru-spc-claim-matrix-dealer#quote-form"
+        }
+      ],
+      "publishTimeBeijing": "14:00",
+      "publishTimeMoscow": "09:00",
+      "words": 688,
+      "proposedPublishAt": "2027-01-12T09:00:00+03:00",
+      "approvedForPublish": false,
+      "bodySource": [
+        "jan-2027-review-pack.md",
+        "jan-2027-ru-development.md"
+      ]
+    },
+    {
+      "date": "2027-01-13",
+      "track": "EN-SPC",
+      "slug": "spc-staggered-delivery-balance",
+      "title": "Protect a phased SPC order against partial shortages",
+      "keyword": "phased SPC order shipment balance",
+      "description": "Track planned area, cartons received and remaining requirements by project phase to avoid unnoticed shortages in an SPC order.",
+      "summaryZh": "SPC分期交货缺口。",
+      "products": [
+        "spc-flooring"
+      ],
+      "image": "loading",
+      "source": "existing42",
+      "alt": "Cartons stacked inside an open shipping container",
+      "caption": "Existing loading reference showing cartons in a container; not proof of a particular order's load quantity or safe-load approval.",
+      "status": "awaiting-approval",
+      "metaTitle": "Protect a phased SPC order against partial shortages",
+      "locale": "en",
+      "imagePath": "/images/home/factory/container-loading.webp",
+      "links": [
+        {
+          "product": "spc-flooring",
+          "label": "SPC flooring",
+          "path": "/en/spc-flooring/specs",
+          "quote": "/en/contact?product=spc-flooring&article=spc-staggered-delivery-balance#quote-form"
+        }
+      ],
+      "publishTimeBeijing": "00:00",
+      "publishTimeMoscow": "19:00 previous day",
+      "words": 277,
+      "proposedPublishAt": "2027-01-13T00:00:00+08:00",
+      "approvedForPublish": false,
+      "bodySource": [
+        "jan-2027-review-pack.md",
+        "jan-2027-en-development.md"
+      ]
+    },
+    {
+      "date": "2027-01-13",
+      "track": "EN-WALL",
+      "slug": "wall-panel-sequence-before-ceiling",
+      "title": "Coordinate wall panel and ceiling finishing sequences",
+      "keyword": "wall panel ceiling finishing sequence",
+      "description": "Coordinate wall and ceiling finishing scopes, access and approvals across project teams before ordering the required panels.",
+      "summaryZh": "墙板和天花施工顺序。",
+      "products": [
+        "wall-panels",
+        "pvc-ceiling"
+      ],
+      "image": "ceiling-sections",
+      "source": "existing42",
+      "alt": "Supplier PVC ceiling-panel presentation showing decorative faces and hollow joint sections",
+      "caption": "Existing supplier ceiling-panel presentation, not an installed-project photograph or approval of a fixing system. Confirm the offered section, dimensions and ceiling-use instructions separately.",
+      "status": "awaiting-approval",
+      "metaTitle": "Coordinate wall panel and ceiling finishing sequences",
+      "locale": "en",
+      "imagePath": "/images/products/wall-panels/cards/pvc-ceiling-panels.png",
+      "links": [
+        {
+          "product": "wall-panels",
+          "label": "Wall panels",
+          "path": "/en/wall-panels",
+          "quote": "/en/contact?product=wall-panels&article=wall-panel-sequence-before-ceiling#quote-form"
+        },
+        {
+          "product": "pvc-ceiling",
+          "label": "PVC ceilings",
+          "path": "/en/wall-panels#pvc-ceiling",
+          "quote": "/en/contact?product=pvc-ceiling&article=wall-panel-sequence-before-ceiling#quote-form"
+        }
+      ],
+      "publishTimeBeijing": "00:00",
+      "publishTimeMoscow": "19:00 previous day",
+      "words": 266,
+      "proposedPublishAt": "2027-01-13T00:00:00+08:00",
+      "approvedForPublish": false,
+      "bodySource": [
+        "jan-2027-review-pack.md",
+        "jan-2027-en-development.md"
+      ]
+    },
+    {
+      "date": "2027-01-13",
+      "track": "RU",
+      "slug": "ru-spc-etapy-obekta-deficit",
+      "title": "Как распределить поставку SPC по очередям объекта и не потерять остаток?",
+      "keyword": "поэтапная поставка SPC остаток заказа",
+      "description": "Ведите баланс заказанного, полученного и оставшегося SPC для каждой очереди объекта, включая отдельный резерв.",
+      "summaryZh": "分批采购库存余额。",
+      "products": [
+        "spc-flooring"
+      ],
+      "image": "loading",
+      "alt": "Коробки, сложенные внутри открытого транспортного контейнера.",
+      "caption": "Справочное изображение погрузки; не подтверждает количество коробок, допустимую массу или условия конкретной перевозки.",
+      "source": "existing42",
+      "status": "awaiting-approval",
+      "metaTitle": "Поэтапная поставка SPC: учёт остатка по объекту",
+      "locale": "ru",
+      "imagePath": "/images/home/factory/container-loading.webp",
+      "links": [
+        {
+          "product": "spc-flooring",
+          "label": "SPC",
+          "path": "/ru/spc-flooring/specs",
+          "quote": "/ru/contact?product=spc-flooring&article=ru-spc-etapy-obekta-deficit#quote-form"
+        }
+      ],
+      "publishTimeBeijing": "14:00",
+      "publishTimeMoscow": "09:00",
+      "words": 670,
+      "proposedPublishAt": "2027-01-13T09:00:00+03:00",
+      "approvedForPublish": false,
+      "bodySource": [
+        "jan-2027-review-pack.md",
+        "jan-2027-ru-development.md"
+      ]
+    },
+    {
+      "date": "2027-01-14",
+      "track": "EN-SPC",
+      "slug": "spc-tender-alternative-approval",
+      "title": "Evaluate an alternate SPC model without changing the tender scope",
+      "keyword": "SPC tender alternate model approval",
+      "description": "Compare a proposed alternative SPC model with the original tender requirements, document differences and obtain approval.",
+      "summaryZh": "SPC招标替代型号。",
+      "products": [
+        "spc-flooring"
+      ],
+      "image": "decors",
+      "source": "existing42",
+      "alt": "Several light and dark wood-look flooring plank samples",
+      "caption": "Physical decor examples from the existing SPC product library; final decor approval requires identified samples.",
+      "status": "awaiting-approval",
+      "metaTitle": "Evaluate an alternate SPC model without changing the tender scope",
+      "locale": "en",
+      "imagePath": "/images/content-library/spc-flooring/spc-flooring-1784365386-164b5409.webp",
+      "links": [
+        {
+          "product": "spc-flooring",
+          "label": "SPC flooring",
+          "path": "/en/spc-flooring/specs",
+          "quote": "/en/contact?product=spc-flooring&article=spc-tender-alternative-approval#quote-form"
+        }
+      ],
+      "publishTimeBeijing": "00:00",
+      "publishTimeMoscow": "19:00 previous day",
+      "words": 253,
+      "proposedPublishAt": "2027-01-14T00:00:00+08:00",
+      "approvedForPublish": false,
+      "bodySource": [
+        "jan-2027-review-pack.md",
+        "jan-2027-en-development.md"
+      ]
+    },
+    {
+      "date": "2027-01-14",
+      "track": "EN-WALL",
+      "slug": "wall-panel-door-frame-reveal-scope",
+      "title": "Order wall panel details at door frame reveals",
+      "keyword": "wall panel door frame reveal order detail",
+      "description": "Use a door opening detail schedule and approved profile sections to calculate the decorative panel scope around reveals.",
+      "summaryZh": "墙板门框洞口用量。",
+      "products": [
+        "wall-panels",
+        "accessories"
+      ],
+      "image": "profile-samples",
+      "source": "existing42",
+      "alt": "White finishing profile samples showing straight and curved sections",
+      "caption": "Existing profile-sample image; it does not establish composition, dimensions, model identity or compatibility with a particular panel. Approve the actual panel/profile assembly separately.",
+      "status": "awaiting-approval",
+      "metaTitle": "Order wall panel details at door frame reveals",
+      "locale": "en",
+      "imagePath": "/images/cases/scenario-wall-panel-accessories.jpg",
+      "links": [
+        {
+          "product": "wall-panels",
+          "label": "Wall panels",
+          "path": "/en/wall-panels",
+          "quote": "/en/contact?product=wall-panels&article=wall-panel-door-frame-reveal-scope#quote-form"
+        },
+        {
+          "product": "accessories",
+          "label": "Accessories",
+          "path": "/en/accessories",
+          "quote": "/en/contact?product=accessories&article=wall-panel-door-frame-reveal-scope#quote-form"
+        }
+      ],
+      "publishTimeBeijing": "00:00",
+      "publishTimeMoscow": "19:00 previous day",
+      "words": 282,
+      "proposedPublishAt": "2027-01-14T00:00:00+08:00",
+      "approvedForPublish": false,
+      "bodySource": [
+        "jan-2027-review-pack.md",
+        "jan-2027-en-development.md"
+      ]
+    },
+    {
+      "date": "2027-01-14",
+      "track": "RU",
+      "slug": "ru-spc-zamena-modeli-v-tendere",
+      "title": "Как согласовать альтернативную модель SPC в тендере?",
+      "keyword": "альтернативная модель SPC согласование тендер",
+      "description": "Сопоставьте требования тендера с отдельной моделью SPC, зафиксируйте отличия и получите решение ответственного лица.",
+      "summaryZh": "招标替代审批。",
+      "products": [
+        "spc-flooring"
+      ],
+      "image": "decors",
+      "alt": "Несколько светлых и тёмных образцов напольных декоров с древесным рисунком.",
+      "caption": "Справочная подборка физических декоров; внешний вид не подтверждает техническую эквивалентность альтернативных моделей.",
+      "source": "existing42",
+      "status": "awaiting-approval",
+      "metaTitle": "Как согласовать альтернативную модель SPC в тендере?",
+      "locale": "ru",
+      "imagePath": "/images/content-library/spc-flooring/spc-flooring-1784365386-164b5409.webp",
+      "links": [
+        {
+          "product": "spc-flooring",
+          "label": "SPC",
+          "path": "/ru/spc-flooring/specs",
+          "quote": "/ru/contact?product=spc-flooring&article=ru-spc-zamena-modeli-v-tendere#quote-form"
+        }
+      ],
+      "publishTimeBeijing": "14:00",
+      "publishTimeMoscow": "09:00",
+      "words": 655,
+      "proposedPublishAt": "2027-01-14T09:00:00+03:00",
+      "approvedForPublish": false,
+      "bodySource": [
+        "jan-2027-review-pack.md",
+        "jan-2027-ru-development.md"
+      ]
+    },
+    {
+      "date": "2027-01-15",
+      "track": "EN-SPC",
+      "slug": "spc-installation-instruction-version-control",
+      "title": "Control the installation instruction supplied with an SPC order",
+      "keyword": "SPC installation instruction version control",
+      "description": "Keep the applicable installation instruction with the ordered model and record changes before a new shipment or project release.",
+      "summaryZh": "SPC安装说明版本。",
+      "products": [
+        "spc-flooring"
+      ],
+      "image": "planks",
+      "source": "existing42",
+      "alt": "Wood-look flooring plank faces and visible edges arranged as samples",
+      "caption": "Existing SPC product-library sample image. It does not establish a measurement, test result or batch identity.",
+      "status": "awaiting-approval",
+      "metaTitle": "Control the installation instruction supplied with an SPC order",
+      "locale": "en",
+      "imagePath": "/images/content-library/spc-flooring/spc-flooring-spc-img-0008-fa3f70c0.webp",
+      "links": [
+        {
+          "product": "spc-flooring",
+          "label": "SPC flooring",
+          "path": "/en/spc-flooring/specs",
+          "quote": "/en/contact?product=spc-flooring&article=spc-installation-instruction-version-control#quote-form"
+        }
+      ],
+      "publishTimeBeijing": "00:00",
+      "publishTimeMoscow": "19:00 previous day",
+      "words": 264,
+      "proposedPublishAt": "2027-01-15T00:00:00+08:00",
+      "approvedForPublish": false,
+      "bodySource": [
+        "jan-2027-review-pack.md",
+        "jan-2027-en-development.md"
+      ]
+    },
+    {
+      "date": "2027-01-15",
+      "track": "EN-WALL",
+      "slug": "wall-panel-cleaning-approval-handover",
+      "title": "Agree a cleaning trial for decorative wall panels",
+      "keyword": "decorative wall panel cleaning trial approval",
+      "description": "Agree an actual-specimen cleaning trial and document who approves the method for the specified decorative surface.",
+      "summaryZh": "清洁方法试样。",
+      "products": [
+        "wall-panels"
+      ],
+      "image": "wall-decor-display",
+      "source": "existing42",
+      "alt": "Display of decorative wall-panel finishes including marble-look designs",
+      "caption": "Existing decorative-panel display. The pictured finishes do not establish material composition, a current SKU, stone content or a performance rating; confirm the quoted model and physical sample separately.",
+      "status": "awaiting-approval",
+      "metaTitle": "Agree a cleaning trial for decorative wall panels",
+      "locale": "en",
+      "imagePath": "/images/products/wall-panels/line-uv.jpg",
+      "links": [
+        {
+          "product": "wall-panels",
+          "label": "Wall panels",
+          "path": "/en/wall-panels",
+          "quote": "/en/contact?product=wall-panels&article=wall-panel-cleaning-approval-handover#quote-form"
+        }
+      ],
+      "publishTimeBeijing": "00:00",
+      "publishTimeMoscow": "19:00 previous day",
+      "words": 271,
+      "proposedPublishAt": "2027-01-15T00:00:00+08:00",
+      "approvedForPublish": false,
+      "bodySource": [
+        "jan-2027-review-pack.md",
+        "jan-2027-en-development.md"
+      ]
+    },
+    {
+      "date": "2027-01-15",
+      "track": "RU",
+      "slug": "ru-spc-instruktsiya-versiya-montazh",
+      "title": "Какая версия инструкции по монтажу SPC должна идти с заказом?",
+      "keyword": "инструкция монтаж SPC версия заказа",
+      "description": "Проверьте, какая инструкция относится к заказанной модели SPC, и передайте её монтажной организации вместе с документами.",
+      "summaryZh": "安装文件交接。",
+      "products": [
+        "spc-flooring"
+      ],
+      "image": "planks",
+      "alt": "Справочные образцы SPC с видимыми лицевыми поверхностями и кромками планок.",
+      "caption": "Фотография образцов не устанавливает способ монтажа или применимость конкретной инструкции.",
+      "source": "existing42",
+      "status": "awaiting-approval",
+      "metaTitle": "Какая версия инструкции по монтажу SPC должна идти с заказом?",
+      "locale": "ru",
+      "imagePath": "/images/content-library/spc-flooring/spc-flooring-spc-img-0008-fa3f70c0.webp",
+      "links": [
+        {
+          "product": "spc-flooring",
+          "label": "SPC",
+          "path": "/ru/spc-flooring/specs",
+          "quote": "/ru/contact?product=spc-flooring&article=ru-spc-instruktsiya-versiya-montazh#quote-form"
+        }
+      ],
+      "publishTimeBeijing": "14:00",
+      "publishTimeMoscow": "09:00",
+      "words": 678,
+      "proposedPublishAt": "2027-01-15T09:00:00+03:00",
+      "approvedForPublish": false,
+      "bodySource": [
+        "jan-2027-review-pack.md",
+        "jan-2027-ru-development.md"
+      ]
+    },
+    {
+      "date": "2027-01-16",
+      "track": "EN-SPC",
+      "slug": "spc-sample-freight-consolidation",
+      "title": "Consolidate SPC samples without losing model identity",
+      "keyword": "SPC sample shipment consolidation",
+      "description": "Consolidate flooring sample shipments with individual model references, labelled pieces and an accurate receiving register.",
+      "summaryZh": "SPC合并寄样标识。",
+      "products": [
+        "spc-flooring"
+      ],
+      "image": "decors",
+      "source": "existing42",
+      "alt": "Several light and dark wood-look flooring plank samples",
+      "caption": "Physical decor examples from the existing SPC product library; final decor approval requires identified samples.",
+      "status": "awaiting-approval",
+      "metaTitle": "Consolidate SPC samples without losing model identity",
+      "locale": "en",
+      "imagePath": "/images/content-library/spc-flooring/spc-flooring-1784365386-164b5409.webp",
+      "links": [
+        {
+          "product": "spc-flooring",
+          "label": "SPC flooring",
+          "path": "/en/spc-flooring/specs",
+          "quote": "/en/contact?product=spc-flooring&article=spc-sample-freight-consolidation#quote-form"
+        }
+      ],
+      "publishTimeBeijing": "00:00",
+      "publishTimeMoscow": "19:00 previous day",
+      "words": 261,
+      "proposedPublishAt": "2027-01-16T00:00:00+08:00",
+      "approvedForPublish": false,
+      "bodySource": [
+        "jan-2027-review-pack.md",
+        "jan-2027-en-development.md"
+      ]
+    },
+    {
+      "date": "2027-01-16",
+      "track": "EN-WALL",
+      "slug": "panel-samples-for-distributor-training",
+      "title": "Prepare a wall panel system training kit",
+      "keyword": "wall panel distributor training samples",
+      "description": "Prepare training samples with model IDs, panel sections and related profiles so a distributor can explain the actual system.",
+      "summaryZh": "墙板经销商培训样件。",
+      "products": [
+        "wall-panels",
+        "accessories"
+      ],
+      "image": "profile-samples",
+      "source": "existing42",
+      "alt": "White finishing profile samples showing straight and curved sections",
+      "caption": "Existing profile-sample image; it does not establish composition, dimensions, model identity or compatibility with a particular panel. Approve the actual panel/profile assembly separately.",
+      "status": "awaiting-approval",
+      "metaTitle": "Prepare a wall panel system training kit",
+      "locale": "en",
+      "imagePath": "/images/cases/scenario-wall-panel-accessories.jpg",
+      "links": [
+        {
+          "product": "wall-panels",
+          "label": "Wall panels",
+          "path": "/en/wall-panels",
+          "quote": "/en/contact?product=wall-panels&article=panel-samples-for-distributor-training#quote-form"
+        },
+        {
+          "product": "accessories",
+          "label": "Accessories",
+          "path": "/en/accessories",
+          "quote": "/en/contact?product=accessories&article=panel-samples-for-distributor-training#quote-form"
+        }
+      ],
+      "publishTimeBeijing": "00:00",
+      "publishTimeMoscow": "19:00 previous day",
+      "words": 248,
+      "proposedPublishAt": "2027-01-16T00:00:00+08:00",
+      "approvedForPublish": false,
+      "bodySource": [
+        "jan-2027-review-pack.md",
+        "jan-2027-en-development.md"
+      ]
+    },
+    {
+      "date": "2027-01-16",
+      "track": "RU",
+      "slug": "ru-spc-konsolidatsiya-obraztsov",
+      "title": "Как объединить отправку образцов SPC и сохранить их идентификацию?",
+      "keyword": "образцы SPC объединённая отправка маркировка",
+      "description": "Соберите образцы SPC в одну отправку с отдельной маркировкой моделей, перечнем содержимого и подтверждением получения.",
+      "summaryZh": "合并样品采购。",
+      "products": [
+        "spc-flooring"
+      ],
+      "image": "decors",
+      "alt": "Физические образцы напольных декоров светлых и тёмных оттенков древесины.",
+      "caption": "Справочная подборка образцов, не подтверждающая модельный состав, количество отправленных изделий или результат их согласования.",
+      "source": "existing42",
+      "status": "awaiting-approval",
+      "metaTitle": "Как объединить отправку образцов SPC и сохранить их идентификацию?",
+      "locale": "ru",
+      "imagePath": "/images/content-library/spc-flooring/spc-flooring-1784365386-164b5409.webp",
+      "links": [
+        {
+          "product": "spc-flooring",
+          "label": "SPC",
+          "path": "/ru/spc-flooring/specs",
+          "quote": "/ru/contact?product=spc-flooring&article=ru-spc-konsolidatsiya-obraztsov#quote-form"
+        }
+      ],
+      "publishTimeBeijing": "14:00",
+      "publishTimeMoscow": "09:00",
+      "words": 672,
+      "proposedPublishAt": "2027-01-16T09:00:00+03:00",
+      "approvedForPublish": false,
+      "bodySource": [
+        "jan-2027-review-pack.md",
+        "jan-2027-ru-development.md"
+      ]
+    },
+    {
+      "date": "2027-01-17",
+      "track": "EN-SPC",
+      "slug": "spc-distributor-return-reconciliation",
+      "title": "Reconcile distributor returns before reintroducing SPC into stock",
+      "keyword": "SPC distributor returns inventory reconciliation",
+      "description": "Identify returned SPC cartons separately, reconcile their condition and model against warehouse records before a stock decision.",
+      "summaryZh": "SPC退货库存分账。",
+      "products": [
+        "spc-flooring"
+      ],
+      "image": "cartons",
+      "source": "existing42",
+      "alt": "Printed SPC flooring cartons stacked on a pallet",
+      "caption": "Existing SPC carton reference, not the confirmed artwork, piece count or packing specification of a new order.",
+      "status": "awaiting-approval",
+      "metaTitle": "Reconcile distributor returns before reintroducing SPC into stock",
+      "locale": "en",
+      "imagePath": "/images/content-library/spc-flooring/spc-flooring-spc-img-0026-2bbf77d7.webp",
+      "links": [
+        {
+          "product": "spc-flooring",
+          "label": "SPC flooring",
+          "path": "/en/spc-flooring/specs",
+          "quote": "/en/contact?product=spc-flooring&article=spc-distributor-return-reconciliation#quote-form"
+        }
+      ],
+      "publishTimeBeijing": "00:00",
+      "publishTimeMoscow": "19:00 previous day",
+      "words": 249,
+      "proposedPublishAt": "2027-01-17T00:00:00+08:00",
+      "approvedForPublish": false,
+      "bodySource": [
+        "jan-2027-review-pack.md",
+        "jan-2027-en-development.md"
+      ]
+    },
+    {
+      "date": "2027-01-17",
+      "track": "EN-WALL",
+      "slug": "wall-panel-workroom-cut-list-handoff",
+      "title": "Hand off a panel cut list to the fabrication team",
+      "keyword": "wall panel fabrication cut list handoff",
+      "description": "Provide a controlled wall panel cut list, drawing revision, identification and approval before releasing fabrication work.",
+      "summaryZh": "墙板加工尺寸交接。",
+      "products": [
+        "wall-panels"
+      ],
+      "image": "wall-presentation",
+      "source": "existing42",
+      "alt": "Decorative wood-look wall presentation with an inset panel sample",
+      "caption": "Existing supplier product presentation; the interior is illustrative, not an independently verified customer project or evidence of a material/performance classification.",
+      "status": "awaiting-approval",
+      "metaTitle": "Hand off a panel cut list to the fabrication team",
+      "locale": "en",
+      "imagePath": "/images/products/wall-panel-series/02-wall-panel-warm-wood-interior.webp",
+      "links": [
+        {
+          "product": "wall-panels",
+          "label": "Wall panels",
+          "path": "/en/wall-panels",
+          "quote": "/en/contact?product=wall-panels&article=wall-panel-workroom-cut-list-handoff#quote-form"
+        }
+      ],
+      "publishTimeBeijing": "00:00",
+      "publishTimeMoscow": "19:00 previous day",
+      "words": 246,
+      "proposedPublishAt": "2027-01-17T00:00:00+08:00",
+      "approvedForPublish": false,
+      "bodySource": [
+        "jan-2027-review-pack.md",
+        "jan-2027-en-development.md"
+      ]
+    },
+    {
+      "date": "2027-01-17",
+      "track": "RU",
+      "slug": "ru-spc-vozvrat-na-sklad",
+      "title": "Как учитывать возвращённые коробки SPC отдельно от новой партии?",
+      "keyword": "возврат коробок SPC складской учёт",
+      "description": "Ведите раздельный учёт возвращённых коробок SPC, проверяйте состояние и модель до решения о повторном размещении на складе.",
+      "summaryZh": "退货验收。",
+      "products": [
+        "spc-flooring"
+      ],
+      "image": "cartons",
+      "alt": "Коробки напольного покрытия SPC с печатным оформлением на паллете.",
+      "caption": "Справочное фото упаковки; не является подтверждением состояния, маркировки или пригодности возвращённого товара.",
+      "source": "existing42",
+      "status": "awaiting-approval",
+      "metaTitle": "Как учитывать возвращённые коробки SPC отдельно от новой партии?",
+      "locale": "ru",
+      "imagePath": "/images/content-library/spc-flooring/spc-flooring-spc-img-0026-2bbf77d7.webp",
+      "links": [
+        {
+          "product": "spc-flooring",
+          "label": "SPC",
+          "path": "/ru/spc-flooring/specs",
+          "quote": "/ru/contact?product=spc-flooring&article=ru-spc-vozvrat-na-sklad#quote-form"
+        }
+      ],
+      "publishTimeBeijing": "14:00",
+      "publishTimeMoscow": "09:00",
+      "words": 667,
+      "proposedPublishAt": "2027-01-17T09:00:00+03:00",
+      "approvedForPublish": false,
+      "bodySource": [
+        "jan-2027-review-pack.md",
+        "jan-2027-ru-development.md"
+      ]
+    },
+    {
+      "date": "2027-01-18",
+      "track": "EN-SPC",
+      "slug": "spc-procurement-spec-change-log",
+      "title": "Keep a controlled change log after SPC order confirmation",
+      "keyword": "SPC purchase specification change log",
+      "description": "Maintain a versioned SPC order change log linked to approved samples, quantities and affected commercial decisions.",
+      "summaryZh": "SPC订单规格变更。",
+      "products": [
+        "spc-flooring"
+      ],
+      "image": "planks",
+      "source": "existing42",
+      "alt": "Wood-look flooring plank faces and visible edges arranged as samples",
+      "caption": "Existing SPC product-library sample image. It does not establish a measurement, test result or batch identity.",
+      "status": "awaiting-approval",
+      "metaTitle": "Keep a controlled change log after SPC order confirmation",
+      "locale": "en",
+      "imagePath": "/images/content-library/spc-flooring/spc-flooring-spc-img-0008-fa3f70c0.webp",
+      "links": [
+        {
+          "product": "spc-flooring",
+          "label": "SPC flooring",
+          "path": "/en/spc-flooring/specs",
+          "quote": "/en/contact?product=spc-flooring&article=spc-procurement-spec-change-log#quote-form"
+        }
+      ],
+      "publishTimeBeijing": "00:00",
+      "publishTimeMoscow": "19:00 previous day",
+      "words": 258,
+      "proposedPublishAt": "2027-01-18T00:00:00+08:00",
+      "approvedForPublish": false,
+      "bodySource": [
+        "jan-2027-review-pack.md",
+        "jan-2027-en-development.md"
+      ]
+    },
+    {
+      "date": "2027-01-18",
+      "track": "EN-WALL",
+      "slug": "wall-panel-reception-corner-mockup",
+      "title": "Accept a reception corner mock-up before ordering decorative panels",
+      "keyword": "decorative wall reception corner mockup approval",
+      "description": "Use a representative corner mock-up to approve panel faces, seams and profiles before ordering a reception elevation.",
+      "summaryZh": "接待区转角样板。",
+      "products": [
+        "wall-panels",
+        "accessories"
+      ],
+      "image": "profile-samples",
+      "source": "existing42",
+      "alt": "White finishing profile samples showing straight and curved sections",
+      "caption": "Existing profile-sample image; it does not establish composition, dimensions, model identity or compatibility with a particular panel. Approve the actual panel/profile assembly separately.",
+      "status": "awaiting-approval",
+      "metaTitle": "Accept a reception corner mock-up before ordering decorative panels",
+      "locale": "en",
+      "imagePath": "/images/cases/scenario-wall-panel-accessories.jpg",
+      "links": [
+        {
+          "product": "wall-panels",
+          "label": "Wall panels",
+          "path": "/en/wall-panels",
+          "quote": "/en/contact?product=wall-panels&article=wall-panel-reception-corner-mockup#quote-form"
+        },
+        {
+          "product": "accessories",
+          "label": "Accessories",
+          "path": "/en/accessories",
+          "quote": "/en/contact?product=accessories&article=wall-panel-reception-corner-mockup#quote-form"
+        }
+      ],
+      "publishTimeBeijing": "00:00",
+      "publishTimeMoscow": "19:00 previous day",
+      "words": 255,
+      "proposedPublishAt": "2027-01-18T00:00:00+08:00",
+      "approvedForPublish": false,
+      "bodySource": [
+        "jan-2027-review-pack.md",
+        "jan-2027-en-development.md"
+      ]
+    },
+    {
+      "date": "2027-01-18",
+      "track": "RU",
+      "slug": "ru-spc-izmenenie-zakaza-zhurnal",
+      "title": "Как оформить изменение заказа SPC после согласования образца?",
+      "keyword": "изменение заказа SPC после согласования образца",
+      "description": "Оформляйте изменения спецификации SPC в журнале с версиями, образцами и решением покупателя до выпуска новой позиции.",
+      "summaryZh": "订单变更日志。",
+      "products": [
+        "spc-flooring"
+      ],
+      "image": "planks",
+      "alt": "Образцы напольных планок с различимыми рисунками лицевого слоя и кромками.",
+      "caption": "Справочные образцы SPC; не подтверждают утверждение изменения модели, заказ или производственные параметры.",
+      "source": "existing42",
+      "status": "awaiting-approval",
+      "metaTitle": "Как оформить изменение заказа SPC после согласования образца?",
+      "locale": "ru",
+      "imagePath": "/images/content-library/spc-flooring/spc-flooring-spc-img-0008-fa3f70c0.webp",
+      "links": [
+        {
+          "product": "spc-flooring",
+          "label": "SPC",
+          "path": "/ru/spc-flooring/specs",
+          "quote": "/ru/contact?product=spc-flooring&article=ru-spc-izmenenie-zakaza-zhurnal#quote-form"
+        }
+      ],
+      "publishTimeBeijing": "14:00",
+      "publishTimeMoscow": "09:00",
+      "words": 664,
+      "proposedPublishAt": "2027-01-18T09:00:00+03:00",
+      "approvedForPublish": false,
+      "bodySource": [
+        "jan-2027-review-pack.md",
+        "jan-2027-ru-development.md"
+      ]
+    },
+    {
+      "date": "2027-01-19",
+      "track": "EN-SPC",
+      "slug": "spc-importer-document-release-board",
+      "title": "Build a document release board for an SPC import",
+      "keyword": "SPC import document release board",
+      "description": "Track model and shipment documents, responsibilities and unresolved items before releasing an SPC import shipment.",
+      "summaryZh": "SPC进口单证放行。",
+      "products": [
+        "spc-flooring"
+      ],
+      "image": "loading",
+      "source": "existing42",
+      "alt": "Cartons stacked inside an open shipping container",
+      "caption": "Existing loading reference showing cartons in a container; not proof of a particular order's load quantity or safe-load approval.",
+      "status": "awaiting-approval",
+      "metaTitle": "Build a document release board for an SPC import",
+      "locale": "en",
+      "imagePath": "/images/home/factory/container-loading.webp",
+      "links": [
+        {
+          "product": "spc-flooring",
+          "label": "SPC flooring",
+          "path": "/en/spc-flooring/specs",
+          "quote": "/en/contact?product=spc-flooring&article=spc-importer-document-release-board#quote-form"
+        }
+      ],
+      "publishTimeBeijing": "00:00",
+      "publishTimeMoscow": "19:00 previous day",
+      "words": 260,
+      "proposedPublishAt": "2027-01-19T00:00:00+08:00",
+      "approvedForPublish": false,
+      "bodySource": [
+        "jan-2027-review-pack.md",
+        "jan-2027-en-development.md"
+      ]
+    },
+    {
+      "date": "2027-01-19",
+      "track": "EN-WALL",
+      "slug": "wall-panel-carton-orientation-receiving",
+      "title": "Record orientation requirements for decorative panel cartons",
+      "keyword": "decorative wall panel carton orientation receiving",
+      "description": "Record panel carton orientation, labels and receiving responsibilities using the actual packaging specification.",
+      "summaryZh": "外箱朝向接收。",
+      "products": [
+        "wall-panels"
+      ],
+      "image": "staging",
+      "source": "existing42",
+      "alt": "Bundled packages arranged in a warehouse staging area",
+      "caption": "Existing warehouse reference; order-specific identity, quantities and release status need separate confirmation.",
+      "status": "awaiting-approval",
+      "metaTitle": "Record orientation requirements for decorative panel cartons",
+      "locale": "en",
+      "imagePath": "/images/home/factory/carton-staging.webp",
+      "links": [
+        {
+          "product": "wall-panels",
+          "label": "Wall panels",
+          "path": "/en/wall-panels",
+          "quote": "/en/contact?product=wall-panels&article=wall-panel-carton-orientation-receiving#quote-form"
+        }
+      ],
+      "publishTimeBeijing": "00:00",
+      "publishTimeMoscow": "19:00 previous day",
+      "words": 242,
+      "proposedPublishAt": "2027-01-19T00:00:00+08:00",
+      "approvedForPublish": false,
+      "bodySource": [
+        "jan-2027-review-pack.md",
+        "jan-2027-en-development.md"
+      ]
+    },
+    {
+      "date": "2027-01-19",
+      "track": "RU",
+      "slug": "ru-import-spc-doska-dokumentov",
+      "title": "Как вести реестр готовности документов на импорт SPC?",
+      "keyword": "реестр документов импорт SPC",
+      "description": "Сформируйте реестр документов поставки SPC, отметьте версии, ответственных и открытые вопросы до отправления.",
+      "summaryZh": "进口文件登记。",
+      "products": [
+        "spc-flooring"
+      ],
+      "image": "loading",
+      "alt": "Уложенные внутри транспортного контейнера коробки.",
+      "caption": "Справочный вид погрузки, не доказывающий комплектность документов, массу или маршрут фактической поставки.",
+      "source": "existing42",
+      "status": "awaiting-approval",
+      "metaTitle": "Как вести реестр готовности документов на импорт SPC?",
+      "locale": "ru",
+      "imagePath": "/images/home/factory/container-loading.webp",
+      "links": [
+        {
+          "product": "spc-flooring",
+          "label": "SPC",
+          "path": "/ru/spc-flooring/specs",
+          "quote": "/ru/contact?product=spc-flooring&article=ru-import-spc-doska-dokumentov#quote-form"
+        }
+      ],
+      "publishTimeBeijing": "14:00",
+      "publishTimeMoscow": "09:00",
+      "words": 658,
+      "proposedPublishAt": "2027-01-19T09:00:00+03:00",
+      "approvedForPublish": false,
+      "bodySource": [
+        "jan-2027-review-pack.md",
+        "jan-2027-ru-development.md"
+      ]
+    },
+    {
+      "date": "2027-01-20",
+      "track": "EN-SPC",
+      "slug": "spc-pattern-direction-approval-plan",
+      "title": "Approve SPC pattern direction before setting the order quantity",
+      "keyword": "SPC flooring pattern direction approval",
+      "description": "Approve flooring layout direction and related model quantities before placing a wholesale SPC order.",
+      "summaryZh": "SPC铺设方向审批。",
+      "products": [
+        "spc-flooring"
+      ],
+      "image": "decors",
+      "source": "existing42",
+      "alt": "Several light and dark wood-look flooring plank samples",
+      "caption": "Physical decor examples from the existing SPC product library; final decor approval requires identified samples.",
+      "status": "awaiting-approval",
+      "metaTitle": "Approve SPC pattern direction before setting the order quantity",
+      "locale": "en",
+      "imagePath": "/images/content-library/spc-flooring/spc-flooring-1784365386-164b5409.webp",
+      "links": [
+        {
+          "product": "spc-flooring",
+          "label": "SPC flooring",
+          "path": "/en/spc-flooring/specs",
+          "quote": "/en/contact?product=spc-flooring&article=spc-pattern-direction-approval-plan#quote-form"
+        }
+      ],
+      "publishTimeBeijing": "00:00",
+      "publishTimeMoscow": "19:00 previous day",
+      "words": 246,
+      "proposedPublishAt": "2027-01-20T00:00:00+08:00",
+      "approvedForPublish": false,
+      "bodySource": [
+        "jan-2027-review-pack.md",
+        "jan-2027-en-development.md"
+      ]
+    },
+    {
+      "date": "2027-01-20",
+      "track": "EN-WALL",
+      "slug": "wall-panel-fixture-mounting-scope",
+      "title": "Define the mounting scope behind wall-mounted fixtures",
+      "keyword": "wall panels wall mounted fixture interface",
+      "description": "Identify the wall-mounted equipment and the professional mounting detail before specifying its surrounding decorative panels.",
+      "summaryZh": "墙板设备固定界面。",
+      "products": [
+        "wall-panels"
+      ],
+      "image": "wpc-presentation",
+      "source": "existing42",
+      "alt": "Interior wall-panel presentation with an inset showing hollow panel sections",
+      "caption": "Existing wall-panel presentation. Identify the quoted model separately; the image does not establish composition or test performance.",
+      "status": "awaiting-approval",
+      "metaTitle": "Define the mounting scope behind wall-mounted fixtures",
+      "locale": "en",
+      "imagePath": "/images/products/wall-panels/cards/wpc-wall-panels.png",
+      "links": [
+        {
+          "product": "wall-panels",
+          "label": "Wall panels",
+          "path": "/en/wall-panels",
+          "quote": "/en/contact?product=wall-panels&article=wall-panel-fixture-mounting-scope#quote-form"
+        }
+      ],
+      "publishTimeBeijing": "00:00",
+      "publishTimeMoscow": "19:00 previous day",
+      "words": 251,
+      "proposedPublishAt": "2027-01-20T00:00:00+08:00",
+      "approvedForPublish": false,
+      "bodySource": [
+        "jan-2027-review-pack.md",
+        "jan-2027-en-development.md"
+      ]
+    },
+    {
+      "date": "2027-01-20",
+      "track": "RU",
+      "slug": "ru-wall-panel-kreplenie-oborudovaniya",
+      "title": "Что уточнить до заказа панелей на стену с навесным оборудованием?",
+      "keyword": "стеновые панели навесное оборудование закупка",
+      "description": "Уточните проектные требования к навесному оборудованию, основанию и отделке до приобретения стеновых панелей.",
+      "summaryZh": "设备接口采购。",
+      "products": [
+        "wall-panels"
+      ],
+      "image": "wpc-presentation",
+      "alt": "Иллюстративная презентация декоративной облицовки с изображениями сечений стеновых панелей.",
+      "caption": "Справочная презентация отделки, не фото утверждённого объекта и не доказательство несущей способности панели или крепления.",
+      "source": "existing42",
+      "status": "awaiting-approval",
+      "metaTitle": "Что уточнить до заказа панелей на стену с навесным оборудованием?",
+      "locale": "ru",
+      "imagePath": "/images/products/wall-panels/cards/wpc-wall-panels.png",
+      "links": [
+        {
+          "product": "wall-panels",
+          "label": "Стеновые панели",
+          "path": "/ru/wall-panels",
+          "quote": "/ru/contact?product=wall-panels&article=ru-wall-panel-kreplenie-oborudovaniya#quote-form"
+        }
+      ],
+      "publishTimeBeijing": "14:00",
+      "publishTimeMoscow": "09:00",
+      "words": 659,
+      "proposedPublishAt": "2027-01-20T09:00:00+03:00",
+      "approvedForPublish": false,
+      "bodySource": [
+        "jan-2027-review-pack.md",
+        "jan-2027-ru-development.md"
+      ]
+    },
+    {
+      "date": "2027-01-21",
+      "track": "EN-SPC",
+      "slug": "spc-distributor-stock-age-review",
+      "title": "Review SPC inventory age before offering a clearance line",
+      "keyword": "SPC distributor ageing inventory review",
+      "description": "Review older SPC stock by model, records and condition before deciding whether to offer a separate clearance line.",
+      "summaryZh": "经销库存库龄。",
+      "products": [
+        "spc-flooring"
+      ],
+      "image": "cartons",
+      "source": "existing42",
+      "alt": "Printed SPC flooring cartons stacked on a pallet",
+      "caption": "Existing SPC carton reference, not the confirmed artwork, piece count or packing specification of a new order.",
+      "status": "awaiting-approval",
+      "metaTitle": "Review SPC inventory age before offering a clearance line",
+      "locale": "en",
+      "imagePath": "/images/content-library/spc-flooring/spc-flooring-spc-img-0026-2bbf77d7.webp",
+      "links": [
+        {
+          "product": "spc-flooring",
+          "label": "SPC flooring",
+          "path": "/en/spc-flooring/specs",
+          "quote": "/en/contact?product=spc-flooring&article=spc-distributor-stock-age-review#quote-form"
+        }
+      ],
+      "publishTimeBeijing": "00:00",
+      "publishTimeMoscow": "19:00 previous day",
+      "words": 262,
+      "proposedPublishAt": "2027-01-21T00:00:00+08:00",
+      "approvedForPublish": false,
+      "bodySource": [
+        "jan-2027-review-pack.md",
+        "jan-2027-en-development.md"
+      ]
+    },
+    {
+      "date": "2027-01-21",
+      "track": "EN-WALL",
+      "slug": "wall-panel-revision-catalogue-insert",
+      "title": "Keep distributor wall panel catalogue updates traceable",
+      "keyword": "wall panel distributor catalogue revision control",
+      "description": "Keep catalogue inserts linked to actual wall panel models, approved finishes and current specifications during dealer updates.",
+      "summaryZh": "经销目录换版。",
+      "products": [
+        "wall-panels"
+      ],
+      "image": "wall-decor-display",
+      "source": "existing42",
+      "alt": "Display of decorative wall-panel finishes including marble-look designs",
+      "caption": "Existing decorative-panel display. The pictured finishes do not establish material composition, a current SKU, stone content or a performance rating; confirm the quoted model and physical sample separately.",
+      "status": "awaiting-approval",
+      "metaTitle": "Keep distributor wall panel catalogue updates traceable",
+      "locale": "en",
+      "imagePath": "/images/products/wall-panels/line-uv.jpg",
+      "links": [
+        {
+          "product": "wall-panels",
+          "label": "Wall panels",
+          "path": "/en/wall-panels",
+          "quote": "/en/contact?product=wall-panels&article=wall-panel-revision-catalogue-insert#quote-form"
+        }
+      ],
+      "publishTimeBeijing": "00:00",
+      "publishTimeMoscow": "19:00 previous day",
+      "words": 256,
+      "proposedPublishAt": "2027-01-21T00:00:00+08:00",
+      "approvedForPublish": false,
+      "bodySource": [
+        "jan-2027-review-pack.md",
+        "jan-2027-en-development.md"
+      ]
+    },
+    {
+      "date": "2027-01-21",
+      "track": "RU",
+      "slug": "ru-spc-reviziya-ostatkov-dilera",
+      "title": "Как проверить старые остатки SPC перед новой закупкой?",
+      "keyword": "ревизия остатков SPC дилер склад закупка",
+      "description": "Проверьте старые товарные остатки SPC по модели, состоянию и документации до новой оптовой закупки.",
+      "summaryZh": "库存盘点。",
+      "products": [
+        "spc-flooring"
+      ],
+      "image": "cartons",
+      "alt": "Печатные коробки SPC, размещённые на паллете.",
+      "caption": "Иллюстрация вида упаковки, не подтверждающая текущий складской запас, срок хранения или пригодность конкретной партии.",
+      "source": "existing42",
+      "status": "awaiting-approval",
+      "metaTitle": "Как проверить старые остатки SPC перед новой закупкой?",
+      "locale": "ru",
+      "imagePath": "/images/content-library/spc-flooring/spc-flooring-spc-img-0026-2bbf77d7.webp",
+      "links": [
+        {
+          "product": "spc-flooring",
+          "label": "SPC",
+          "path": "/ru/spc-flooring/specs",
+          "quote": "/ru/contact?product=spc-flooring&article=ru-spc-reviziya-ostatkov-dilera#quote-form"
+        }
+      ],
+      "publishTimeBeijing": "14:00",
+      "publishTimeMoscow": "09:00",
+      "words": 660,
+      "proposedPublishAt": "2027-01-21T09:00:00+03:00",
+      "approvedForPublish": false,
+      "bodySource": [
+        "jan-2027-review-pack.md",
+        "jan-2027-ru-development.md"
+      ]
+    },
+    {
+      "date": "2027-01-22",
+      "track": "EN-SPC",
+      "slug": "spc-purchase-handover-ownership",
+      "title": "Assign ownership of unresolved SPC order questions",
+      "keyword": "SPC purchase handover open question ownership",
+      "description": "Assign owners and dates to unresolved SPC order questions so the approved specification reaches logistics and receiving teams.",
+      "summaryZh": "采购交接责任。",
+      "products": [
+        "spc-flooring"
+      ],
+      "image": "loading",
+      "source": "existing42",
+      "alt": "Cartons stacked inside an open shipping container",
+      "caption": "Existing loading reference showing cartons in a container; not proof of a particular order's load quantity or safe-load approval.",
+      "status": "awaiting-approval",
+      "metaTitle": "Assign ownership of unresolved SPC order questions",
+      "locale": "en",
+      "imagePath": "/images/home/factory/container-loading.webp",
+      "links": [
+        {
+          "product": "spc-flooring",
+          "label": "SPC flooring",
+          "path": "/en/spc-flooring/specs",
+          "quote": "/en/contact?product=spc-flooring&article=spc-purchase-handover-ownership#quote-form"
+        }
+      ],
+      "publishTimeBeijing": "00:00",
+      "publishTimeMoscow": "19:00 previous day",
+      "words": 266,
+      "proposedPublishAt": "2027-01-22T00:00:00+08:00",
+      "approvedForPublish": false,
+      "bodySource": [
+        "jan-2027-review-pack.md",
+        "jan-2027-en-development.md"
+      ]
+    },
+    {
+      "date": "2027-01-22",
+      "track": "EN-WALL",
+      "slug": "wall-panel-installation-handover-evidence",
+      "title": "Assemble the installation handover file for wall panels",
+      "keyword": "wall panel installation handover evidence",
+      "description": "Assemble the agreed wall panel model, samples, installation documentation and project handover evidence in one controlled file.",
+      "summaryZh": "墙板竣工交付资料。",
+      "products": [
+        "wall-panels"
+      ],
+      "image": "wall-presentation",
+      "source": "existing42",
+      "alt": "Decorative wood-look wall presentation with an inset panel sample",
+      "caption": "Existing supplier product presentation; the interior is illustrative, not an independently verified customer project or evidence of a material/performance classification.",
+      "status": "awaiting-approval",
+      "metaTitle": "Assemble the installation handover file for wall panels",
+      "locale": "en",
+      "imagePath": "/images/products/wall-panel-series/02-wall-panel-warm-wood-interior.webp",
+      "links": [
+        {
+          "product": "wall-panels",
+          "label": "Wall panels",
+          "path": "/en/wall-panels",
+          "quote": "/en/contact?product=wall-panels&article=wall-panel-installation-handover-evidence#quote-form"
+        }
+      ],
+      "publishTimeBeijing": "00:00",
+      "publishTimeMoscow": "19:00 previous day",
+      "words": 269,
+      "proposedPublishAt": "2027-01-22T00:00:00+08:00",
+      "approvedForPublish": false,
+      "bodySource": [
+        "jan-2027-review-pack.md",
+        "jan-2027-en-development.md"
+      ]
+    },
+    {
+      "date": "2027-01-22",
+      "track": "RU",
+      "slug": "ru-spc-peredacha-zakaza-otvetstvennost",
+      "title": "Как передать заказ SPC из закупок в логистику без потери открытых вопросов?",
+      "keyword": "передача заказа SPC из закупок в логистику",
+      "description": "Передайте согласованную спецификацию SPC, статус документов, упаковку и открытые вопросы ответственному за логистику.",
+      "summaryZh": "采购到物流交接。",
+      "products": [
+        "spc-flooring"
+      ],
+      "image": "factory",
+      "alt": "Обзор оборудования и рабочих зон в помещении производства строительных материалов.",
+      "caption": "Справочная фотография производственной зоны, не подтверждающая маршрут, количество или статус изготовления конкретной модели SPC.",
+      "source": "existing42",
+      "status": "awaiting-approval",
+      "metaTitle": "Передача заказа SPC из закупок в логистику",
+      "locale": "ru",
+      "imagePath": "/images/home/factory/01-production.jpg",
+      "links": [
+        {
+          "product": "spc-flooring",
+          "label": "SPC",
+          "path": "/ru/spc-flooring/specs",
+          "quote": "/ru/contact?product=spc-flooring&article=ru-spc-peredacha-zakaza-otvetstvennost#quote-form"
+        }
+      ],
+      "publishTimeBeijing": "14:00",
+      "publishTimeMoscow": "09:00",
+      "words": 693,
+      "proposedPublishAt": "2027-01-22T09:00:00+03:00",
+      "approvedForPublish": false,
+      "bodySource": [
+        "jan-2027-review-pack.md",
+        "jan-2027-ru-development.md"
+      ]
+    },
+    {
+      "date": "2027-01-23",
+      "track": "EN-SPC",
+      "slug": "herringbone-spc-left-right-plank-order",
+      "title": "Herringbone SPC Flooring: Check Left and Right Click Planks Before Ordering",
+      "keyword": "herringbone SPC left right planks",
+      "description": "Order herringbone SPC by verified plank orientation, paired quantities, layout and spare stock rather than total square metres alone.",
+      "summaryZh": "核验人字拼左右板、配对数量和补货方式。",
+      "products": [
+        "spc-flooring"
+      ],
+      "image": "planks",
+      "source": "extension48",
+      "alt": "Wood-look flooring plank faces and visible edges arranged as samples",
+      "caption": "Existing SPC product-library sample image. It does not establish a measurement, test result or batch identity. Ordinary flooring edge samples; no herringbone layout or A/B board is depicted.",
+      "imageReview": "Ordinary flooring edge samples; no herringbone layout or A/B board is depicted.",
+      "status": "awaiting-approval",
+      "metaTitle": "Herringbone SPC: Check Left and Right Click Planks",
+      "locale": "en",
+      "imagePath": "/images/content-library/spc-flooring/spc-flooring-spc-img-0008-fa3f70c0.webp",
+      "links": [
+        {
+          "product": "spc-flooring",
+          "label": "SPC flooring",
+          "path": "/en/spc-flooring/specs",
+          "quote": "/en/contact?product=spc-flooring&article=herringbone-spc-left-right-plank-order#quote-form"
+        }
+      ],
+      "publishTimeBeijing": "00:00",
+      "publishTimeMoscow": "19:00 previous day",
+      "words": 294,
+      "proposedPublishAt": "2027-01-23T00:00:00+08:00",
+      "approvedForPublish": false,
+      "bodySource": "jan-feb-2027-extension.json"
+    },
+    {
+      "date": "2027-01-23",
+      "track": "EN-WALL",
+      "slug": "bookmatched-marble-wall-panel-pair-approval",
+      "title": "Bookmatched Marble-Look Wall Panels: Review the Pair Before Approving the Order",
+      "keyword": "bookmatched marble look wall panels",
+      "description": "Specify mirrored panel pairs, face direction, elevation and labels before approving a marble-look wall panel wholesale order.",
+      "summaryZh": "确认对纹方向、板号、接缝和裁切顺序。",
+      "products": [
+        "wall-panels"
+      ],
+      "image": "wall-decor-display",
+      "source": "extension48",
+      "alt": "Display of decorative wall-panel finishes including marble-look designs",
+      "caption": "Existing decorative-panel display. The pictured finishes do not establish material composition, a current SKU, stone content or a performance rating; confirm the quoted model and physical sample separately. Decorative marble-look samples are visible; no verified mirrored pair or complete elevation is depicted.",
+      "imageReview": "Decorative marble-look samples are visible; no verified mirrored pair or complete elevation is depicted.",
+      "status": "awaiting-approval",
+      "metaTitle": "Bookmatched Marble-Look Wall Panels: Pair Approval",
+      "locale": "en",
+      "imagePath": "/images/products/wall-panels/line-uv.jpg",
+      "links": [
+        {
+          "product": "wall-panels",
+          "label": "Wall panels",
+          "path": "/en/wall-panels",
+          "quote": "/en/contact?product=wall-panels&article=bookmatched-marble-wall-panel-pair-approval#quote-form"
+        }
+      ],
+      "publishTimeBeijing": "00:00",
+      "publishTimeMoscow": "19:00 previous day",
+      "words": 297,
+      "proposedPublishAt": "2027-01-23T00:00:00+08:00",
+      "approvedForPublish": false,
+      "bodySource": "jan-feb-2027-extension.json"
+    },
+    {
+      "date": "2027-01-23",
+      "track": "RU",
+      "slug": "spc-lvt-one-decor-two-constructions",
+      "title": "SPC и клеевая LVT одного декора: как согласовать две конструкции в одной закупке?",
+      "keyword": "SPC и клеевая LVT одного декора оптом",
+      "description": "Согласуйте два физических образца, две конструкции, выделенные зоны и переходы, чтобы заказать SPC и клеевую LVT одного декора.",
+      "summaryZh": "同花色SPC和Dryback LVT采购，分别明确构造、样品和交接。",
+      "products": [
+        "spc-flooring",
+        "lvt-flooring",
+        "accessories"
+      ],
+      "image": "lvt-flex-sample",
+      "source": "extension48",
+      "alt": "Рука показывает гибкий образец LVT и его тёмную обратную сторону.",
+      "caption": "Справочный образец LVT, без измеренных показателей или подтверждённого артикула. Образец гибкой LVT как контекст сравнения; не подтверждает одну пару декоров SPC и LVT.",
+      "imageReview": "Образец гибкой LVT как контекст сравнения; не подтверждает одну пару декоров SPC и LVT.",
+      "status": "awaiting-approval",
+      "metaTitle": "SPC и клеевая LVT одного декора: согласование закупки",
+      "locale": "ru",
+      "imagePath": "/images/products/lvt/04-lvt-backing-flexibility-sample.webp",
+      "links": [
+        {
+          "product": "spc-flooring",
+          "label": "SPC",
+          "path": "/ru/spc-flooring/specs",
+          "quote": "/ru/contact?product=spc-flooring&article=spc-lvt-one-decor-two-constructions#quote-form"
+        },
+        {
+          "product": "lvt-flooring",
+          "label": "LVT",
+          "path": "/ru/lvt-flooring",
+          "quote": "/ru/contact?product=lvt-flooring&article=spc-lvt-one-decor-two-constructions#quote-form"
+        },
+        {
+          "product": "accessories",
+          "label": "Комплектующие",
+          "path": "/ru/accessories",
+          "quote": "/ru/contact?product=accessories&article=spc-lvt-one-decor-two-constructions#quote-form"
+        }
+      ],
+      "publishTimeBeijing": "14:00",
+      "publishTimeMoscow": "09:00",
+      "words": 674,
+      "proposedPublishAt": "2027-01-23T09:00:00+03:00",
+      "approvedForPublish": false,
+      "bodySource": "jan-feb-2027-extension.json"
+    },
+    {
+      "date": "2027-01-24",
+      "track": "EN-SPC",
+      "slug": "spc-stair-nosing-landing-transition-rfq",
+      "title": "SPC Stair Nosing and Landing Transitions: What a Buyer Must Confirm",
+      "keyword": "SPC stair nosing and landing transitions",
+      "description": "Prepare a stair component RFQ with floor build-up, section drawing, finished height, decorative sample and installer approval.",
+      "summaryZh": "区分楼梯踏步与普通收口；提供剖面及实际配合证据。",
+      "products": [
+        "spc-flooring",
+        "accessories"
+      ],
+      "image": "profile-samples",
+      "source": "extension48",
+      "alt": "White finishing profile samples showing straight and curved sections",
+      "caption": "Existing profile-sample image; it does not establish composition, dimensions, model identity or compatibility with a particular panel. Approve the actual panel/profile assembly separately. Generic finishing strips; not an identified stair nosing, locked section or staircase test.",
+      "imageReview": "Generic finishing strips; not an identified stair nosing, locked section or staircase test.",
+      "status": "awaiting-approval",
+      "metaTitle": "SPC Stair Nosing and Landing Transitions: What a Buyer Must Confirm",
+      "locale": "en",
+      "imagePath": "/images/cases/scenario-wall-panel-accessories.jpg",
+      "links": [
+        {
+          "product": "spc-flooring",
+          "label": "SPC flooring",
+          "path": "/en/spc-flooring/specs",
+          "quote": "/en/contact?product=spc-flooring&article=spc-stair-nosing-landing-transition-rfq#quote-form"
+        },
+        {
+          "product": "accessories",
+          "label": "Accessories",
+          "path": "/en/accessories",
+          "quote": "/en/contact?product=accessories&article=spc-stair-nosing-landing-transition-rfq#quote-form"
+        }
+      ],
+      "publishTimeBeijing": "00:00",
+      "publishTimeMoscow": "19:00 previous day",
+      "words": 290,
+      "proposedPublishAt": "2027-01-24T00:00:00+08:00",
+      "approvedForPublish": false,
+      "bodySource": "jan-feb-2027-extension.json"
+    },
+    {
+      "date": "2027-01-24",
+      "track": "EN-WALL",
+      "slug": "high-gloss-pet-wall-panel-finished-surface",
+      "title": "High-Gloss PET Wall Panels: Specify the Finished Surface, Not Just the Print",
+      "keyword": "high gloss PET wall panel surface specification",
+      "description": "Distinguish PET face film, gloss and removable shipment protection; approve the finished panel before a wholesale order.",
+      "summaryZh": "审核PET表面实际光泽和保护膜，不凭彩膜图判断。",
+      "products": [
+        "wall-panels"
+      ],
+      "image": "wall-presentation",
+      "source": "extension48",
+      "alt": "Decorative wood-look wall presentation with an inset panel sample",
+      "caption": "Existing supplier product presentation; the interior is illustrative, not an independently verified customer project or evidence of a material/performance classification. Illustrative wall finish and inset sample, not confirmation of PET, gloss grade or a shipping film.",
+      "imageReview": "Illustrative wall finish and inset sample, not confirmation of PET, gloss grade or a shipping film.",
+      "status": "awaiting-approval",
+      "metaTitle": "High-Gloss PET Wall Panels: Approve the Finished Face",
+      "locale": "en",
+      "imagePath": "/images/products/wall-panel-series/02-wall-panel-warm-wood-interior.webp",
+      "links": [
+        {
+          "product": "wall-panels",
+          "label": "Wall panels",
+          "path": "/en/wall-panels",
+          "quote": "/en/contact?product=wall-panels&article=high-gloss-pet-wall-panel-finished-surface#quote-form"
+        }
+      ],
+      "publishTimeBeijing": "00:00",
+      "publishTimeMoscow": "19:00 previous day",
+      "words": 290,
+      "proposedPublishAt": "2027-01-24T00:00:00+08:00",
+      "approvedForPublish": false,
+      "bodySource": "jan-feb-2027-extension.json"
+    },
+    {
+      "date": "2027-01-24",
+      "track": "RU",
+      "slug": "spc-stair-profile-height-lock-order",
+      "title": "Как заказать лестничный профиль к SPC и не перепутать высоту и замок?",
+      "keyword": "лестничный профиль к SPC заказать оптом",
+      "description": "Подготовьте чертёж ступени, данные пола, образцы профиля и согласование монтажного узла для запроса комплектующих SPC.",
+      "summaryZh": "楼梯收口按剖面、落地高度和锁扣分别核验。",
+      "products": [
+        "spc-flooring",
+        "accessories"
+      ],
+      "image": "profile-samples",
+      "source": "extension48",
+      "alt": "Светлые образцы отделочных профилей различного сечения.",
+      "caption": "Справочное изображение профилей; точная геометрия и совместимость согласуются отдельно. Общие образцы профилей, не подтверждённый лестничный элемент или совместимый замок.",
+      "imageReview": "Общие образцы профилей, не подтверждённый лестничный элемент или совместимый замок.",
+      "status": "awaiting-approval",
+      "metaTitle": "Как заказать лестничный профиль к SPC и не перепутать высоту и замок?",
+      "locale": "ru",
+      "imagePath": "/images/cases/scenario-wall-panel-accessories.jpg",
+      "links": [
+        {
+          "product": "spc-flooring",
+          "label": "SPC",
+          "path": "/ru/spc-flooring/specs",
+          "quote": "/ru/contact?product=spc-flooring&article=spc-stair-profile-height-lock-order#quote-form"
+        },
+        {
+          "product": "accessories",
+          "label": "Комплектующие",
+          "path": "/ru/accessories",
+          "quote": "/ru/contact?product=accessories&article=spc-stair-profile-height-lock-order#quote-form"
+        }
+      ],
+      "publishTimeBeijing": "14:00",
+      "publishTimeMoscow": "09:00",
+      "words": 678,
+      "proposedPublishAt": "2027-01-24T09:00:00+03:00",
+      "approvedForPublish": false,
+      "bodySource": "jan-feb-2027-extension.json"
+    },
+    {
+      "date": "2027-01-25",
+      "track": "EN-SPC",
+      "slug": "private-label-spc-carton-barcode-proof",
+      "title": "Private-Label SPC Cartons: Test the Barcode Before Printing the Whole Run",
+      "keyword": "private label SPC carton barcode proof",
+      "description": "Check buyer assigned codes against exact flooring SKUs and scan a print proof before authorising a private label carton run.",
+      "summaryZh": "印箱前实扫条码，核对SKU、包装面积、物料编码。",
+      "products": [
+        "spc-flooring",
+        "oem"
+      ],
+      "image": "cartons",
+      "source": "extension48",
+      "alt": "Printed SPC flooring cartons stacked on a pallet",
+      "caption": "Existing SPC carton reference, not the confirmed artwork, piece count or packing specification of a new order. SPC cartons are visible; no barcode scan or buyer-approved artwork is shown.",
+      "imageReview": "SPC cartons are visible; no barcode scan or buyer-approved artwork is shown.",
+      "status": "awaiting-approval",
+      "metaTitle": "Private-Label SPC Cartons: Verify Barcodes Before Printing",
+      "locale": "en",
+      "imagePath": "/images/content-library/spc-flooring/spc-flooring-spc-img-0026-2bbf77d7.webp",
+      "links": [
+        {
+          "product": "spc-flooring",
+          "label": "SPC flooring",
+          "path": "/en/spc-flooring/specs",
+          "quote": "/en/contact?product=spc-flooring&article=private-label-spc-carton-barcode-proof#quote-form"
+        },
+        {
+          "product": "oem",
+          "label": "OEM / private label",
+          "path": "/en/oem-service",
+          "quote": "/en/contact?product=oem&article=private-label-spc-carton-barcode-proof#quote-form"
+        }
+      ],
+      "publishTimeBeijing": "00:00",
+      "publishTimeMoscow": "19:00 previous day",
+      "words": 304,
+      "proposedPublishAt": "2027-01-25T00:00:00+08:00",
+      "approvedForPublish": false,
+      "bodySource": "jan-feb-2027-extension.json"
+    },
+    {
+      "date": "2027-01-25",
+      "track": "EN-WALL",
+      "slug": "three-custom-wall-panel-colours-film-allocation",
+      "title": "Three Custom Wall Panel Colours in One Small Order: Plan Film Use by Decor",
+      "keyword": "custom wall panel colours small order film",
+      "description": "Plan custom decor film allocation by colour, net panel demand, run scope and residual handling before comparing quotes.",
+      "summaryZh": "按花色拆分薄膜用量与净数量，小批量逐色询价。",
+      "products": [
+        "wall-panels",
+        "oem"
+      ],
+      "image": "wall-decor-display",
+      "source": "extension48",
+      "alt": "Display of decorative wall-panel finishes including marble-look designs",
+      "caption": "Existing decorative-panel display. The pictured finishes do not establish material composition, a current SKU, stone content or a performance rating; confirm the quoted model and physical sample separately. Wall finish display as decor context; no custom film run or colour allocation shown.",
+      "imageReview": "Wall finish display as decor context; no custom film run or colour allocation shown.",
+      "status": "awaiting-approval",
+      "metaTitle": "Custom Wall Panels: Film Allocation for Three Colours",
+      "locale": "en",
+      "imagePath": "/images/products/wall-panels/line-uv.jpg",
+      "links": [
+        {
+          "product": "wall-panels",
+          "label": "Wall panels",
+          "path": "/en/wall-panels",
+          "quote": "/en/contact?product=wall-panels&article=three-custom-wall-panel-colours-film-allocation#quote-form"
+        },
+        {
+          "product": "oem",
+          "label": "OEM / private label",
+          "path": "/en/oem-service",
+          "quote": "/en/contact?product=oem&article=three-custom-wall-panel-colours-film-allocation#quote-form"
+        }
+      ],
+      "publishTimeBeijing": "00:00",
+      "publishTimeMoscow": "19:00 previous day",
+      "words": 300,
+      "proposedPublishAt": "2027-01-25T00:00:00+08:00",
+      "approvedForPublish": false,
+      "bodySource": "jan-feb-2027-extension.json"
+    },
+    {
+      "date": "2027-01-25",
+      "track": "RU",
+      "slug": "spc-carton-barcode-proof-wholesale",
+      "title": "Как оптовику проверить штрихкоды на образце коробки SPC перед запуском упаковки?",
+      "keyword": "проверка штрихкода упаковки SPC оптом",
+      "description": "Сопоставьте артикулы и фактическое сканирование коробки SPC, проверьте количество и утверждайте отдельную версию макета.",
+      "summaryZh": "私牌包装条码验收，避免不同SKU在收货系统被归为同一条。",
+      "products": [
+        "spc-flooring",
+        "oem"
+      ],
+      "image": "cartons",
+      "source": "extension48",
+      "alt": "Коробки SPC, собранные в транспортную упаковку.",
+      "caption": "Справочное изображение упаковки, без подтверждения содержимого и маркировки конкретного заказа. Коробки SPC, не проверенный штрихкод или утверждённый макет покупателя.",
+      "imageReview": "Коробки SPC, не проверенный штрихкод или утверждённый макет покупателя.",
+      "status": "awaiting-approval",
+      "metaTitle": "Штрихкоды коробок SPC: проверка до печати",
+      "locale": "ru",
+      "imagePath": "/images/content-library/spc-flooring/spc-flooring-spc-img-0026-2bbf77d7.webp",
+      "links": [
+        {
+          "product": "spc-flooring",
+          "label": "SPC",
+          "path": "/ru/spc-flooring/specs",
+          "quote": "/ru/contact?product=spc-flooring&article=spc-carton-barcode-proof-wholesale#quote-form"
+        },
+        {
+          "product": "oem",
+          "label": "OEM / собственная марка",
+          "path": "/ru/oem-service",
+          "quote": "/ru/contact?product=oem&article=spc-carton-barcode-proof-wholesale#quote-form"
+        }
+      ],
+      "publishTimeBeijing": "14:00",
+      "publishTimeMoscow": "09:00",
+      "words": 663,
+      "proposedPublishAt": "2027-01-25T09:00:00+03:00",
+      "approvedForPublish": false,
+      "bodySource": "jan-feb-2027-extension.json"
+    },
+    {
+      "date": "2027-01-26",
+      "track": "EN-SPC",
+      "slug": "spc-underfloor-heating-complete-build-up-evidence",
+      "title": "SPC Flooring for Underfloor Heating: Request Evidence for the Complete Build-Up",
+      "keyword": "SPC flooring underfloor heating complete build up",
+      "description": "Ask for model-specific heating evidence and review the full floor assembly, including backing and substrate, before purchase.",
+      "summaryZh": "地暖项目按完整地面构造索取资料，不承诺通用适用。",
+      "products": [
+        "spc-flooring"
+      ],
+      "image": "stacks",
+      "source": "extension48",
+      "alt": "Three wood-look planks standing in front of stacked flooring boards",
+      "caption": "Existing product-library image; the pictured stacks do not establish current inventory or availability. Board stacks for flooring context; no heating assembly or thermal test.",
+      "imageReview": "Board stacks for flooring context; no heating assembly or thermal test.",
+      "status": "awaiting-approval",
+      "metaTitle": "SPC for Underfloor Heating: Model Evidence and Build-Up",
+      "locale": "en",
+      "imagePath": "/images/content-library/spc-flooring/spc-flooring-spc-img-0001-cfa4054a.webp",
+      "links": [
+        {
+          "product": "spc-flooring",
+          "label": "SPC flooring",
+          "path": "/en/spc-flooring/specs",
+          "quote": "/en/contact?product=spc-flooring&article=spc-underfloor-heating-complete-build-up-evidence#quote-form"
+        }
+      ],
+      "publishTimeBeijing": "00:00",
+      "publishTimeMoscow": "19:00 previous day",
+      "words": 287,
+      "proposedPublishAt": "2027-01-26T00:00:00+08:00",
+      "approvedForPublish": false,
+      "bodySource": "jan-feb-2027-extension.json"
+    },
+    {
+      "date": "2027-01-26",
+      "track": "EN-WALL",
+      "slug": "decorative-wall-panels-near-heat-sources",
+      "title": "Decorative Panels Near Heat Sources: Separate Appearance From Use Conditions",
+      "keyword": "decorative wall panels near heat sources specification",
+      "description": "Describe heat-source locations and request product evidence and designer-approved wall details before specifying decorative panels.",
+      "summaryZh": "热源邻近区域由项目专业人员明确使用条件与适用资料。",
+      "products": [
+        "wall-panels"
+      ],
+      "image": "wpc-presentation",
+      "source": "extension48",
+      "alt": "Interior wall-panel presentation with an inset showing hollow panel sections",
+      "caption": "Existing wall-panel presentation. Identify the quoted model separately; the image does not establish composition or test performance. Interior panel presentation only; no heat-source installation or test.",
+      "imageReview": "Interior panel presentation only; no heat-source installation or test.",
+      "status": "awaiting-approval",
+      "metaTitle": "Wall Panels Near Heat Sources: Use Conditions",
+      "locale": "en",
+      "imagePath": "/images/products/wall-panels/cards/wpc-wall-panels.png",
+      "links": [
+        {
+          "product": "wall-panels",
+          "label": "Wall panels",
+          "path": "/en/wall-panels",
+          "quote": "/en/contact?product=wall-panels&article=decorative-wall-panels-near-heat-sources#quote-form"
+        }
+      ],
+      "publishTimeBeijing": "00:00",
+      "publishTimeMoscow": "19:00 previous day",
+      "words": 295,
+      "proposedPublishAt": "2027-01-26T00:00:00+08:00",
+      "approvedForPublish": false,
+      "bodySource": "jan-feb-2027-extension.json"
+    },
+    {
+      "date": "2027-01-26",
+      "track": "RU",
+      "slug": "underfloor-heating-spc-model-documents",
+      "title": "Тёплый пол и SPC: какие документы нужны для закупки конкретной модели?",
+      "keyword": "SPC для тёплого пола документы производителя",
+      "description": "Соберите документы на конкретный SPC, подложку и полную конструкцию пола; передайте данные проектировщику для проверки.",
+      "summaryZh": "地暖适用性应由型号、底层构造、技术资料和专业审核决定。",
+      "products": [
+        "spc-flooring"
+      ],
+      "image": "stacks",
+      "source": "extension48",
+      "alt": "Древесные напольные планки перед стопками изделий.",
+      "caption": "Образцы продукции, без подтверждения наличия или конкретного артикула. Образцы планок; нет конструкции тёплого пола или теплового испытания.",
+      "imageReview": "Образцы планок; нет конструкции тёплого пола или теплового испытания.",
+      "status": "awaiting-approval",
+      "metaTitle": "Тёплый пол и SPC: какие документы нужны для закупки конкретной модели?",
+      "locale": "ru",
+      "imagePath": "/images/content-library/spc-flooring/spc-flooring-spc-img-0001-cfa4054a.webp",
+      "links": [
+        {
+          "product": "spc-flooring",
+          "label": "SPC",
+          "path": "/ru/spc-flooring/specs",
+          "quote": "/ru/contact?product=spc-flooring&article=underfloor-heating-spc-model-documents#quote-form"
+        }
+      ],
+      "publishTimeBeijing": "14:00",
+      "publishTimeMoscow": "09:00",
+      "words": 684,
+      "proposedPublishAt": "2027-01-26T09:00:00+03:00",
+      "approvedForPublish": false,
+      "bodySource": "jan-feb-2027-extension.json"
+    },
+    {
+      "date": "2027-01-27",
+      "track": "EN-SPC",
+      "slug": "licensed-spc-click-quotation-evidence-scope",
+      "title": "Licensed Click Systems in SPC Quotations: Compare the Evidence and Included Scope",
+      "keyword": "licensed SPC click system quotation evidence",
+      "description": "Compare named click systems using the exact model, written quotation scope and supporting documentation, not appearance alone.",
+      "summaryZh": "锁扣授权范围应以具体型号、报价及证明文件核验。",
+      "products": [
+        "spc-flooring",
+        "oem"
+      ],
+      "image": "planks",
+      "source": "extension48",
+      "alt": "Wood-look flooring plank faces and visible edges arranged as samples",
+      "caption": "Existing SPC product-library sample image. It does not establish a measurement, test result or batch identity. Sample edges only; no identified lock, licence or authorisation.",
+      "imageReview": "Sample edges only; no identified lock, licence or authorisation.",
+      "status": "awaiting-approval",
+      "metaTitle": "Licensed SPC Click Systems: Quote Scope and Evidence",
+      "locale": "en",
+      "imagePath": "/images/content-library/spc-flooring/spc-flooring-spc-img-0008-fa3f70c0.webp",
+      "links": [
+        {
+          "product": "spc-flooring",
+          "label": "SPC flooring",
+          "path": "/en/spc-flooring/specs",
+          "quote": "/en/contact?product=spc-flooring&article=licensed-spc-click-quotation-evidence-scope#quote-form"
+        },
+        {
+          "product": "oem",
+          "label": "OEM / private label",
+          "path": "/en/oem-service",
+          "quote": "/en/contact?product=oem&article=licensed-spc-click-quotation-evidence-scope#quote-form"
+        }
+      ],
+      "publishTimeBeijing": "00:00",
+      "publishTimeMoscow": "19:00 previous day",
+      "words": 296,
+      "proposedPublishAt": "2027-01-27T00:00:00+08:00",
+      "approvedForPublish": false,
+      "bodySource": "jan-feb-2027-extension.json"
+    },
+    {
+      "date": "2027-01-27",
+      "track": "EN-WALL",
+      "slug": "white-wall-panel-samples-digital-printing-trial",
+      "title": "White Wall Panel Samples for Customer Digital Printing: Specify the Trial Finish",
+      "keyword": "white wall panel samples digital printing trial",
+      "description": "Create a controlled buyer printing trial with identified white panel bases, finish references, process records and a signed sample decision.",
+      "summaryZh": "白板数字印刷样品按基材和表面编号制样试验。",
+      "products": [
+        "wall-panels",
+        "oem"
+      ],
+      "image": "wall-decor-display",
+      "source": "extension48",
+      "alt": "Display of decorative wall-panel finishes including marble-look designs",
+      "caption": "Existing decorative-panel display. The pictured finishes do not establish material composition, a current SKU, stone content or a performance rating; confirm the quoted model and physical sample separately. General wall decor display, not a white printing substrate or printing test.",
+      "imageReview": "General wall decor display, not a white printing substrate or printing test.",
+      "status": "awaiting-approval",
+      "metaTitle": "White Wall Panels for Digital Printing: Trial Samples",
+      "locale": "en",
+      "imagePath": "/images/products/wall-panels/line-uv.jpg",
+      "links": [
+        {
+          "product": "wall-panels",
+          "label": "Wall panels",
+          "path": "/en/wall-panels",
+          "quote": "/en/contact?product=wall-panels&article=white-wall-panel-samples-digital-printing-trial#quote-form"
+        },
+        {
+          "product": "oem",
+          "label": "OEM / private label",
+          "path": "/en/oem-service",
+          "quote": "/en/contact?product=oem&article=white-wall-panel-samples-digital-printing-trial#quote-form"
+        }
+      ],
+      "publishTimeBeijing": "00:00",
+      "publishTimeMoscow": "19:00 previous day",
+      "words": 294,
+      "proposedPublishAt": "2027-01-27T00:00:00+08:00",
+      "approvedForPublish": false,
+      "bodySource": "jan-feb-2027-extension.json"
+    },
+    {
+      "date": "2027-01-27",
+      "track": "RU",
+      "slug": "spc-click-license-quote-scope",
+      "title": "Как проверить, что предложение SPC с указанной системой замка включает согласованный лицензионный объём?",
+      "keyword": "SPC лицензированная система замка коммерческое предложение",
+      "description": "Сравните модель, название замковой системы, письменный объём предложения и относящиеся к нему документы до размещения заказа.",
+      "summaryZh": "比较锁扣授权及报价包含范围，最终资质由权利人或专家核验。",
+      "products": [
+        "spc-flooring",
+        "oem"
+      ],
+      "image": "planks",
+      "source": "extension48",
+      "alt": "Образцы напольных планок с древесным рисунком и видимыми кромками.",
+      "caption": "Справочная фотография образцов; конкретная модель и конфигурация подтверждаются отдельно. Кромки образцов, не доказательство лицензии или указанной системы замка.",
+      "imageReview": "Кромки образцов, не доказательство лицензии или указанной системы замка.",
+      "status": "awaiting-approval",
+      "metaTitle": "Система замка SPC: лицензионный объём предложения",
+      "locale": "ru",
+      "imagePath": "/images/content-library/spc-flooring/spc-flooring-spc-img-0008-fa3f70c0.webp",
+      "links": [
+        {
+          "product": "spc-flooring",
+          "label": "SPC",
+          "path": "/ru/spc-flooring/specs",
+          "quote": "/ru/contact?product=spc-flooring&article=spc-click-license-quote-scope#quote-form"
+        },
+        {
+          "product": "oem",
+          "label": "OEM / собственная марка",
+          "path": "/ru/oem-service",
+          "quote": "/ru/contact?product=oem&article=spc-click-license-quote-scope#quote-form"
+        }
+      ],
+      "publishTimeBeijing": "14:00",
+      "publishTimeMoscow": "09:00",
+      "words": 656,
+      "proposedPublishAt": "2027-01-27T09:00:00+03:00",
+      "approvedForPublish": false,
+      "bodySource": "jan-feb-2027-extension.json"
+    },
+    {
+      "date": "2027-01-28",
+      "track": "EN-SPC",
+      "slug": "square-spc-tiles-long-planks-transition",
+      "title": "Square SPC Tiles and Long Planks in One Project: Check Their Transition Before Quoting",
+      "keyword": "square SPC tiles and planks transition",
+      "description": "Compare model sections, finished heights and an approved transition before quoting square SPC tiles alongside long planks.",
+      "summaryZh": "方砖SPC与长板交接，规格不同不能直接假定锁扣互接。",
+      "products": [
+        "spc-flooring",
+        "accessories"
+      ],
+      "image": "stacks",
+      "source": "extension48",
+      "alt": "Three wood-look planks standing in front of stacked flooring boards",
+      "caption": "Existing product-library image; the pictured stacks do not establish current inventory or availability. Plank stock/sample context only; no verified square tile or inter-format joint.",
+      "imageReview": "Plank stock/sample context only; no verified square tile or inter-format joint.",
+      "status": "awaiting-approval",
+      "metaTitle": "Square SPC Tiles and Planks: Verify the Transition",
+      "locale": "en",
+      "imagePath": "/images/content-library/spc-flooring/spc-flooring-spc-img-0001-cfa4054a.webp",
+      "links": [
+        {
+          "product": "spc-flooring",
+          "label": "SPC flooring",
+          "path": "/en/spc-flooring/specs",
+          "quote": "/en/contact?product=spc-flooring&article=square-spc-tiles-long-planks-transition#quote-form"
+        },
+        {
+          "product": "accessories",
+          "label": "Accessories",
+          "path": "/en/accessories",
+          "quote": "/en/contact?product=accessories&article=square-spc-tiles-long-planks-transition#quote-form"
+        }
+      ],
+      "publishTimeBeijing": "00:00",
+      "publishTimeMoscow": "19:00 previous day",
+      "words": 304,
+      "proposedPublishAt": "2027-01-28T00:00:00+08:00",
+      "approvedForPublish": false,
+      "bodySource": "jan-feb-2027-extension.json"
+    },
+    {
+      "date": "2027-01-28",
+      "track": "EN-WALL",
+      "slug": "full-scale-decorative-wall-pattern-approval",
+      "title": "Approve a Full-Scale Decorative Wall Pattern, Not Only a Small Swatch",
+      "keyword": "full scale decorative wall panel pattern approval",
+      "description": "Review full-scale pattern size, viewing distance, repeat, seams and cuts using an agreed elevation before approving decorative panels.",
+      "summaryZh": "小色样不能证明大板纹理效果；确认真实比例与立面裁切。",
+      "products": [
+        "wall-panels"
+      ],
+      "image": "wall-decor-display",
+      "source": "extension48",
+      "alt": "Display of decorative wall-panel finishes including marble-look designs",
+      "caption": "Existing decorative-panel display. The pictured finishes do not establish material composition, a current SKU, stone content or a performance rating; confirm the quoted model and physical sample separately. Decor display illustrates variety; no verified full-scale project elevation.",
+      "imageReview": "Decor display illustrates variety; no verified full-scale project elevation.",
+      "status": "awaiting-approval",
+      "metaTitle": "Approve a Full-Scale Decorative Wall Pattern, Not Only a Small Swatch",
+      "locale": "en",
+      "imagePath": "/images/products/wall-panels/line-uv.jpg",
+      "links": [
+        {
+          "product": "wall-panels",
+          "label": "Wall panels",
+          "path": "/en/wall-panels",
+          "quote": "/en/contact?product=wall-panels&article=full-scale-decorative-wall-pattern-approval#quote-form"
+        }
+      ],
+      "publishTimeBeijing": "00:00",
+      "publishTimeMoscow": "19:00 previous day",
+      "words": 300,
+      "proposedPublishAt": "2027-01-28T00:00:00+08:00",
+      "approvedForPublish": false,
+      "bodySource": "jan-feb-2027-extension.json"
+    },
+    {
+      "date": "2027-01-28",
+      "track": "RU",
+      "slug": "lvt-glue-procurement-responsibility",
+      "title": "Клеевая LVT: кто отвечает за выбор и поставку клея при импортной закупке?",
+      "keyword": "клеевая LVT закупка клей ответственность поставка",
+      "description": "Отделите поставку покрытия от подготовки основания и выбора совместимого клея, определите ответственных и содержание коммерческой заявки.",
+      "summaryZh": "明确Dryback LVT、基层、胶黏剂选型与采购各方责任。",
+      "products": [
+        "lvt-flooring"
+      ],
+      "image": "lvt-flex-sample",
+      "source": "extension48",
+      "alt": "Рука показывает гибкий образец LVT и его тёмную обратную сторону.",
+      "caption": "Справочный образец LVT, без измеренных показателей или подтверждённого артикула. Образец LVT; не показывает выбранный клей или проверенный монтаж.",
+      "imageReview": "Образец LVT; не показывает выбранный клей или проверенный монтаж.",
+      "status": "awaiting-approval",
+      "metaTitle": "Клеевая LVT: выбор и поставка клея при импорте",
+      "locale": "ru",
+      "imagePath": "/images/products/lvt/04-lvt-backing-flexibility-sample.webp",
+      "links": [
+        {
+          "product": "lvt-flooring",
+          "label": "LVT",
+          "path": "/ru/lvt-flooring",
+          "quote": "/ru/contact?product=lvt-flooring&article=lvt-glue-procurement-responsibility#quote-form"
+        }
+      ],
+      "publishTimeBeijing": "14:00",
+      "publishTimeMoscow": "09:00",
+      "words": 665,
+      "proposedPublishAt": "2027-01-28T09:00:00+03:00",
+      "approvedForPublish": false,
+      "bodySource": "jan-feb-2027-extension.json"
+    },
+    {
+      "date": "2027-01-29",
+      "track": "EN-SPC",
+      "slug": "spc-large-glazed-facades-sunlight-site-conditions",
+      "title": "SPC Flooring Near Large Glazed Facades: Document Sunlight and Site Conditions",
+      "keyword": "SPC flooring near glazed facades sunlight",
+      "description": "Record exposed zones, glazing and project operating conditions; request evidence and review for the selected SPC model.",
+      "summaryZh": "玻璃幕墙附近的光照及现场使用条件单独核实。",
+      "products": [
+        "spc-flooring"
+      ],
+      "image": "planks",
+      "source": "extension48",
+      "alt": "Wood-look flooring plank faces and visible edges arranged as samples",
+      "caption": "Existing SPC product-library sample image. It does not establish a measurement, test result or batch identity. Floor samples only; no façade exposure or sunlight test.",
+      "imageReview": "Floor samples only; no façade exposure or sunlight test.",
+      "status": "awaiting-approval",
+      "metaTitle": "SPC Near Glazing: Sunlight and Site Conditions",
+      "locale": "en",
+      "imagePath": "/images/content-library/spc-flooring/spc-flooring-spc-img-0008-fa3f70c0.webp",
+      "links": [
+        {
+          "product": "spc-flooring",
+          "label": "SPC flooring",
+          "path": "/en/spc-flooring/specs",
+          "quote": "/en/contact?product=spc-flooring&article=spc-large-glazed-facades-sunlight-site-conditions#quote-form"
+        }
+      ],
+      "publishTimeBeijing": "00:00",
+      "publishTimeMoscow": "19:00 previous day",
+      "words": 298,
+      "proposedPublishAt": "2027-01-29T00:00:00+08:00",
+      "approvedForPublish": false,
+      "bodySource": "jan-feb-2027-extension.json"
+    },
+    {
+      "date": "2027-01-29",
+      "track": "EN-WALL",
+      "slug": "wall-panel-removable-protective-film-responsibility",
+      "title": "Removable Protective Film on Wall Panels: Agree Who Removes It and When",
+      "keyword": "removable protective film wall panels handling",
+      "description": "Identify temporary panel film, handling instructions, receiving evidence and responsibility before confirming the finished surface order.",
+      "summaryZh": "明确临时保护膜与永久装饰面不同，确认接收及移除责任。",
+      "products": [
+        "wall-panels"
+      ],
+      "image": "wall-presentation",
+      "source": "extension48",
+      "alt": "Decorative wood-look wall presentation with an inset panel sample",
+      "caption": "Existing supplier product presentation; the interior is illustrative, not an independently verified customer project or evidence of a material/performance classification. Decor surface presentation only; no removable protection layer verified.",
+      "imageReview": "Decor surface presentation only; no removable protection layer verified.",
+      "status": "awaiting-approval",
+      "metaTitle": "Wall Panel Protective Film: Removal Responsibilities",
+      "locale": "en",
+      "imagePath": "/images/products/wall-panel-series/02-wall-panel-warm-wood-interior.webp",
+      "links": [
+        {
+          "product": "wall-panels",
+          "label": "Wall panels",
+          "path": "/en/wall-panels",
+          "quote": "/en/contact?product=wall-panels&article=wall-panel-removable-protective-film-responsibility#quote-form"
+        }
+      ],
+      "publishTimeBeijing": "00:00",
+      "publishTimeMoscow": "19:00 previous day",
+      "words": 301,
+      "proposedPublishAt": "2027-01-29T00:00:00+08:00",
+      "approvedForPublish": false,
+      "bodySource": "jan-feb-2027-extension.json"
+    },
+    {
+      "date": "2027-01-29",
+      "track": "RU",
+      "slug": "pvc-ceiling-lighting-fixture-specification",
+      "title": "ПВХ-потолок и светильники: что согласовать в спецификации до заказа панелей?",
+      "keyword": "ПВХ потолок светильники спецификация оптом",
+      "description": "Согласуйте длины потолочных панелей, план светильников, доступ и ответственность за монтажные решения до коммерческого заказа.",
+      "summaryZh": "PVC天花采购先确认灯具位置、检修及支撑责任。",
+      "products": [
+        "pvc-ceiling",
+        "accessories"
+      ],
+      "image": "ceiling-sections",
+      "source": "extension48",
+      "alt": "Варианты поверхностей и пустотелых сечений ПВХ-потолочных панелей.",
+      "caption": "Справочное изображение потолочной продукции, не проектная схема. Варианты потолочных панелей; нет согласованного крепления светильников.",
+      "imageReview": "Варианты потолочных панелей; нет согласованного крепления светильников.",
+      "status": "awaiting-approval",
+      "metaTitle": "ПВХ-потолок и светильники: спецификация закупки",
+      "locale": "ru",
+      "imagePath": "/images/products/wall-panels/cards/pvc-ceiling-panels.png",
+      "links": [
+        {
+          "product": "pvc-ceiling",
+          "label": "ПВХ-потолок",
+          "path": "/ru/wall-panels#pvc-ceiling",
+          "quote": "/ru/contact?product=pvc-ceiling&article=pvc-ceiling-lighting-fixture-specification#quote-form"
+        },
+        {
+          "product": "accessories",
+          "label": "Комплектующие",
+          "path": "/ru/accessories",
+          "quote": "/ru/contact?product=accessories&article=pvc-ceiling-lighting-fixture-specification#quote-form"
+        }
+      ],
+      "publishTimeBeijing": "14:00",
+      "publishTimeMoscow": "09:00",
+      "words": 667,
+      "proposedPublishAt": "2027-01-29T09:00:00+03:00",
+      "approvedForPublish": false,
+      "bodySource": "jan-feb-2027-extension.json"
+    },
+    {
+      "date": "2027-01-30",
+      "track": "EN-SPC",
+      "slug": "spc-sample-fee-first-order-credit",
+      "title": "SPC Sample Charges and First-Order Credits: Keep the Two Transactions Traceable",
+      "keyword": "SPC sample fee first order credit",
+      "description": "Record sample-making and delivery fees separately, and document any agreed credit against a later commercial SPC order.",
+      "summaryZh": "样品费、运费和首单抵扣分别记账，不承诺实际优惠。",
+      "products": [
+        "spc-flooring",
+        "oem"
+      ],
+      "image": "planks",
+      "source": "extension48",
+      "alt": "Wood-look flooring plank faces and visible edges arranged as samples",
+      "caption": "Existing SPC product-library sample image. It does not establish a measurement, test result or batch identity. Floor samples as procurement context, not an agreed price or credit.",
+      "imageReview": "Floor samples as procurement context, not an agreed price or credit.",
+      "status": "awaiting-approval",
+      "metaTitle": "SPC Sample Fees and First-Order Credits",
+      "locale": "en",
+      "imagePath": "/images/content-library/spc-flooring/spc-flooring-spc-img-0008-fa3f70c0.webp",
+      "links": [
+        {
+          "product": "spc-flooring",
+          "label": "SPC flooring",
+          "path": "/en/spc-flooring/specs",
+          "quote": "/en/contact?product=spc-flooring&article=spc-sample-fee-first-order-credit#quote-form"
+        },
+        {
+          "product": "oem",
+          "label": "OEM / private label",
+          "path": "/en/oem-service",
+          "quote": "/en/contact?product=oem&article=spc-sample-fee-first-order-credit#quote-form"
+        }
+      ],
+      "publishTimeBeijing": "00:00",
+      "publishTimeMoscow": "19:00 previous day",
+      "words": 293,
+      "proposedPublishAt": "2027-01-30T00:00:00+08:00",
+      "approvedForPublish": false,
+      "bodySource": "jan-feb-2027-extension.json"
+    },
+    {
+      "date": "2027-01-30",
+      "track": "EN-WALL",
+      "slug": "custom-decor-wall-panel-setup-recurring-costs",
+      "title": "Custom Decor Wall Panel Quotations: Separate Setup Costs From Recurring Unit Costs",
+      "keyword": "custom decor wall panel setup and unit cost",
+      "description": "Understand quote scope for artwork or decor preparation, recurring panel costs, packing and repeat order assumptions.",
+      "summaryZh": "定制墙板报价分离一次性开发与重复单位成本。",
+      "products": [
+        "wall-panels",
+        "oem"
+      ],
+      "image": "wall-decor-display",
+      "source": "extension48",
+      "alt": "Display of decorative wall-panel finishes including marble-look designs",
+      "caption": "Existing decorative-panel display. The pictured finishes do not establish material composition, a current SKU, stone content or a performance rating; confirm the quoted model and physical sample separately. Decorative finishes illustrate sample choice, not a custom run or cost.",
+      "imageReview": "Decorative finishes illustrate sample choice, not a custom run or cost.",
+      "status": "awaiting-approval",
+      "metaTitle": "Custom Wall Panel Decors: Setup and Recurring Costs",
+      "locale": "en",
+      "imagePath": "/images/products/wall-panels/line-uv.jpg",
+      "links": [
+        {
+          "product": "wall-panels",
+          "label": "Wall panels",
+          "path": "/en/wall-panels",
+          "quote": "/en/contact?product=wall-panels&article=custom-decor-wall-panel-setup-recurring-costs#quote-form"
+        },
+        {
+          "product": "oem",
+          "label": "OEM / private label",
+          "path": "/en/oem-service",
+          "quote": "/en/contact?product=oem&article=custom-decor-wall-panel-setup-recurring-costs#quote-form"
+        }
+      ],
+      "publishTimeBeijing": "00:00",
+      "publishTimeMoscow": "19:00 previous day",
+      "words": 303,
+      "proposedPublishAt": "2027-01-30T00:00:00+08:00",
+      "approvedForPublish": false,
+      "bodySource": "jan-feb-2027-extension.json"
+    },
+    {
+      "date": "2027-01-30",
+      "track": "RU",
+      "slug": "wall-panels-multicolour-trial-setup-costs",
+      "title": "Пробный заказ панелей нескольких цветов: как сравнить стоимость подготовки и стоимость каждой позиции?",
+      "keyword": "пробный заказ стеновых панелей нескольких цветов стоимость",
+      "description": "Разделите стоимость подготовки декоров и стоимость изделий по каждой позиции, чтобы сравнить первую и повторную закупки.",
+      "summaryZh": "多色试单拆分开发、面板与包装成本并确认复购报价基础。",
+      "products": [
+        "wall-panels",
+        "oem"
+      ],
+      "image": "wall-decor-display",
+      "source": "extension48",
+      "alt": "Стенд с образцами декоративных поверхностей стеновых панелей.",
+      "caption": "Справочный стенд декоративных поверхностей; конкретный материал и декор согласуются отдельно. Декоративные поверхности, не подтверждённая стоимость подготовки или заказ.",
+      "imageReview": "Декоративные поверхности, не подтверждённая стоимость подготовки или заказ.",
+      "status": "awaiting-approval",
+      "metaTitle": "Пробная закупка панелей: подготовка и стоимость позиций",
+      "locale": "ru",
+      "imagePath": "/images/products/wall-panels/line-uv.jpg",
+      "links": [
+        {
+          "product": "wall-panels",
+          "label": "Стеновые панели",
+          "path": "/ru/wall-panels",
+          "quote": "/ru/contact?product=wall-panels&article=wall-panels-multicolour-trial-setup-costs#quote-form"
+        },
+        {
+          "product": "oem",
+          "label": "OEM / собственная марка",
+          "path": "/ru/oem-service",
+          "quote": "/ru/contact?product=oem&article=wall-panels-multicolour-trial-setup-costs#quote-form"
+        }
+      ],
+      "publishTimeBeijing": "14:00",
+      "publishTimeMoscow": "09:00",
+      "words": 676,
+      "proposedPublishAt": "2027-01-30T09:00:00+03:00",
+      "approvedForPublish": false,
+      "bodySource": "jan-feb-2027-extension.json"
+    },
+    {
+      "date": "2027-01-31",
+      "track": "EN-SPC",
+      "slug": "discontinued-spc-model-replacement-joint-check",
+      "title": "Replacing a Discontinued SPC Model: Validate the Joint Before Buying the New One",
+      "keyword": "discontinued SPC flooring replacement joint",
+      "description": "Use retained boards and original model records to validate a proposed replacement joint before buying repair or replenishment stock.",
+      "summaryZh": "停产型号替换先比原样和锁扣，不凭同色同厚直接替代。",
+      "products": [
+        "spc-flooring",
+        "accessories"
+      ],
+      "image": "planks",
+      "source": "extension48",
+      "alt": "Wood-look flooring plank faces and visible edges arranged as samples",
+      "caption": "Existing SPC product-library sample image. It does not establish a measurement, test result or batch identity. Floor samples; no discontinued model or replacement joint established.",
+      "imageReview": "Floor samples; no discontinued model or replacement joint established.",
+      "status": "awaiting-approval",
+      "metaTitle": "Discontinued SPC: Replacement and Joint Validation",
+      "locale": "en",
+      "imagePath": "/images/content-library/spc-flooring/spc-flooring-spc-img-0008-fa3f70c0.webp",
+      "links": [
+        {
+          "product": "spc-flooring",
+          "label": "SPC flooring",
+          "path": "/en/spc-flooring/specs",
+          "quote": "/en/contact?product=spc-flooring&article=discontinued-spc-model-replacement-joint-check#quote-form"
+        },
+        {
+          "product": "accessories",
+          "label": "Accessories",
+          "path": "/en/accessories",
+          "quote": "/en/contact?product=accessories&article=discontinued-spc-model-replacement-joint-check#quote-form"
+        }
+      ],
+      "publishTimeBeijing": "00:00",
+      "publishTimeMoscow": "19:00 previous day",
+      "words": 298,
+      "proposedPublishAt": "2027-01-31T00:00:00+08:00",
+      "approvedForPublish": false,
+      "bodySource": "jan-feb-2027-extension.json"
+    },
+    {
+      "date": "2027-01-31",
+      "track": "EN-WALL",
+      "slug": "discontinued-wall-panel-replacement-trim-section",
+      "title": "Replacement Trims for a Discontinued Wall Panel Range: Identify the Section First",
+      "keyword": "discontinued wall panel replacement trim section",
+      "description": "Find the retained profile section and panel interface before accepting a decorative colour match for replacement trim.",
+      "summaryZh": "停产墙板收口先确认剖面、覆盖和颜色，不承诺通用替换。",
+      "products": [
+        "wall-panels",
+        "accessories"
+      ],
+      "image": "profile-samples",
+      "source": "extension48",
+      "alt": "White finishing profile samples showing straight and curved sections",
+      "caption": "Existing profile-sample image; it does not establish composition, dimensions, model identity or compatibility with a particular panel. Approve the actual panel/profile assembly separately. Profile samples demonstrate why sections are checked; not old/replacement matches.",
+      "imageReview": "Profile samples demonstrate why sections are checked; not old/replacement matches.",
+      "status": "awaiting-approval",
+      "metaTitle": "Discontinued Wall Panel Trims: Check the Section",
+      "locale": "en",
+      "imagePath": "/images/cases/scenario-wall-panel-accessories.jpg",
+      "links": [
+        {
+          "product": "wall-panels",
+          "label": "Wall panels",
+          "path": "/en/wall-panels",
+          "quote": "/en/contact?product=wall-panels&article=discontinued-wall-panel-replacement-trim-section#quote-form"
+        },
+        {
+          "product": "accessories",
+          "label": "Accessories",
+          "path": "/en/accessories",
+          "quote": "/en/contact?product=accessories&article=discontinued-wall-panel-replacement-trim-section#quote-form"
+        }
+      ],
+      "publishTimeBeijing": "00:00",
+      "publishTimeMoscow": "19:00 previous day",
+      "words": 298,
+      "proposedPublishAt": "2027-01-31T00:00:00+08:00",
+      "approvedForPublish": false,
+      "bodySource": "jan-feb-2027-extension.json"
+    },
+    {
+      "date": "2027-01-31",
+      "track": "RU",
+      "slug": "discontinued-spc-wall-panel-replacement",
+      "title": "Как заказать замену снятым с ассортимента панелям или SPC без обещания полной совместимости?",
+      "keyword": "замена снятого с ассортимента SPC и стеновых панелей",
+      "description": "Установите исходную модель, соберите образцы, проверьте интерфейс и отдельно согласуйте возможную замену покрытия или панели.",
+      "summaryZh": "停产SPC/墙板替换按原型号、样品和界面评估，分辨精确替换及新方案。",
+      "products": [
+        "spc-flooring",
+        "wall-panels",
+        "accessories"
+      ],
+      "image": "profile-samples",
+      "source": "extension48",
+      "alt": "Светлые образцы отделочных профилей различного сечения.",
+      "caption": "Справочное изображение профилей; точная геометрия и совместимость согласуются отдельно. Общие профили, не подтверждённая замена снятых с ассортимента моделей.",
+      "imageReview": "Общие профили, не подтверждённая замена снятых с ассортимента моделей.",
+      "status": "awaiting-approval",
+      "metaTitle": "Замена снятых с ассортимента SPC и стеновых панелей",
+      "locale": "ru",
+      "imagePath": "/images/cases/scenario-wall-panel-accessories.jpg",
+      "links": [
+        {
+          "product": "spc-flooring",
+          "label": "SPC",
+          "path": "/ru/spc-flooring/specs",
+          "quote": "/ru/contact?product=spc-flooring&article=discontinued-spc-wall-panel-replacement#quote-form"
+        },
+        {
+          "product": "wall-panels",
+          "label": "Стеновые панели",
+          "path": "/ru/wall-panels",
+          "quote": "/ru/contact?product=wall-panels&article=discontinued-spc-wall-panel-replacement#quote-form"
+        },
+        {
+          "product": "accessories",
+          "label": "Комплектующие",
+          "path": "/ru/accessories",
+          "quote": "/ru/contact?product=accessories&article=discontinued-spc-wall-panel-replacement#quote-form"
+        }
+      ],
+      "publishTimeBeijing": "14:00",
+      "publishTimeMoscow": "09:00",
+      "words": 666,
+      "proposedPublishAt": "2027-01-31T09:00:00+03:00",
+      "approvedForPublish": false,
+      "bodySource": "jan-feb-2027-extension.json"
+    },
+    {
+      "date": "2027-02-01",
+      "track": "EN-SPC",
+      "slug": "spc-plank-dimensional-tolerance-inspection-record",
+      "title": "SPC Plank Dimensional Tolerances: Agree the Measurement Record Before Inspection",
+      "keyword": "SPC plank dimensional tolerance measurement record",
+      "description": "Agree nominal dimensions, measurement method, sample identities and model-specific acceptance criteria before SPC inspection.",
+      "summaryZh": "SPC尺寸公差检验记录应先确定测法、抽样和合格标准。",
+      "products": [
+        "spc-flooring"
+      ],
+      "image": "stacks",
+      "source": "extension48",
+      "alt": "Three wood-look planks standing in front of stacked flooring boards",
+      "caption": "Existing product-library image; the pictured stacks do not establish current inventory or availability. Stacked flooring boards; no dimensions measured or tolerance report.",
+      "imageReview": "Stacked flooring boards; no dimensions measured or tolerance report.",
+      "status": "awaiting-approval",
+      "metaTitle": "SPC Plank Dimensions: Tolerance Inspection Records",
+      "locale": "en",
+      "imagePath": "/images/content-library/spc-flooring/spc-flooring-spc-img-0001-cfa4054a.webp",
+      "links": [
+        {
+          "product": "spc-flooring",
+          "label": "SPC flooring",
+          "path": "/en/spc-flooring/specs",
+          "quote": "/en/contact?product=spc-flooring&article=spc-plank-dimensional-tolerance-inspection-record#quote-form"
+        }
+      ],
+      "publishTimeBeijing": "00:00",
+      "publishTimeMoscow": "19:00 previous day",
+      "words": 296,
+      "proposedPublishAt": "2027-02-01T00:00:00+08:00",
+      "approvedForPublish": false,
+      "bodySource": "jan-feb-2027-extension.json"
+    },
+    {
+      "date": "2027-02-01",
+      "track": "EN-WALL",
+      "slug": "decorative-wall-panel-retail-carton-export-protection",
+      "title": "Retail Carton Plus Export Protection for Decorative Panels: Specify Both Layers",
+      "keyword": "decorative wall panel retail carton export protection",
+      "description": "Specify retail presentation cartons and separate export protection by unit dimensions, handling, weight and scope.",
+      "summaryZh": "零售展示纸箱与出口外保护分层报价，明确尺寸和装箱要求。",
+      "products": [
+        "wall-panels",
+        "oem"
+      ],
+      "image": "staging",
+      "source": "extension48",
+      "alt": "Bundled packages arranged in a warehouse staging area",
+      "caption": "Existing warehouse reference; order-specific identity, quantities and release status need separate confirmation. Generic warehouse packages, not a wall-panel retail carton prototype or pack-strength test.",
+      "imageReview": "Generic warehouse packages, not a wall-panel retail carton prototype or pack-strength test.",
+      "status": "awaiting-approval",
+      "metaTitle": "Wall Panels: Retail Cartons and Export Protection",
+      "locale": "en",
+      "imagePath": "/images/home/factory/carton-staging.webp",
+      "links": [
+        {
+          "product": "wall-panels",
+          "label": "Wall panels",
+          "path": "/en/wall-panels",
+          "quote": "/en/contact?product=wall-panels&article=decorative-wall-panel-retail-carton-export-protection#quote-form"
+        },
+        {
+          "product": "oem",
+          "label": "OEM / private label",
+          "path": "/en/oem-service",
+          "quote": "/en/contact?product=oem&article=decorative-wall-panel-retail-carton-export-protection#quote-form"
+        }
+      ],
+      "publishTimeBeijing": "00:00",
+      "publishTimeMoscow": "19:00 previous day",
+      "words": 299,
+      "proposedPublishAt": "2027-02-01T00:00:00+08:00",
+      "approvedForPublish": false,
+      "bodySource": "jan-feb-2027-extension.json"
+    },
+    {
+      "date": "2027-02-01",
+      "track": "RU",
+      "slug": "long-wide-wall-panel-packing-unloading-storage",
+      "title": "Длинные и широкоформатные панели: что согласовать между упаковкой, разгрузкой и местом хранения?",
+      "keyword": "длинные широкоформатные стеновые панели упаковка разгрузка",
+      "description": "Проверьте реальные габариты и массу грузовых мест, согласуйте маршрут до склада и ответственность за приёмку длинных панелей.",
+      "summaryZh": "长宽墙板采购按实际包装尺寸、毛重、通道及卸货条件核验。",
+      "products": [
+        "wall-panels"
+      ],
+      "image": "loading",
+      "source": "extension48",
+      "alt": "Коробки, размещённые внутри грузового контейнера.",
+      "caption": "Справочное фото загрузки, без подтверждённого расчёта груза. Общий вид загрузки, не схема разгрузки длинных стеновых панелей.",
+      "imageReview": "Общий вид загрузки, не схема разгрузки длинных стеновых панелей.",
+      "status": "awaiting-approval",
+      "metaTitle": "Длинные стеновые панели: упаковка, разгрузка и хранение",
+      "locale": "ru",
+      "imagePath": "/images/home/factory/container-loading.webp",
+      "links": [
+        {
+          "product": "wall-panels",
+          "label": "Стеновые панели",
+          "path": "/ru/wall-panels",
+          "quote": "/ru/contact?product=wall-panels&article=long-wide-wall-panel-packing-unloading-storage#quote-form"
+        }
+      ],
+      "publishTimeBeijing": "14:00",
+      "publishTimeMoscow": "09:00",
+      "words": 659,
+      "proposedPublishAt": "2027-02-01T09:00:00+03:00",
+      "approvedForPublish": false,
+      "bodySource": "jan-feb-2027-extension.json"
+    },
+    {
+      "date": "2027-02-02",
+      "track": "EN-SPC",
+      "slug": "spc-heavy-furniture-model-load-evidence",
+      "title": "SPC Flooring Under Heavy Furniture: Ask for the Relevant Model Evidence",
+      "keyword": "SPC flooring heavy furniture model evidence",
+      "description": "Describe stationary loads, support details, substrate and applicable evidence before selecting SPC for heavy furniture areas.",
+      "summaryZh": "重型家具受力及移动条件需要型号证据，不从耐磨层推断承重。",
+      "products": [
+        "spc-flooring"
+      ],
+      "image": "planks",
+      "source": "extension48",
+      "alt": "Wood-look flooring plank faces and visible edges arranged as samples",
+      "caption": "Existing SPC product-library sample image. It does not establish a measurement, test result or batch identity. Floor samples only; no load or furniture test.",
+      "imageReview": "Floor samples only; no load or furniture test.",
+      "status": "awaiting-approval",
+      "metaTitle": "SPC Under Heavy Furniture: Model Evidence",
+      "locale": "en",
+      "imagePath": "/images/content-library/spc-flooring/spc-flooring-spc-img-0008-fa3f70c0.webp",
+      "links": [
+        {
+          "product": "spc-flooring",
+          "label": "SPC flooring",
+          "path": "/en/spc-flooring/specs",
+          "quote": "/en/contact?product=spc-flooring&article=spc-heavy-furniture-model-load-evidence#quote-form"
+        }
+      ],
+      "publishTimeBeijing": "00:00",
+      "publishTimeMoscow": "19:00 previous day",
+      "words": 290,
+      "proposedPublishAt": "2027-02-02T00:00:00+08:00",
+      "approvedForPublish": false,
+      "bodySource": "jan-feb-2027-extension.json"
+    },
+    {
+      "date": "2027-02-02",
+      "track": "EN-WALL",
+      "slug": "curved-feature-wall-flexible-vs-flat-panels",
+      "title": "Curved Feature Walls: Distinguish a Flexible Panel Offer From a Flat Panel Offer",
+      "keyword": "curved feature wall flexible panel specification",
+      "description": "Review actual flexible panel construction, verified limits, shaped substrate and mock-up before accepting a curved wall offer.",
+      "summaryZh": "曲面墙板与平板分开，确认样品、曲率限制和专业安装设计。",
+      "products": [
+        "wall-panels"
+      ],
+      "image": "wpc-presentation",
+      "source": "extension48",
+      "alt": "Interior wall-panel presentation with an inset showing hollow panel sections",
+      "caption": "Existing wall-panel presentation. Identify the quoted model separately; the image does not establish composition or test performance. Flat interior panel presentation, not a flexible specimen or radius test.",
+      "imageReview": "Flat interior panel presentation, not a flexible specimen or radius test.",
+      "status": "awaiting-approval",
+      "metaTitle": "Curved Feature Walls: Flexible vs Flat Panels",
+      "locale": "en",
+      "imagePath": "/images/products/wall-panels/cards/wpc-wall-panels.png",
+      "links": [
+        {
+          "product": "wall-panels",
+          "label": "Wall panels",
+          "path": "/en/wall-panels",
+          "quote": "/en/contact?product=wall-panels&article=curved-feature-wall-flexible-vs-flat-panels#quote-form"
+        }
+      ],
+      "publishTimeBeijing": "00:00",
+      "publishTimeMoscow": "19:00 previous day",
+      "words": 302,
+      "proposedPublishAt": "2027-02-02T00:00:00+08:00",
+      "approvedForPublish": false,
+      "bodySource": "jan-feb-2027-extension.json"
+    },
+    {
+      "date": "2027-02-02",
+      "track": "RU",
+      "slug": "retail-shop-spc-lvt-load-operation-rfq",
+      "title": "Напольное покрытие для магазина: как описать нагрузки и эксплуатацию до запроса SPC или LVT?",
+      "keyword": "SPC LVT напольное покрытие магазина нагрузки закупка",
+      "description": "Опишите эксплуатационные зоны магазина, оборудование, движение, уборку и требования проекта перед сравнением конкретных SPC и LVT.",
+      "summaryZh": "门店铺装按固定设备、移动载荷、清洁和基层分区提交证据。",
+      "products": [
+        "spc-flooring",
+        "lvt-flooring"
+      ],
+      "image": "lvt-flex-sample",
+      "source": "extension48",
+      "alt": "Рука показывает гибкий образец LVT и его тёмную обратную сторону.",
+      "caption": "Справочный образец LVT, без измеренных показателей или подтверждённого артикула. Образец LVT, не испытание под нагрузкой в магазине.",
+      "imageReview": "Образец LVT, не испытание под нагрузкой в магазине.",
+      "status": "awaiting-approval",
+      "metaTitle": "SPC и LVT для магазина: нагрузки и эксплуатация",
+      "locale": "ru",
+      "imagePath": "/images/products/lvt/04-lvt-backing-flexibility-sample.webp",
+      "links": [
+        {
+          "product": "spc-flooring",
+          "label": "SPC",
+          "path": "/ru/spc-flooring/specs",
+          "quote": "/ru/contact?product=spc-flooring&article=retail-shop-spc-lvt-load-operation-rfq#quote-form"
+        },
+        {
+          "product": "lvt-flooring",
+          "label": "LVT",
+          "path": "/ru/lvt-flooring",
+          "quote": "/ru/contact?product=lvt-flooring&article=retail-shop-spc-lvt-load-operation-rfq#quote-form"
+        }
+      ],
+      "publishTimeBeijing": "14:00",
+      "publishTimeMoscow": "09:00",
+      "words": 665,
+      "proposedPublishAt": "2027-02-02T09:00:00+03:00",
+      "approvedForPublish": false,
+      "bodySource": "jan-feb-2027-extension.json"
+    },
+    {
+      "date": "2027-02-03",
+      "track": "EN-SPC",
+      "slug": "dual-source-spc-backup-model-separated-locks",
+      "title": "Dual-Source SPC Flooring: Define the Backup Model Without Mixing Click Systems",
+      "keyword": "dual source SPC flooring backup model",
+      "description": "Set approved primary and backup models, segregated zones, compatible interface review and stock policy without assuming mixed locks.",
+      "summaryZh": "双供应商备选型号必须分别审批及隔离锁扣系统。",
+      "products": [
+        "spc-flooring"
+      ],
+      "image": "stacks",
+      "source": "extension48",
+      "alt": "Three wood-look planks standing in front of stacked flooring boards",
+      "caption": "Existing product-library image; the pictured stacks do not establish current inventory or availability. Floor samples/stacks, not named supplies or compatible alternative stock.",
+      "imageReview": "Floor samples/stacks, not named supplies or compatible alternative stock.",
+      "status": "awaiting-approval",
+      "metaTitle": "Dual-Source SPC: Approve the Backup Model",
+      "locale": "en",
+      "imagePath": "/images/content-library/spc-flooring/spc-flooring-spc-img-0001-cfa4054a.webp",
+      "links": [
+        {
+          "product": "spc-flooring",
+          "label": "SPC flooring",
+          "path": "/en/spc-flooring/specs",
+          "quote": "/en/contact?product=spc-flooring&article=dual-source-spc-backup-model-separated-locks#quote-form"
+        }
+      ],
+      "publishTimeBeijing": "00:00",
+      "publishTimeMoscow": "19:00 previous day",
+      "words": 289,
+      "proposedPublishAt": "2027-02-03T00:00:00+08:00",
+      "approvedForPublish": false,
+      "bodySource": "jan-feb-2027-extension.json"
+    },
+    {
+      "date": "2027-02-03",
+      "track": "EN-WALL",
+      "slug": "wall-panel-finishing-profile-two-options-approved-detail",
+      "title": "Compare Two Wall Panel Finishing Profile Options in One Approved Detail",
+      "keyword": "wall panel finishing profile options comparison",
+      "description": "Compare profile sections, visibility and coverage with the actual panel and an installer-approved detail before ordering.",
+      "summaryZh": "同一墙面节点比较两种收口方案，各自确认覆盖和显露效果。",
+      "products": [
+        "wall-panels",
+        "accessories"
+      ],
+      "image": "profile-samples",
+      "source": "extension48",
+      "alt": "White finishing profile samples showing straight and curved sections",
+      "caption": "Existing profile-sample image; it does not establish composition, dimensions, model identity or compatibility with a particular panel. Approve the actual panel/profile assembly separately. Multiple generic finishing profiles; not a verified pair for the same model.",
+      "imageReview": "Multiple generic finishing profiles; not a verified pair for the same model.",
+      "status": "awaiting-approval",
+      "metaTitle": "Wall Panel Finishing Profiles: Compare Two Options",
+      "locale": "en",
+      "imagePath": "/images/cases/scenario-wall-panel-accessories.jpg",
+      "links": [
+        {
+          "product": "wall-panels",
+          "label": "Wall panels",
+          "path": "/en/wall-panels",
+          "quote": "/en/contact?product=wall-panels&article=wall-panel-finishing-profile-two-options-approved-detail#quote-form"
+        },
+        {
+          "product": "accessories",
+          "label": "Accessories",
+          "path": "/en/accessories",
+          "quote": "/en/contact?product=accessories&article=wall-panel-finishing-profile-two-options-approved-detail#quote-form"
+        }
+      ],
+      "publishTimeBeijing": "00:00",
+      "publishTimeMoscow": "19:00 previous day",
+      "words": 294,
+      "proposedPublishAt": "2027-02-03T00:00:00+08:00",
+      "approvedForPublish": false,
+      "bodySource": "jan-feb-2027-extension.json"
+    },
+    {
+      "date": "2027-02-03",
+      "track": "RU",
+      "slug": "two-suppliers-decoration-systems-backup-model",
+      "title": "Два поставщика на одном объекте: как разделить системы отделки и согласовать запасную модель?",
+      "keyword": "два поставщика SPC стеновых панелей запасная модель",
+      "description": "Разделите модели и участки, оформите альтернативу отдельной спецификацией и не смешивайте неподтверждённые замки или профили.",
+      "summaryZh": "同一项目双供应商按区域、系统边界和备用库存独立批准。",
+      "products": [
+        "spc-flooring",
+        "wall-panels",
+        "accessories"
+      ],
+      "image": "staging",
+      "source": "extension48",
+      "alt": "Упакованные грузовые места в складской зоне.",
+      "caption": "Справочное фото склада, без подтверждения модели, заказа или наличия. Складской контекст, не две идентифицированные системы или запасной заказ.",
+      "imageReview": "Складской контекст, не две идентифицированные системы или запасной заказ.",
+      "status": "awaiting-approval",
+      "metaTitle": "Два поставщика отделки: границы систем и запасная модель",
+      "locale": "ru",
+      "imagePath": "/images/home/factory/carton-staging.webp",
+      "links": [
+        {
+          "product": "spc-flooring",
+          "label": "SPC",
+          "path": "/ru/spc-flooring/specs",
+          "quote": "/ru/contact?product=spc-flooring&article=two-suppliers-decoration-systems-backup-model#quote-form"
+        },
+        {
+          "product": "wall-panels",
+          "label": "Стеновые панели",
+          "path": "/ru/wall-panels",
+          "quote": "/ru/contact?product=wall-panels&article=two-suppliers-decoration-systems-backup-model#quote-form"
+        },
+        {
+          "product": "accessories",
+          "label": "Комплектующие",
+          "path": "/ru/accessories",
+          "quote": "/ru/contact?product=accessories&article=two-suppliers-decoration-systems-backup-model#quote-form"
+        }
+      ],
+      "publishTimeBeijing": "14:00",
+      "publishTimeMoscow": "09:00",
+      "words": 666,
+      "proposedPublishAt": "2027-02-03T09:00:00+03:00",
+      "approvedForPublish": false,
+      "bodySource": "jan-feb-2027-extension.json"
+    },
+    {
+      "date": "2027-02-04",
+      "track": "EN-SPC",
+      "slug": "spc-freight-change-cost-per-sellable-square-metre",
+      "title": "How a Freight Quote Change Affects SPC Cost per Sellable Square Metre",
+      "keyword": "SPC freight cost per sellable square metre",
+      "description": "Calculate an illustrative freight change per sellable area using confirmed costs, shipment units and documented assumptions.",
+      "summaryZh": "分摊SPC运费变更，明示面积基础与假设。",
+      "products": [
+        "spc-flooring"
+      ],
+      "image": "loading",
+      "source": "extension48",
+      "alt": "Cartons stacked inside an open shipping container",
+      "caption": "Existing loading reference showing cartons in a container; not proof of a particular order's load quantity or safe-load approval. Shipping container context only; no rate, quantity or price evidence.",
+      "imageReview": "Shipping container context only; no rate, quantity or price evidence.",
+      "status": "awaiting-approval",
+      "metaTitle": "How a Freight Quote Change Affects SPC Cost per Sellable Square Metre",
+      "locale": "en",
+      "imagePath": "/images/home/factory/container-loading.webp",
+      "links": [
+        {
+          "product": "spc-flooring",
+          "label": "SPC flooring",
+          "path": "/en/spc-flooring/specs",
+          "quote": "/en/contact?product=spc-flooring&article=spc-freight-change-cost-per-sellable-square-metre#quote-form"
+        }
+      ],
+      "publishTimeBeijing": "00:00",
+      "publishTimeMoscow": "19:00 previous day",
+      "words": 287,
+      "proposedPublishAt": "2027-02-04T00:00:00+08:00",
+      "approvedForPublish": false,
+      "bodySource": "jan-feb-2027-extension.json"
+    },
+    {
+      "date": "2027-02-04",
+      "track": "EN-WALL",
+      "slug": "standard-wall-panels-custom-parts-separate-delivery-lots",
+      "title": "Standard Wall Panels and Custom-Fabricated Parts: Separate the Two Delivery Lots",
+      "keyword": "standard wall panels custom fabricated parts delivery lots",
+      "description": "Separate standard sheets from approved special parts using drawings, lot lists, receiving and dependency checks.",
+      "summaryZh": "标准墙板与特殊加工件分批/分行，避免未批准图纸提前生产。",
+      "products": [
+        "wall-panels",
+        "oem"
+      ],
+      "image": "staging",
+      "source": "extension48",
+      "alt": "Bundled packages arranged in a warehouse staging area",
+      "caption": "Existing warehouse reference; order-specific identity, quantities and release status need separate confirmation. Warehouse staging context, not a verified standard or fabricated order.",
+      "imageReview": "Warehouse staging context, not a verified standard or fabricated order.",
+      "status": "awaiting-approval",
+      "metaTitle": "Standard Wall Panels and Custom Parts: Delivery Lots",
+      "locale": "en",
+      "imagePath": "/images/home/factory/carton-staging.webp",
+      "links": [
+        {
+          "product": "wall-panels",
+          "label": "Wall panels",
+          "path": "/en/wall-panels",
+          "quote": "/en/contact?product=wall-panels&article=standard-wall-panels-custom-parts-separate-delivery-lots#quote-form"
+        },
+        {
+          "product": "oem",
+          "label": "OEM / private label",
+          "path": "/en/oem-service",
+          "quote": "/en/contact?product=oem&article=standard-wall-panels-custom-parts-separate-delivery-lots#quote-form"
+        }
+      ],
+      "publishTimeBeijing": "00:00",
+      "publishTimeMoscow": "19:00 previous day",
+      "words": 299,
+      "proposedPublishAt": "2027-02-04T00:00:00+08:00",
+      "approvedForPublish": false,
+      "bodySource": "jan-feb-2027-extension.json"
+    },
+    {
+      "date": "2027-02-04",
+      "track": "RU",
+      "slug": "mixed-spc-wall-panel-accessory-cost-allocation",
+      "title": "Как распределить затраты смешанной поставки SPC, стеновых панелей и комплектующих?",
+      "keyword": "распределение затрат смешанной поставки SPC стеновых панелей",
+      "description": "Соберите раздельные упаковочные данные и согласуйте основу распределения общих транспортных расходов по товарным группам.",
+      "summaryZh": "混装运费分摊根据经确认各类包装、体积、重量与财务口径。",
+      "products": [
+        "mixed-container",
+        "spc-flooring",
+        "wall-panels",
+        "accessories"
+      ],
+      "image": "loading",
+      "source": "extension48",
+      "alt": "Коробки, размещённые внутри грузового контейнера.",
+      "caption": "Справочное фото загрузки, без подтверждённого расчёта груза. Общий вид контейнера, не конкретная смешанная поставка или стоимость перевозки.",
+      "imageReview": "Общий вид контейнера, не конкретная смешанная поставка или стоимость перевозки.",
+      "status": "awaiting-approval",
+      "metaTitle": "Затраты смешанной поставки SPC, панелей и комплектующих",
+      "locale": "ru",
+      "imagePath": "/images/home/factory/container-loading.webp",
+      "links": [
+        {
+          "product": "mixed-container",
+          "label": "Комплексная поставка",
+          "path": "/ru/mixed-container-spc-flooring-wall-panels",
+          "quote": "/ru/contact?product=mixed-container&article=mixed-spc-wall-panel-accessory-cost-allocation#quote-form"
+        },
+        {
+          "product": "spc-flooring",
+          "label": "SPC",
+          "path": "/ru/spc-flooring/specs",
+          "quote": "/ru/contact?product=spc-flooring&article=mixed-spc-wall-panel-accessory-cost-allocation#quote-form"
+        },
+        {
+          "product": "wall-panels",
+          "label": "Стеновые панели",
+          "path": "/ru/wall-panels",
+          "quote": "/ru/contact?product=wall-panels&article=mixed-spc-wall-panel-accessory-cost-allocation#quote-form"
+        },
+        {
+          "product": "accessories",
+          "label": "Комплектующие",
+          "path": "/ru/accessories",
+          "quote": "/ru/contact?product=accessories&article=mixed-spc-wall-panel-accessory-cost-allocation#quote-form"
+        }
+      ],
+      "publishTimeBeijing": "14:00",
+      "publishTimeMoscow": "09:00",
+      "words": 661,
+      "proposedPublishAt": "2027-02-04T09:00:00+03:00",
+      "approvedForPublish": false,
+      "bodySource": "jan-feb-2027-extension.json"
+    },
+    {
+      "date": "2027-02-05",
+      "track": "EN-SPC",
+      "slug": "spc-holiday-replenishment-backward-delivery-calendar",
+      "title": "SPC Replenishment Before a Holiday: Work Back From the Required Delivery Date",
+      "keyword": "SPC replenishment holiday delivery planning",
+      "description": "Plan wholesale SPC replenishment backwards from required receiving dates, with confirmed production, approval and logistics milestones.",
+      "summaryZh": "从目标到仓日倒推备货，库存、生产、检验、订舱及收货分别确认。",
+      "products": [
+        "spc-flooring"
+      ],
+      "image": "factory",
+      "source": "extension48",
+      "alt": "Overview of machinery and work areas inside a building-material factory",
+      "caption": "Existing factory-interior image. The particular model's production route and batch records must be confirmed separately. Factory context, no holiday schedule or readiness claim.",
+      "imageReview": "Factory context, no holiday schedule or readiness claim.",
+      "status": "awaiting-approval",
+      "metaTitle": "SPC Holiday Replenishment: Backward Delivery Planning",
+      "locale": "en",
+      "imagePath": "/images/home/factory/01-production.jpg",
+      "links": [
+        {
+          "product": "spc-flooring",
+          "label": "SPC flooring",
+          "path": "/en/spc-flooring/specs",
+          "quote": "/en/contact?product=spc-flooring&article=spc-holiday-replenishment-backward-delivery-calendar#quote-form"
+        }
+      ],
+      "publishTimeBeijing": "00:00",
+      "publishTimeMoscow": "19:00 previous day",
+      "words": 290,
+      "proposedPublishAt": "2027-02-05T00:00:00+08:00",
+      "approvedForPublish": false,
+      "bodySource": "jan-feb-2027-extension.json"
+    },
+    {
+      "date": "2027-02-05",
+      "track": "EN-WALL",
+      "slug": "stock-decor-custom-film-wall-panel-split-dispatch",
+      "title": "Stock Decor and Custom Film Wall Panels: When to Request Separate Dispatch Options",
+      "keyword": "stock decor custom film wall panel split dispatch",
+      "description": "Compare combined or split dispatch for confirmed standard and custom wall panel lines, with approvals, cost and receiving dependencies.",
+      "summaryZh": "标准现货色与定制膜分批交付备选，核实实际可用及费用。",
+      "products": [
+        "wall-panels",
+        "oem"
+      ],
+      "image": "wall-decor-display",
+      "source": "extension48",
+      "alt": "Display of decorative wall-panel finishes including marble-look designs",
+      "caption": "Existing decorative-panel display. The pictured finishes do not establish material composition, a current SKU, stone content or a performance rating; confirm the quoted model and physical sample separately. Decor selection context, no stock, film or dispatch confirmation.",
+      "imageReview": "Decor selection context, no stock, film or dispatch confirmation.",
+      "status": "awaiting-approval",
+      "metaTitle": "Stock and Custom Wall Panel Decors: Split Dispatch",
+      "locale": "en",
+      "imagePath": "/images/products/wall-panels/line-uv.jpg",
+      "links": [
+        {
+          "product": "wall-panels",
+          "label": "Wall panels",
+          "path": "/en/wall-panels",
+          "quote": "/en/contact?product=wall-panels&article=stock-decor-custom-film-wall-panel-split-dispatch#quote-form"
+        },
+        {
+          "product": "oem",
+          "label": "OEM / private label",
+          "path": "/en/oem-service",
+          "quote": "/en/contact?product=oem&article=stock-decor-custom-film-wall-panel-split-dispatch#quote-form"
+        }
+      ],
+      "publishTimeBeijing": "00:00",
+      "publishTimeMoscow": "19:00 previous day",
+      "words": 304,
+      "proposedPublishAt": "2027-02-05T00:00:00+08:00",
+      "approvedForPublish": false,
+      "bodySource": "jan-feb-2027-extension.json"
+    },
+    {
+      "date": "2027-02-05",
+      "track": "RU",
+      "slug": "holiday-backward-procurement-calendar-finishing-materials",
+      "title": "Как составить обратный график закупки отделочных материалов перед длительными выходными?",
+      "keyword": "график закупки SPC стеновых панелей перед выходными",
+      "description": "Постройте график от требуемой даты получения, проверьте образцы, готовность, инспекцию, перевозку и доступность склада.",
+      "summaryZh": "节前交付按目标日期倒推，明确已确认日期与预计节点。",
+      "products": [
+        "spc-flooring",
+        "wall-panels",
+        "mixed-container"
+      ],
+      "image": "factory",
+      "source": "extension48",
+      "alt": "Оборудование и рабочие зоны производственного помещения.",
+      "caption": "Справочное фото производства, не подтверждение конкретной производственной линии или партии. Общий вид производственной площадки, не подтверждённый график или готовность товара.",
+      "imageReview": "Общий вид производственной площадки, не подтверждённый график или готовность товара.",
+      "status": "awaiting-approval",
+      "metaTitle": "Обратный график закупки отделки перед выходными",
+      "locale": "ru",
+      "imagePath": "/images/home/factory/01-production.jpg",
+      "links": [
+        {
+          "product": "spc-flooring",
+          "label": "SPC",
+          "path": "/ru/spc-flooring/specs",
+          "quote": "/ru/contact?product=spc-flooring&article=holiday-backward-procurement-calendar-finishing-materials#quote-form"
+        },
+        {
+          "product": "wall-panels",
+          "label": "Стеновые панели",
+          "path": "/ru/wall-panels",
+          "quote": "/ru/contact?product=wall-panels&article=holiday-backward-procurement-calendar-finishing-materials#quote-form"
+        },
+        {
+          "product": "mixed-container",
+          "label": "Комплексная поставка",
+          "path": "/ru/mixed-container-spc-flooring-wall-panels",
+          "quote": "/ru/contact?product=mixed-container&article=holiday-backward-procurement-calendar-finishing-materials#quote-form"
+        }
+      ],
+      "publishTimeBeijing": "14:00",
+      "publishTimeMoscow": "09:00",
+      "words": 661,
+      "proposedPublishAt": "2027-02-05T09:00:00+03:00",
+      "approvedForPublish": false,
+      "bodySource": "jan-feb-2027-extension.json"
+    },
+    {
+      "date": "2027-02-06",
+      "track": "EN-SPC",
+      "slug": "spc-flooring-skirting-paired-actual-finish",
+      "title": "Matching SPC Flooring and Skirting: Approve Two Actual Finishes Side by Side",
+      "keyword": "matching SPC flooring and skirting actual finish",
+      "description": "Approve floor and skirting samples together under project lighting, then retain separate profiles and quantities for wholesale orders.",
+      "summaryZh": "踢脚线与SPC实际样品并排确认色泽、质感和剖面。",
+      "products": [
+        "spc-flooring",
+        "accessories"
+      ],
+      "image": "profile-samples",
+      "source": "extension48",
+      "alt": "White finishing profile samples showing straight and curved sections",
+      "caption": "Existing profile-sample image; it does not establish composition, dimensions, model identity or compatibility with a particular panel. Approve the actual panel/profile assembly separately. Generic profile pieces, no confirmed skirting or paired floor finish.",
+      "imageReview": "Generic profile pieces, no confirmed skirting or paired floor finish.",
+      "status": "awaiting-approval",
+      "metaTitle": "Matching SPC and Skirting: Approve Actual Finishes",
+      "locale": "en",
+      "imagePath": "/images/cases/scenario-wall-panel-accessories.jpg",
+      "links": [
+        {
+          "product": "spc-flooring",
+          "label": "SPC flooring",
+          "path": "/en/spc-flooring/specs",
+          "quote": "/en/contact?product=spc-flooring&article=spc-flooring-skirting-paired-actual-finish#quote-form"
+        },
+        {
+          "product": "accessories",
+          "label": "Accessories",
+          "path": "/en/accessories",
+          "quote": "/en/contact?product=accessories&article=spc-flooring-skirting-paired-actual-finish#quote-form"
+        }
+      ],
+      "publishTimeBeijing": "00:00",
+      "publishTimeMoscow": "19:00 previous day",
+      "words": 291,
+      "proposedPublishAt": "2027-02-06T00:00:00+08:00",
+      "approvedForPublish": false,
+      "bodySource": "jan-feb-2027-extension.json"
+    },
+    {
+      "date": "2027-02-06",
+      "track": "EN-WALL",
+      "slug": "distributor-wall-panel-sample-presentation-box-design",
+      "title": "Design a Distributor Wall Panel Sample Presentation Box Around Buyer Decisions",
+      "keyword": "distributor wall panel sample presentation box design",
+      "description": "Specify sample selection, labels, layout, inserts and transport dimensions before approving distributor wall panel display boxes.",
+      "summaryZh": "设计经销商墙板样品展示盒，样品、标签、替换插页和运输分别审核。",
+      "products": [
+        "wall-panels",
+        "oem",
+        "accessories"
+      ],
+      "image": "wall-decor-display",
+      "source": "extension48",
+      "alt": "Display of decorative wall-panel finishes including marble-look designs",
+      "caption": "Existing decorative-panel display. The pictured finishes do not establish material composition, a current SKU, stone content or a performance rating; confirm the quoted model and physical sample separately. Sample display, not a sample box prototype.",
+      "imageReview": "Sample display, not a sample box prototype.",
+      "status": "awaiting-approval",
+      "metaTitle": "Wall Panel Distributor Sample Presentation Boxes",
+      "locale": "en",
+      "imagePath": "/images/products/wall-panels/line-uv.jpg",
+      "links": [
+        {
+          "product": "wall-panels",
+          "label": "Wall panels",
+          "path": "/en/wall-panels",
+          "quote": "/en/contact?product=wall-panels&article=distributor-wall-panel-sample-presentation-box-design#quote-form"
+        },
+        {
+          "product": "oem",
+          "label": "OEM / private label",
+          "path": "/en/oem-service",
+          "quote": "/en/contact?product=oem&article=distributor-wall-panel-sample-presentation-box-design#quote-form"
+        },
+        {
+          "product": "accessories",
+          "label": "Accessories",
+          "path": "/en/accessories",
+          "quote": "/en/contact?product=accessories&article=distributor-wall-panel-sample-presentation-box-design#quote-form"
+        }
+      ],
+      "publishTimeBeijing": "00:00",
+      "publishTimeMoscow": "19:00 previous day",
+      "words": 297,
+      "proposedPublishAt": "2027-02-06T00:00:00+08:00",
+      "approvedForPublish": false,
+      "bodySource": "jan-feb-2027-extension.json"
+    },
+    {
+      "date": "2027-02-06",
+      "track": "RU",
+      "slug": "dealer-wall-panel-sample-kits-accessory-inventory",
+      "title": "Как организовать у дилера наборы образцов и склад комплектующих для стеновых панелей?",
+      "keyword": "образцы стеновых панелей и комплектующие склад дилера",
+      "description": "Свяжите образцы, маркированные профили и товарные остатки по точным моделям, сохраняя раздельный учёт демонстрационного и продаваемого ассортимента.",
+      "summaryZh": "经销商展示样品与可售配件库存分开，标签绑定型号和剖面。",
+      "products": [
+        "wall-panels",
+        "accessories",
+        "oem"
+      ],
+      "image": "profile-samples",
+      "source": "extension48",
+      "alt": "Светлые образцы отделочных профилей различного сечения.",
+      "caption": "Справочное изображение профилей; точная геометрия и совместимость согласуются отдельно. Образцы профилей для демонстрации, не подтверждённый набор или складской остаток.",
+      "imageReview": "Образцы профилей для демонстрации, не подтверждённый набор или складской остаток.",
+      "status": "awaiting-approval",
+      "metaTitle": "Наборы образцов и склад комплектующих для дилеров",
+      "locale": "ru",
+      "imagePath": "/images/cases/scenario-wall-panel-accessories.jpg",
+      "links": [
+        {
+          "product": "wall-panels",
+          "label": "Стеновые панели",
+          "path": "/ru/wall-panels",
+          "quote": "/ru/contact?product=wall-panels&article=dealer-wall-panel-sample-kits-accessory-inventory#quote-form"
+        },
+        {
+          "product": "accessories",
+          "label": "Комплектующие",
+          "path": "/ru/accessories",
+          "quote": "/ru/contact?product=accessories&article=dealer-wall-panel-sample-kits-accessory-inventory#quote-form"
+        },
+        {
+          "product": "oem",
+          "label": "OEM / собственная марка",
+          "path": "/ru/oem-service",
+          "quote": "/ru/contact?product=oem&article=dealer-wall-panel-sample-kits-accessory-inventory#quote-form"
+        }
+      ],
+      "publishTimeBeijing": "14:00",
+      "publishTimeMoscow": "09:00",
+      "words": 656,
+      "proposedPublishAt": "2027-02-06T09:00:00+03:00",
+      "approvedForPublish": false,
+      "bodySource": "jan-feb-2027-extension.json"
+    },
+    {
+      "date": "2027-02-07",
+      "track": "EN-SPC",
+      "slug": "spc-raised-access-floor-maintenance-requirements",
+      "title": "SPC Flooring Over a Raised Access Floor: Include Maintenance Access in the Request",
+      "keyword": "SPC flooring raised access floor maintenance",
+      "description": "Include access requirements, floor assembly and specialist review before requesting SPC over a raised access floor system.",
+      "summaryZh": "架空地板覆盖涉及检修可达性，需专业方案及型号适用性证据。",
+      "products": [
+        "spc-flooring"
+      ],
+      "image": "planks",
+      "source": "extension48",
+      "alt": "Wood-look flooring plank faces and visible edges arranged as samples",
+      "caption": "Existing SPC product-library sample image. It does not establish a measurement, test result or batch identity. Ordinary plank samples, not a raised-access floor or compatibility trial.",
+      "imageReview": "Ordinary plank samples, not a raised-access floor or compatibility trial.",
+      "status": "awaiting-approval",
+      "metaTitle": "SPC on Raised Access Floors: Maintenance Requirements",
+      "locale": "en",
+      "imagePath": "/images/content-library/spc-flooring/spc-flooring-spc-img-0008-fa3f70c0.webp",
+      "links": [
+        {
+          "product": "spc-flooring",
+          "label": "SPC flooring",
+          "path": "/en/spc-flooring/specs",
+          "quote": "/en/contact?product=spc-flooring&article=spc-raised-access-floor-maintenance-requirements#quote-form"
+        }
+      ],
+      "publishTimeBeijing": "00:00",
+      "publishTimeMoscow": "19:00 previous day",
+      "words": 299,
+      "proposedPublishAt": "2027-02-07T00:00:00+08:00",
+      "approvedForPublish": false,
+      "bodySource": "jan-feb-2027-extension.json"
+    },
+    {
+      "date": "2027-02-07",
+      "track": "EN-WALL",
+      "slug": "fluted-slatted-wall-panel-acoustic-evidence",
+      "title": "Fluted and Slatted Wall Panels: Ask for Evidence Before Quoting Acoustic Performance",
+      "keyword": "fluted slatted wall panel acoustic evidence",
+      "description": "Distinguish decorative grooves from a documented acoustic assembly and request model-specific tested configuration before making claims.",
+      "summaryZh": "格栅/凹槽装饰板的声学性能不能凭形状推断，需要完整测试组合。",
+      "products": [
+        "wall-panels"
+      ],
+      "image": "wpc-presentation",
+      "source": "extension48",
+      "alt": "Interior wall-panel presentation with an inset showing hollow panel sections",
+      "caption": "Existing wall-panel presentation. Identify the quoted model separately; the image does not establish composition or test performance. Decorative wall-panel illustration only; no acoustic assembly or report.",
+      "imageReview": "Decorative wall-panel illustration only; no acoustic assembly or report.",
+      "status": "awaiting-approval",
+      "metaTitle": "Fluted Wall Panels: Acoustic Performance Evidence",
+      "locale": "en",
+      "imagePath": "/images/products/wall-panels/cards/wpc-wall-panels.png",
+      "links": [
+        {
+          "product": "wall-panels",
+          "label": "Wall panels",
+          "path": "/en/wall-panels",
+          "quote": "/en/contact?product=wall-panels&article=fluted-slatted-wall-panel-acoustic-evidence#quote-form"
+        }
+      ],
+      "publishTimeBeijing": "00:00",
+      "publishTimeMoscow": "19:00 previous day",
+      "words": 293,
+      "proposedPublishAt": "2027-02-07T00:00:00+08:00",
+      "approvedForPublish": false,
+      "bodySource": "jan-feb-2027-extension.json"
+    },
+    {
+      "date": "2027-02-07",
+      "track": "RU",
+      "slug": "project-rfq-spc-lvt-wall-panels-pvc-ceiling",
+      "title": "Единый запрос на SPC, клеевую LVT, стеновые панели и ПВХ-потолок для объекта: как разбить его на позиции?",
+      "keyword": "комплексный запрос SPC LVT стеновых панелей ПВХ потолка оптом",
+      "description": "Подготовьте единую проектную заявку с раздельными моделями, количествами, узлами, образцами и условиями поставки по всем четырём группам.",
+      "summaryZh": "综合项目询盘拆到SPC、LVT、墙板、PVC天花及配件独立行。",
+      "products": [
+        "mixed-container",
+        "spc-flooring",
+        "lvt-flooring",
+        "wall-panels",
+        "pvc-ceiling",
+        "accessories"
+      ],
+      "image": "staging",
+      "source": "extension48",
+      "alt": "Упакованные грузовые места в складской зоне.",
+      "caption": "Справочное фото склада, без подтверждения модели, заказа или наличия. Складской контекст, не комплектация конкретного объекта.",
+      "imageReview": "Складской контекст, не комплектация конкретного объекта.",
+      "status": "awaiting-approval",
+      "metaTitle": "Комплексный запрос: SPC, LVT, стеновые панели и потолки",
+      "locale": "ru",
+      "imagePath": "/images/home/factory/carton-staging.webp",
+      "links": [
+        {
+          "product": "mixed-container",
+          "label": "Комплексная поставка",
+          "path": "/ru/mixed-container-spc-flooring-wall-panels",
+          "quote": "/ru/contact?product=mixed-container&article=project-rfq-spc-lvt-wall-panels-pvc-ceiling#quote-form"
+        },
+        {
+          "product": "spc-flooring",
+          "label": "SPC",
+          "path": "/ru/spc-flooring/specs",
+          "quote": "/ru/contact?product=spc-flooring&article=project-rfq-spc-lvt-wall-panels-pvc-ceiling#quote-form"
+        },
+        {
+          "product": "lvt-flooring",
+          "label": "LVT",
+          "path": "/ru/lvt-flooring",
+          "quote": "/ru/contact?product=lvt-flooring&article=project-rfq-spc-lvt-wall-panels-pvc-ceiling#quote-form"
+        },
+        {
+          "product": "wall-panels",
+          "label": "Стеновые панели",
+          "path": "/ru/wall-panels",
+          "quote": "/ru/contact?product=wall-panels&article=project-rfq-spc-lvt-wall-panels-pvc-ceiling#quote-form"
+        },
+        {
+          "product": "pvc-ceiling",
+          "label": "ПВХ-потолок",
+          "path": "/ru/wall-panels#pvc-ceiling",
+          "quote": "/ru/contact?product=pvc-ceiling&article=project-rfq-spc-lvt-wall-panels-pvc-ceiling#quote-form"
+        },
+        {
+          "product": "accessories",
+          "label": "Комплектующие",
+          "path": "/ru/accessories",
+          "quote": "/ru/contact?product=accessories&article=project-rfq-spc-lvt-wall-panels-pvc-ceiling#quote-form"
+        }
+      ],
+      "publishTimeBeijing": "14:00",
+      "publishTimeMoscow": "09:00",
+      "words": 666,
+      "proposedPublishAt": "2027-02-07T09:00:00+03:00",
+      "approvedForPublish": false,
+      "bodySource": "jan-feb-2027-extension.json"
+    }
+  ]
+}

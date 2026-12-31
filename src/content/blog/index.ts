@@ -12,6 +12,7 @@ import { getRussianDailyPosts } from "./russian-daily";
 import { applyBlogImageAssignment } from "./image-plan";
 import { beijingToday } from "./publishing";
 import type { BlogPost } from "./types";
+import { getContinuationPosts } from "./continuation";
 import { publicBlogDay } from "./editorial-hold.mjs";
 import { explicitBlogReviewTime } from "./russian-daily-preview";
 import { factoryEditorialSlugs, withFactoryEditorialPosts } from "./factory-editorial";
@@ -125,17 +126,19 @@ export async function getBlogPosts(locale: Locale, today = beijingToday()): Prom
   // Only protected Preview requests can simulate a release boundary.
   const reviewTime = await explicitBlogReviewTime();
   if (reviewTime !== null) today = beijingToday(reviewTime);
+  const continuation = getContinuationPosts(locale, reviewTime ?? Date.now());
   if (locale === "ru") {
     return sortByDateDesc(withFactoryEditorialPosts(locale, today, [
       ...russianSpcPosts.filter((post) => isBlogPostVisible(post, today)),
       ...await getRussianDailyPosts(),
+      ...continuation,
     ]));
   }
   const cached = postsByLocale.get(locale);
-  if (cached?.date === today) return cached.posts;
+  if (cached?.date === today) return sortByDateDesc([...cached.posts, ...continuation]);
   const posts = buildPostsForLocale(locale, today);
   postsByLocale.set(locale, { date: today, posts });
-  return posts;
+  return sortByDateDesc([...posts, ...continuation]);
 }
 
 export async function getBlogPost(slug: string, locale: Locale): Promise<BlogPost | undefined> {

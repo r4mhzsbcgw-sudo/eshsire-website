@@ -1,0 +1,386 @@
+{
+  "sourceCommit": "1ec39f000e3fd289df821baa2d69483ef4b4a9e2",
+  "firstDay": "2027-01-09",
+  "lastDay": "2027-02-07",
+  "approvedForPublish": true,
+  "articles": [
+    {
+      "slug": "spc-door-clearance-survey",
+      "sha256": "5b2a55f6d28368f232a6f85bf6708a344bba27359ae35bdf704eceb84e72e06c"
+    },
+    {
+      "slug": "wall-panel-access-hatch-detail",
+      "sha256": "d67710318955bc1c1d4ab0fe83f38ab0b86f2ae84d650f13acc8d90e6055e72b"
+    },
+    {
+      "slug": "ru-spc-door-transition-purchase-file",
+      "sha256": "1ff67a8d29d61bb9a0c33103e6ea8e60a6fd5f43a406abecd399af82a4d26fc7"
+    },
+    {
+      "slug": "spc-carton-receiving-quarantine-map",
+      "sha256": "fdeb8c156a6c5b429783e43a88a079b839d5ffc472ac1c7910555cb189c69189"
+    },
+    {
+      "slug": "decorative-panel-forklift-route",
+      "sha256": "38f233d78dd666b651c594846c6826fdf323ab034238a6ed5f4627a6dad4041b"
+    },
+    {
+      "slug": "ru-spc-priemka-hold-zone",
+      "sha256": "d6c5647a13da73206760e3cdd3e7730c818d5226201bba5eef9d3b4a9edf4724"
+    },
+    {
+      "slug": "spc-subfloor-risk-register",
+      "sha256": "c8b1faebd0d9c642671398ed0df47f949e6362451f477adaf35d545bee5f2f34"
+    },
+    {
+      "slug": "wall-panel-substrate-interface-register",
+      "sha256": "5d5e5943381c8d6884bec8174680053b97f15c6a98f5ae1950263252a5708942"
+    },
+    {
+      "slug": "ru-wall-panel-osnovanie-otdelka",
+      "sha256": "cd9b32d93fbcf50481e7221b3140b06b98bfa338e508655f1a9c32b6b2d28f43"
+    },
+    {
+      "slug": "spc-dealer-claims-control-sheet",
+      "sha256": "f53523f01c28c14b25e7aa23be942d218adb31e46d74a667403fe570fe930373"
+    },
+    {
+      "slug": "wall-panel-project-lighting-record",
+      "sha256": "0b3d00099cd8eeb296c37ee6976583b1726759eb731799e723ce375c56a27127"
+    },
+    {
+      "slug": "ru-spc-claim-matrix-dealer",
+      "sha256": "f1a783756a5dbd6a123d3f315e4079ab0043169b2114e6d083a7acc06ef25ea6"
+    },
+    {
+      "slug": "spc-staggered-delivery-balance",
+      "sha256": "a223be76fb072eecdc00e8c145104b6ff7abe59e9846a4fd23deb25889b362de"
+    },
+    {
+      "slug": "wall-panel-sequence-before-ceiling",
+      "sha256": "a222e25447e8501721599aebf78c2694a7716296ea566c86097af7f257e7e257"
+    },
+    {
+      "slug": "ru-spc-etapy-obekta-deficit",
+      "sha256": "a6444873f57a572fee0b6eb3145fadf9e8b5965b1a2aaea61d93449a60abae38"
+    },
+    {
+      "slug": "spc-tender-alternative-approval",
+      "sha256": "e906c55e8d911643d3917064a96faae992bbb7d3b7a29186ca2b21087c8a3e6f"
+    },
+    {
+      "slug": "wall-panel-door-frame-reveal-scope",
+      "sha256": "e69a1c4fd61784bc2967988cdb26ff6a2a8cd1a80ab71814a7bdda51ab31d52e"
+    },
+    {
+      "slug": "ru-spc-zamena-modeli-v-tendere",
+      "sha256": "b1828cd69cb9cae9dcea3af1f09f7b6be182375a21be605bf67a8de165e73c4c"
+    },
+    {
+      "slug": "spc-installation-instruction-version-control",
+      "sha256": "d68fd080ba332594bf945723a2be12c22e09b3d831175bb672aadb53ff032c8c"
+    },
+    {
+      "slug": "wall-panel-cleaning-approval-handover",
+      "sha256": "70e2eca4cc366553bbec75865e57092cb604ec641030921ad5180050a95792a8"
+    },
+    {
+      "slug": "ru-spc-instruktsiya-versiya-montazh",
+      "sha256": "2c1bfb7e0abbcfd57a5be4aa2f404e2a375fb41943fefe9ae106176f05f96eb1"
+    },
+    {
+      "slug": "spc-sample-freight-consolidation",
+      "sha256": "a6ed00fe3b872d5e529adaa32fcb45de46f05921bd740a9f10915f4839e01221"
+    },
+    {
+      "slug": "panel-samples-for-distributor-training",
+      "sha256": "17f6c0ecb66aa464c7a011a8d30e22a8c72941ecbf7677d741ab6cb9055908a2"
+    },
+    {
+      "slug": "ru-spc-konsolidatsiya-obraztsov",
+      "sha256": "c830a03ace71ad1fcab443f031b24de4482f4e75609c6e5083b359a7bb579e37"
+    },
+    {
+      "slug": "spc-distributor-return-reconciliation",
+      "sha256": "78e2ee6c44e4630111bca311f4ff3a87d17a201c03d2d6fa9970c814910176dd"
+    },
+    {
+      "slug": "wall-panel-workroom-cut-list-handoff",
+      "sha256": "82da2f1314a501ce969b07cff82b4dd1887cf45f6fa163e54cf98325601f995e"
+    },
+    {
+      "slug": "ru-spc-vozvrat-na-sklad",
+      "sha256": "617007c98d76e66b454389a157a1a9fd47ef0c12c53d4cfa1b1aea814f6ac37e"
+    },
+    {
+      "slug": "spc-procurement-spec-change-log",
+      "sha256": "b00bdac24e611214a5d115413ba5a249564d99c0fb7f7d4c740624f5b2061333"
+    },
+    {
+      "slug": "wall-panel-reception-corner-mockup",
+      "sha256": "71a0fbd28f424cc3c5e383135d0393c189099dadfd3e317566b153311a437390"
+    },
+    {
+      "slug": "ru-spc-izmenenie-zakaza-zhurnal",
+      "sha256": "bb5861ae9dc0b4b8d88b2f9a57917e932cb728ffc87d9c92d12a2fc7779ccf78"
+    },
+    {
+      "slug": "spc-importer-document-release-board",
+      "sha256": "c07dcbe2ea080c92ef028758ea55e49d6565e4a2e2ec27e329b6ce79f8aa78fb"
+    },
+    {
+      "slug": "wall-panel-carton-orientation-receiving",
+      "sha256": "c1408df706e7481486b4ddb6eaf70faa560ad35dbe1689c23110d945a90ca528"
+    },
+    {
+      "slug": "ru-import-spc-doska-dokumentov",
+      "sha256": "e9b089572592174a65d848e925288364d174cbf79b79ea4a83c4a11604bee320"
+    },
+    {
+      "slug": "spc-pattern-direction-approval-plan",
+      "sha256": "b7a9639392c7e64c891e94b2a6337f0e5bd40043928a71b25562c6bfb63f101c"
+    },
+    {
+      "slug": "wall-panel-fixture-mounting-scope",
+      "sha256": "77e2197f8975639ee89c29e467786f2acc502c8f95d54ae2d0110a8952104a6f"
+    },
+    {
+      "slug": "ru-wall-panel-kreplenie-oborudovaniya",
+      "sha256": "ed96d53afe2d29ac9cb32cafeb1cb25cbded72d07de1294a35057e6969f48b56"
+    },
+    {
+      "slug": "spc-distributor-stock-age-review",
+      "sha256": "7fc299150100d8b06189e237d3d49598f64196268e5aea7f2d92bf9086d7e0e7"
+    },
+    {
+      "slug": "wall-panel-revision-catalogue-insert",
+      "sha256": "96250c3a7650c49d3028312dcdab6b9f7eeb1dd0af2b883c8ab50114fecba68b"
+    },
+    {
+      "slug": "ru-spc-reviziya-ostatkov-dilera",
+      "sha256": "ee9f0822222c4e6e7d16594dd3197d2e6ac2c473d670a089d3d0c6113596ee85"
+    },
+    {
+      "slug": "spc-purchase-handover-ownership",
+      "sha256": "48a094b24e98e56e1edfe99d20694dd53729b4dd9714cc0d9ca70a216b1515cc"
+    },
+    {
+      "slug": "wall-panel-installation-handover-evidence",
+      "sha256": "7f86e6d504b408902d2d2c1f5f18cb71e4951288955cd2f16acfc64184075702"
+    },
+    {
+      "slug": "ru-spc-peredacha-zakaza-otvetstvennost",
+      "sha256": "9b6bf0293182b88da4350ace14d4418e7b16f2f5f7a8bf9d0228055e2bfbee28"
+    },
+    {
+      "slug": "herringbone-spc-left-right-plank-order",
+      "sha256": "4294db5a3556b642b2202ba9745e2a12149c999c6f7ca3d0fd4b0089e5435ca9"
+    },
+    {
+      "slug": "bookmatched-marble-wall-panel-pair-approval",
+      "sha256": "1e15da65feabc278e13aae9544103efda49ed62ade463704cfc28a698caaf565"
+    },
+    {
+      "slug": "spc-lvt-one-decor-two-constructions",
+      "sha256": "de2ef8f345c6118ae427defc20cf70a2784f05e6bc41d5ea4121c7aacc7a5dec"
+    },
+    {
+      "slug": "spc-stair-nosing-landing-transition-rfq",
+      "sha256": "cc5cf90ddf821faf156b35bf5e1fa008152cd009151a7c7a358a9bd8e95fd59f"
+    },
+    {
+      "slug": "high-gloss-pet-wall-panel-finished-surface",
+      "sha256": "173dd11c8ab9302a6adaa5158786a57c98bae391b05b1bba5137deae9e06c0df"
+    },
+    {
+      "slug": "spc-stair-profile-height-lock-order",
+      "sha256": "5ba51a2dbeff1a8f37e0a691a0675e914190697d94320ecacbf70983989164ce"
+    },
+    {
+      "slug": "private-label-spc-carton-barcode-proof",
+      "sha256": "ff1d70f58bc5f5260883e6cff46cf76e864c2cf1526c6b8ac9b7c92cb0890202"
+    },
+    {
+      "slug": "three-custom-wall-panel-colours-film-allocation",
+      "sha256": "a2ec3ac617445d06f611d7c56ef890653a548212fcd4aa9f6ef4a370cad3fcd2"
+    },
+    {
+      "slug": "spc-carton-barcode-proof-wholesale",
+      "sha256": "cbe9204514bc574ee892d7591acb5fa2ba548c8ba99e1ae4d2e01596a4074fca"
+    },
+    {
+      "slug": "spc-underfloor-heating-complete-build-up-evidence",
+      "sha256": "3244224288903c196bede87b9cc37c51926e903a4fe51b4f27a771eab4b2370d"
+    },
+    {
+      "slug": "decorative-wall-panels-near-heat-sources",
+      "sha256": "33de7855593293325cc1193e01c25235d40e3bf651dbc915d3ee162b6255f4fd"
+    },
+    {
+      "slug": "underfloor-heating-spc-model-documents",
+      "sha256": "76c0c857c9ab45d8f92704271ff229e8f04b17d1f217a18c5641fb3e5d9f37c6"
+    },
+    {
+      "slug": "licensed-spc-click-quotation-evidence-scope",
+      "sha256": "e976042e44ad2d0cdb8e14d414f65608430cb72bf9a0b7bbbbf89dd2ba5366d8"
+    },
+    {
+      "slug": "white-wall-panel-samples-digital-printing-trial",
+      "sha256": "e4276107a2be1fa575f857556cde890156b32883e961718768dd904931cf365b"
+    },
+    {
+      "slug": "spc-click-license-quote-scope",
+      "sha256": "4eb3c43078e72be061d3e1db98496c1ca8d0b263d2dee9a6e5971bad50330869"
+    },
+    {
+      "slug": "square-spc-tiles-long-planks-transition",
+      "sha256": "f63181c992520402fad419d442e8711253e8cb5ad8afa6bbcdba9fbb7de429eb"
+    },
+    {
+      "slug": "full-scale-decorative-wall-pattern-approval",
+      "sha256": "b9f80a7c386e7e366814316cf87547a8090655d168235eb78fe70990e94e4df2"
+    },
+    {
+      "slug": "lvt-glue-procurement-responsibility",
+      "sha256": "2095b97b1a8c14e5830d77a8f291f33f71578ea01b0c49d5f72f2541c4f7184c"
+    },
+    {
+      "slug": "spc-large-glazed-facades-sunlight-site-conditions",
+      "sha256": "0fa82eca9ff414e0674d17c7c345e764b36e1ff24959f6616ff3cc09ca148fe5"
+    },
+    {
+      "slug": "wall-panel-removable-protective-film-responsibility",
+      "sha256": "177c96b8405f4fb43cbdec4dc8b04aa9277d863da59e22652d44aa4488207b82"
+    },
+    {
+      "slug": "pvc-ceiling-lighting-fixture-specification",
+      "sha256": "7ed9633e204d603ed3a05705b7db7f17294cfeb386585371adfe33e6c45c0c37"
+    },
+    {
+      "slug": "spc-sample-fee-first-order-credit",
+      "sha256": "78a1a79aa871af59889a1a3f0496018e9b32cebd36ad63f6814601f8b8d8f805"
+    },
+    {
+      "slug": "custom-decor-wall-panel-setup-recurring-costs",
+      "sha256": "41c5f893c9c6caf9c25e14889bf9d9afeb0434f201ea2fd24380a0a51ba56bb7"
+    },
+    {
+      "slug": "wall-panels-multicolour-trial-setup-costs",
+      "sha256": "a30684b391ffa2c184fd8b14e75959aedeb3f238080a59b3d616232138e7ba2c"
+    },
+    {
+      "slug": "discontinued-spc-model-replacement-joint-check",
+      "sha256": "e082fbe2434cebef68dbf55029ad46d8e8d118fa5760f4e79dd5481509a4230f"
+    },
+    {
+      "slug": "discontinued-wall-panel-replacement-trim-section",
+      "sha256": "02fef1b308986124d4eab0d68b92987a3dbb0a3059754616ca3ebc22b274ec64"
+    },
+    {
+      "slug": "discontinued-spc-wall-panel-replacement",
+      "sha256": "d9ec8f63bfb2b254de5f87346c1049ede529c329cbf904a9c6d4ac0e5c6c1472"
+    },
+    {
+      "slug": "spc-plank-dimensional-tolerance-inspection-record",
+      "sha256": "57af269d6dd364c70c0813f766d7a97f17989e02c562f7e96ab38a3802e414e1"
+    },
+    {
+      "slug": "decorative-wall-panel-retail-carton-export-protection",
+      "sha256": "a0586d1e2bcc4a9c12f993ba587be63a1e4ea9e69b7d17c43db735e22bdec341"
+    },
+    {
+      "slug": "long-wide-wall-panel-packing-unloading-storage",
+      "sha256": "855cc7b362b25821a55cd29a7d84d77bb5a1c166d69e9d1216436a02f779acc7"
+    },
+    {
+      "slug": "spc-heavy-furniture-model-load-evidence",
+      "sha256": "c1b0dc48c492db857fd5f951a6de399cac5c6aaaa26687e186c726f2588a49c2"
+    },
+    {
+      "slug": "curved-feature-wall-flexible-vs-flat-panels",
+      "sha256": "791e545fb232a11f64a3eee9a1377e27f33be0c5f61c28702148da092d433c37"
+    },
+    {
+      "slug": "retail-shop-spc-lvt-load-operation-rfq",
+      "sha256": "d7029498cd4502aacaf0487e06c9afd426c295fd5ced9648229f4dbe645778c1"
+    },
+    {
+      "slug": "dual-source-spc-backup-model-separated-locks",
+      "sha256": "2fe1446608707ed34dae8cad7db5aef8e210320e085176b2432e9a329c1b6d8e"
+    },
+    {
+      "slug": "wall-panel-finishing-profile-two-options-approved-detail",
+      "sha256": "71be31433f346f2bdd3cf7d3bf9fc3ef3427ddc62de842ab4930e765a0789222"
+    },
+    {
+      "slug": "two-suppliers-decoration-systems-backup-model",
+      "sha256": "63c2904bf342134ce10ceb1801db12f19b154012d5372d7462960574adba36c2"
+    },
+    {
+      "slug": "spc-freight-change-cost-per-sellable-square-metre",
+      "sha256": "3323a934f42b52adab15cc229344c36cf148b083784b2285fb34a21bb3bd4b1a"
+    },
+    {
+      "slug": "standard-wall-panels-custom-parts-separate-delivery-lots",
+      "sha256": "38bcecb99bdaeeb40c50b554371ceed1ea3f55621efe9037e18c306b47905ffa"
+    },
+    {
+      "slug": "mixed-spc-wall-panel-accessory-cost-allocation",
+      "sha256": "d966793ad8144cecd8ecd55d0a971e6a889fa2ffc832237cf7644ebe4f3bd09d"
+    },
+    {
+      "slug": "spc-holiday-replenishment-backward-delivery-calendar",
+      "sha256": "1bd59e8cb85b3b876dec862fc778b7f077d1d0e1c1c773f0ad356e688a44c9e3"
+    },
+    {
+      "slug": "stock-decor-custom-film-wall-panel-split-dispatch",
+      "sha256": "fdb51eaade1cc68f4453e57b4a1dd2751b9e1cb77d096850eb4473e1113fb614"
+    },
+    {
+      "slug": "holiday-backward-procurement-calendar-finishing-materials",
+      "sha256": "16bbaf3d6aa200798911f26902cc1b6f7f57246c05b59015c66f7c6a504cf42a"
+    },
+    {
+      "slug": "spc-flooring-skirting-paired-actual-finish",
+      "sha256": "8c26ab1d18e0a619f29dc97124469c3828d5dd0f76229ac4bd7474bc553b6227"
+    },
+    {
+      "slug": "distributor-wall-panel-sample-presentation-box-design",
+      "sha256": "4c7dd4a5dab563850d7ea29082ca754c5a4896a00bd6b5670935d8f12b3e474d"
+    },
+    {
+      "slug": "dealer-wall-panel-sample-kits-accessory-inventory",
+      "sha256": "6802785153eeed9f1dab1b5085d1a6359648c811ed4eefabb9ac5184cf02107e"
+    },
+    {
+      "slug": "spc-raised-access-floor-maintenance-requirements",
+      "sha256": "7d8c499d6a29164e3639279e2e704a0357ba18d09d2f7280f7f0a043c3624d99"
+    },
+    {
+      "slug": "fluted-slatted-wall-panel-acoustic-evidence",
+      "sha256": "d4a344d01ab9b2bc960e543634a1a7a8903b3dd17a213918208680f9add0557d"
+    },
+    {
+      "slug": "project-rfq-spc-lvt-wall-panels-pvc-ceiling",
+      "sha256": "bbaa23b3e245260b04a8144c56e5d4cc8bd58f691949af2d8ac0dbca99d770f0"
+    }
+  ],
+  "assetBlobSha": {
+    "fire-diagram": "a476ebe93c136e7032f3355c4d1272e6ad00603a",
+    "emissions-diagram": "3647672467943368cfc17fd8cab16a8a5449162e",
+    "lvt-flex-sample": "8fd334cb9989877559cc2f1d57e827f0d611827a",
+    "eir-diagram": "3dc774f13b2e55da78b53f54c71a81edd4e3da95",
+    "ceiling-sections": "1875ec7dc9977b482b83346fcd984a02b7eb16f5",
+    "profile-samples": "97f24f54d0c6f15a85e39d6a2efde2041348a7ee",
+    "wall-decor-display": "559a62e888607ecb0aeb7025cf95799f9b6ff570",
+    "wall-presentation": "d0858718ce38cf117bb1197a99e49485a5539c58",
+    "wpc-presentation": "90c758694df33a95b236511aa49358184a999624",
+    "cartons": "977da27ef802c575556a24a5bc6f4c9640cc5e66",
+    "stacks": "67ba444ecd4b1a78d672720b90f4dc529db88589",
+    "staging": "60d603998f5d1d556ab9483df7232ec6acf99b69",
+    "planks": "c29c20aa473289d4feb6fa415c911fe5420b1a69",
+    "decors": "798d88025b2fb383abbe47c80747cff06408358e",
+    "factory": "e1e56b218b2b35b8903b0a377f9dbc3231bbcb0e",
+    "loading": "627f4134ae03b1e0b1febc21df1aaee191f8dddb"
+  }
+}

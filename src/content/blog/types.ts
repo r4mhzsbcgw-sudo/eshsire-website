@@ -74,6 +74,7 @@ export type BlogPost = {
   date: string;
   publishedAt?: string;
   factoryEditorialDate?: string;
+  editorialContinuation?: boolean;
   publisher?: string;
   publishDate?: string;
   approvedForPublish?: boolean;
